@@ -57,7 +57,10 @@ M3_PILOT_R = 1.25                                   # self-tapping pilot Ø2.5 (
 M3_HOLE_R = IPR + F.STEEL.side                      # clearance hole (STEEL)
 YTOP = max(c[1] + IPR + F.STEEL.side + W for c in I)          # wall top over the idler axles
 ZSP0 = Oz - JR - F.TURN.side - W - 0.3 * FE.K                         # wall bottom
-SPF, SPB, KY = CL.SPF, CL.SPB, CL.KY
+SPF0, SPB0, KY = CL.SPF, CL.SPB, CL.KY
+SPF_GROW, SPB_GROW = 4.2, 1.5                       # upright stubs outboard of the end journal slots grow outward in y: -y to Ø4-equivalent; +y only 1.5 (the set is lowered past the base's rear lip: 2.1 blocks; datasheet §0)
+SPB_TOP_GROW, SPB_STEP_Z = 1.0, 23.45                # +y end: the base's rear lip (z 23.75-25.75) is 1.35 off the old end, so above SPB_STEP_Z the stub grows only 1.0 (0.35 left)
+SPF, SPB = SPF0 + SPF_GROW, SPB0 + SPB_GROW
 ZK1 = min(ZSP0, Oz - rt(ZT) - F.GEAR_TIP.side - F.TURN.side)   # keel top under the gear tips (KEELFIX)
 KEEL_SCREW_Y = (-KY + 1.8 * FE.K, KY - 1.8 * FE.K)                # 2 M2 from below (check.py keel-screw)
 # keel M2 from below: each head sits in a counterbore of a boss on the base floor (shells.py), flush with the base foot
@@ -220,7 +223,8 @@ def spine():
     walls = []
     for sx in (1, -1):
         xa, xb = (WX0, WX1) if sx > 0 else (-WX1, -WX0)
-        walls.append(box((xa, Oy[0] - SPF, ZSP0), (xb, Oy[3] + SPB, YTOP)))
+        walls.append(box((xa, Oy[0] - SPF, ZSP0), (xb, Oy[3] + SPB, SPB_STEP_Z)))
+        walls.append(box((xa, Oy[0] - SPF, SPB_STEP_Z - 0.01), (xb, Oy[3] + SPB0 + SPB_TOP_GROW, YTOP)))
         walls.append(box((xa, -KY, ZK1), (xb, KY, ZSP0 + 0.01)))
     walls.append(box((-WX1, -KY, ZKEEL0), (WX1, KY, ZK1 + 0.01)))          # keel block
     sp = fuse(walls)

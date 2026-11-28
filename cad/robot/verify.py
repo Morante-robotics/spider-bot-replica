@@ -156,7 +156,14 @@ def _leg_except():
                     "why": "the snap bead: a deliberate ring SNAP_BW wide on the bore, flexing over the pin tip (fits.PRESS, coupon c1)"})
     return out
 MINIMUMS = dict(MINIMUMS or {"module": 1.0, "mark": 3.0}, parts=list((MINIMUMS or {}).get("parts", [])) + LEGS, wall=fits.WALL_MIN,
-                **{"except": list((MINIMUMS or {}).get("except", [])) + _leg_except()})
+                **{"except": list((MINIMUMS or {}).get("except", [])) + _leg_except() + [
+                    {"part": "spine", "box": [[-5.0, 27.5, 15.0], [5.0, 33.5, 26.5]],
+                     "why": "the two +y upright stubs (section 7.4 mm² lower, 2.0 x 3.2 top 2.7 mm tall): 59 % of Ø4; the spine set is lowered past the base's rear lip, which blocks growth over +1.5 (2.1 blocked); Morante 2026-11-28: «Opción 1»"}]})
+
+# designed features fused into a part must be in its solid (cad_verify check 15): the front snap ribs (base), fingers and hooks (body), from
+# shells.snap_boxes (the same numbers the parts are built from; STL frame = robot frame)
+FEATURES = {"base": [{"name": f"snap rib {i + 1}", "box": d["rib"]} for i, d in enumerate(SH.snap_boxes())],
+            "body": [{"name": f"snap {w} {i + 1}", "box": d[w]} for i, d in enumerate(SH.snap_boxes()) for w in ("finger", "hook")]}
 
 # the mouth is closed at the front by the panel (shells.front_panel): rays +y over the panel's x, from the base's front-wall top to the arch top
 _PZ0 = min(b for _, b in SH.PANEL_BASE_TOP) - 2.0                # 2 mm into the base's front wall: the panel's seam to the base is checked too

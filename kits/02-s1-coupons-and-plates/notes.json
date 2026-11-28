@@ -1,0 +1,293 @@
+{
+ "title": "Spider-Bot S 1.0: fit coupons, then the robot plates",
+ "tests": "First print at scale 1.0. Many fits of the robot were assumed, never printed. One plate of 12 small test pieces (coupons) prints them at 3 steps each (a little tighter, as modelled, a little looser). You try each coupon by hand and tell Claude which step works. Only then do the five robot plates get printed, with the constants the coupons confirmed.",
+ "works_if": "For every coupon, one of its steps 1, 2 or 3 does what the coupon says (snaps, turns, slides, fits). If step 2 works, the robot's constant is right. If another step works, the constant changes by that step before the robot is printed. If no step works, the coupon tells how far to go.",
+ "order": [
+  "Print the coupon plate (print/coupons.3mf): 12 coupons (c1 to c12, no c13), 26.6 g, 1 h 12. No support except 0.07 g under c5.",
+  "Try c11 first: it is the real body-to-base snap section with the 45° chamfered rib. If the finger snaps off, it gets printed lying down.",
+  "Try the other 9 coupons that need no motor (all except c2 and c10). Measure by hand, write each measurement into measurements.csv and fill the results sheet for Claude.",
+  "c2 and c10 wait for the N10 motor (in the order, not bought yet). Keep them. The yellow motor plate (pinion, motor U, transfer cheek) also waits for the N10 and for c2/c10.",
+  "Claude updates the constants from your sheet and checks the plates again. Only then print, in this order: red body (about 3 h 20), red legs 0 to 3, red legs 4 to 7, yellow inner, blue base. The five plates add up to about 11 h 08; with the motor plate, 11 h 25."
+ ],
+ "tools": [
+  "caliper",
+  "hex keys for M3: 2.5 mm for the socket head screws, 2 mm for the button head ones",
+  "pliers",
+  "craft knife or sandpaper",
+  "pen and the results sheet",
+  "a ruler",
+  "tweezers or a thin pick, to clear the support of the base"
+ ],
+ "hardware": [
+  "The coupons' screws come from the order's spares (+50 %); hardware.md does not count them yet (Have: ?). Confirm them before you start.",
+  "c4: 1 × M3 × 5 socket head screw (1 spare in the order; any M3 × 5 works)",
+  "c5: 1 × M3 × 10 button head (ISO 7380) and 1 × M3 × 10 socket head",
+  "c3: 2 × M3 screws of 8 mm or longer (the gears turn on them): use 1 × M3 × 10 button and 1 × M3 × 16 button, the spares",
+  "The screws used in c4 and c5 cut a thread in plastic: keep them for tests, not for the robot",
+  "The N10 gear motor (07 type, 100:1), for c2 and c10 only: it is not here yet"
+ ],
+ "coupons": [
+  {
+   "id": "c11",
+   "file": "c11-snap",
+   "name": "Body to base snap (try it FIRST)",
+   "what": "The real body-to-base snap section: a wall with three ribs (rib depth -0.2, 0, +0.2 mm; ribs 1, 2, 3), each with its 45° chamfer on the end, and one finger piece with its hook and a grip.",
+   "do": "Try this coupon before all the others. Push the finger piece over each rib, then pull it back off.",
+   "look": "Does it snap over the rib? Does it stay when pulled? Does it come off with a firm pull? Is the finger cracked?",
+   "measure": "Nothing with the caliper. Note per rib: snaps / stays / comes off / cracked. Also write it in measurements.csv.",
+   "good": "Snaps over, stays, comes off with a firm pull, finger not cracked. If the finger snaps off, it gets printed lying down and Claude checks the body's finger.",
+   "sets": "shells.RIBD, fits.PRESS, fits.WINDOW"
+  },
+  {
+   "id": "c1",
+   "file": "c1-leg-snap",
+   "name": "Leg snap",
+   "what": "A pin plate with the crank pin (with its groove) and three end tubes of the leg with bead sizes 1, 2 and 3.",
+   "do": "Push each tube onto the pin by hand, tube 1 first, straight along the pin. Then pull it back off.",
+   "look": "Does it snap over the tip of the pin? Does it stay on when you pull lightly? Does it come off with a firm pull, without cracking the tube? Does the slit open and close?",
+   "measure": "Nothing with the caliper. Note per tube: snaps on (yes/no), stays on (yes/no), comes off by hand (yes/no), cracked (yes/no).",
+   "good": "Snaps on with a click, stays on, comes off with a firm pull, no crack.",
+   "sets": "shells.snap_bead_r, SNAP_BW, SNAP_SLIT, fits.PRESS"
+  },
+  {
+   "id": "c2",
+   "file": "c2-motor-seat",
+   "name": "Motor seat",
+   "waits": true,
+   "what": "Three U-shaped seats for the N10 motor (steps 1, 2, 3, a little looser each time) and a printed 12 × 10 block as a stand-in.",
+   "do": "When the motor arrives: measure it first, then drop it into each seat by hand.",
+   "look": "Does it drop in? Does it rattle? A seat that needs force is too tight.",
+   "measure": "Caliper on the real motor body: width and height (the robot assumes 12 × 10 mm) and length of the shaft. Write the three numbers.",
+   "good": "The motor drops in without force and does not rattle.",
+   "sets": "fits.MOTOR_SEAT, drive.N10_W and N10_H"
+  },
+  {
+   "id": "c3",
+   "file": "c3-gear-tip",
+   "name": "Gear tips",
+   "what": "Three pockets (1, 2, 3) with a different tip clearance, and 2 loose gears of 10 teeth.",
+   "do": "Put the two gears in a pocket, each on an M3 screw through its hole, and turn one with a finger. Try the three pockets.",
+   "look": "Do the gears turn freely? Do the tips rub or catch on the pocket?",
+   "measure": "Nothing with the caliper. Note per pocket: free / rubs / jams.",
+   "good": "Turns freely by hand, tips do not rub.",
+   "sets": "fits.GEAR_TIP"
+  },
+  {
+   "id": "c4",
+   "file": "c4-pilots",
+   "name": "M3 pilot holes",
+   "what": "A block with three holes in two rows (3.2 mm and 4.0 mm deep) and a thin wall on edge with three through holes. Hole sizes 1, 2, 3 are Ø2.4, 2.5, 2.6 mm, in order along the row.",
+   "do": "Drive the M3 screw into each hole with the hex key, slowly, without forcing. Then pull the screw by hand.",
+   "look": "Does the screw bite? Does it hold a firm pull? Does the plastic split or bulge?",
+   "measure": "Caliper on the block near each hole after the screw is in: any bulge or crack, in mm if you can see one. Otherwise yes/no.",
+   "good": "Goes in with the key, holds a firm pull, no split.",
+   "sets": "drive.M3_PILOT_R, KEEL_PILOT_OVER, KEEL_LEN"
+  },
+  {
+   "id": "c5",
+   "file": "c5-seats",
+   "name": "Screw head seats",
+   "what": "A thin plate with three holes for the button head screw (hole +0.05, +0.15, +0.25 mm) and a block with three counterbores opening on the bed side for the socket head.",
+   "do": "Put the M3 button head screw through each hole in the plate. Drop the M3 socket head screw into each counterbore of the block, head first.",
+   "look": "Does the button head sit flat on the plate? Does the socket head drop in and sit at the bottom of the counterbore, not wedged?",
+   "measure": "Caliper on the screw head diameters (button and socket). Write both.",
+   "good": "Button head flat, socket head drops in and sits at the bottom.",
+   "sets": "fits.STEEL use, FIRST_LAYER, M3_HOLE_R, BTN_R"
+  },
+  {
+   "id": "c6",
+   "file": "c6-marks",
+   "name": "Engraved numbers",
+   "what": "Three tiles with the digits 1234 engraved, depth 0.3, 0.5 and 0.7 mm. Notches on the left edge give the step (1 to 3).",
+   "do": "Hold each tile at arm's length in normal room light.",
+   "look": "Can you read 1234? Is any digit filled in by the plastic?",
+   "measure": "Nothing with the caliper. Note per tile: readable (yes/no), filled (yes/no).",
+   "good": "Readable at arm's length, digits not filled.",
+   "sets": "drive.MARK_DEPTH, MARK_FS"
+  },
+  {
+   "id": "c7",
+   "file": "c7-leg-turn",
+   "name": "Leg turn on the crank pin",
+   "what": "A pin plate and three end tubes with bore radius pin + 0.15, 0.25, 0.35 mm (tubes 1, 2, 3). No bead: the tube must turn.",
+   "do": "Put each tube on the pin. Turn it and rock it by hand.",
+   "look": "Does it turn freely and rock a little? Is there a slop that clicks?",
+   "measure": "Nothing with the caliper. Note per tube: stiff / free / loose with a click.",
+   "good": "Turns and rocks on the pin, no clicking slop.",
+   "sets": "fits.TURN on the leg joint, shells.BORE_R"
+  },
+  {
+   "id": "c8",
+   "file": "c8-neighbour",
+   "name": "Neighbour gap",
+   "what": "Three pairs of small blocks side by side with a gap of 0.05, 0.10, 0.15 mm (pairs 1, 2, 3).",
+   "do": "Try to separate each pair by hand.",
+   "look": "Do the two blocks come apart? A pair that is welded together is too close.",
+   "measure": "Caliper on the visible gap if you can see one. Otherwise yes/no per pair.",
+   "good": "Blocks separate by hand, not welded.",
+   "sets": "fits.NEIGHBOUR"
+  },
+  {
+   "id": "c9",
+   "file": "c9-leg-window",
+   "name": "Leg window",
+   "what": "A block with three open slots (0.40, 0.50, 0.60 mm a side round the strip) and a 4 mm strip.",
+   "do": "Slide the strip along each slot.",
+   "look": "Does the strip slide without rubbing? Is any slot so loose that the strip tilts a lot?",
+   "measure": "Caliper on the strip width and on each slot width. Write the numbers.",
+   "good": "The strip slides along its slot without rubbing (slot 2, 0.50, is the robot's).",
+   "sets": "fits.LEG_OPEN, LEG_PATH"
+  },
+  {
+   "id": "c10",
+   "file": "c10-dshaft",
+   "name": "D-shaft gear",
+   "waits": true,
+   "what": "Three small gears with a D-shaped bore (radius -0.10, 0, +0.10 mm; gears 1, 2, 3).",
+   "do": "When the motor arrives: press each gear onto the motor's Ø3 D-shaft by hand, flat side to the flat side of the shaft.",
+   "look": "Does it press on with firm hand pressure and stay put? Does it spin on the shaft? Does it crack?",
+   "measure": "Caliper on the shaft: diameter and across the flat. Write both.",
+   "good": "Presses on with the hand and does not spin.",
+   "sets": "fits.DSHAFT"
+  },
+  {
+   "id": "c12",
+   "file": "c12-cell-lid",
+   "name": "Cell lid lips",
+   "what": "A piece of the cell holder wall with a groove and three lids with the lip bump 0.3, 0.4, 0.5 mm (lids 1, 2, 3).",
+   "do": "Press each lid lip down inside the wall piece, then pull it out.",
+   "look": "Does it click in? Does it hold? Does it come out without the lip breaking?",
+   "measure": "Nothing with the caliper. Note per lid: clicks / holds / comes out / lip broken.",
+   "good": "Clicks in, holds, comes out without breaking the lip.",
+   "sets": "power.BUMP, BUMP_H, LIP_T, LIP_L, GROOVE, fits.PRESS"
+  }
+ ],
+ "plates": [
+  {
+   "plate": "print/robot-red-body.3mf",
+   "file": "robot-red-body",
+   "colour": "Red",
+   "what": "Body, roof on the bed, with the front panel.",
+   "grams": 78.0,
+   "hours": "3 h 19",
+   "support": "6.6 g (9 %). Tree support on the bed only. Break it off slowly with the pliers, then clean with the craft knife."
+  },
+  {
+   "plate": "print/robot-red-legs-0-3.3mf",
+   "file": "robot-red-legs-0-3",
+   "colour": "Red",
+   "what": "Legs 0 to 3, lying on their side.",
+   "grams": 48.4,
+   "hours": "2 h 39",
+   "support": "8.5 g (21 %). Hold each leg by the arm, never by the end tube: levering the arm bends it."
+  },
+  {
+   "plate": "print/robot-red-legs-4-7.3mf",
+   "file": "robot-red-legs-4-7",
+   "colour": "Red",
+   "what": "Legs 4 to 7, lying on their side.",
+   "grams": 48.5,
+   "hours": "2 h 39",
+   "support": "8.6 g (21 %). Same as the other legs plate."
+  },
+  {
+   "plate": "print/robot-yellow-inner.3mf",
+   "file": "robot-yellow-inner",
+   "colour": "Yellow",
+   "what": "Spine, cranks 1 to 4, idlers 1 to 3, transfer gear, journal cap, cell holder and lid. (Pinion, motor U and transfer cheek are on the yellow motor plate, which waits for the N10.)",
+   "grams": 22.0,
+   "hours": "1 h 20",
+   "support": "2.7 g (14 %). Cranks print on their side with the pin horizontal: take their support off slowly, the pins are thin. The spine has grown stubs and thin slot-wall tops: handle them gently, do not lever on them."
+  },
+  {
+   "plate": "print/robot-blue-base.3mf",
+   "file": "robot-blue-base",
+   "colour": "Blue",
+   "what": "Base, on its side (86 mm tall with the brim).",
+   "grams": 24.2,
+   "hours": "1 h 11",
+   "support": "6.1 g (33 %, accepted by Morante). Watch bed adhesion: it is tall and narrow. CLEAN before the body goes on: support fills the two finger slots beside the snap ribs (open at the rim) and the back pocket. Clear both slots and the pocket with tweezers or a pick; do not touch the ribs or their catch face."
+  }
+ ],
+ "not_yet": [
+  "Do not print any robot plate before the coupon results are in: a constant may change, and the plates would have to be remade.",
+  "Do not print the yellow motor plate yet (pinion, motor U, transfer cheek, 17 min, 4.8 g): it waits for the N10 motor and for c2/c10.",
+  "c2 and c10 cannot be tried until the N10 motor arrives. Print the coupon plate whole anyway, so the pieces are ready."
+ ],
+ "review_may_change": [
+  "The pre-print review (2026-11-28) asked for small changes, already made: snap (gap 0.10), spine and base. Grams and hours above are today's print/README.md.",
+  "Your slicer's time on your machine is the one to trust."
+ ],
+ "record": [
+  "A photo of the coupon plate fresh off the bed, from above, before you cut any piece loose.",
+  "For c11, c1, c7 and c12: a short video (10 s, side-on, hands in view) of one piece snapping on and coming off. For c11, also the finger if it breaks.",
+  "For c6: a photo of the three tiles side by side, at arm's length distance, in room light.",
+  "For any piece that cracked, welded or jammed: a close-up with the caliper or a ruler beside it.",
+  "Blue base: a photo of the first layer (adhesion) and one of the two finger slots and the back pocket, before and after clearing the support.",
+  "The results sheet filled in, as a photo."
+ ],
+ "glossary": [
+  [
+   "Coupon",
+   "a small test piece that has only one fit of the robot, printed to check that fit before the real parts."
+  ],
+  [
+   "Step",
+   "one of the 2 or 3 versions on a coupon. Step 2 is the size the robot is modelled with; step 1 and step 3 are a little off it on each side."
+  ],
+  [
+   "Fit",
+   "how two parts go together: snaps, turns, slides."
+  ],
+  [
+   "Snap",
+   "a part that clicks over a bump and stays."
+  ],
+  [
+   "Pilot hole",
+   "a small hole for a self-tapping screw to cut its own thread."
+  ],
+  [
+   "Counterbore",
+   "a wider hole so a screw head sits sunk below the surface."
+  ],
+  [
+   "Support",
+   "thin extra plastic the printer makes under overhangs. It is broken off after printing."
+  ],
+  [
+   "Bed",
+   "the plate the print sits on. The bed side is the face against it."
+  ],
+  [
+   "Caliper",
+   "the sliding measuring tool, in mm."
+  ],
+  [
+   "N10 motor",
+   "the small gear motor of the robot, 12 × 10 mm."
+  ],
+  [
+   "D-shaft",
+   "a motor shaft with a flat side, so the gear cannot spin on it."
+  ],
+  [
+   "Rib",
+   "the bump on the base wall that the body's finger snaps over."
+  ],
+  [
+   "Finger",
+   "the flexible tab of the body that ends in a hook."
+  ],
+  [
+   "Spine",
+   "the central yellow part that holds the gears and cranks."
+  ]
+ ],
+ "sheet_cols": [
+  "Coupon",
+  "Step that works (1, 2, 3 or none)",
+  "Too tight / too loose",
+  "Measured and notes"
+ ]
+}

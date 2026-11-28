@@ -19,21 +19,35 @@ Pipeline step 10–11 (plates and pre-print review). Done on 2026-11-28 (commit 
 - Plates (`print/README.md`): coupons; red body, red legs 0–3, red legs 4–7; yellow inner; **yellow motor** (pinion,
   motor-u, transfer-cheek: printed only after the N10 arrives and c2/c10 are measured); blue base. The 0.70 red plate
   is gone.
-- Pre-print review: **CHANGES**. Done: keel screw M3×5 in `plan.json`, c9 steps, yellow split. Left, both need a
-  design change:
-  1. **Spine**: 3 upright stubs ≈ 2.0 × 2.2 mm, 10.8 mm tall (verify «upright feature thinner than Ø4», z 15–25.8 at
-     [±3.4, 28.4], [−3.4, −31.3]) break along the layers. Lying on a side (`@0,±90,0`) puts 42 % support on the
-     journal slots' inner walls, so the orientation stays slots-up and the stubs must grow (Ø4-equivalent) or go.
-  2. **Base** (`@−90,0,0`, 30 % support): the support touches the front snap ribs, the rim/ledge the body rests on and
-     the back-sheet cup; the other orientations put it in the keel boss pockets.
+- Snap ribs and fingers (bug found 2026-11-28): `shells.snap_geometry` scanned the cavity wall over y −40..−20, the S 0.70
+  range; at S 1.0 the wall is at **yw −43.84**, the scan clipped it, the base ribs floated (dropped by the fuse) and the
+  body finger/hook sat 3.85 mm off. The scan now grows with S (`FE.K`) and asserts it does not clip (`snap_boxes()`
+  holds the designed boxes). New `cad_verify` check **15 features** (`FEATURES` in `verify.py`: rib core, finger, hook ≥ 95 %
+  inside the part's solid): 6 FAIL on the old STLs, 6 ok now. Gap hook top to the rib's catch face 0.10 (`SNG`), finger
+  and hook 100 % fused in the body.
+- Base rib chamfer: printed `@−90,0,0` the rib's end face (8.1 mm² per rib) hung in the air under the support; now a 45°
+  chamfer on the end/ramp edge only (`shells.rib_profile`, `RIB_CH` 0.9, 0.1 flat left; catch face untouched), the same
+  section in coupon c11. Flat overhang at the ribs 8.1 → 0 mm² each (total base overhang 1743 → 1749 mm²).
+- Spine stubs: −y stubs +4.2 (12.8 mm², pass Ø4); the two +y stubs +1.5 below z 23.45, +1.0 above (7.4 mm² lower,
+  2.0 × 3.2 top 2.7 mm): 59 % of Ø4. Lowering the spine set past the base's rear lip blocks +2.1 and more (assembly
+  check, step 11); +3.5 would need a 3.6 mm slide and slotted keel pockets (Morante 2026-11-28, «Opción 1»); `MINIMUMS["except"]` box in `verify.py`, which `check 6 print` now also reads.
+- Wall check (check 1) made repeatable: `wall_thickness` sampled unseeded, so unchanged crank-3 and leg-2 crossed the
+  1 % FAIL line on some runs; now `seed=1`. Full check after all of the above (`--jobs 1`, twice, same result):
+  **PASS, 0 FAIL, 88 WARN**.
+- For the pre-print review: the spine's slot-wall tops (8.9–9.9 mm², z 21–23.8, 2.8 mm tall, at [3.4, −22.9] …) were
+  always there; the print check lists only the 3 worst per part.
+- Pre-print review 2026-11-28 (second): **CHANGES**, small: snap OK (gap 0.10, overlap 0.79, ramp on the entry side,
+  c11 the same section; print c11 first), spine OK; base support 33 % accepted over the 20–30 % rule (Morante 2026-11-28: «Acepto el 33%»); support
+  fills the finger slots and the back pocket: a cleaning step in the kit. Full check re-run on the rebuilt STLs: PASS,
+  0 FAIL, 88 WARN. First review: Done: keel screw M3×5 in
+  `plan.json`, c9 steps, yellow split.
 
-  Next: one measure-only probe for both (what each stub holds and how far it can grow over the 24 poses; which rib face
-  is the hook's catch face; ledge = resting contact?), ranked options with renders, Morante picks once, one fixer,
-  rebuild, full check (`--jobs 1`), re-slice yellow inner and base. A first probe was stopped before it returned.
-- Workshop kit `kits/02-s1-coupons-and-plates/`: written, not sent to Morante. Before sending: Spanish words
-  (probetas, pata, pasador: not «cupones», «pierna», «pin»), 12 coupons without c13, c9 steps, the yellow split, the
-  spine and base changes, the screws the coupons need (from the order), total 11 h 19 for the robot plates.
-- Not written yet: the build-log entry for 2026-11-28 (mouth, check 14, coupons, plates, review).
+- Looks at S 1.0: Morante judged them himself on `views.py` (jenscolt above, the robot below, same four views):
+  «Se parece, adelante con lo siguiente» (2026-11-28). Differences shown to him and accepted: legs splay wider, dome a
+  little smaller and smooth, no front shoulder discs, flatter eyes and a wider mouth. `rounds.py ready --morante-looks`
+  records it (m14 visual: HAND).
+- Workshop kit `kits/02-s1-coupons-and-plates/`: sent to Morante; he prints the coupon plate first (c11 before the
+  others). Entry: [Pre-print review](../../build-log/4-looks-first.md#pre-print-review-spine-stubs-a-dropped-snap-and-the-kit).
 
 ## 1. Scale and minimums
 
@@ -88,7 +102,7 @@ falling (k 23, 22, …; the cranks turn −15° a pose, `crank_angle`), so the m
 
 ## 5. Check
 
-Last full `cad_verify` (`verify-result.txt`, 2026-11-28, `--jobs 1`): **PASS, 0 FAIL, 92 WARN** (listed there).
+Last full `cad_verify` (`verify-result.txt`, 2026-11-28, `--jobs 1`): **PASS, 0 FAIL, 88 WARN** (listed there).
 Run from `cad/robot/` with `../../.venv/bin/python`:
 
 | Command | What | Time last recorded |

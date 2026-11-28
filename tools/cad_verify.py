@@ -41,6 +41,8 @@ one is at every step of the motion, and what is allowed. The tool then runs eigh
                   at rest) must all hit the part, and the first hit must lie within max_depth of the part's outermost
                   hit in that window (Morante 2026-11-24: the mouth closed at the front; a panel came out empty and
                   nothing said so)
+ 15. features     every box in FEATURES (a snap rib, a finger: a designed feature fused into a part, in its STL frame) is at
+                  least 95 % part material, else FAIL (a feature dropped by the fuse leaves the part valid)
 
 Two classes of tolerance (Morante, 2026-11-23: «ignorar cualquier cosa por debajo de 0.4 mm dada la boquilla»):
   * fits: pairs where a part moves (over MOTION), GEARS, JOINTS, PAIR_GAP pairs, retention, seats, assembly paths:
@@ -335,7 +337,7 @@ class Report:
 
 def wall_thickness(mesh, n=3000):
     """Local thickness at n surface samples: distance along the inward normal to the opposite surface."""
-    pts, fi = trimesh.sample.sample_surface_even(mesh, n)
+    pts, fi = trimesh.sample.sample_surface_even(mesh, n, seed=1)   # seeded: the same part gives the same answer on every run
     nrm = mesh.face_normals[fi]
     origins = pts - nrm * 1e-3
     locs, idx, _ = mesh.ray.intersects_location(origins, -nrm, multiple_hits=False)
@@ -1124,6 +1126,17 @@ def check_print(spec, meshes, rep):
         trapped = m.area_faces[idx[on_part]].sum()
         msg = f"{name}: {a:.0f} mm² of overhang needing support"
         slender = upright_slender(m)
+        for e in (getattr(spec, "MINIMUMS", None) or {}).get("except", []):      # a declared exception (MINIMUMS["except"], the part's STL frame) covers its stubs too
+            if e["part"] != name:
+                continue
+            cs = np.array([[x, y, z] for x in (e["box"][0][0], e["box"][1][0]) for y in (e["box"][0][1], e["box"][1][1]) for z in (e["box"][0][2], e["box"][1][2])], float)
+            if name in orient:
+                cs = (np.c_[cs, np.ones(len(cs))] @ np.asarray(orient[name]).T)[:, :3]
+            lo, hi = cs.min(0), cs.max(0)
+            hit = [t for t in slender if lo[0] <= t[2][0] <= hi[0] and lo[1] <= t[2][1] <= hi[1] and t[0] >= lo[2] - 1e-6 and t[1] <= hi[2] + 1e-6]
+            for t in hit:
+                rep.info(f"{name}: upright feature {t[3]:.1f} mm² at {t[2]} excepted: {e['why']}")
+            slender = [t for t in slender if t not in hit]
         for z0_, z1_, c, a_ in slender[:3]:
             rep.warn(f"{name}: upright feature thinner than Ø4 ({a_:.1f} mm² section) from z {z0_:.1f} to {z1_:.1f} at "
                      f"{c} in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a "
@@ -1251,6 +1264,30 @@ def check_min_sections(spec, meshes, rep, only=None):
                 worst = (area, sv)
         msg = f"{e['part']}: thinnest plane {worst[0]:.1f} mm2 at s {worst[1]:.2f} (>= {e['min']:.1f}; s {e['s0']:.2f}..{e['s1']:.2f}): {e.get('why', '')}"
         (rep.ok if worst[0] >= e["min"] else rep.fail)(msg)
+
+
+def check_features(spec, meshes, rep, only=None):
+    """FEATURES: {part: [{"name", "box": [lo, hi]}]} in the part's STL frame: a designed feature fused into the part (a snap rib,
+    a finger) must be in its solid: at least 95 % of the box's volume is part material, else FAIL. A feature that floats off the
+    part (a derived position that left its range) is dropped by the fuse and the part still builds, valid and one solid
+    (the snap ribs at S 1.0, 2026-11-28: yw clipped by a constant scan range)."""
+    ft = getattr(spec, "FEATURES", None)
+    if not ft:
+        return
+    rep.head("15 features: designed features present in the part's solid")
+    for n, items in ft.items():
+        if n not in meshes or not involves(only, n):
+            continue
+        pm = to_manifold(meshes[n])
+        for it in items:
+            lo, hi = np.asarray(it["box"][0], float), np.asarray(it["box"][1], float)
+            bm = to_manifold(trimesh.creation.box(extents=hi - lo, transform=trimesh.transformations.translation_matrix((lo + hi) / 2)))
+            frac = overlap(pm, bm) / max(bm.volume(), 1e-9)
+            msg = f"{n}: {it['name']} {frac:.0%} inside the part's solid (box {np.round(lo, 1).tolist()}..{np.round(hi, 1).tolist()})"
+            if frac < 0.95:
+                rep.fail(msg + ": the designed feature is missing from the part (floating, dropped by the fuse, or misplaced)")
+            else:
+                rep.ok(msg)
 
 
 def check_seats(spec, meshes, rep, only=None):
@@ -1833,6 +1870,7 @@ def run_checks(spec, meshes, rep, args, only):
                 ("keep-in", lambda r: check_keep_in(spec, meshes, r, only)),
                 ("marks", lambda r: check_marks(spec, r, only)),
                 ("minimums", lambda r: check_minimums(spec, meshes, r, only)),
+                ("features", lambda r: check_features(spec, meshes, r, only)),
                 ("closed", lambda r: check_closed(spec, meshes, r, only))]
     sections = [(lb, fn) for lb, fn in sections if fn is not None]
 

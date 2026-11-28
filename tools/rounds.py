@@ -905,6 +905,10 @@ def spec_names(path):
     tree = ast.parse(open(path).read())
     names = {t.id: node.value for node in tree.body if isinstance(node, ast.Assign)
              for t in node.targets if isinstance(t, ast.Name)}
+    for d in ast.walk(tree):   # `X += <expr>` (a spec that merges its sub-specs at import, as cad/robot/verify.py): X is
+        if isinstance(d, ast.AugAssign) and isinstance(d.target, ast.Name) and d.target.id in names \
+                and not isinstance(d.value, (ast.List, ast.Dict)):   # declared there, so a literal `X = []` is not «empty»
+            names[d.target.id] = d.value
     unlabelled = 0
     for d in ast.walk(tree):
         if isinstance(d, ast.Dict):
@@ -919,7 +923,7 @@ def _missing(kit_html):
     return kit_html.count("MISSING:") + kit_html.count("FALTA:")
 
 
-def ready_items(plan, rs, verify_txt, names, unlabelled, fit_status, kit_html, coupons):
+def ready_items(plan, rs, verify_txt, names, unlabelled, fit_status, kit_html, coupons, morante_looks=None):
     """The ready-to-print checklist as (state, text): PASS, FAIL, or HAND (only a person or an agent's reply can
     tell). Pure: the tests feed it the files' contents."""
     out = []
@@ -932,8 +936,14 @@ def ready_items(plan, rs, verify_txt, names, unlabelled, fit_status, kit_html, c
                     ("" if b == last else f", not the last (r{last:02d}): run best, then check")))
         gate = [x for x in s["improvement"] if x.startswith("[gate/")]
         out.append(("FAIL" if gate else "PASS", f"gate items in its score: {len(gate)}"))
-        musts = [i for i, pr, how, st, _ in s["acceptance"]
+        musts = [(i, how) for i, pr, how, st, _ in s["acceptance"]
                  if pr == "must" and how not in ("morante", "print") and st != "verified"]
+        if morante_looks:   # Morante judged the looks himself on the current views: his word answers the visual musts
+            vis = [i for i, how in musts if how == "visual"]
+            musts = [(i, how) for i, how in musts if how != "visual"]
+            if vis:
+                out.append(("HAND", f"visual musts judged by Morante on the current views: «{morante_looks}»: " + ", ".join(vis)))
+        musts = [i for i, _ in musts]
         out.append(("FAIL" if musts else "PASS", "must acceptance unverified: " + (", ".join(musts) or "none")))
     first = (verify_txt or "").splitlines()[:1]
     out.append(("PASS" if first and first[0].startswith("cad_verify: PASS") else "FAIL", "verify-result.txt: " +
@@ -982,7 +992,8 @@ def cmd_ready(a):
     status = {k: v.status for k, v in vars(fits).items() if type(v).__name__ == "Fit"}
     vt = os.path.join(ws, "verify-result.txt")
     items = ready_items(plan, rounds_of(ws), open(vt).read() if os.path.exists(vt) else None, names, unlabelled,
-                        status, open(a.kit).read() if a.kit and os.path.exists(a.kit) else None, a.coupons)
+                        status, open(a.kit).read() if a.kit and os.path.exists(a.kit) else None, a.coupons,
+                        a.morante_looks)
     fails = sum(st == "FAIL" for st, _ in items)
     print(("FAIL" if fails else "PASS") + f" ready to print: {fails} missing" +
           ("" if fails else "; confirm the HAND items, then «imprime»"))
@@ -1025,6 +1036,8 @@ def main():
     p.add_argument("ws")
     p.add_argument("--kit", help="the workshop kit.html for this print")
     p.add_argument("--coupons", action="store_true", help="this print is the coupons for the assumed fits")
+    p.add_argument("--morante-looks", metavar="WORDS", help="Morante judged the looks himself on the current views "
+                   "(his words, quoted): the visual musts become a HAND item instead of the judge's verdict")
     a = ap.parse_args()
     fn = {"init": cmd_init, "except": cmd_except, "validate": cmd_validate, "check": cmd_check, "round": cmd_round, "score": cmd_score,
           "status": cmd_status, "best": cmd_best, "ready": cmd_ready}[a.cmd]

@@ -9,7 +9,7 @@ toy: the specification is now the toy and jenscolt's model, and the mechanism is
 went through a mock-up in simple shapes (N0), the real parts as light meshes (N1), and a first print-detail attempt
 that did not fit at 65 % (N2 rev 5). Meshes then proved a dead end, so every part was rebuilt as parameters and only
 those measure. Round r00 of N2 designed the inside (drive and power); the shells then took an hour to build, so their
-leg clearances were redesigned as simple shapes and every build and check came under 40 s, with 0 failures. Then the unused front sensor was removed and the mouth closed with a front panel, and the robot was split into one print plate per colour for a first test batch. That batch failed as a robot: the parts print, but the mechanism is too fine for the printer at this size. Morante then asked for a top-down redesign in three phases: the size (S 1.0, set by the smallest features the printer made well), whether the whole mechanism turns at that size (it does, with no large layout move), and what to simplify (a 3-part flat drive unit, M3 screws only, engraved marks, and a new leg ↔ crank joint). The design now passes the full check; nothing has been printed at S 1.0 yet. Older
+leg clearances were redesigned as simple shapes and every build and check came under 40 s, with 0 failures. Then the unused front sensor was removed and the mouth closed with a front panel, and the robot was split into one print plate per colour for a first test batch. That batch failed as a robot: the parts print, but the mechanism is too fine for the printer at this size. Morante then asked for a top-down redesign in three phases: the size (S 1.0, set by the smallest features the printer made well), whether the whole mechanism turns at that size (it does, with no large layout move), and what to simplify (a 3-part flat drive unit, M3 screws only, engraved marks, and a new leg ↔ crank joint). The design passes the full check. A pre-print review then found a snap that had silently dropped out at S 1.0 (now caught by a new check) and three thin spine stubs; Morante judged the looks himself, and nothing has been printed at S 1.0 yet: the coupon plate is first. Older
 entries are shortened to their summary; the full text is in git (links).
 
 ### Redesign: looks first
@@ -579,7 +579,7 @@ Branch `phase2-s1` (`808cf15`, `51a83ce`, `dbee8af`). The figures are projection
 
 ### Top-down redesign, phase 3: simplify, and the leg joint
 
-**Phase 5 · Final build · 2026-11-28** · Status: 🔄 design done and checked (full `cad_verify` PASS, 0 FAIL); coupons, plates and the hardware order next
+**Phase 5 · Final build · 2026-11-28** · Status: ✅ design done and checked (full `cad_verify` PASS, 0 FAIL); coupons and plates in the next entry
 
 > **In short.** Phase 3 cut the mechanism down to what a 0.4 mm nozzle prints well: the drive unit is three flat parts
 > with no support, the printed sleeves are gone, all screws are M3, and the crank marks are engraved numbers 1–4.
@@ -663,11 +663,84 @@ Full `cad_verify` on branch `phase3-s1`: **PASS, 0 FAIL, 91 WARN** (`cad/robot/v
 - **Option D with the pin's swing cone** for the leg ↔ crank joint.
 - **Motor: N10 07 type 100:1**, hardware counts in [`hardware.md`](../hardware.md).
 
+### Pre-print review: spine stubs, a dropped snap and the kit
+
+**Phase 5 · Final build · 2026-11-28** · Status: 🔄 ready to print; the coupon plate comes first
+
+> **In short.** Before anything was printed, the plates were sliced and reviewed once more. The review found two
+> problems the full check had not: three thin stubs on the spine, and a snap on the base and body that had silently
+> gone missing at S 1.0 while every check passed. Both are fixed and a new check (15, «features») now fails on the
+> old files. Morante judged the looks himself against the toy, accepted a 33 % support on the base, and the workshop
+> kit is sent. The full check passes (0 FAIL, 88 WARN) and he prints the coupon plate first, coupon c11 before the
+> others.
+
+The robot was complete in CAD after [phase 3](#top-down-redesign-phase-3-simplify-and-the-leg-joint), and the plates
+were re-sliced at S 1.0. The last gate before printing is a review of the plates and the design by a second reader,
+and Morante's own look at the result.
+
+#### Steps
+
+1. **The mouth, again.** At S 1.0 the front panel's clip box was still the S 0.70 one and the panel came out empty.
+   The box now follows the skin, and check 14, «closed» (body and base together cover the mouth), fails on the open
+   body and passes now.
+2. **Looks.** Morante compared the robot with jenscolt's toy in the same four views (Fig. 1): «Se parece, adelante con
+   lo siguiente». Differences he saw and accepted: the legs splay wider, the dome is a little smaller and smooth,
+   there are no front shoulder discs, the eyes are flatter and the mouth wider.
+3. **Spine stubs.** The review measured three thin upright stubs on the spine. Morante chose to grow them outward
+   (option A). Growth towards +y then blocked the spine's assembly under the base's rear lip (steps 2.1 and 3.5
+   blocked, 1.5 passes), so he picked option 1: the stubs on the −y side grow by 4.2 mm and pass the Ø4 pin test; the
+   two on +y grow by 1.5 mm (1.0 above z 23.45), which is **59 %** of the Ø4 pin hole. That one is a listed exception
+   (`MINIMUMS["except"]`), accepted with his words, and the kit says to handle the spine with care.
+4. **The dropped snap.** The base's snap ribs hold the body's finger and hook. `shells.snap_geometry` scanned the
+   cavity wall over y −40 to −20 mm, the S 0.70 range. At S 1.0 the wall is at y −43.84, so the scan clipped, the ribs
+   floated and were dropped when the parts were fused, and the body's finger and hook sat 3.85 mm off. Nothing
+   failed: the other checks looked at the parts that were left. The scan now scales with S and asserts it does not
+   clip, and the new check 15 requires the rib core, finger and hook to be at least 95 % inside their part's solid.
+   On the old STLs it gave 6 FAIL; on the rebuilt ones 6 ok. The gap from the hook's top to the rib's catch face is
+   0.10 mm.
+5. **Rib end chamfer.** Printed on its side (`@−90,0,0`) the rib's end face (8.1 mm² per rib) hung in the air over
+   the support. A 45° chamfer on the entry end removes that overhang (8.1 → 0 mm² each) and leaves the catch face
+   alone. Coupon c11 has the same section.
+6. **Repeatable wall check.** The wall-thickness sampler was unseeded, so unchanged crank-3 and leg-2 crossed the
+   1 % FAIL line on some runs; it is seeded now (`seed=1`).
+7. **Plates.** Re-sliced (table in [`print/README.md`](../print/README.md)): six robot plates, 11 h 25 min in all.
+   The base has 33 % support, over the 20–30 % rule, because the spine and ribs hold it on its side; Morante: «Acepto
+   el 33%». The support fills the two finger slots and the back pocket, so the kit has a cleaning step.
+8. **Tools.** `rounds.py ready` counts a parameter added with `X +=` in a merged spec as declared (MEASURE) and has
+   `--morante-looks`, which records that he judged the looks himself.
+
+<img src="../cad/robot/images/phase3/looks-s1.png" alt="Jenscolt's toy above and the robot below in the same four views">
+
+*Fig. 1 · Same four views, same frame. Top: jenscolt's toy. Bottom: the robot at S 1.0. Look at the wider leg splay, the smoother dome and the flatter eyes.*
+
+#### Result
+
+| Check | Value |
+|---|---|
+| Full `cad_verify` (`--jobs 1`, run twice) | PASS, 0 FAIL, 88 WARN |
+| Check 14 «closed» / check 15 «features» | pass / 6 of 6 ok (6 FAIL before the fix) |
+| Pre-print review | APPROVE ([`design-review.md`](../cad/robot/design-review.md)) |
+| `rounds.py ready --coupons` | PASS; looks judged by Morante |
+
+- **A check that passes while a feature is silently dropped.** The snap was gone and every check passed, because each
+  one measured what existed. A part that loses a feature through a clipped scan or a failed fuse needs a check that
+  asks for the feature by name: check 15 does.
+- The 88 WARN fall in four groups, all read: assumed fits whose coupons are in this print (motor seat, motor shaft,
+  snap press), thin print features (spine slot-wall tops, the 59 % stubs), support over the base's own pockets, and
+  overhang listings on legs and crank pins that print lying down.
+- Residual risks: the c11 finger may crack (then it is printed lying down), the base support may leave marks in the
+  slots, and the N10 motor's fits are still assumptions.
+
+#### Decisions
+
+- **Spine stubs: option 1** (−y +4.2, +y +1.5), the +y stubs excepted at 59 %.
+- **Base support 33 %** accepted, with a cleaning step.
+- **Looks accepted** as they are at S 1.0.
+- **Print order:** the coupon plate first, c11 before the others, then the robot plates. The yellow motor plate waits
+  for the N10 and coupons c2 and c10. The kit is [`kits/02-s1-coupons-and-plates`](../kits/README.md).
+
 #### Next
 
-Nothing has been printed at S 1.0 yet, and two sizes are assumptions: the 3 mm engraved numbers and the M3
-self-tapping pilots (Ø2.5) in PLA. The order is: (1) coupons for those two (`measurements.csv`, then `cad/fits.py` by
-the designer); (2) print plates and the pre-print review; (3) the workshop kit; (4) one hardware order, after checking
-that the seller's datasheet gives ≥ ≈ 0.3 kg·cm at 3 V. The items are rows in Open items.
+Print the coupon plate, measure it by hand and enter the values in `measurements.csv` (rows in Open items).
 
 [↑ Contents](../build-log.md#contents)

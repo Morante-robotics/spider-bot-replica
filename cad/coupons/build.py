@@ -336,7 +336,7 @@ def c11_snap():
     for j, d in enumerate(RIB_STEPS):
         cx = (j - 1) * pitch
         v0 = WALL_BELOW + 0.9                           # rib z SNZ + 0.9 .. + 1.9, rooted 0.6 in the wall
-        wall = wall + box(cx - RIB_W / 2, v0, SH.BASE_WALL - 0.6, cx + RIB_W / 2, v0 + 1.0, SH.BASE_WALL + d)
+        wall = wall + _prism_x([(v0 + v, SH.BASE_WALL + u) for u, v in SH.rib_profile(d)], cx - RIB_W / 2, cx + RIB_W / 2)     # the base's rib section, chamfered end
         wall = wall - digits(str(j + 1), cx, 1.6, SH.BASE_WALL, depth=0.4, fs=LABEL_FS)
     fl = SH.FING_Z1 - SH.SNZ                            # finger piece length (print y): hook foot to the root block's end
     fw = SH.SNW

@@ -359,19 +359,33 @@ def pocket_keepout():
     ring = (Pos(cx, cy, z0 - m) * (Cylinder(rb_in - 0.05, z1 - z0 + 2 * m, align=(Align.CENTER, Align.CENTER, Align.MIN))
                                    - Cylinder(rb_out - dp - g, z1 - z0 + 2 * m, align=(Align.CENTER, Align.CENTER, Align.MIN))))
     return ring & clip
-def snap_geometry():
-    """front snap rib (base) and finger + hook (body) at x +-SNX, as check.py (innermost wall face yw from inside())."""
+RIB_H, RIB_CH = 1.0, 0.9    # the rib's height (z) and its 45 deg chamfer at the end/ramp edge: printed with the front up (@-90,0,0) the end face hangs in the air and its
+# support touched the rib (measured 8.1 mm2 of flat overhang per rib, 2026-11-28); the chamfer leaves a 0.1 flat. The catch face (z bottom) is untouched
+def rib_profile(depth):
+    """the rib's section (u = y from the wall's inner face yw, v = z from its catch face), anticlockwise: rooted 0.6 in the wall, the end
+    face 0.1 high at the catch face, the 45 deg ramp up to the wall plane side of the end."""
+    return [(-0.6, 0.0), (depth, 0.0), (depth, RIB_H - RIB_CH), (depth - RIB_CH, RIB_H), (-0.6, RIB_H)]
+def snap_boxes():
+    """the snap's designed boxes (lo, hi) per side: {"yw", "rib", "finger", "hook"}, as check.py (innermost wall face yw from inside();
+    the scan range is the S 0.70 one, -40..-20, grown with S by K: a constant clipped yw at S 1.0 and the ribs floated, 2026-11-28)."""
     out = []
     for sx in (1, -1):
-        xc = sx * SNX; zz = np.arange(SNZ, RIMR - 0.3, 0.2); yy = np.arange(-40, -20, 0.05)
+        xc = sx * SNX; zz = np.arange(SNZ, RIMR - 0.3, 0.2); yy = np.arange(-40 * FE.K, -20 * FE.K, 0.05)
         yw = max(yy[FE.inside(np.c_[np.full(len(yy), xc), yy, np.full(len(yy), z)])].min() for z in zz)
+        assert yw > yy[0] + 1.0, f"snap_geometry: the scan range clips the wall (yw {yw:.2f}, range starts {yy[0]:.2f})"
         yf = yw + RIBD + SNG; x0, x1 = xc - SNW / 2, xc + SNW / 2
-        bx = lambda a, b: Pos(*((np.array(a) + b) / 2)) * Box(*(np.array(b) - a))
-        rib = bx(np.array([x0 - 0.5, yw - 0.6, SNZ + 0.9]), np.array([x1 + 0.5, yw + RIBD, SNZ + 1.9]))
-        finger = bx(np.array([x0, yf, SNZ]), np.array([x1, yf + SNT, RIMR + 0.6]))
-        hook = bx(np.array([x0, yw + F.WINDOW.side, SNZ]), np.array([x1, yf + 0.01, SNZ + 0.8]))
-        out.append((rib, finger + hook, yw))
+        out.append({"yw": yw, "rib": ((x0 - 0.5, yw - 0.6, SNZ + 0.9), (x1 + 0.5, yw + RIBD - RIB_CH, SNZ + 0.9 + RIB_H)),   # the rib's core: the chamfered end is not in the box
+                    "rib_x": (x0 - 0.5, x1 + 0.5), "rib_z0": SNZ + 0.9,
+                    "finger": ((x0, yf, SNZ), (x1, yf + SNT, RIMR + 0.6)), "hook": ((x0, yw + F.WINDOW.side, SNZ), (x1, yf + 0.01, SNZ + 0.8))})
     return out
+def snap_geometry():
+    """front snap rib (base) and finger + hook (body) at x +-SNX: [(rib, finger + hook, yw)]."""
+    bx = lambda b: Pos(*((np.array(b[0]) + b[1]) / 2)) * Box(*(np.array(b[1]) - b[0]))
+    def rib(d):
+        (xa, xb), z0 = d["rib_x"], d["rib_z0"]
+        pl = Plane(origin=(xa, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0))     # local (a, b) = (y, z), extruded along +x
+        return extrude(pl * Polygon(*[(d["yw"] + u, z0 + v) for u, v in rib_profile(RIBD)], align=None), amount=xb - xa, dir=(1, 0, 0))
+    return [(rib(d), bx(d["finger"]) + bx(d["hook"]), d["yw"]) for d in snap_boxes()]
 FING_Z0, FING_Z1, FING_IN = 24.5 * FE.K, 27.5 * FE.K, 1.2 * FE.K   # snap finger root: a block from z FING_Z0 to FING_Z1, FING_IN mm further out than the
 # finger (-y), embedded in the body's front wall (inner face y -29.6 at z 26 .. -30.4 at 27.5 at x +-6, outer -33.7 .. -34.0)
 def finger_root(fing):
