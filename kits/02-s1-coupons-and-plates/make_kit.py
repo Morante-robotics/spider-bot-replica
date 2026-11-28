@@ -1,9 +1,10 @@
-"""Builds this kit's kit.html (and its pictures) from notes.json / notes.es.json.
+"""Builds this kit's kit.html (and its pictures) from notes.json. The Spanish copy for Morante's phone is built from
+Spanish notes kept outside the repo (--lang es --notes <file> --out <dir> --embed); the repo holds English only.
 
 The generic tools/workshop_kit.py is made for assemblies (it needs an ASSEMBLY order); this kit has no assembly: it is
 12 test pieces and 5 plates. The pictures are drawn with tools/figures.py, as in every kit.
 
-    ../../.venv/bin/python make_kit.py [--lang en|es] [--embed] [--out DIR]
+    ../../.venv/bin/python make_kit.py [--lang en|es] [--notes FILE] [--embed] [--out DIR]
 """
 import argparse
 import base64
@@ -62,9 +63,12 @@ def main():
     ap.add_argument("--lang", default="en", choices=["en", "es"])
     ap.add_argument("--embed", action="store_true")
     ap.add_argument("--out", default=HERE)
+    ap.add_argument("--notes", default=os.path.join(HERE, "notes.json"), help="the text (Spanish notes live outside the repo)")
     a = ap.parse_args()
     t = T[a.lang]
-    n = json.load(open(os.path.join(HERE, "notes.json" if a.lang == "en" else "notes.es.json")))
+    n = json.load(open(a.notes))
+    if a.lang == "es" and os.path.abspath(a.out).startswith(ROOT):
+        sys.exit("the Spanish kit is not written into the repo: pass --out outside it")
     os.makedirs(a.out, exist_ok=True)
     sfx = ""
     missing = []
@@ -123,7 +127,7 @@ def main():
     o.append(f"<h2>{t['s8']}</h2><table>" + "".join(f"<tr><td><b>{E(k)}</b></td><td>{E(v)}</td></tr>" for k, v in n["glossary"]) + "</table>")
     for m in missing:
         o.append(f'<p class="falta">MISSING: {E(m)}</p>')
-    name = "kit.html" if a.lang == "es" else "kit-en.html"  # Morante opens the Spanish one
+    name = "kit.html"
     path = os.path.join(a.out, name)
     open(path, "w").write("\n".join(o))
     print(path)
