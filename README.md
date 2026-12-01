@@ -7,7 +7,7 @@ Replica of the Spider-Bot from Avengers Campus: 8 legs moved by a single motor, 
 as it is switched on (no remote control). It starts from [Spidey-Bot by jenscolt](https://www.thingiverse.com/thing:5196618),
 a static display model, rebuilt as parametric CAD at 70 % with the mechanism fitted inside.
 
-**Hardware:** no microcontroller. One N10 gear motor turns four crankshafts that move the eight legs, six button
+**Hardware:** no microcontroller. One N20 gear motor turns four crankshafts that move the eight legs, six button
 cells (AG13) power it, and two 5 mm LEDs light the eyes. Full list: [`hardware.md`](hardware.md).
 
 <a href="https://morante-robotics.github.io/spider-bot-replica/"><img src="viewer/turntable.gif" width="480" alt="The whole robot as it stands today, turning while the legs walk through the 24 crank poses"></a>
@@ -30,7 +30,7 @@ print plates, one per colour. The first test batch (base, inner mechanisms and o
 | 1 | Soldering and measuring | Soldering and multimeter practice |
 | 2 | CAD and 3D printing | The carcass, parametric CAD, print settings |
 | 3 | Mechanisms and legs | The legs and the drive from one motor |
-| 4 | Motors, power and lights | The N10 motor and its gears, the button cells, the LED eyes |
+| 4 | Motors, power and lights | The N20 motor and its gears, the button cells, the LED eyes |
 | 5 | Final build | Printing, assembly and the whole robot walking |
 
 ## Contents

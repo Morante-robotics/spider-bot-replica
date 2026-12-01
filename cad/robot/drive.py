@@ -1,7 +1,7 @@
 """Drive of cad/robot (plan.json): spine, 4 crankshafts (with the legs' Ø3 crank pins), 3 idlers + the transfer
 compound on M3 shanks (plan B: no sleeves), the drive unit as 3 flat parts screwed with M3 (plan A): journal-cap
-(tongues over journals 1-4, F), motor-u (web, U for the N10, ear 2) and transfer-cheek (pin pocket + strap), and the
-pinion. The N10 and the M3 screws are hardware: their meshes are in drive_verify.py, their numbers here.
+(tongues over journals 1-4, F), motor-u (web, U for the N20, ear 2) and transfer-cheek (pin pocket + strap), and the
+pinion. The N20 and the M3 screws are hardware: their meshes are in drive_verify.py, their numbers here.
 
 Every layout number is the fit check's (fitcheck/check.py LAYOUT and its E() defaults, read by shells.CL; 0 failing
 of 319 with the real legs), re-derived here with the same formulas, never typed. Clearances only from cad/fits.py.
@@ -72,15 +72,15 @@ KEEL_LEN = 5.0                                      # M3 x 5 from the bearing fa
 KEEL_PILOT_OVER = 0.2                               # pilot past the screw tip; keel top over it = ZK1 - (3 + 5 + 0.2) >= WALL_MIN
 KEEL_SCREWS = [(0.0, y, KEEL_HEAD_Z, KEEL_LEN) for y in KEEL_SCREW_Y]    # (x, y, z of the head's bearing face, length), shank up
 ZKEEL0 = KEEL_HEAD_Z + KEEL_BOSS_T                  # keel foot on the boss tops (3.5); boss rises from the floor top to here
-# transfer compound over idler TI, pinion on the N10 (check.py)
+# transfer compound over idler TI, pinion on the N20 (check.py)
 TI = int(CL.TI); _a = math.radians(CL.TANG)
 T = (I[TI][0] + cc(ZS, ZI[TI]) * math.cos(_a), I[TI][1] + cc(ZS, ZI[TI]) * math.sin(_a))
 XB0 = WX1 + F.GEAR_AXIAL.side                       # big gear and pinion face (+x of the +x wall)
 _m = math.radians(CL.MANG); MC = (T[0] + cc(ZB, ZP) * math.cos(_m), T[1] + cc(ZB, ZP) * math.sin(_m))
-# N10 (hardware.md: N10 3 V metal gearbox, Ø3 D-shaft; 12 x 10 section, 21 long with its gearbox: check.py, to be
+# N20 (hardware.md: generic GA12-N20 3 V metal gearbox, Ø3 D-shaft; 12 x 10 section, 24 long with its gearbox (9 + 15, sellers' drawings): check.py, to be
 # measured when bought, plan m5): its gearbox face at MX1, shaft to the pinion's far face
-N10_W, N10_H, N10_L = 12.0, 10.0, 21.0
-MX1 = XB0 - F.GEAR_AXIAL.side; MX0 = MX1 - N10_L
+N20_W, N20_H, N20_L = 12.0, 10.0, 24.0
+MX1 = XB0 - F.GEAR_AXIAL.side; MX0 = MX1 - N20_L
 SHAFT_R, SHAFT_FLAT = 1.5, 0.5                      # Ø3 D-shaft, flat 0.5 deep (fits.DSHAFT)
 SHAFT_X1 = XB0 + GW
 XO = XB0 + GW + F.GEAR_AXIAL.side                   # transfer cheek inner face
@@ -107,11 +107,11 @@ NOTCH_R = rt(ZS) + F.GEAR_TIP.side + MESH_TOL       # cap notch round the transf
 NOTCH_HY = math.sqrt(NOTCH_R ** 2 - (T[1] - CAP_Z1) ** 2)   # notch cut square through the plate: the tip circle's widest chord in it
 HUBCUT = HUB_R + F.GEAR_TIP.side + MESH_TOL         # +x rail cut round the transfer hub, open to the top
 BTN_R, BTN_H = 2.85, 1.65                           # ISO 7380 M3 button head Ø5.7 x 1.65, 2 mm hex key (Morante 2026-11-27): idler axles 1-3, transfer-pin
-# ---------------- motor-u (plan A): -x web on the wall face, ledge + boss + ear 2 on the cap, U for the N10 (open +z)
-UZ0 = MC[1] - N10_H / 2 - F.MOTOR_SEAT.side - DU_W  # U floor underside
-UZ1 = MC[1] + N10_H / 2 + F.MOTOR_SEAT.side         # U wall tops = strap underside (motor top + MOTOR_SEAT)
-UY0 = MC[0] - N10_W / 2 - F.MOTOR_SEAT.side - DU_W  # U outer faces in y
-UY1 = MC[0] + N10_W / 2 + F.MOTOR_SEAT.side + DU_W
+# ---------------- motor-u (plan A): -x web on the wall face, ledge + boss + ear 2 on the cap, U for the N20 (open +z)
+UZ0 = MC[1] - N20_H / 2 - F.MOTOR_SEAT.side - DU_W  # U floor underside
+UZ1 = MC[1] + N20_H / 2 + F.MOTOR_SEAT.side         # U wall tops = strap underside (motor top + MOTOR_SEAT)
+UY0 = MC[0] - N20_W / 2 - F.MOTOR_SEAT.side - DU_W  # U outer faces in y
+UY1 = MC[0] + N20_W / 2 + F.MOTOR_SEAT.side + DU_W
 UX1 = MX1                                           # U ends at the gearbox face: the pinion is GEAR_AXIAL past it
 BOSS_R = M3_HEAD_R + F.STEEL.side + 1.2             # transfer-pin boss half-size: head hole + 1.2 loaded wall
 TP_X = LUG_X0                                       # transfer-pin head on the web's -x face (the bed face: no bridge over a counterbore)
@@ -125,14 +125,14 @@ EARM_Z0 = ZS1 - STRAP_L - 0.5                       # -y ear bottom: the M3 x 10
 HOLDER_SCREW = {"x": 0.0, "y": BLOCK_Y[1], "ear_top_z": DZT + EAR_H[1], "pilot_r": M3_PILOT_R, "pilot_bottom_z": CAP_Z1}
 E2Y = (BLOCK_Y[1] - DBH, BLOCK_Y[1] + DBH)          # ear 2 in y
 KEYHOLE_R = M3_HEAD_R + F.STEEL.side                # holder screw head + hex key through the U (slot open to +x)
-# ---------------- transfer-cheek (plan A): +x cheek (transfer and pin stop) + strap over the N10 and the -y ear
+# ---------------- transfer-cheek (plan A): +x cheek (transfer and pin stop) + strap over the N20 and the -y ear
 CH_Y1 = T[0] + IDLER_BORE + W                       # cheek round the pin pocket
 CH_Z0 = T[1] - IDLER_BORE - W - 1.0
 PIN_R_CUT = rt(ZP) + F.GEAR_TIP.side + MESH_TOL     # pinion's room under the strap
 STRAP_CUT_Y = MC[0] - math.sqrt(PIN_R_CUT ** 2 - (UZ1 - MC[1]) ** 2)   # strap's +y edge beside the pinion (square cut, no wedge)
 SLOPE = 1.2                                         # self-supporting growth: 1 mm sideways per 1.2 mm of height (40 deg)
 STRAP_TIP_W = F.WALL_MIN + 0.4                   # strap's square end is this wide where the 40 deg edge meets it
-STRAP_LIP_Y = MC[0] - N10_W / 2 + W                 # strap's +y edge at the U's end: 2 mm over the motor's -y top edge
+STRAP_LIP_Y = MC[0] - N20_W / 2 + W                 # strap's +y edge at the U's end: 2 mm over the motor's -y top edge
 
 
 def _tip_over(y0, y1):
@@ -331,7 +331,7 @@ def journal_cap():
 
 def motor_u():
     """plan A: -x web (lugs on idler axles 1, 2), ledge and transfer-pin boss on the cap top, ear 2 (holder screw), the U
-    for the N10 open to +z, the -y ear for the strap screw. Every feature runs along +x from the web's -x face (the bed)."""
+    for the N20 open to +z, the -y ear for the strap screw. Every feature runs along +x from the web's -x face (the bed)."""
     xb = -WX0                                                                    # ledge / boss +x face: the -x rail's inner face (transfer THRUST_IDLER 0.45)
     yw0 = I[0][0] - LUGR
     q = [box((LUG_X0, yw0, YTOP), (-WX1, E2Y[1], UZ0 + DU_W)),                   # web
@@ -357,7 +357,7 @@ def motor_u():
 
 
 def transfer_cheek():
-    """plan A: +x cheek (the big gear's and the pin's +x stop) + strap over the N10 onto the U and the -y ear,
+    """plan A: +x cheek (the big gear's and the pin's +x stop) + strap over the N20 onto the U and the -y ear,
     one M3 x 10. Prints +x face on the bed: the strap runs along -x, its pinion relief and its +y edge grow at 40 deg."""
     x0, x1 = XO, XO + DU_W
     q = [box((x0, EARM_Y0, CH_Z0), (x1, CH_Y1, ZS1))]

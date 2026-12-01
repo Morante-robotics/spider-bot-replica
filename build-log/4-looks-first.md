@@ -9,7 +9,7 @@ toy: the specification is now the toy and jenscolt's model, and the mechanism is
 went through a mock-up in simple shapes (N0), the real parts as light meshes (N1), and a first print-detail attempt
 that did not fit at 65 % (N2 rev 5). Meshes then proved a dead end, so every part was rebuilt as parameters and only
 those measure. Round r00 of N2 designed the inside (drive and power); the shells then took an hour to build, so their
-leg clearances were redesigned as simple shapes and every build and check came under 40 s, with 0 failures. Then the unused front sensor was removed and the mouth closed with a front panel, and the robot was split into one print plate per colour for a first test batch. That batch failed as a robot: the parts print, but the mechanism is too fine for the printer at this size. Morante then asked for a top-down redesign in three phases: the size (S 1.0, set by the smallest features the printer made well), whether the whole mechanism turns at that size (it does, with no large layout move), and what to simplify (a 3-part flat drive unit, M3 screws only, engraved marks, and a new leg ↔ crank joint). The design passes the full check. A pre-print review then found a snap that had silently dropped out at S 1.0 (now caught by a new check) and three thin spine stubs; Morante judged the looks himself, and nothing has been printed at S 1.0 yet: the coupon plate is first. Older
+leg clearances were redesigned as simple shapes and every build and check came under 40 s, with 0 failures. Then the unused front sensor was removed and the mouth closed with a front panel, and the robot was split into one print plate per colour for a first test batch. That batch failed as a robot: the parts print, but the mechanism is too fine for the printer at this size. Morante then asked for a top-down redesign in three phases: the size (S 1.0, set by the smallest features the printer made well), whether the whole mechanism turns at that size (it does, with no large layout move), and what to simplify (a 3-part flat drive unit, M3 screws only, engraved marks, and a new leg ↔ crank joint). The design passes the full check. A pre-print review then found a snap that had silently dropped out at S 1.0 (now caught by a new check) and three thin spine stubs; Morante judged the looks himself, and nothing has been printed at S 1.0 yet: the coupon plate is first. The planned N10 motor was not found in the body shape the design needs, so Morante chose the GA12-N20 3 V 100:1 and the model was updated. Older
 entries are shortened to their summary; the full text is in git (links).
 
 ### Redesign: looks first
@@ -739,8 +739,43 @@ and Morante's own look at the result.
 - **Print order:** the coupon plate first, c11 before the others, then the robot plates. The yellow motor plate waits
   for the N10 and coupons c2 and c10. The kit is [`kits/02-s1-coupons-and-plates`](../kits/README.md).
 
-#### Next
+### Motor change: N10 07 to GA12-N20 3 V 100:1
 
-Print the coupon plate, measure it by hand and enter the values in `measurements.csv` (rows in Open items).
+**Phase 5 · Final build · 2026-12-01** · Status: 🔄 model updated; the motor is not bought yet
+
+> **In short.** The planned N10 07 100:1 motor could not be found in the elongated 12 × 10 mm body the design uses
+> (shops only showed wider formats with the motor beside the output). Morante chose the GA12-N20 3 V 100:1, which has
+> the same 12 × 10 section and Ø3 D-shaft but is 3 mm longer. The model was changed to match and the full check still
+> passes with 0 FAIL; the motor's real size is measured when it arrives.
+
+The [phase 2 entry](#top-down-redesign-phase-2-the-whole-mechanism-turns-at-s-10) planned the N10 07 100:1. Morante
+looked for it before ordering and found none in that body shape.
+
+#### Result
+
+Seller's figures at 3 V; current and speed are at the robot's ≈ 0.09 kg·cm, estimated, not measured.
+
+| Option | Stall | Speed | Current | Verdict |
+|---|---|---|---|---|
+| N10 07 100:1 | 0.4 kg·cm | ≈ 74 rpm | ≈ 0.10 A | not found in shops |
+| **GA12-N20 3 V 100:1** | 1.2 kg·cm (0.25 A) | ≈ 90 rpm (100 free) | ≈ 0.06 A | **chosen**: same section and shaft, 24 mm long instead of 21 |
+| N20 3 V 150:1 | n/a | slower | n/a | not needed |
+| Pololu LP 6 V 100:1 at 3 V | ≈ 0.37 kg·cm | ≈ 65 rpm free | ≈ 0.07 A | less margin |
+
+Ratios ruled out: 50:1 (too little torque margin) and 210:1 or more (under 40 rpm).
+
+- **Model.** `N10_*` became `N20_*` and the part `n10-motor` became `n20-motor`; `N20_L` is 24 mm (gearbox 9 + motor 15
+  from seller drawings, to measure). The gearbox face stays where it was; the motor's rear end moves 3 mm further into
+  the body, so the U clamp, strap and motor seat are unchanged.
+- **Check.** A room probe at 26 mm (the longest listing) found no new close pair; the full `cad_verify` passes with
+  0 FAIL and 88 WARN ([`verify-result.txt`](../cad/robot/verify-result.txt)). The older fit check crashes at 26 mm
+  and its report is out of date, so it was not used.
+- **Where to buy** is now in [`hardware.md`](../hardware.md): Amazon.es for the cells, switch, JST, nickel strip and
+  screws; AliExpress for the motor and the conical springs.
+
+#### Decisions
+
+- **GA12-N20 3 V 100:1** over the other three: it is the only one found in shops with margin on both torque (1.2
+  against ≈ 0.09 kg·cm needed) and speed.
 
 [↑ Contents](../build-log.md#contents)

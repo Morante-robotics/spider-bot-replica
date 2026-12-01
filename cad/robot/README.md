@@ -27,7 +27,7 @@ so [CC BY-NC-SA](../carcass-jenscolt/LICENSE.txt); the drive and power parts are
 | `pinion` | The gear on the motor's shaft | 10.8 × 10.8 × 3.0 | yellow |
 | `cell-holder`, `cell-lid` | The six AG13 cells (2S3P), with a snap lid | 39.7 × 23.3 × 21.0 | yellow |
 
-Hardware (N10 motor, cells, springs, nickel strip, switch, JST-XH, LEDs, M2 screws): [`../../hardware.md`](../../hardware.md).
+Hardware (N20 motor, cells, springs, nickel strip, switch, JST-XH, LEDs, M2 screws): [`../../hardware.md`](../../hardware.md).
 `out/` is not in git: `build.py` writes it. The printed STLs are in the [print plates](../../print/).
 
 | File | What it is |

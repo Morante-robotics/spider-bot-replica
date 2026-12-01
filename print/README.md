@@ -15,7 +15,7 @@ settings; the orientation of each part was chosen by slicing the candidates and 
 | [`robot-red-legs-0-3.3mf`](robot-red-legs-0-3.3mf) | legs 0, 1 (`@90,0,0`), 2, 3 (`@-90,0,0`), lying on their side | 2 h 39 min | 48.4 g | 8.5 g (21 %) |
 | [`robot-red-legs-4-7.3mf`](robot-red-legs-4-7.3mf) | legs 4-7, same orientations | 2 h 39 min | 48.5 g | 8.6 g (21 %) |
 | [`robot-yellow-inner.3mf`](robot-yellow-inner.3mf) | spine (as modelled, slots up), cranks 1-4 (`@90,0,0`), idlers 1-3 and transfer (`@0,90,0`), journal cap, cell holder, lid (`@180,0,0`) | 1 h 20 min | 22.0 g | 2.7 g (14 %) |
-| [`robot-yellow-motor.3mf`](robot-yellow-motor.3mf) | motor U (`@0,-90,0`), pinion (`@0,90,0`), transfer cheek (`@180,0,0`); print after the N10 arrives and coupons c2 / c10 are measured | 17 min | 4.8 g | 0 g (0 %) |
+| [`robot-yellow-motor.3mf`](robot-yellow-motor.3mf) | motor U (`@0,-90,0`), pinion (`@0,90,0`), transfer cheek (`@180,0,0`); print after the N20 arrives and coupons c2 / c10 are measured | 17 min | 4.8 g | 0 g (0 %) |
 | [`robot-blue-base.3mf`](robot-blue-base.3mf) | base (`@-90,0,0`, on its side) | 1 h 11 min | 24.2 g | 6.1 g (33 %) |
 
 Total for the six robot plates: 11 h 25 min. The base's support (33 %, 6.1 g; 30 % before 2026-11-28 only because the snap ribs were missing) touches no rib or catch face, but it fills the two finger slots beside the ribs (open at the rim, clear them) and about 70 % of it sits on the back-sheet cup (the back pocket): clean the slots and the back pocket before the body goes on (pre-print review 2026-11-28, G-code mapped). 33 % is over the 20–30 % rule, accepted by Morante on 2026-11-28.

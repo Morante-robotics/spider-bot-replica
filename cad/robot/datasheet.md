@@ -17,7 +17,7 @@ Pipeline step 10–11 (plates and pre-print review). Done on 2026-11-28 (commit 
   bump was extruded the wrong way, fixed in `_prism_x`). A c13 for the body–base rim was built and dropped: the joint
   is the snap (c11) with the rim resting on the ledge, so c13 only repeated c8.
 - Plates (`print/README.md`): coupons; red body, red legs 0–3, red legs 4–7; yellow inner; **yellow motor** (pinion,
-  motor-u, transfer-cheek: printed only after the N10 arrives and c2/c10 are measured); blue base. The 0.70 red plate
+  motor-u, transfer-cheek: printed only after the N20 arrives and c2/c10 are measured); blue base. The 0.70 red plate
   is gone.
 - Snap ribs and fingers (bug found 2026-11-28): `shells.snap_geometry` scanned the cavity wall over y −40..−20, the S 0.70
   range; at S 1.0 the wall is at **yw −43.84**, the scan clipped it, the base ribs floated (dropped by the fuse) and the
@@ -70,7 +70,7 @@ and `GEAR_TIP` are still `assumed` (never on a coupon).
 
 - **Gears** (`drive.py`): module 1.0; crank and idlers 10 T, pinion 14 T, transfer 17 / 13 T. The crank turns 1.07 per
   pinion turn (`RATIO`). Pitch diameters are the S 0.70 ones (comment in `drive.py`).
-- **Motor**: N10 07 type, 100:1, 3 V, Ø3 shaft (`hardware.md`; modelled 12 × 10 × 21 mm, `N10_*`). Torque need ≈ 0.09 kg·cm
+- **Motor**: generic GA12-N20 100:1, 3 V, Ø3 D shaft (`hardware.md`; modelled 12 × 10 × 24 mm, gearbox 9 + motor 15, to measure; `N20_*`). Torque need ≈ 0.09 kg·cm
   at the cranks (estimate in `hardware.md`; the seller's rated 0.2 kg·cm; not measured).
 - **Drive unit** A + B + F: `journal-cap` (flat, also caps crank 4), `motor-u` (U closed by a strap), `transfer-cheek`;
   idlers and transfer on M3 shanks, no sleeves; the cell holder comes out without freeing crank 4.

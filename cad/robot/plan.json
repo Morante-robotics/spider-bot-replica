@@ -1,5 +1,5 @@
 {
- "summary": "Spider-Bot S 1.0, phase 3 simplify: N10 -> pinion 14 T -> transfer 17/13 T -> idler 2 -> 4 cranks (10 T, m 1.0) via 3 idlers; drive unit split into 3 flat screwed parts (journal-cap, motor-u, transfer-cheek), no sleeves, M3 only; grams = solid volume x 1.24 (100 % infill), from the S 1.0 STLs and boxes",
+ "summary": "Spider-Bot S 1.0, phase 3 simplify: N20 -> pinion 14 T -> transfer 17/13 T -> idler 2 -> 4 cranks (10 T, m 1.0) via 3 idlers; drive unit split into 3 flat screwed parts (journal-cap, motor-u, transfer-cheek), no sleeves, M3 only; grams = solid volume x 1.24 (100 % infill), from the S 1.0 STLs and boxes",
  "parts": [
   {
    "name": "base",
@@ -52,7 +52,7 @@
   },
   {
    "name": "pinion",
-   "role": "14 T on the N10 D-shaft (DSHAFT)",
+   "role": "14 T on the N20 D-shaft (DSHAFT)",
    "why_separate": "pressed on the bought motor",
    "grams": 0.7,
    "print_orient": "face down"
@@ -66,14 +66,14 @@
   },
   {
    "name": "motor-u",
-   "role": "A: -x web (lugs on idler axles 1, 2, ledge over the cap, transfer pin's -x end) + the N10 U along x (open +z) + ear 2 for the holder screw",
+   "role": "A: -x web (lugs on idler axles 1, 2, ledge over the cap, transfer pin's -x end) + the N20 U along x (open +z) + ear 2 for the holder screw",
    "why_separate": "carries the motor and the transfer's -x end; flat yz profile",
    "grams": 2.1,
    "print_orient": "-x face on the bed, U rises along +x, no support"
   },
   {
    "name": "transfer-cheek",
-   "role": "A: +x cheek for the transfer pin + strap over the N10 U, 1 M3x10 into the -y ear",
+   "role": "A: +x cheek for the transfer pin + strap over the N20 U, 1 M3x10 into the -y ear",
    "why_separate": "closes the U after the motor goes in",
    "grams": 0.9,
    "print_orient": "+x face on the bed, strap rises along -x, no support"
@@ -93,8 +93,8 @@
    "print_orient": "plate down"
   },
   {
-   "name": "n10-motor",
-   "role": "N10 3 V gear motor (to buy; not measured)",
+   "name": "n20-motor",
+   "role": "N20 3 V gear motor (to buy; not measured)",
    "hardware": true
   },
   {
@@ -267,7 +267,7 @@
   },
   {
    "name": "motor-in-u",
-   "a": "n10-motor",
+   "a": "n20-motor",
    "b": "motor-u",
    "type": "clamp",
    "fit": "fits.MOTOR_SEAT",
@@ -285,7 +285,7 @@
   {
    "name": "pinion-on-shaft",
    "a": "pinion",
-   "b": "n10-motor",
+   "b": "n20-motor",
    "type": "press",
    "fit": "fits.DSHAFT",
    "held": {
@@ -470,11 +470,11 @@
    "part": "pinion",
    "from": "-x",
    "tool": "hand",
-   "already": "n10-motor on the bench",
+   "already": "n20-motor on the bench",
    "check": "pressed to its stop, flat to the D"
   },
   {
-   "part": "n10-motor",
+   "part": "n20-motor",
    "from": "+z",
    "tool": "hand",
    "already": "cell-holder",
@@ -484,7 +484,7 @@
    "part": "transfer-cheek",
    "from": "-z",
    "tool": "hand",
-   "already": "n10-motor",
+   "already": "n20-motor",
    "check": "over the pin end, strap on the motor"
   },
   {
@@ -542,10 +542,10 @@
    "topic": "drive: transfer vs Direct 1 (comparison, probe p3plan/n1var.py, 24 poses)",
    "options": [
     "A+B+F with transfer",
-    "Direct 1: 10 T on idler 1 at 110°, face-mounted N10"
+    "Direct 1: 10 T on idler 1 at 110°, face-mounted N20"
    ],
    "choice": "A+B+F with transfer",
-   "why": "Direct 1 needs a ≥2.0 face plate + GEAR_AXIAL 0.8 between pinion and gearbox, pushing the N10 to x 4.9..25.9: N10↔body −0.79, plate↔body −0.50, N10↔leg-1 −0.12 (overlaps); A keeps the phase-2 envelope (cap↔transfer 0.24, a notch size)"
+   "why": "Direct 1 needs a ≥2.0 face plate + GEAR_AXIAL 0.8 between pinion and gearbox, pushing the N20 to x 4.9..25.9: N20↔body −0.79, plate↔body −0.50, N20↔leg-1 −0.12 (overlaps); A keeps the phase-2 envelope (cap↔transfer 0.24, a notch size)"
   },
   {
    "topic": "comparison: printed parts / screws / steps",
@@ -569,7 +569,7 @@
    "topic": "comparison: risks",
    "options": [
     "A: transfer centre distances through 3 screwed parts (STEEL 0.15 a side vs 0.27 before binding)",
-    "Direct 1: N10 face holes/spacing and shaft length assumed (2 x M1.6 at 9 mm, shaft ≥ 6.5 from the face), not bought, N1 fails by 0.8"
+    "Direct 1: N20 face holes/spacing and shaft length assumed (2 x M1.6 at 9 mm, shaft ≥ 6.5 from the face), not bought, N1 fails by 0.8"
    ],
    "choice": "A",
    "why": "A's risk is a coupon; Direct 1's is a body change, which is frozen"
@@ -803,7 +803,7 @@
   },
   {
    "id": "c5",
-   "text": "motor-u coupon: N10 in the U under the strap (MOTOR_SEAT 0.2), pinion meshes the transfer on its pin, turns by hand",
+   "text": "motor-u coupon: N20 in the U under the strap (MOTOR_SEAT 0.2), pinion meshes the transfer on its pin, turns by hand",
    "how": "print",
    "priority": "must"
   },
@@ -843,6 +843,6 @@
   }
  ],
  "open_questions": [],
- "diagram": "base > keel 2 M3x5 > spine set [spine, cranks, idlers, journal-cap (slots 1-4) + axle 3, transfer, motor-u + axles 1-2, transfer-pin (from -x)] > legs > cell-holder (M3x10 into ear 2) > N10 + pinion > transfer-cheek (1 M3x10 strap) > cells > lid > body",
- "_validated": "a0979d2ca289255e:8804be08a129"
+ "diagram": "base > keel 2 M3x5 > spine set [spine, cranks, idlers, journal-cap (slots 1-4) + axle 3, transfer, motor-u + axles 1-2, transfer-pin (from -x)] > legs > cell-holder (M3x10 into ear 2) > N20 + pinion > transfer-cheek (1 M3x10 strap) > cells > lid > body",
+ "_validated": "268ec9330083014c:e11136de7d29"
 }

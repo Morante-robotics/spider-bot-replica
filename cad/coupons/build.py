@@ -4,7 +4,7 @@ real constants of cad/robot (drive.py, shells.py) and cad/fits.py. One fit per c
 engraved (or edge notches where a face is too thin), flat, no support. Print table: README.md here / the report.
 
   c1-leg-snap     leg snap: crank pin groove + end-tube bead and slit (fits.PRESS), 3 bead radii
-  c2-motor-seat   N10 in its U (fits.MOTOR_SEAT), 3 seats + a printed 12x10 stand-in
+  c2-motor-seat   N20 in its U (fits.MOTOR_SEAT), 3 seats + a printed 12x10 stand-in
   c3-gear-tip     module-1.0 10T pair at the real centre distance in a pocket (fits.GEAR_TIP), 3 pockets
   c4-pilots       M3 self-tapping pilots at the real depths, 3 diameters (drive.M3_PILOT_R)
   c5-seats        ISO 7380 button-head seat hole and socket-head counterbore on the bed (STEEL, FIRST_LAYER)
@@ -148,13 +148,13 @@ def c7_leg_turn():
     return compound(_pin(), *_tube_row([(PINR + s, None, False) for s in TURN_STEPS]))
 
 
-# ---------------------------------------------------------------- c2: N10 in its U
+# ---------------------------------------------------------------- c2: N20 in its U
 MOTOR_STEPS = [F.MOTOR_SEAT.side - 0.10, F.MOTOR_SEAT.side, F.MOTOR_SEAT.side + 0.10]
 U_LEN = 8.0                                            # channel length (printed standing: the robot's U rises along +x)
 
 
 def _u(s, label):
-    w, h = D.N10_W + 2 * s, D.N10_H + 2 * s
+    w, h = D.N20_W + 2 * s, D.N20_H + 2 * s
     ow, oh = w + 2 * D.DU_W, h + D.DU_W
     u = box(-ow / 2, 0, 0, ow / 2, oh, U_LEN) - box(-w / 2, D.DU_W, -0.01, w / 2, oh + 0.01, U_LEN + 0.01)
     t = Text(label, LABEL_FS, font_style=FontStyle.BOLD, align=(Align.CENTER, Align.CENTER))
@@ -165,10 +165,10 @@ def _u(s, label):
 def c2_motor_seat():
     parts, x = [], 0.0
     for i, s in enumerate(MOTOR_STEPS):
-        ow = D.N10_W + 2 * s + 2 * D.DU_W
+        ow = D.N20_W + 2 * s + 2 * D.DU_W
         parts.append(Pos(x + ow / 2, 0, 0) * _u(s, str(i + 1)))
         x += ow + 4
-    parts.append(box(x, 0, 0, x + D.N10_W, D.N10_H, U_LEN))       # stand-in at the motor's catalogue section (the real one is to be measured)
+    parts.append(box(x, 0, 0, x + D.N20_W, D.N20_H, U_LEN))       # stand-in at the motor's catalogue section (the real one is to be measured)
     return compound(*parts)
 
 

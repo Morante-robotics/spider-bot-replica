@@ -59,7 +59,7 @@ cranks stay inside the base read the 120 % carcass mesh and are archived at
 The first design's N20 sizing (`motor_sizing.py`) weighed the robot from meshes and designs that no longer exist
 ([script](https://github.com/Morante-robotics/spider-bot-replica/blob/pre-redesign-2026-11-17/sim/motor_sizing.py), [result](https://github.com/Morante-robotics/spider-bot-replica/blob/pre-redesign-2026-11-17/sim/motor-sizing-result.txt),
 [build log](../build-log/3-legs-and-drive.md#whole-robot-first-motor-sizing-and-chassis-plan)). The robot today uses
-an N10 and six AG13 cells, sized by
+an N20 (GA12-N20, 3 V, 100:1) and six AG13 cells, sized by
 [`sizing.py`](https://github.com/Morante-robotics/spider-bot-replica/blob/n2-on-meshes-2026-11-20/cad/mockup/sizing.py)
 ([build log](../build-log/4-looks-first.md#redesign-looks-first)); the motor is measured once it is bought.
 

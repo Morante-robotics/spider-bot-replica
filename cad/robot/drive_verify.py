@@ -1,6 +1,6 @@
 """cad_verify spec of the drive (drive.py), merged into verify.py by interior_verify.py: spine, 4 cranks, 3 idlers and
 the transfer on M3 shanks (plan B, no sleeves), journal-cap, motor-u, transfer-cheek (plan A, all flat, no support),
-pinion, the N10 (hardware, its datasheet box) and the M3 screws. Poses: crank pose t of 24 (cad/motion.py POSES, the
+pinion, the N20 (hardware, its datasheet box) and the M3 screws. Poses: crank pose t of 24 (cad/motion.py POSES, the
 pins' angle falls 15 deg a pose), every gear turned by its ratio."""
 import math
 import numpy as np
@@ -23,7 +23,7 @@ def m3(length, p_head, axis, button=False):
 
 def motor():
     my, mz = D.MC
-    b = trimesh.creation.box(extents=[D.N10_L, D.N10_W, D.N10_H]); b.apply_translation([(D.MX0 + D.MX1) / 2, my, mz])
+    b = trimesh.creation.box(extents=[D.N20_L, D.N20_W, D.N20_H]); b.apply_translation([(D.MX0 + D.MX1) / 2, my, mz])
     return trimesh.util.concatenate([b, rod(2 * D.SHAFT_R, D.SHAFT_X1 - D.MX1, [D.MX1, my, mz], [1, 0, 0])])
 
 
@@ -33,8 +33,8 @@ SCREWS = {"axle-1": (10, [XH, *D.I[0]], [1, 0, 0]), "axle-2": (10, [XH, *D.I[1]]
           "strap-screw": (10, [D.STRAP_X, D.STRAP_Y, D.ZS1], [0, 0, -1]),
           **{f"keel-{k+1}": (L, [x, y, zh], [0, 0, 1]) for k, (x, y, zh, L) in enumerate(D.KEEL_SCREWS)}}
 PARTS = {**{n: {"stl": f"out/{n}.stl"} for n in PRINTED},
-         "n10-motor": {"mesh": motor(), "hardware": True, "label": "motor N10 3 V (caja metálica, eje D Ø3)",
-                       "label_en": "N10 motor 3 V (metal gearbox, D shaft Ø3)"}}
+         "n20-motor": {"mesh": motor(), "hardware": True, "label": "motor N20 3 V (caja metálica, eje D Ø3)",
+                       "label_en": "N20 motor 3 V (metal gearbox, D shaft Ø3)"}}
 BUTTON = ("axle-1", "axle-2", "axle-3", "transfer-pin")      # ISO 7380 button heads, 2 mm hex key
 for n, (L, p, a) in SCREWS.items():
     b = n in BUTTON
@@ -63,8 +63,8 @@ ALLOWED_CONTACT = {
     ("motor-u", "spine"): "web and lugs 1, 2 on the -x wall's outer face (plan motor-u-on-spine)",
     ("motor-u", "journal-cap"): "ledge, boss and ear 2 on the cap top; web on the cap rail's -x face (plan motor-u-on-spine)",
     ("transfer-cheek", "motor-u"): "strap on the U wall tops and the -y ear (plan cheek-on-u)",
-    ("n10-motor", "motor-u"): "in its U at MOTOR_SEAT 0.2 (the JOINTS row checks the fit)",
-    ("pinion", "n10-motor"): "pressed on the D-shaft (fits.DSHAFT 0, assumed: coupon of 3 bores with the motor)",
+    ("n20-motor", "motor-u"): "in its U at MOTOR_SEAT 0.2 (the JOINTS row checks the fit)",
+    ("pinion", "n20-motor"): "pressed on the D-shaft (fits.DSHAFT 0, assumed: coupon of 3 bores with the motor)",
     ("spine", "base"): "keel foot on the bowl floor (plan spine-on-keel)",
     **{(f"axle-{k+1}", "spine"): "M3 thread in the -x wall's pilot Ø2.5, tip in the +x wall's STEEL hole (plan B)" for k in range(3)},
     **{(f"axle-{k+1}", "motor-u"): "head on the motor-u lug (plan motor-u-on-spine)" for k in range(2)},
@@ -82,7 +82,7 @@ RETAIN = {"spine": {"spin": None, "slide": None, "play": 0.3},                  
           **{n: dict(SPIN, tilt=8.0) for n in IDLERS + ["transfer"]},               # STEEL on the shank + THRUST_IDLER faces
           **{n: {"spin": None, "slide": None, "play": 0.3} for n in DRV},           # cap: lug 3 + tongues; motor-u: axles 1, 2 + ledge; cheek: strap screw + pin pocket
           "pinion": {"spin": [1, 0, 0], "slide": [1, 0, 0], "play": 0.3},            # along x: the press on the D-shaft
-          "n10-motor": {"spin": None, "slide": [1, 0, 0], "play": 0.3},              # along x: the strap's press (no end stop: the pinion's tip covers the gearbox face)
+          "n20-motor": {"spin": None, "slide": [1, 0, 0], "play": 0.3},              # along x: the strap's press (no end stop: the pinion's tip covers the gearbox face)
           **{n: {"spin": SCREWS[n][2], "slide": SCREWS[n][2], "play": 0.3} for n in SCREWS}}   # along its axis: its thread in the pilot
 JOINTS = {**{(c, "spine"): {"fit": fits.TURN, "why": "journal in its open-top slot (plan crank-in-spine)"} for c in CRANKS},
           **{(c, "journal-cap"): {"fit": fits.TURN, "why": "cap tongue over the journal, 1-4 (plan crank-in-spine, F)"} for c in CRANKS},
@@ -92,7 +92,7 @@ JOINTS = {**{(c, "spine"): {"fit": fits.TURN, "why": "journal in its open-top sl
           ("transfer", "journal-cap"): {"fit": fits.GEAR_TIP, "why": "notch and hub cut round the tips (GEAR_TIP); small gear 0.45 off the rails (THRUST_IDLER)"},
           ("transfer", "motor-u"): {"fit": fits.GEAR_THRUST_IDLER, "why": "small gear's -x face to the pin boss"},
           ("transfer", "transfer-cheek"): {"fit": fits.GEAR_AXIAL, "why": "big gear's +x face to the cheek (plan transfer-on-pin)"},
-          ("n10-motor", "motor-u"): {"fit": fits.MOTOR_SEAT, "why": "N10 in its U (plan motor-in-u)"}}
+          ("n20-motor", "motor-u"): {"fit": fits.MOTOR_SEAT, "why": "N20 in its U (plan motor-in-u)"}}
 def _st(n, e):                                      # entry e with its assembly step number (opts "step")
     return (e[0], e[1], {**(e[2] if len(e) > 2 else {}), "step": n})
 SET = ["spine"] + CRANKS + IDLERS + ["journal-cap", "axle-3", "transfer", "motor-u", "axle-1", "axle-2", "transfer-pin"]
@@ -107,8 +107,8 @@ _A = [
     _st(10, ("transfer-pin", [-1, 0, 0], {"bench": SET[:14], "except": {"motor-u": _SCREW_IN + " (boss)"}, "note": "through the web hole, the boss and the transfer: it turns free"})),
     _st(11, (tuple(SET), [[0, -1, -30], [0, 1, 0]], {"note": "spine set onto the keel bosses, lowered 1 mm toward the front of the base (crank 4's +x web and gear tip clear the base's rear top lip, 0.4 mm), then slid 1 mm back onto its bosses; crank 4 held by the cap (F)"})),
     *[_st(12, (f"keel-{k+1}", [0, 0, -1], {"except": {"spine": _SCREW_IN}})) for k in range(2)],
-    _st(15, ("pinion", [1, 0, 0], {"bench": ["n10-motor"], "note": "pressed on the D-shaft to its stop, flat to the D"})),
-    _st(16, (("n10-motor", "pinion"), [0, 0, 1], {"note": "drops into the U, the pinion meshes the big transfer gear"})),
+    _st(15, ("pinion", [1, 0, 0], {"bench": ["n20-motor"], "note": "pressed on the D-shaft to its stop, flat to the D"})),
+    _st(16, (("n20-motor", "pinion"), [0, 0, 1], {"note": "drops into the U, the pinion meshes the big transfer gear"})),
     _st(17, ("transfer-cheek", [0, 0, 1], {"note": "lowered: cheek beyond the big gear and the pin tip, strap on the U and the -y ear"})),
     _st(18, ("strap-screw", [0, 0, 1], {"except": {"motor-u": _SCREW_IN + " (-y ear)"}})),
 ]
@@ -123,7 +123,7 @@ ACCESS = [*[{"at": n, "tool": tool("hex-key", _key(n), [-1, 0, 0]), "why": "2 mm
           {"at": "motor-u", "tool": tool("finger", [D.LUG_X0 + 1, D.I[1][0], D.UZ1], [0, 0, 1], d=6.0), "why": "pressed down by hand on the U's -x end"},
           {"at": "transfer-cheek", "tool": tool("finger", [D.XO + 1, -12.0, D.ZS1], [0, 0, 1], d=6.0), "why": "pressed down by hand on the strap"},
           {"at": tuple(SET), "tool": tool("finger", [0, D.Oy[3], D.CAP_Z1], [0, 0, 1], d=10.0), "why": "set onto the keel seat by hand, pressed on the cap"},
-          {"at": ("n10-motor", "pinion"), "tool": tool("finger", [D.MX0 + 3, D.MC[0], D.MC[1] + D.N10_H / 2], [0, 0, 1], d=10.0), "why": "pressed down into the U by hand"}]
+          {"at": ("n20-motor", "pinion"), "tool": tool("finger", [D.MX0 + 3, D.MC[0], D.MC[1] + D.N20_H / 2], [0, 0, 1], d=10.0), "why": "pressed down into the U by hand"}]
 _X2Z = np.array([[0, 0, -1, 0], [0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1.0]])   # robot +x up (about y)
 _MX2Z = np.array([[0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, 0], [0, 0, 0, 1.0]])  # robot -x up
 PRINT_ORIENT = {"spine": np.eye(4), **{n: _X2Z for n in CRANKS + IDLERS + ["transfer", "pinion"]},
@@ -154,7 +154,7 @@ MARK_GEOM = {**{c: _mark(i) for i, c in enumerate(CRANKS)}, **{n: None for n in 
 LABELS = {"es": {"spine": "espina", **{c: f"cigüeñal {i+1}" for i, c in enumerate(CRANKS)},
                  **{n: f"engranaje loco {i+1}" for i, n in enumerate(IDLERS)}, "transfer": "engranaje doble", "journal-cap": "tapa de los ejes", "motor-u": "soporte U del motor",
                  "transfer-cheek": "mejilla y brida del motor",
-                 "pinion": "piñón", "n10-motor": "motor N10", **{n: f"tornillo M3×{SCREWS[n][0]} ({n})" for n in SCREWS}}}
+                 "pinion": "piñón", "n20-motor": "motor N20", **{n: f"tornillo M3×{SCREWS[n][0]} ({n})" for n in SCREWS}}}
 _A = D.A_ALL[0, 0]
 MEASURE = [{"what": "crank pin Ø3", "point": [8.0, float(_A[1]), float(_A[2])], "normal": [1, 0, 0],
             "from": [8.0, float(_A[1]) - D.PINR, float(_A[2])], "to": [8.0, float(_A[1]) + D.PINR, float(_A[2])], "nominal": 2 * D.PINR, "tol": 0.1, "tool": "caliper"},

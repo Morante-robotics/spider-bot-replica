@@ -50,7 +50,7 @@ def load(n):
     return p["mesh"].copy()
 
 meshes = {n: load(n) for n in V.PARTS}
-EN = {"base": "base", "body": "body", "n10-motor": "N10 motor, 3 V (metal gearbox, Ø3 D-shaft)",
+EN = {"base": "base", "body": "body", "n20-motor": "N20 motor, 3 V (metal gearbox, Ø3 D-shaft)",
       "ag13-cells": "6 × AG13 / LR44 cell", "cell-springs": "3 × conical spring 7 mm", "nickel-strip": "nickel strip 0.3",
       "ss12d00-switch": "SS12D00G3 switch", "leds": "2 × 5 mm LED + resistor", "jst-xh": "JST-XH 3-pin (pair)"}
 def en_label(n):                                          # the public viewer is in English; LABELS["es"] is the workshop kit's

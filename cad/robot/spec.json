@@ -1,7 +1,7 @@
 {
  "design": "robot",
  "level": "N2",
- "purpose": "The whole looks Spider-Bot as one assembly: the parametric legs (8), eyes, base and body placed with cad/motion.py, and the drive fitted inside them: N10 gear motor, gear train to the crankshafts, 6 x AG13 wired 2S3P with contacts, slide switch, two 5 mm LED eye bores. The scale S is 1.0 (Morante, 2026-11-26: «S 1.0 máximo»): every length in cad/motion.py P0 (approved at N0 at 0.60) times S/0.60, so the look is N0's; printable minimums wall 2.0, gear module 1.0, M3.",
+ "purpose": "The whole looks Spider-Bot as one assembly: the parametric legs (8), eyes, base and body placed with cad/motion.py, and the drive fitted inside them: N20 gear motor, gear train to the crankshafts, 6 x AG13 wired 2S3P with contacts, slide switch, two 5 mm LED eye bores. The scale S is 1.0 (Morante, 2026-11-26: «S 1.0 máximo»): every length in cad/motion.py P0 (approved at N0 at 0.60) times S/0.60, so the look is N0's; printable minimums wall 2.0, gear module 1.0, M3.",
  "pass_criterion": "full cad_verify PASS with every part inside (no collision over the 24 poses, each part's assembly path) at the chosen S, and the judge >= 0.60 against jenscolt's model (his photos and his assembled meshes in the same views as the robot)",
  "must_have": [
   "the parts are imported from cad/legs, cad/eyes, cad/base, cad/body; scale, crank and leg path from cad/motion.py, never copied",
@@ -48,14 +48,14 @@
    "unit": "mm, both cranks 2-3 moved along Y",
    "source": "same"
   },
-  "motor_n10": {
+  "motor_n20": {
    "value": [
     12.0,
     10.0,
-    21.0
+    24.0
    ],
    "unit": "mm (w, h, length without shaft)",
-   "source": "nominal micro metal gear motor N10 (motor 12 + gearbox 9 mm); not bought: to be measured on arrival (hardware.md)"
+   "source": "generic GA12-N20 3 V 100:1 gear motor (motor 15 + gearbox 9 mm, sellers' drawings; up to 26 mm seen); not bought: to be measured on arrival (hardware.md)"
   },
   "motor_shaft": {
    "value": [
@@ -63,7 +63,7 @@
     10.0
    ],
    "unit": "mm (D-shaft diameter, length)",
-   "source": "nominal N10 datasheet; hardware.md"
+   "source": "nominal N20 datasheet; hardware.md"
   },
   "cell_ag13": {
    "value": [

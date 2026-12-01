@@ -29,8 +29,8 @@ cad_verify: PASS (0 failures, 88 warnings)
 
 == 2 motion: overlaps and gaps at every step   3 gears: backlash
   ok    no undeclared overlaps over 24 steps
-        1943 pair positions computed, 3484 repeats reused
-        swept envelopes (still part × moving part): 68 pairs clear at every step in one query each, 0 closer (gaps step by step, no overlap); scanned step by step: 0 overlapping or touching, 46 close last time, 0 close at their first step; 276 never near, 1 declared contacts skipped; 58 envelope results from the cache
+        1943 pair positions computed, 3645 repeats reused
+        swept envelopes (still part × moving part): 68 pairs clear at every step in one query each, 0 closer (gaps step by step, no overlap); scanned step by step: 0 overlapping or touching, 46 close last time, 0 close at their first step; 276 never near, 1 declared contacts skipped; 68 envelope results from the cache
         axle-3 × idler-3: gap 0.15 mm (closest at 21)
         transfer × transfer-pin: gap 0.15 mm (closest at 13)
         axle-1 × idler-1: gap 0.15 mm (closest at 23)
@@ -43,7 +43,7 @@ cad_verify: PASS (0 failures, 88 warnings)
         ag13-cells × cell-lid: gap 0.17 mm (closest at 0)
   WARN  body × ss12d00-switch: gap 0.20 mm < 0.2 (at 0): coarse, fixed parts with no fit, within 0.4
         body × leds: gap 0.20 mm (closest at 0)
-        n10-motor × transfer-cheek: gap 0.20 mm (closest at 0)
+        n20-motor × transfer-cheek: gap 0.20 mm (closest at 0)
         crank-3 × motor-u: gap 0.20 mm (closest at 14)
         crank-2 × motor-u: gap 0.20 mm (closest at 10)
         crank-1 × motor-u: gap 0.20 mm (closest at 22)
@@ -95,8 +95,8 @@ cad_verify: PASS (0 failures, 88 warnings)
         motor-u × spine: contact allowed (web and lugs 1, 2 on the -x wall's outer face (plan motor-u-on-spine))
         journal-cap × motor-u: contact allowed (ledge, boss and ear 2 on the cap top; web on the cap rail's -x face (plan motor-u-on-spine))
         motor-u × transfer-cheek: contact allowed (strap on the U wall tops and the -y ear (plan cheek-on-u))
-        motor-u × n10-motor: contact allowed (in its U at MOTOR_SEAT 0.2 (the JOINTS row checks the fit))
-        n10-motor × pinion: contact allowed (pressed on the D-shaft (fits.DSHAFT 0, assumed: coupon of 3 bores with the motor))
+        motor-u × n20-motor: contact allowed (in its U at MOTOR_SEAT 0.2 (the JOINTS row checks the fit))
+        n20-motor × pinion: contact allowed (pressed on the D-shaft (fits.DSHAFT 0, assumed: coupon of 3 bores with the motor))
         base × spine: contact allowed (keel foot on the bowl floor (plan spine-on-keel))
         axle-1 × spine: contact allowed (M3 thread in the -x wall's pilot Ø2.5, tip in the +x wall's STEEL hole (plan B))
         axle-2 × spine: contact allowed (M3 thread in the -x wall's pilot Ø2.5, tip in the +x wall's STEEL hole (plan B))
@@ -159,7 +159,7 @@ cad_verify: PASS (0 failures, 88 warnings)
   ok    motor-u: held within 0.3 mm / 5.0° (free: )
   ok    transfer-cheek: held within 0.3 mm / 5.0° (free: )
   ok    pinion: held within 0.3 mm / 5.0° (free: spin slide)
-  ok    n10-motor: held within 0.3 mm / 5.0° (free:  slide)
+  ok    n20-motor: held within 0.3 mm / 5.0° (free:  slide)
   ok    axle-1: held within 0.3 mm / 5.0° (free: spin slide)
   ok    axle-2: held within 0.3 mm / 5.0° (free: spin slide)
   ok    axle-3: held within 0.3 mm / 5.0° (free: spin slide)
@@ -218,7 +218,7 @@ cad_verify: PASS (0 failures, 88 warnings)
   ok    holder-screw goes in from +Z
         holder-screw: not checked against motor-u (self-tapping M3 in its pilot Ø2.5 (plan m3-screws, assumed, coupon c2))
   ok    pinion goes in from +X on the bench
-  ok    n10-motor + pinion (as one body) goes in from +Z
+  ok    n20-motor + pinion (as one body) goes in from +Z
   ok    transfer-cheek goes in from +Z
   ok    strap-screw goes in from +Z
         strap-screw: not checked against motor-u (self-tapping M3 in its pilot Ø2.5 (plan m3-screws, assumed, coupon c2) (-y ear))
@@ -300,7 +300,7 @@ cad_verify: PASS (0 failures, 88 warnings)
   ok    motor-u: reachable (pressed down by hand on the U's -x end)
   ok    transfer-cheek: reachable (pressed down by hand on the strap)
   ok    spine + crank-1 + crank-2 + crank-3 + crank-4 + idler-1 + idler-2 + idler-3 + journal-cap + axle-3 + transfer + motor-u + axle-1 + axle-2 + transfer-pin: reachable (set onto the keel seat by hand, pressed on the cap)
-  ok    n10-motor + pinion: reachable (pressed down into the U by hand)
+  ok    n20-motor + pinion: reachable (pressed down into the U by hand)
   ok    holder-screw: reachable (2.5 mm hex key from above, through the U's key hole (motor not in yet))
   ok    nickel-strip: reachable (tweezers tip (Ø1) on the strip's top edge, down into its slot)
   ok    cell-springs: reachable (fingertip (Ø3) on the middle spring, pressed against the front wall)
@@ -348,8 +348,8 @@ cad_verify: PASS (0 failures, 88 warnings)
   WARN  transfer × journal-cap: fit not measured yet (a gear on a steel pin (STEEL 0.15) plus a wider printed wall (0.1) needs 0.25; was 0.5 (chassis rev 4), lowered with Morante, 2026-11-21. Proven by the drive coupon turning by hand): prove it on a coupon first
   ok    transfer × motor-u (small gear's -x face to the pin boss): ≥ 0.45 mm a side (fit 0.45, measured)
   ok    transfer × transfer-cheek (big gear's +x face to the cheek (plan transfer-on-pin)): ≥ 0.80 mm a side (fit 0.80, measured)
-  ok    n10-motor × motor-u (N10 in its U (plan motor-in-u)): ≥ 0.20 mm a side (fit 0.20, assumed)
-  WARN  n10-motor × motor-u: fit not measured yet (as LOCATOR for a short printed part, not printed against a metal body yet. A coupon waits for the motor): prove it on a coupon first
+  ok    n20-motor × motor-u (N20 in its U (plan motor-in-u)): ≥ 0.20 mm a side (fit 0.20, assumed)
+  WARN  n20-motor × motor-u: fit not measured yet (as LOCATOR for a short printed part, not printed against a metal body yet. A coupon waits for the motor): prove it on a coupon first
   ok    cell-lid × cell-holder (lid-on-holder: snap lips, LOCATOR 0.2 lips / 0.2 key (plan)): ≥ 0.00 mm a side (fit 0.00, assumed)
   WARN  cell-lid × cell-holder: fit not measured yet (never printed: prove on a coupon): prove it on a coupon first
   ok    ag13-cells × cell-holder (cells in their cradles (bought part in a printed seat)): ≥ 0.15 mm a side (fit 0.15, measured)

@@ -2,9 +2,9 @@
 
 Generated from `plan.json` by `tools/rounds.py validate`: edit the JSON, never this page.
 
-**Spider-Bot S 1.0, phase 3 simplify: N10 -> pinion 14 T -> transfer 17/13 T -> idler 2 -> 4 cranks (10 T, m 1.0) via 3 idlers; drive unit split into 3 flat screwed parts (journal-cap, motor-u, transfer-cheek), no sleeves, M3 only; grams = solid volume x 1.24 (100 % infill), from the S 1.0 STLs and boxes**
+**Spider-Bot S 1.0, phase 3 simplify: N20 -> pinion 14 T -> transfer 17/13 T -> idler 2 -> 4 cranks (10 T, m 1.0) via 3 idlers; drive unit split into 3 flat screwed parts (journal-cap, motor-u, transfer-cheek), no sleeves, M3 only; grams = solid volume x 1.24 (100 % infill), from the S 1.0 STLs and boxes**
 
-Level N2 · purpose: The whole looks Spider-Bot as one assembly: the parametric legs (8), eyes, base and body placed with cad/motion.py, and the drive fitted inside them: N10 gear motor, gear train to the crankshafts, 6 x AG13 wired 2S3P with contacts, slide switch, two 5 mm LED eye bores. The scale S is 1.0 (Morante, 2026-11-26: «S 1.0 máximo»): every length in cad/motion.py P0 (approved at N0 at 0.60) times S/0.60, so the look is N0's; printable minimums wall 2.0, gear module 1.0, M3. · pass: full cad_verify PASS with every part inside (no collision over the 24 poses, each part's assembly path) at the chosen S, and the judge >= 0.60 against jenscolt's model (his photos and his assembled meshes in the same views as the robot)
+Level N2 · purpose: The whole looks Spider-Bot as one assembly: the parametric legs (8), eyes, base and body placed with cad/motion.py, and the drive fitted inside them: N20 gear motor, gear train to the crankshafts, 6 x AG13 wired 2S3P with contacts, slide switch, two 5 mm LED eye bores. The scale S is 1.0 (Morante, 2026-11-26: «S 1.0 máximo»): every length in cad/motion.py P0 (approved at N0 at 0.60) times S/0.60, so the look is N0's; printable minimums wall 2.0, gear module 1.0, M3. · pass: full cad_verify PASS with every part inside (no collision over the 24 poses, each part's assembly path) at the chosen S, and the judge >= 0.60 against jenscolt's model (his photos and his assembled meshes in the same views as the robot)
 
 ## Part list
 
@@ -17,13 +17,13 @@ Level N2 · purpose: The whole looks Spider-Bot as one assembly: the parametric 
 | crankshafts | 4 cranks, 10 T m 1.0, journals Ø4.3, Ø3 pins (unchanged) | one per crank pair | 3.6 | the current orientation (phase 3 local work: support 137 mm² each) |
 | idlers | 3 idlers 10 T, bore Ø3.3 on their M3 shank (B: no sleeves) | each turns on its own axle | 0.6 | face down |
 | transfer | 13/17 T compound on a Ø3 steel pin (B: no sleeve), big gear outside the +x wall | turns between motor-u web and transfer-cheek | 1.7 | big gear face down |
-| pinion | 14 T on the N10 D-shaft (DSHAFT) | pressed on the bought motor | 0.7 | face down |
+| pinion | 14 T on the N20 D-shaft (DSHAFT) | pressed on the bought motor | 0.7 | face down |
 | journal-cap | A/F: flat 2.0 plate over the wall tops above the idler tips, rails on the wall tops, 8 tongues in slots 1-4, transfer notch, lug on idler axle 3 | one flat cap for the 4 journals (F: also crank 4) | 2.9 | top face on the bed, no support |
-| motor-u | A: -x web (lugs on idler axles 1, 2, ledge over the cap, transfer pin's -x end) + the N10 U along x (open +z) + ear 2 for the holder screw | carries the motor and the transfer's -x end; flat yz profile | 2.1 | -x face on the bed, U rises along +x, no support |
-| transfer-cheek | A: +x cheek for the transfer pin + strap over the N10 U, 1 M3x10 into the -y ear | closes the U after the motor goes in | 0.9 | +x face on the bed, strap rises along -x, no support |
+| motor-u | A: -x web (lugs on idler axles 1, 2, ledge over the cap, transfer pin's -x end) + the N20 U along x (open +z) + ear 2 for the holder screw | carries the motor and the transfer's -x end; flat yz profile | 2.1 | -x face on the bed, U rises along +x, no support |
+| transfer-cheek | A: +x cheek for the transfer pin + strap over the N20 U, 1 M3x10 into the -y ear | closes the U after the motor goes in | 0.9 | +x face on the bed, strap rises along -x, no support |
 | cell-holder | 2S3P AG13 holder; F: no tongue over crank 4, post on the cap top, tab M3 into motor-u ear 2 | comes out without freeing crank 4 | 7.6 | floor down |
 | cell-lid | snap lid (unchanged) | opens for the cells | 2.0 | plate down |
-| n10-motor | N10 3 V gear motor (to buy; not measured) |  |  |  |
+| n20-motor | N20 3 V gear motor (to buy; not measured) |  |  |  |
 | m3-screws | ISO 4762 M3 self-tapping into Ø2.5 pilots: 2 x M3x5 (keel), 2 x M3x10 (strap 1, holder 1); ISO 7380 button head (Ø5.7 x 1.65, 2 mm hex key): 3 x M3x10 (idler axles 1-3) and 1 x M3x16 (transfer axle, listed as transfer-pin) |  |  |  |
 | transfer-pin | M3 x 16 button head (ISO 7380, Morante 2026-11-27), the transfer's axle (screw, not a dowel); head on the motor-u web's -x face, thread in the web's Ø2.5 pilot, STEEL through the boss and the transfer; entered from -x |  |  |  |
 | ag13-cells | 6 x AG13, springs and nickel strip |  |  |  |
@@ -43,8 +43,8 @@ Level N2 · purpose: The whole looks Spider-Bot as one assembly: the parametric 
 | transfer-on-pin | transfer ↔ transfer-pin | turn | +x transfer-cheek (GEAR_AXIAL 0.8) · -x cap notch face (GEAR_AXIAL 0.8) · +y pin · -y pin · +z pin · -z pin | fits.STEEL | +z, pin along -x | M3x16 out |
 | pin-in-cheeks | transfer-pin ↔ motor-u | slide | +x transfer-cheek face · -x M3x16 thread in its Ø2.5 pilot or its head · +y web hole · -y web hole · +z web hole · -z web hole | fits.STEEL | -x | cheek off, pull along +x |
 | cheek-on-u | transfer-cheek ↔ motor-u | screwed | +x pin end in its hole · -x strap on the U ears · +y 1 M3x10 · -y 1 M3x10 · +z 1 M3x10 head · -z U ear tops | fits.STEEL | -z | 1 M3x10 out, lift |
-| motor-in-u | n10-motor ↔ motor-u | clamp | +x gearbox face on the U end stop · -x strap press · +y U wall · -y U wall · +z strap · -z U floor | fits.MOTOR_SEAT | +z | strap off, lift |
-| pinion-on-shaft | pinion ↔ n10-motor | press | +x shaft shoulder · -x press · +y D flat · -y D flat · +z D flat · -z D flat | fits.DSHAFT | -x | pull with pliers |
+| motor-in-u | n20-motor ↔ motor-u | clamp | +x gearbox face on the U end stop · -x strap press · +y U wall · -y U wall · +z strap · -z U floor | fits.MOTOR_SEAT | +z | strap off, lift |
+| pinion-on-shaft | pinion ↔ n20-motor | press | +x shaft shoulder · -x press · +y D flat · -y D flat · +z D flat · -z D flat | fits.DSHAFT | -x | pull with pliers |
 | holder-on-cap | cell-holder ↔ journal-cap | screwed | +x tab M3x10 · -x tab M3x10 · +y post on the cap · -y tab M3x10 · +z M3x10 head · -z post on the cap top, tab on ear 2 | fits.STEEL | +z | 1 M3x10 out, lift (crank 4 stays capped) |
 | lid-on-holder | cell-lid ↔ cell-holder | snap | +x key · -x key · +y lips · -y lips · +z bumps in grooves · -z wall tops | fits.LOCATOR | +z | pull the back tab |
 | legs-on-pins | legs ↔ crankshafts | turn | +x snap bead in the groove · -x web · +y pin · -y pin · +z pin, body rim · -z pin | fits.TURN | +z then -x along the pin | pull off along the pin |
@@ -68,9 +68,9 @@ Level N2 · purpose: The whole looks Spider-Bot as one assembly: the parametric 
 | 12 | m3-screws | -z | 2.5 mm hex key | spine | 2 keel M3x5 from below, base on its flank |
 | 13 | legs | +z | hand | spine | dropped through its window, slid onto its pin, bead clicks |
 | 14 | cell-holder | +z | 2.5 mm hex key | legs | post on the cap, tab on ear 2, M3x10 through the U floor's key hole; no rubber band |
-| 15 | pinion | -x | hand | n10-motor on the bench | pressed to its stop, flat to the D |
-| 16 | n10-motor | +z | hand | cell-holder | drops into the U, pinion meshes the big transfer gear |
-| 17 | transfer-cheek | -z | hand | n10-motor | over the pin end, strap on the motor |
+| 15 | pinion | -x | hand | n20-motor on the bench | pressed to its stop, flat to the D |
+| 16 | n20-motor | +z | hand | cell-holder | drops into the U, pinion meshes the big transfer gear |
+| 17 | transfer-cheek | -z | hand | n20-motor | over the pin end, strap on the motor |
 | 18 | m3-screws | -z | 2.5 mm hex key | transfer-cheek | 1 strap M3x10: motor clamped, train turns by hand |
 | 19 | ag13-cells | +z | hand | transfer-cheek | + toward the strip |
 | 20 | cell-lid | +z | hand | ag13-cells | snaps shut |
@@ -81,10 +81,10 @@ Level N2 · purpose: The whole looks Spider-Bot as one assembly: the parametric 
 
 ## Alternatives
 
-- **drive: transfer vs Direct 1 (comparison, probe p3plan/n1var.py, 24 poses)**: A+B+F with transfer / Direct 1: 10 T on idler 1 at 110°, face-mounted N10 → **A+B+F with transfer**, Direct 1 needs a ≥2.0 face plate + GEAR_AXIAL 0.8 between pinion and gearbox, pushing the N10 to x 4.9..25.9: N10↔body −0.79, plate↔body −0.50, N10↔leg-1 −0.12 (overlaps); A keeps the phase-2 envelope (cap↔transfer 0.24, a notch size)
+- **drive: transfer vs Direct 1 (comparison, probe p3plan/n1var.py, 24 poses)**: A+B+F with transfer / Direct 1: 10 T on idler 1 at 110°, face-mounted N20 → **A+B+F with transfer**, Direct 1 needs a ≥2.0 face plate + GEAR_AXIAL 0.8 between pinion and gearbox, pushing the N20 to x 4.9..25.9: N20↔body −0.79, plate↔body −0.50, N20↔leg-1 −0.12 (overlaps); A keeps the phase-2 envelope (cap↔transfer 0.24, a notch size)
 - **comparison: printed parts / screws / steps**: A: 25 parts, 8 M3 (2 lengths) + 1 pin, 24 steps / Direct 1: 23 parts, 9 M3 + 2 M1.6 face screws (3 kinds), 22 steps → **A**, Direct 1 saves 2 parts and 2 steps but adds a screw kind on an unmeasured face
 - **comparison: supported area**: A: drive 0 mm² (3 flat parts) vs 524 + 151 + sleeves now / Direct 1: 0 mm² on the drive → **A**, equal; cranks 137 mm² each remain in both
-- **comparison: risks**: A: transfer centre distances through 3 screwed parts (STEEL 0.15 a side vs 0.27 before binding) / Direct 1: N10 face holes/spacing and shaft length assumed (2 x M1.6 at 9 mm, shaft ≥ 6.5 from the face), not bought, N1 fails by 0.8 → **A**, A's risk is a coupon; Direct 1's is a body change, which is frozen
+- **comparison: risks**: A: transfer centre distances through 3 screwed parts (STEEL 0.15 a side vs 0.27 before binding) / Direct 1: N20 face holes/spacing and shaft length assumed (2 x M1.6 at 9 mm, shaft ≥ 6.5 from the face), not bought, N1 fails by 0.8 → **A**, A's risk is a coupon; Direct 1's is a body change, which is frozen
 - **idler and transfer axles (B)**: M3 shanks / Ø3 steel pins → **M3 shanks for the idlers and an M3x16 for the transfer**, fits.STEEL is measured for screw shanks as axles; each idler screw also holds the cap or the motor-u, threaded only in the -x wall so the walls are not squeezed; transfer span 18.7 needs 16 mm: M3x16, nothing to buy (Morante 2026-11-26: «Ok», 3 screw lengths)
 - **motor U strap (A)**: strap on the transfer-cheek / separate strap part / strap on the motor-u → **strap on the transfer-cheek**, Morante's A; one part closes the U and caps the transfer pin
 - **crank 4 cap (F)**: journal-cap tongues / holder tongues + rubber band → **journal-cap tongues**, Morante's F: the holder comes out without freeing crank 4
@@ -122,7 +122,7 @@ Level N2 · purpose: The whole looks Spider-Bot as one assembly: the parametric 
 | c1 | snap coupon, runs before the body and the base are printed (PRESS assumed): front-wall strip with rib + rim strip with fingers, rear-tab rib, real print… | print |  | must |
 | c4 | leg coupon: leg end bore on a printed Ø3 pin + window strip; slides on, ball seats, swings free; the pin is printed in the crank's real orientation (axis… | print |  | must |
 | c2 | gear and slot coupon m 1.0: wall-pair stub with open-top slots, cap tongues, an idler on its M3 shank (threads only in the -x wall): drops in, turns by hand | print |  | must |
-| c5 | motor-u coupon: N10 in the U under the strap (MOTOR_SEAT 0.2), pinion meshes the transfer on its pin, turns by hand | print |  | must |
+| c5 | motor-u coupon: N20 in the U under the strap (MOTOR_SEAT 0.2), pinion meshes the transfer on its pin, turns by hand | print |  | must |
 | s1 | A: journal-cap, motor-u and transfer-cheek print with no support (3 flat parts) | verify | print | must |
 | s2 | B: no printed sleeves; idlers on M3 shanks, transfer on a Ø3 pin | verify | joints | must |
 | s3 | F: crank 4 capped by the journal cap; the holder lifts out with crank 4 held | verify | retention | must |
@@ -131,4 +131,4 @@ Level N2 · purpose: The whole looks Spider-Bot as one assembly: the parametric 
 
 ## Diagram
 
-<img src="base > keel 2 M3x5 > spine set [spine, cranks, idlers, journal-cap (slots 1-4) + axle 3, motor-u + axles 1-2, transfer + pin] > legs > cell-holder (M3x10 into ear 2) > N10 + pinion > transfer-cheek (2 M3x10 strap) > cells > lid > body" alt="Plan diagram">
+<img src="base > keel 2 M3x5 > spine set [spine, cranks, idlers, journal-cap (slots 1-4) + axle 3, transfer, motor-u + axles 1-2, transfer-pin (from -x)] > legs > cell-holder (M3x10 into ear 2) > N20 + pinion > transfer-cheek (1 M3x10 strap) > cells > lid > body" alt="Plan diagram">

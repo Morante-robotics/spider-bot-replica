@@ -198,7 +198,7 @@ function words(it) {
   if (it.kind === "unmeasured") {
     const k = it.parts.slice().sort().join("|");
     const T = { "base|body": ["Unmeasured fit: body on the base", "The front tabs and the rear one are press fits; not printed yet, tested when the robot is assembled."],
-                "drive-unit|n10-motor": ["Unmeasured fit: N10 motor in its clamp", "The pocket is the one computed for a short part; still to be tried with the metal motor."],
+                "drive-unit|n20-motor": ["Unmeasured fit: N20 motor in its clamp", "The pocket is the one computed for a short part; still to be tried with the metal motor."],
                 "cell-holder|cell-lid": ["Unmeasured fit: lid on the cell holder", "The snap lips and the key are not printed yet: tested when the robot is assembled."] }[k];
     return { t: T ? T[0] : `Unmeasured fit: ${pl(...it.parts)}`, d: T ? T[1] : it.text };
   }

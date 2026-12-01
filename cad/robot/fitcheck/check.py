@@ -12,6 +12,7 @@ Wires take no volume (spec.json must-haves). The layout knobs (LAYOUT below) can
 Progress goes to stderr; out/rows.json holds every row, out/window_old_vs_new.png the leg-window comparison.
 """
 import sys, os, math, itertools, json, time
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")   # before numpy: the fork Pool below crashes in Accelerate otherwise
 _t0 = time.time()
 def tick(m): print(f"[{time.time() - _t0:5.1f}s] {m}", file=sys.stderr)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -60,16 +61,16 @@ ST["spine-keel"] = box((-wx1, -KY, 2.0), (wx1, KY, zk1 - 0.01))
 for i, c in enumerate(I): ST[f"idler-axle-{i+1}"] = cyl_x(c[0], c[1], IPR, -wx1 - 1.2, wx1 + 0.3); HW.add(f"idler-axle-{i+1}")
 for k, y in enumerate((-KY + 1.8, KY - 1.8)):
     ST[f"keel-screw-{k+1}"] = np.vstack([cyl_z(0, y, 1.0, -0.5, 6.0), cyl_z(0, y, 1.9, -1.8, -0.5)]); HW.add(f"keel-screw-{k+1}")
-# transfer compound above idler TI; pinion on the N10 along -x; drive unit screwed to the spine top
+# transfer compound above idler TI; pinion on the N20 along -x; drive unit screwed to the spine top
 ti = int(E("TI", 1)); a = math.radians(E("TANG", 90)); T = (I[ti][0] + cc(ZS, ZI[ti]) * math.cos(a), I[ti][1] + cc(ZS, ZI[ti]) * math.sin(a))
 XB0 = E("XB0", wx1 + F.GEAR_AXIAL.side)
 MV["transfer-small"] = cyl_x(T[0], T[1], rt(ZS), -gx + IDL_T, gx - IDL_T); MV["transfer-big"] = cyl_x(T[0], T[1], rt(ZB), XB0, XB0 + GW)
 ST["transfer-axle"] = cyl_x(T[0], T[1], 1.0, -wx1, XB0 + GW + F.GEAR_AXIAL.side + W); HW.add("transfer-axle")
 ma = math.radians(E("MANG", 60)); Mc = (T[0] + cc(ZB, ZP) * math.cos(ma), T[1] + cc(ZB, ZP) * math.sin(ma))
 MV["pinion"] = cyl_x(Mc[0], Mc[1], rt(ZP), XB0, XB0 + GW)
-mx1 = XB0 - F.GEAR_AXIAL.side; mx0 = mx1 - 21.0
-ST["n10-motor"] = box((mx0, Mc[0] - 6, Mc[1] - 5), (mx1, Mc[0] + 6, Mc[1] + 5)); HW.add("n10-motor")
-ST["n10-shaft"] = cyl_x(Mc[0], Mc[1], 1.5, mx1, XB0 + GW); HW.add("n10-shaft")
+mx1 = XB0 - F.GEAR_AXIAL.side; mx0 = mx1 - E("N20_L", 24.0)
+ST["n20-motor"] = box((mx0, Mc[0] - 6, Mc[1] - 5), (mx1, Mc[0] + 6, Mc[1] + 5)); HW.add("n20-motor")
+ST["n20-shaft"] = cyl_x(Mc[0], Mc[1], 1.5, mx1, XB0 + GW); HW.add("n20-shaft")
 ST["motor-leads"] = box((mx0 - 2.5, Mc[0] - 3, Mc[1] - 2), (mx0, Mc[0] + 3, Mc[1] + 2)); HW.add("motor-leads")
 DSY_ = E("DSY", 8.0); DZT = E("DZT", 26.0)
 g = F.MOTOR_SEAT.side + W; xo = XB0 + GW + F.GEAR_AXIAL.side
@@ -94,9 +95,9 @@ for k, y in enumerate((T[0] - E("DSY1", DSY), T[0] + E("DSY2", DSY))):
     zb = _top_below(y) + F.GEAR_TIP.side
     y0b = y - DBH; ZB.append(zb); YB.append((y0b, y + DBH))
     ST[f"drive-block-{k+1}"] = box((-wx1, y0b, zb), (wx1, y + DBH, DZT - 0.01))
-    hs_ = E("HSINK2", 0.3) if k == 1 else 0.0            # screw 2's head counterbored into its ear (local reshape: N10 clearance)
+    hs_ = E("HSINK2", 0.3) if k == 1 else 0.0            # screw 2's head counterbored into its ear (local reshape: N20 clearance)
     if E("DSCREW", 0): ST[f"drive-screw-{k+1}"] = np.vstack([cyl_z(0, y, 1.0, max(DZT - 5.0, zb + 0.01), DZT + 2.4 - hs_), cyl_z(0, y, 1.9, DZT + 2.4 - hs_, DZT + 3.8 - hs_)]); HW.add(f"drive-screw-{k+1}") if E("DSCREW", 0) else None
-    # ear 2 lowered (EARH2, local reshape 2026-11-22): the holder tab and its M2 head sit under the N10 (STEEL) and the
+    # ear 2 lowered (EARH2, local reshape 2026-11-22): the holder tab and its M2 head sit under the N20 (STEEL) and the
     # drive unit's lower clamp (NEIGHBOUR) instead of in them; ear 1 keeps 2.4
     ST[f"drive-ear-{k+1}"] = box((-2.6, y - DBH, DZT), (2.6, y + DBH, DZT + (E("EARH2", 2.4) if k == 1 else 2.4) - 0.01))
 # cells: 3 stacks of 2 AG13 lying along y, side by side along x; conical spring + nickel strip; lid on top
@@ -314,7 +315,7 @@ def need(a_, b_):
 D = set()
 def des(*pairs):
     for p_ in pairs: D.add(frozenset(p_))
-des(("n10-motor", "drive-unit"), ("motor-leads", "n10-motor"), ("n10-shaft", "n10-motor"), ("n10-shaft", "pinion"), ("transfer-axle", "drive-unit"),
+des(("n20-motor", "drive-unit"), ("motor-leads", "n20-motor"), ("n20-shaft", "n20-motor"), ("n20-shaft", "pinion"), ("transfer-axle", "drive-unit"),
     ("transfer-axle", "spine"), ("transfer-axle", "transfer-small"), ("transfer-axle", "transfer-big"), ("drive-unit", "spine"), ("transfer-small", "transfer-big"),
     ("ag13-cells", "cell-holder"), ("ag13-cells", "cell-springs"), ("ag13-cells", "nickel-strip"), ("cell-springs", "cell-holder"), ("nickel-strip", "cell-holder"),
     ("cell-lid", "cell-holder"), ("ss12d00-switch", "switch-keeper"), ("led-r", "eye-block"), ("led-l", "eye-block"), ("led-leads-r", "led-r"), ("led-leads-l", "led-l"),
@@ -743,7 +744,7 @@ tick('legs done')
 PLACED = ["spine", "crankshafts", "transfer-small", "transfer-big", "drive-unit", "journal-caps", "drive-block-1", "drive-block-2", "drive-ear-1", "drive-ear-2"] + GEARS + [f"idler-axle-{j+1}" for j in range(3)]
 for k_ in ((1, 2) if E("DSCREW", 0) else ()):
     c = ST[f"drive-screw-{k_}"].mean(0); c[2] = ST[f"drive-screw-{k_}"][:, 2].max(); driver(f"drive-screw-{k_}", c, up, [o for o in PLACED if o != "drive-unit"] + [f"drive-block-{3-k_}"], legs=True)
-# 7 holder with its post down (+z), before the motor (2026-11-22: its tab and M2 head sit under the N10): post cap
+# 7 holder with its post down (+z), before the motor (2026-11-22: its tab and M2 head sit under the N20): post cap
 # tongues into crank 4's slots (TURN); then its screw, driven while the clamp is still empty
 HQ = np.vstack([ST["cell-holder"]] + ([ST["holder-post"]] if "holder-post" in ST else []) + [ST["cell-springs"], ST["nickel-strip"]])
 prow("cell-holder", 0.0, path(HQ, up, 30, [o for o in PLACED if o != "spine"], legs=True), "+z")
@@ -752,8 +753,8 @@ c = ST["holder-screw"].mean(0); c[2] = ST["holder-screw"][:, 2].max(); driver("h
 HOLDER_SET = ["cell-holder", "post-cap", "cell-springs", "nickel-strip", "holder-screw"] + (["holder-post"] if "holder-post" in ST else [])
 PLACED += HOLDER_SET
 # 8 motor slides into its clamp along +x over the holder tab (out: -x, the holder stays)
-prow("n10-motor", 0.0, path(np.vstack([ST["n10-motor"], ST["n10-shaft"]]), (-1, 0, 0), 24, ["spine", "transfer-big", "transfer-small", "journal-caps", "drive-block-1", "drive-block-2", "drive-ear-1", "drive-ear-2"] + GEARS + HOLDER_SET, legs=True), "-x (out of the clamp)")
-PLACED += ["n10-motor", "n10-shaft", "pinion", "motor-leads"]
+prow("n20-motor", 0.0, path(np.vstack([ST["n20-motor"], ST["n20-shaft"]]), (-1, 0, 0), 24, ["spine", "transfer-big", "transfer-small", "journal-caps", "drive-block-1", "drive-block-2", "drive-ear-1", "drive-ear-2"] + GEARS + HOLDER_SET, legs=True), "-x (out of the clamp)")
+PLACED += ["n20-motor", "n20-shaft", "pinion", "motor-leads"]
 # cells, lid, connector from above; the springs yield as a cell goes in (designed: pressed by hand), not an obstacle
 for n, ag_ in (("ag13-cells", PLACED), ("cell-lid", PLACED + ["ag13-cells"]), ("jst-xh", PLACED + ["ag13-cells", "cell-lid"])):
     skip_ = {"ag13-cells": ("cell-holder", "cell-springs"), "cell-lid": ("cell-holder",), "jst-xh": ()}[n]

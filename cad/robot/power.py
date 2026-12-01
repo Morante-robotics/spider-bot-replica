@@ -97,7 +97,7 @@ ZTB = E2z1; TABZ1 = ZTB + W                           # tab rests on ear 2's top
 M3_D, M3_HEAD_D, M3_HEAD_H = 3.0, 5.5, 3.0            # ISO 4762 M3: head Ø5.5 x 3.0
 M3_L = 10.0                                           # M3 x 10 (plan): tab, ear 2 of the motor-u (thread), tip through the cap's STEEL hole
 HOLE_R = M3_D / 2 + F.STEEL.side                      # tab hole: shank + STEEL
-CB_R, CB_D = M3_HEAD_D / 2 + F.STEEL.side, 0.8 * K        # head counterbored 0.8 into the tab: the N10's underside (z 29.79) clears the head
+CB_R, CB_D = M3_HEAD_D / 2 + F.STEEL.side, 0.8 * K        # head counterbored 0.8 into the tab: the motor's underside (z 29.79) clears the head
 BZ = TABZ1 - CB_D                                     # head bearing face (tab left 0.4 under it)
 NOTCH = F.WINDOW.side                                 # front-bottom notch round block 2 / ear 2 (fixed printed part passed by)
 SEAT_W, SEAT_H = 0.8 * K, 0.8 * K                             # spring seat ring: 0.8 wall (two lines), 0.8 high
