@@ -14,7 +14,7 @@ What to order: the count the robot uses and the count to order (screws +50 %, ce
 | N20 gear motor (GA12-N20), **3 V, 100:1**, metal gearbox, Ø3 D-shaft (not the Ø2.5 versions) | 1 | 2 |
 | AG13 / LR44 alkaline cells, Ø11.6 × 5.4 | 6 | 12 |
 | Conical springs, Ø7 at the base and Ø4 at the tip, 2.0 mm compressed | 3 | 6 |
-| Nickel strip, 0.3 mm thick in all (two 0.15 mm layers, each a 37 × 5 mm piece) | 1 piece | a pack of pre-cut 100 mm strips |
+| Nickel strip, 0.3 mm thick in all (two 0.15 or three 0.1 mm layers, each a 37 × 5 mm piece) | 1 piece | a pack of pre-cut strips or a roll |
 | JST-XH 3-pin connector, male and female pair with leads | 1 pair | 2 pairs |
 | SS12D00 slide switch (SPDT, panel) | 1 | 2 |
 | M3 socket head screw (ISO 4762), 5 mm | 2 | 3 |
@@ -24,32 +24,49 @@ What to order: the count the robot uses and the count to order (screws +50 %, ce
 
 ### Where to buy
 
-Two shops cover everything (prices checked 2026-12-01). Amazon.es (shipped within Spain) has everything except the
-small conical springs, which only AliExpress sells. The motor goes in the same AliExpress order because it is cheaper
-there. Amazon.es also sells the motor if it is needed sooner (listed at the end).
+Two complete options, checked 2026-12-01; prices change. **A** is Amazon.es: it ships within Spain and has everything
+except the small conical springs, which only AliExpress sells. **B** is an AliExpress basket Morante put together and
+checked item by item (not bought); it has everything except the cells, which AliExpress does not ship.
 
-| Item | Shop | Listing (pick this option) | Pack | Price |
-|---|---|---|---|---|
-| N20 gear motor 3 V 100:1 | AliExpress | [GA12-N20 metal micro gear motor](https://es.aliexpress.com/item/1005003431435613.html) (Voltaje **3 voltios**, Velocidad **100 RPM**) | 1 (order 2) | 0.82 € each + 2.40 € shipping, arrives in ≈ 3–4 weeks |
-| Conical springs | AliExpress | [304 stainless tower springs](https://es.aliexpress.com/item/1005010419153662.html) (Longitud **0.5x3x7x8**: wire 0.5, Ø3 → Ø7, 8 free) | 10 | 3.79 € |
-| AG13 / LR44 cells | Amazon.es | [AG13 LR44 alkaline, 20 pcs](https://www.amazon.es/dp/B098SLL8GW) | 20 | 5.99 € |
-| SS12D00G3 slide switch | Amazon.es | [SS12D00G3, 10 pcs](https://www.amazon.es/dp/B08SJ2HVQB) | 10 | 6.99 € |
-| JST-XH 3-pin pair with leads | Amazon.es | [JST-XH 3-pin male + female, 150 mm 22 AWG](https://www.amazon.es/dp/B0CBWZBB63) | 30 pairs | 8.99 € |
-| Nickel strip | Amazon.es | [Pure nickel 0.15 × 5 × 100 mm](https://www.amazon.es/dp/B0D9KCBV8R) | 40 | 7.49 € |
-| M3 × 5 socket head (ISO 4762 / DIN 912) | Amazon.es | [M3 × 5, pack of 10](https://www.amazon.es/dp/B0BNJVDSQ6) | 10 | 2.99 € |
-| M3 × 10 socket head (ISO 4762 / DIN 912) | Amazon.es | [M3 × 10, pack of 10](https://www.amazon.es/dp/B0BNJXQ3CM) (same seller) | 10 | 2.99 € |
-| M3 × 10 and × 16 button head (ISO 7380) | Amazon.es | [ISO 7380 M3 kit, 6–30 mm](https://www.amazon.es/dp/B0FHVGKK1C) | 640 pcs | 9.49 € |
+**A · Amazon.es**
+
+| Item | Listing (pick this option) | Pack | Price |
+|---|---|---|---|
+| N20 gear motor 3 V 100:1 | [Garosa GA12-N20 3 V 100 RPM](https://www.amazon.es/dp/B085NLFKDK) | 1 | 18.71 € |
+| AG13 / LR44 cells | [AG13 LR44 alkaline, 20 pcs](https://www.amazon.es/dp/B098SLL8GW) | 20 | 5.99 € |
+| SS12D00G3 slide switch | [SS12D00G3, 10 pcs](https://www.amazon.es/dp/B08SJ2HVQB) | 10 | 6.99 € |
+| JST-XH 3-pin pair with leads | [JST-XH 3-pin male + female, 150 mm 22 AWG](https://www.amazon.es/dp/B0CBWZBB63) | 30 pairs | 8.99 € |
+| Nickel strip | [Pure nickel 0.15 × 5 × 100 mm](https://www.amazon.es/dp/B0D9KCBV8R) (two layers) | 40 | 7.49 € |
+| M3 × 5 socket head (ISO 4762 / DIN 912) | [M3 × 5, pack of 10](https://www.amazon.es/dp/B0BNJVDSQ6) | 10 | 2.99 € |
+| M3 × 10 socket head (ISO 4762 / DIN 912) | [M3 × 10, pack of 10](https://www.amazon.es/dp/B0BNJXQ3CM) (same seller) | 10 | 2.99 € |
+| M3 × 10 and × 16 button head (ISO 7380) | [ISO 7380 M3 kit, 6–30 mm](https://www.amazon.es/dp/B0FHVGKK1C) | 640 pcs | 9.49 € |
+| Conical springs | not on Amazon.es: from B | | |
+
+**B · AliExpress** (subtotal 12.51 € + 18.67 € shipping, ≈ 3–4 weeks)
+
+| Item | Listing (pick this option) | Quantity | Price |
+|---|---|---|---|
+| N20 gear motor 3 V 100:1 | [GA12-N20 metal micro gear motor](https://es.aliexpress.com/item/1005003431435613.html) (**100 RPM**, **3 voltios**) | 2 | 0.82 € each |
+| Conical springs | [Tower compression springs](https://es.aliexpress.com/item/1005006371644182.html) (**5pcs/0.5x3.5-4.5x7-5**: wire 0.5, Ø7 → Ø3.5–4.5, 5 free) | 5 | 1.94 € |
+| SS12D00G3 slide switch | [SS12D00 G2–G4](https://es.aliexpress.com/item/1005006149267814.html) (**SS12D00G3/20PCS**) | 20 | 1.73 € |
+| JST-XH 3-pin pair with leads | [Micro JST XH male + female](https://es.aliexpress.com/item/32875429112.html) (**PVC Cables / trío / 10 Conjuntos**) | 10 sets | 1.22 € |
+| Nickel strip | [Nickel-plated steel strip, 10 m](https://es.aliexpress.com/item/1005013202072254.html) (**0.1x5mmx10m / Sin enchufe**, three layers) | 10 m | 1.46 € |
+| M3 × 5 and × 10 socket head (DIN 912) | [Allen cup head screws](https://es.aliexpress.com/item/1005004124487138.html) (**5mm (full thread)/M3 20pcs** and **10mm (full thread)/M3 20pcs**) | 20 + 20 | 0.97 € + 1.24 € |
+| M3 × 10 and × 16 button head (ISO 7380) | [Titanium ISO 7380, sold singly](https://es.aliexpress.com/item/759289709.html) (**M3 Ti / 10 mm** ×5, **M3 Ti / 16 mm** ×2) | 5 + 2 | 0.33 € each |
 
 Notes on substitutes:
 
-- **Motor:** neither listing states the shaft. The standard GA12-N20 has a Ø3 × 10 D-shaft; the «DGA12» versions with
-  Ø2.5 are not this motor. Faster option on Amazon.es: [Garosa GA12-N20 3 V 100 RPM](https://www.amazon.es/dp/B085NLFKDK)
-  (18.71 €).
-- **Nickel strip:** 0.3 mm is not sold in small packs, so the strip is two 0.15 mm layers (0.3, as modelled), cut to
-  37 mm. It is 5 mm wide, under the 5.5 mm the holder allows.
-- **Springs:** the Ø3 tip is smaller than the modelled Ø4, so the spring takes less room than in the model. To check on
-  arrival: that it compresses to 2.0 mm. Other options in the same listing: 0.3x3.5x6.5x10 (softer) and 0.4x4x6x10.
-- **Button head screws:** no shop sells M3 × 10 and × 16 ISO 7380 in packs of 10, so a kit is the cheapest way.
+- **Motor:** no listing states the shaft. The standard GA12-N20 has a Ø3 × 10 D-shaft; the «DGA12» versions with Ø2.5
+  are not this motor.
+- **Nickel strip:** 0.3 mm is not sold in small packs, so the strip is stacked to 0.3 mm (as modelled) and cut to
+  37 mm: two 0.15 layers (A) or three 0.1 layers (B). It is 5 mm wide, under the 5.5 mm the holder allows. B is
+  nickel-plated steel: solder its lead with flux.
+- **Springs:** B's tip (Ø3.5–4.5) matches the modelled Ø4 and its 5 mm free length needs less compression than the
+  first pick ([0.5x3x7x8](https://es.aliexpress.com/item/1005010419153662.html), 10 pcs, 3.79 €). To check on arrival:
+  that it compresses to 2.0 mm.
+- **Button head screws:** M3 × 10 for idler axles 1–3 and × 16 for the transfer axle must be ISO 7380 (head 1.65 tall,
+  2 mm hex): socket heads (3.0 tall) and «ultra-thin» wafer heads (wider than Ø5.5) do not fit the design.
+- **JST-XH:** buy male + female pairs; «double-end same» cables have the same housing at both ends and do not mate.
 
 From the Arduino kit, not ordered: 2 red or yellow 5 mm LEDs, their 2 resistors of 100–220 Ω and the hook-up wire
 (spec m16 and m17). The robot uses no nuts or steel pins: every screw is M3 and self-tapping into a printed pilot.
