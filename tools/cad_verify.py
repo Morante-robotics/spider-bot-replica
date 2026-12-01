@@ -163,6 +163,10 @@ import re
 import sys
 import time
 
+# macOS Accelerate runs BLAS on GCD threads, which do not survive os.fork(): the forked child (CHILD_SECTIONS) dies
+# with SIGSEGV in dispatch_apply on its first matrix product. Single-threaded BLAS keeps GCD out; set before numpy loads.
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")
+
 import numpy as np
 import trimesh
 from manifold3d import Manifold, Mesh
