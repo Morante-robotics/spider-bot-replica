@@ -24,49 +24,58 @@ What to order: the count the robot uses and the count to order (screws +50 %, ce
 
 ### Where to buy
 
-Two complete options, checked 2026-12-01; prices change. **A** is Amazon.es: it ships within Spain and has everything
-except the small conical springs, which only AliExpress sells. **B** is an AliExpress basket Morante put together and
-checked item by item (not bought); it has everything except the cells, which AliExpress does not ship.
+Checked 2026-12-03; prices change. AliExpress was dropped (customs fees), so every item now ships from inside the EU.
+Two baskets: **A** is Amazon.es alone, **B** moves the small parts to Leantec (a Spanish shop) and keeps the rest on
+Amazon.es. Every Amazon.es listing below is dispatched by Amazon (free shipping above the order minimum, delivery in
+about a week). A local supermarket or hardware shop also sells the LR44 cells.
 
-**A · Amazon.es**
+**A · Amazon.es only** (≈ 79 €)
 
 | Item | Listing (pick this option) | Pack | Price |
 |---|---|---|---|
-| N20 gear motor 3 V 100:1 | [Garosa GA12-N20 3 V 100 RPM](https://www.amazon.es/dp/B085NLFKDK) | 1 | 18.71 € |
+| N20 gear motor 3 V 100 rpm | [CHANCS N20 3 V 100 RPM, Ø3 × 10 D-shaft](https://www.amazon.es/dp/B0CC923KT1) | 2 | 17.99 € |
+| Conical springs | [Swpeet tower spring kit, 10 sizes](https://www.amazon.es/dp/B0DRJQW38L) (sizes to try: see the notes) | 123 pcs | 9.99 € |
 | AG13 / LR44 cells | [AG13 LR44 alkaline, 20 pcs](https://www.amazon.es/dp/B098SLL8GW) | 20 | 5.99 € |
 | SS12D00G3 slide switch | [SS12D00G3, 10 pcs](https://www.amazon.es/dp/B08SJ2HVQB) | 10 | 6.99 € |
 | JST-XH 3-pin pair with leads | [JST-XH 3-pin male + female, 150 mm 22 AWG](https://www.amazon.es/dp/B0CBWZBB63) | 30 pairs | 8.99 € |
 | Nickel strip | [Pure nickel 0.15 × 5 × 100 mm](https://www.amazon.es/dp/B0D9KCBV8R) (two layers) | 40 | 7.49 € |
-| M3 × 5 socket head (ISO 4762 / DIN 912) | [M3 × 5, pack of 10](https://www.amazon.es/dp/B0BNJVDSQ6) | 10 | 2.99 € |
-| M3 × 10 socket head (ISO 4762 / DIN 912) | [M3 × 10, pack of 10](https://www.amazon.es/dp/B0BNJXQ3CM) (same seller) | 10 | 2.99 € |
+| M3 × 5 and × 10 socket head (ISO 4762 / DIN 912) | [M3 socket head kit, 4–20 mm](https://www.amazon.es/dp/B0DZWR53CD) (50 × 5 mm, 30 × 10 mm) | 1320 pcs | 11.99 € |
 | M3 × 10 and × 16 button head (ISO 7380) | [ISO 7380 M3 kit, 6–30 mm](https://www.amazon.es/dp/B0FHVGKK1C) | 640 pcs | 9.49 € |
-| Conical springs | not on Amazon.es: from B | | |
 
-**B · AliExpress** (subtotal 12.51 € + 18.67 € shipping, ≈ 3–4 weeks)
+**B · Leantec + Amazon.es** (≈ 66 €)
 
-| Item | Listing (pick this option) | Quantity | Price |
+| Item | Shop: listing (pick this option) | Quantity | Price |
 |---|---|---|---|
-| N20 gear motor 3 V 100:1 | [GA12-N20 metal micro gear motor](https://es.aliexpress.com/item/1005003431435613.html) (**100 RPM**, **3 voltios**) | 2 | 0.82 € each |
-| Conical springs | [Tower compression springs](https://es.aliexpress.com/item/1005006371644182.html) (**5pcs/0.5x3.5-4.5x7-5**: wire 0.5, Ø7 → Ø3.5–4.5, 5 free) | 5 | 1.94 € |
-| SS12D00G3 slide switch | [SS12D00 G2–G4](https://es.aliexpress.com/item/1005006149267814.html) (**SS12D00G3/20PCS**) | 20 | 1.73 € |
-| JST-XH 3-pin pair with leads | [Micro JST XH male + female](https://es.aliexpress.com/item/32875429112.html) (**PVC Cables / trío / 10 Conjuntos**) | 10 sets | 1.22 € |
-| Nickel strip | [Nickel-plated steel strip, 10 m](https://es.aliexpress.com/item/1005013202072254.html) (**0.1x5mmx10m / Sin enchufe**, three layers) | 10 m | 1.46 € |
-| M3 × 5 and × 10 socket head (DIN 912) | [Allen cup head screws](https://es.aliexpress.com/item/1005004124487138.html) (**5mm (full thread)/M3 20pcs** and **10mm (full thread)/M3 20pcs**) | 20 + 20 | 0.97 € + 1.24 € |
-| M3 × 10 and × 16 button head (ISO 7380) | [Titanium ISO 7380, sold singly](https://es.aliexpress.com/item/759289709.html) (**M3 Ti / 10 mm** ×5, **M3 Ti / 16 mm** ×2) | 5 + 2 | 0.33 € each |
+| SS12D00 slide switch | Leantec: [SS12D00G4](https://leantec.es/tienda/10x-conmutador-deslizante-ss12d00g4-spdt-1p2t/) (G4: lever 1 mm longer, see the notes) | 2 | 0.39 € each |
+| JST-XH 3-pin pair with leads | Leantec: [JST XH 3-pin male + female, 200 mm 26 AWG](https://leantec.es/tienda/par-de-cables-conector-jst-xh-2-54-mm-3-pines-macho-hembra-20-cm-26awg/) | 2 pairs | 0.90 € each |
+| AG13 / LR44 cells | Leantec: [AG13 / LR44 1.5 V](https://leantec.es/tienda/pila-de-boton-ag13-lr44-gp76a-l1154-357-a76-v13ga-1-5v/) | 12 | 0.18 € each |
+| Shipping | Leantec, Correos Paq72 (2–3 days; free from 45 €) | | 3.90 € |
+| Motor, springs, nickel strip, screws | Amazon.es: the same listings as in A | | 56.95 € |
+
+**Another motor (EU shop):** Kamami (Poland), [N20 3 V 100 RPM, 150:1](https://kamami.pl/en/micro-metal-gearmotors/582289-100rpm-3v-n20-miniature-gearmotor-5906623459414.html),
+20.15 zł (≈ 4.7 €) each, 2 in stock. It states its figures (Ø3 × 10 D-shaft, stall 0.9 kg·cm, 0.035–0.29 A at 3 V), which
+the Amazon listings do not; FedEx to Spain ≈ 8.20 € + VAT, 3–7 days, so 2 motors cost about the same as the CHANCS pair.
 
 Notes on substitutes:
 
-- **Motor:** no listing states the shaft. The standard GA12-N20 has a Ø3 × 10 D-shaft; the «DGA12» versions with Ø2.5
-  are not this motor.
-- **Nickel strip:** 0.3 mm is not sold in small packs, so the strip is stacked to 0.3 mm (as modelled) and cut to
-  37 mm: two 0.15 layers (A) or three 0.1 layers (B). It is 5 mm wide, under the 5.5 mm the holder allows. B is
-  nickel-plated steel: solder its lead with flux.
-- **Springs:** B's tip (Ø3.5–4.5) matches the modelled Ø4 and its 5 mm free length needs less compression than the
-  first pick ([0.5x3x7x8](https://es.aliexpress.com/item/1005010419153662.html), 10 pcs, 3.79 €). To check on arrival:
-  that it compresses to 2.0 mm.
+- **Motor:** what matters is 100 rpm at 3 V, the body (12 × 10, ≤ 26 mm long) and the Ø3 D-shaft; the gearbox ratio
+  that gives 100 rpm differs between makers (Kamami: 150:1). CHANCS gives a no-load current of 0.02 A and «torque
+  0.1 kg» (unit not stated). The «DGA12» versions with a Ø2.5 shaft are not this motor.
+- **Springs:** no shop in the EU sells the Ø7 → Ø4 spring alone, so the kit gives several sizes to try. Its sizes (wire ×
+  tip × base × free length × coils) that fit the Ø7 seat: **0.5 × 3 × 7 × 8.5 × 10** (base as modelled), **0.5 × 3.5 × 6 ×
+  5 × 4** and **0.3 × 3.5 × 6.5 × 10 × 7**. To check on arrival: that it compresses to 2.0 mm. With few coils and a big
+  step in diameter the coils nest inside each other and go flatter, so 0.5 × 3.5 × 6 × 5 × 4 is the likeliest.
+- **Nickel strip:** 0.3 mm is not sold in small packs, so the strip is stacked to 0.3 mm (as modelled) from two 0.15
+  layers and cut to 37 mm. It is 5 mm wide, under the 5.5 mm the holder allows.
+- **Slide switch:** the G suffix is the lever length (G3 = 3 mm, as modelled). Leantec's G4 fits the same pocket and its
+  lever stands 2 mm out of the body instead of 1 mm.
+- **Socket head screws:** the two single packs on Amazon.es from a German seller (M3 × 5 and × 10, 2.99 € each) add
+  14.90 € shipping, so A takes the kit dispatched by Amazon. Its heads are to check on arrival: Ø5.5 × 3.0 (ISO 4762).
 - **Button head screws:** M3 × 10 for idler axles 1–3 and × 16 for the transfer axle must be ISO 7380 (head 1.65 tall,
-  2 mm hex): socket heads (3.0 tall) and «ultra-thin» wafer heads (wider than Ø5.5) do not fit the design.
+  2 mm hex): socket heads (3.0 tall), «ISO 7380-2» flanged heads and «ultra-thin» wafer heads (wider than Ø5.5) do not
+  fit the design.
 - **JST-XH:** buy male + female pairs; «double-end same» cables have the same housing at both ends and do not mate.
+  Shops often list XH as 2.54 mm pitch; it is 2.5 mm and the same connector.
 
 From the Arduino kit, not ordered: 2 red or yellow 5 mm LEDs, their 2 resistors of 100–220 Ω and the hook-up wire
 (spec m16 and m17). The robot uses no nuts or steel pins: every screw is M3 and self-tapping into a printed pilot.

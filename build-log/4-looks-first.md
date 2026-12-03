@@ -778,4 +778,47 @@ Ratios ruled out: 50:1 (too little torque margin) and 210:1 or more (under 40 rp
 - **GA12-N20 3 V 100:1** over the other three: it is the only one found in shops with margin on both torque (1.2
   against ≈ 0.09 kg·cm needed) and speed.
 
+### Where to buy: AliExpress dropped, EU shops only
+
+**Phase 5 · Final build · 2026-12-03** · Status: 🔄 shopping list rewritten; nothing is bought yet
+
+> **In short.** AliExpress was dropped because customs fees apply to parcels into Spain, and the Amazon.es motor
+> listing from the [motor change](#motor-change-n10-07-to-ga12-n20-3-v-1001) cost 18.71 € for one motor. Every item now
+> comes from an EU shop, and the design does not change: each substitute fits the current CAD. Two baskets are in
+> [`hardware.md`](../hardware.md): A (Amazon.es only, ≈ 79 €) and B (Leantec plus Amazon.es, ≈ 66 €). The old basket
+> was over 97 € and still needed AliExpress for the springs. Morante chooses; the parts are measured on arrival.
+
+The motor entry sent the motor and the conical springs to AliExpress. Looking again, customs fees on those parcels
+and the price of a single Amazon.es motor made that basket the dearest, so the list was searched again for shops in
+the EU.
+
+#### Result
+
+| Item | Before | Now | What to check on arrival |
+|---|---|---|---|
+| N20 motor, 3 V, 100 rpm | Garosa GA12-N20, Amazon.es, 18.71 € for one | CHANCS N20, Ø3 × 10 D-shaft, pack of 2, 17.99 €, dispatched by Amazon | Body 12 × 10 × ≤ 26 mm and the D-shaft |
+| Same motor, another shop | n/a | Kamami (Poland), 150:1, 20.15 zł (≈ 4.7 €) each, 2 in stock; FedEx to Spain ≈ 8.20 € + VAT | As above |
+| Conical springs (Ø7 → Ø4) | AliExpress | Amazon.es Swpeet tower-spring kit, 10 sizes, 123 pcs, 9.99 € | Which size compresses to 2.0 mm |
+| M3 × 5 and × 10 socket head | Two single packs, German seller, 14.90 € shipping | M3 socket-head kit, 1320 pcs, 4–20 mm, 11.99 €, dispatched by Amazon | Head Ø5.5 × 3.0 |
+| Slide switch | SS12D00G3, pack of 10 | Leantec SS12D00G4, 0.39 € each | Lever stands 2 mm out of the body |
+| JST-XH 3-pin pair | Pack of 30 pairs | Leantec, 0.90 € a pair | Male and female mate |
+| LR44 cell | Pack of 20 | Leantec, 0.18 € each | none |
+
+- **Motor.** What matters for the design is 100 rpm at 3 V, a 12 × 10 body no longer than 26 mm and the Ø3 D-shaft.
+  The ratio that gives 100 rpm differs by maker (Kamami: 150:1), so the Order table's «3 V, 100:1» (Morante's spec)
+  was left as it is. Kamami states its figures (stall 0.9 kg·cm, 0.035–0.29 A at 3 V); the Amazon.es listings do not.
+- **Springs.** No EU shop sells the Ø7 → Ø4 spring singly: RS, Gutekunst federnshop and eBay.de were checked, and TME's
+  Keystone battery contacts sit on a plate. The Swpeet kit has three sizes that fit the Ø7 seat (wire × tip × base ×
+  free length × coils): 0.5 × 3 × 7 × 8.5 × 10, 0.5 × 3.5 × 6 × 5 × 4 and 0.3 × 3.5 × 6.5 × 10 × 7. The likeliest is
+  0.5 × 3.5 × 6 × 5 × 4, which needs the least compression. None has been measured.
+- **Switch.** The G4 lever is 4 mm against the modelled G3 3 mm: the same pocket, the lever stands 2 mm proud instead
+  of 1.
+- **JST.** Leantec lists the connector as 2.54 mm pitch; it is XH 2.5, the same part.
+- **Baskets.** A is Amazon.es only (≈ 79 €). B is Leantec (Correos 3.90 €, 2–3 days) plus Amazon.es (≈ 66 €).
+
+#### Decisions
+
+- **No design change:** every substitute fits the current CAD, so no model, check or plate was touched.
+- **Open:** Morante chooses basket A or B; the springs, the screw heads and the motor body are checked when they arrive.
+
 [↑ Contents](../build-log.md#contents)

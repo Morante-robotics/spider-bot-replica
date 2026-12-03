@@ -70,6 +70,7 @@ The robot's story in four parts, then what is left to do and a glossary.
    - [Top-down redesign, phase 3: simplify, and the leg joint](build-log/4-looks-first.md#top-down-redesign-phase-3-simplify-and-the-leg-joint) · 2026-11-28 · ✅ design passes
    - [Pre-print review: spine stubs, a dropped snap and the kit](build-log/4-looks-first.md#pre-print-review-spine-stubs-a-dropped-snap-and-the-kit) · 2026-11-28 · 🔄 ready to print, coupons first
    - [Motor change: N10 07 to GA12-N20 3 V 100:1](build-log/4-looks-first.md#motor-change-n10-07-to-ga12-n20-3-v-1001) · 2026-12-01 · 🔄 model updated, motor to buy
+   - [Where to buy: AliExpress dropped, EU shops only](build-log/4-looks-first.md#where-to-buy-aliexpress-dropped-eu-shops-only) · 2026-12-03 · 🔄 list rewritten, nothing bought
 5. **[Open items](#open-items)**: everything still to do.
 6. **[Glossary](#glossary)**: the terms used in the entries.
 
@@ -89,7 +90,7 @@ archived in [Legs and drive](build-log/3-legs-and-drive.md).
 | Speed, optional: the body skin (cad/body, 17–20 s) and the body's fixed stage (cold 40 s) are cached; make them faster if they get used often (`viewer/src/export.py` is down to 5 s) | [Fast shells](build-log/4-looks-first.md#fast-shells-clearances-designed-not-computed) | 3 |
 | Coupon for the leg snap: skipped by Morante; the leg joint (option D, groove and bead) is tested on the first plate (base + one leg) before the other 7 legs ([state](cad/robot/datasheet.md#3-leg--crank-joint-option-d-as-built)) | [N2 round r00](build-log/4-looks-first.md#n2-round-r00-the-inside-and-the-leg-hold) | 3 |
 | Print and measure the 12 coupons, c11 (the body–base snap) first ([kit](kits/02-s1-coupons-and-plates/kit.html)); c2 and c10 wait for the motor; the measured values go to `measurements.csv`, `cad/fits.py` follows | [Pre-print review](build-log/4-looks-first.md#pre-print-review-spine-stubs-a-dropped-snap-and-the-kit) | 5 |
-| One hardware order: GA12-N20 3 V 100:1 motor (seller: 1.2 kg·cm stall at 3 V; the robot needs ≈ 0.09), AG13 cells, M3 screws (ISO 7380 button heads and socket heads); measure the motor on arrival (body, shaft, mounting), see [`hardware.md`](hardware.md) | [Motor change](build-log/4-looks-first.md#motor-change-n10-07-to-ga12-n20-3-v-1001) | 5 |
+| One hardware order from EU shops, basket A or B: N20 3 V 100 rpm motor (the robot needs ≈ 0.09 kg·cm), springs, AG13 cells, M3 screws (ISO 7380 button heads and socket heads); measure the motor, springs and screw heads on arrival, see [`hardware.md`](hardware.md) | [Where to buy](build-log/4-looks-first.md#where-to-buy-aliexpress-dropped-eu-shops-only) | 5 |
 | Cold leg build over 40 s under load (`CAD_BUDGET`); a cold robot build takes 109 s and the full `cad_verify` ≈ 4 min with `--jobs 1`; its default second process does not finish (retention, print) | [Batch 1 result](build-log/4-looks-first.md#batch-1-result-the-mechanism-is-not-printable-at-this-size) | 3 |
 | Body: the curved top panels and the chin grille, if Morante wants them later (a build takes 60–80 s) | [Meshes become parameters](build-log/4-looks-first.md#meshes-become-parameters) | 3 |
 | Import the parts into Onshape as STEP and assemble them with mates | [Onshape assembly](build-log/3-legs-and-drive.md#onshape-assembly) | 3 |
