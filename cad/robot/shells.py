@@ -94,7 +94,7 @@ def snap_groove(i):
         if m.any(): lo = min(lo, Q[m, 0].min() - SNAP_BW / 2); hi = max(hi, Q[m, 0].max() + SNAP_BW / 2)
     return round(float(lo - SNAP_MARGIN), 2), round(float(hi + SNAP_MARGIN), 2)
 TAIL, HUBCUT = CL.TAIL, CL.HUBCUT       # tail past the pin (m21), real arm kept from HUBCUT past the pin
-KEEL_BOSS_R = 2.75 + F.STEEL.side + F.WALL_MIN                       # keel boss radius: counterbore (M2 head 1.9 + STEEL) + 0.95 of wall
+KEEL_BOSS_R = 2.75 + F.STEEL.side + F.WALL_MIN                       # keel boss radius: counterbore (M3 socket head 2.75 + STEEL) + WALL_MIN
 PB = P["r_root"]                        # root ball radius at the pivot
 RIMR = (BO.Z_RIM - ORIGIN[2]) * S       # body rim height, robot
 def pin_swing(i):

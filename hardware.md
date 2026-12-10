@@ -47,7 +47,7 @@ were checked on 2026-12-03 and change; every shop is in the EU, and the Amazon.e
 - **Socket head screws:** online, only in Vueloverde's ×6 and ×12 or in costly bags. Do not swap them for a longer
   screw: the keel screw went from 6 to 5 because 6 left the wall over the pilot too thin.
 - **Slide switch:** the G suffix is the lever length. A G4 fits the same pocket; its lever stands 2 mm out instead of 1.
-- **Screws:** all are M3 and self-tap into Ø2.5 PLA pilots; the robot has no nuts or steel pins. Button heads must be
+- **Screws:** all are M3 and self-tap into Ø2.8 PLA pilots (they print ≈ Ø2.6); the robot has no nuts or steel pins. Button heads must be
   ISO 7380: not socket heads (3.0 tall), not ISO 7380-2 (flanged), not «ultra-thin» (wider than Ø5.5). On Amazon.es,
   avoid the single M3 × 5 and × 10 packs from the German seller: 14.90 € shipping.
 - **JST-XH:** buy male + female pairs, not «double-end same» cables (they do not mate). Shops often list XH as

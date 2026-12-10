@@ -27,8 +27,8 @@ so [CC BY-NC-SA](../carcass-jenscolt/LICENSE.txt); the drive and power parts are
 | `pinion` | The gear on the motor's shaft | 10.8 × 10.8 × 3.0 | yellow |
 | `cell-holder`, `cell-lid` | The six AG13 cells (2S3P), with a snap lid | 39.7 × 23.3 × 21.0 | yellow |
 
-Hardware (N20 motor, cells, springs, nickel strip, switch, JST-XH, LEDs, M2 screws): [`../../hardware.md`](../../hardware.md).
-`out/` is not in git: `build.py` writes it. The printed STLs are in the [print plates](../../print/).
+Hardware (N20 motor, cells, springs, nickel strip, switch, JST-XH, LEDs, M3 screws): [`../../hardware.md`](../../hardware.md).
+`out/` is not in git: `build.py` writes it. The STLs to print go on the [print plates](../../print/README.md#robot-plates).
 
 | File | What it is |
 |---|---|
@@ -43,7 +43,7 @@ Hardware (N20 motor, cells, springs, nickel strip, switch, JST-XH, LEDs, M2 scre
 
 ## Print
 
-Three plates, one per colour, and which parts to print first: [`../../print/README.md`](../../print/README.md#robot-plates-one-per-colour).
+One plate per colour in `print/robot/`, base and one leg first: [`../../print/README.md`](../../print/README.md#robot-plates).
 
 ## Assemble
 

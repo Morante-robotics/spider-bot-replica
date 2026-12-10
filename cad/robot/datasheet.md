@@ -16,9 +16,8 @@ Pipeline step 10–11 (plates and pre-print review). Done on 2026-11-28 (commit 
 - Coupons (`cad/coupons/`, 12): c1/c7 lying like the legs, c9 0.40/0.50/0.60, c11 body–base snap, c12 lid lips (its
   bump was extruded the wrong way, fixed in `_prism_x`). A c13 for the body–base rim was built and dropped: the joint
   is the snap (c11) with the rim resting on the ledge, so c13 only repeated c8.
-- Plates (`print/README.md`): coupons; red body, red legs 0–3, red legs 4–7; yellow inner; **yellow motor** (pinion,
-  motor-u, transfer-cheek: c2/c10 measured on the N20 2026-12-10, MOTOR_SEAT 0.1, DSHAFT 0.1); blue base. The 0.70 red plate
-  is gone.
+- Plates (`print/README.md`): coupon batches 1 and 2 printed (`print/coupons/`). The robot plates of 2026-11-28 were removed
+  unprinted on 2026-12-10 (stale: snap bead, cell lid, pilots Ø2.8); the next ones go in `print/robot/`, base and one leg first.
 - Snap ribs and fingers (bug found 2026-11-28): `shells.snap_geometry` scanned the cavity wall over y −40..−20, the S 0.70
   range; at S 1.0 the wall is at **yw −43.84**, the scan clipped it, the base ribs floated (dropped by the fuse) and the
   body finger/hook sat 3.85 mm off. The scan now grows with S (`FE.K`) and asserts it does not clip (`snap_boxes()`

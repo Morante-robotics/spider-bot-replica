@@ -340,7 +340,7 @@ Support is tree(auto), on the build plate only.
 <tr>
 <td width="33%"><img src="https://raw.githubusercontent.com/Morante-robotics/spider-bot-replica/7ed087a/print/images/robot-red.png" alt="Red plate: body and eight legs"></td>
 <td width="33%"><img src="https://raw.githubusercontent.com/Morante-robotics/spider-bot-replica/7ed087a/print/images/robot-yellow-inner.png" alt="Yellow plate: 17 inner parts"></td>
-<td width="33%"><img src="../print/images/robot-blue-base.png" alt="Blue plate: the base"></td>
+<td width="33%"><img src="https://raw.githubusercontent.com/Morante-robotics/spider-bot-replica/2ce7627/print/images/robot-blue-base.png" alt="Blue plate: the base"></td>
 </tr>
 <tr>
 <td><em>Fig. 1a · Red: the body and legs 0 to 7 (leg 3 is the second piece of the top row).</em></td>
@@ -958,11 +958,17 @@ straight on its pin, its tube cuts into the base front (red).*
 
 - **Constants** (`cad/fits.py`): `GEAR_TIP` 0.4, `PRESS` and `SNAP_PIN` −0.05 measured; `STEEL` notes c5.
 - **Assembly pose**: legs 1 and 6 go on at crank pose 12 (straight on their pins).
+- **M3 pilots Ø2.5 → Ø2.8** (`drive.M3_PILOT_R`, Morante): printed holes come out about 0.2 under nominal (c5: Ø3.1 stops
+  an M3, Ø3.3 lets it through; c10: Ø3.2 presses onto the Ø3 shaft), so Ø2.5 printed about Ø2.3, under the M3 core (Ø2.39):
+  that is why no screw went into c4. Ø2.8 should print about Ø2.6, between the core and the pitch diameter (Ø2.68). Eight
+  screws use it; the first robot plate tries it.
+- **Print folder**: `print/coupons/` holds the two printed coupon plates; the six robot plates of 2026-11-28, never printed
+  and out of date, were removed; the new ones go in `print/robot/`.
 - **Cell lid, option b** applied in `power.py`; tested in batch 3 with c12 v3.
 - **Check.** Full `cad_verify` PASS, 0 FAIL, 75 WARN (was 79): [`verify-result.txt`](../cad/robot/verify-result.txt). Viewer regenerated.
 
 #### Next
 
-The robot's plates. Before slicing them, check the Ø2.5 pilots and the bed-side counterbores (Open items).
+The robot's plates in `print/robot/`, the base and one leg first, with no support inside the keel counterbores (Open items).
 
 [↑ Contents](../build-log.md#contents)

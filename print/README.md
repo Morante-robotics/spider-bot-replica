@@ -3,38 +3,36 @@
 Bambu Studio projects (.3mf), ready to print on the Bambu Lab P2S (0.4 mm nozzle, Textured PEI plate, Bambu PLA
 Basic, 0.20 mm Standard). Open one in Bambu Studio, check it and send it: **Slice plate** → **Print plate**.
 
-## Robot plates (S 1.0, one per colour)
+## Layout
 
-The robot of [`cad/robot`](../cad/robot/) (S 1.0, branch `phase3-s1`) by filament colour: red body and legs, yellow inner
-mechanisms, blue base. Every part is a separate object. Support is tree(auto), on the build plate only, standard
-settings; the orientation of each part was chosen by slicing the candidates and keeping the least support.
+| Folder | What |
+|---|---|
+| `robot/` | the robot's plates, one per colour, with their pictures in `robot/images/` (made in the next step: none yet for the current design) |
+| [`coupons/`](coupons/) | the coupon plates that were printed, with their pictures in `coupons/images/` |
 
-| Plate | Parts (orientation `@rx,ry,rz`) | Time | PLA | Support |
-|---|---|---|---|---|
-| [`robot-red-body.3mf`](robot-red-body.3mf) | body, roof on the bed (`@180,0,0`), with the front panel | 3 h 19 min | 78.0 g | 6.6 g (9 %) |
-| [`robot-red-legs-0-3.3mf`](robot-red-legs-0-3.3mf) | legs 0, 1 (`@90,0,0`), 2, 3 (`@-90,0,0`), lying on their side | 2 h 39 min | 48.4 g | 8.5 g (21 %) |
-| [`robot-red-legs-4-7.3mf`](robot-red-legs-4-7.3mf) | legs 4-7, same orientations | 2 h 39 min | 48.5 g | 8.6 g (21 %) |
-| [`robot-yellow-inner.3mf`](robot-yellow-inner.3mf) | spine (as modelled, slots up), cranks 1-4 (`@90,0,0`), idlers 1-3 and transfer (`@0,90,0`), journal cap, cell holder, lid (`@180,0,0`) | 1 h 20 min | 22.0 g | 2.7 g (14 %) |
-| [`robot-yellow-motor.3mf`](robot-yellow-motor.3mf) | motor U (`@0,-90,0`), pinion (`@0,90,0`), transfer cheek (`@180,0,0`); print after the N20 arrives and coupons c2 / c10 are measured | 17 min | 4.8 g | 0 g (0 %) |
-| [`robot-blue-base.3mf`](robot-blue-base.3mf) | base (`@-90,0,0`, on its side) | 1 h 11 min | 24.2 g | 6.1 g (33 %) |
+A plate is `print/<group>/<name>.3mf` and its picture `print/<group>/images/<name>.png`. A plate is committed once,
+for the version that is printed; a re-slice replaces it.
 
-Total for the six robot plates: 11 h 25 min. The base's support (33 %, 6.1 g; 30 % before 2026-11-28 only because the snap ribs were missing) touches no rib or catch face, but it fills the two finger slots beside the ribs (open at the rim, clear them) and about 70 % of it sits on the back-sheet cup (the back pocket): clean the slots and the back pocket before the body goes on (pre-print review 2026-11-28, G-code mapped). 33 % is over the 20–30 % rule, accepted by Morante on 2026-11-28.
+## Robot plates
 
-The leg's end tube and the crank pin print with their axis horizontal (the leg and the crank lie on their side).
+The six plates sliced on 2026-11-28 (red body, red legs 0–3 and 4–7, yellow inner, yellow motor, blue base; 11 h 25 min)
+were never printed and no longer match the design (leg snap bead, cell lid, M3 pilots Ø2.8). They were removed on
+2026-12-10 and stay in the [history](https://github.com/Morante-robotics/spider-bot-replica/tree/2ce7627/print). The next
+plates go in `robot/`: the first one is the base and one leg, to try the leg joint before the other seven legs.
 
-## Coupon plate
+## Coupon plates
 
-| Plate | Parts | Time | PLA | Support |
-|---|---|---|---|---|
-| [`coupons.3mf`](coupons.3mf) | the 12 fit coupons (c1-c12, c9 re-modelled) of [`cad/coupons`](../cad/coupons/) as modelled (no rotation, arranged by the tool): c1 / c7 tubes lie horizontal, c11 / c12 flat | 1 h 12 min | 26.6 g | 0.07 g (c5 only) |
+| Plate | Parts | Time | PLA | Support | Kit |
+|---|---|---|---|---|---|
+| [`batch-1.3mf`](coupons/batch-1.3mf) | the 12 fit coupons (c1-c12, c9 re-modelled) of [`cad/coupons`](../cad/coupons/) as modelled (no rotation, arranged by the tool): c1 / c7 tubes lie horizontal, c11 / c12 flat | 1 h 12 min | 26.6 g | 0.07 g (c5 only) | [02](../kits/02-s1-coupons-and-plates/) |
+| [`batch-2.3mf`](coupons/batch-2.3mf) | c1 leg snap (4 tubes) and c11 snap, each in its print orientation as modelled | 11 min | 3.9 g | 0 g | [03](../kits/03-s1-coupons-batch-2/) |
 
-Remake: `uv run python tools/bambu_plate.py print/coupons.3mf cad/coupons/out/c*-*.stl --standard`
+Both are printed and their results are in the [build log](../build-log/4-looks-first.md#coupons-batch-2-results). The
+coupon geometry has moved on since (c1 v2, c12 v3), so a remake slices today's STLs, not these:
 
-| Plate | Parts | Time | PLA | Support |
-|---|---|---|---|---|
-| [`coupons-batch-2.3mf`](coupons-batch-2.3mf) | batch 2: c1 leg snap (4 tubes), c11 snap, each in its print orientation as modelled (no rotation, arranged by the tool); c12 is on hold | 11 min | 3.9 g | 0 g (0 %) |
-
-Remake: `uv run python tools/bambu_plate.py print/coupons-batch-2.3mf cad/coupons/out/c1-leg-snap.stl cad/coupons/out/c11-snap.stl --standard`
+```bash
+uv run python tools/bambu_plate.py print/coupons/<plate>.3mf cad/coupons/out/<coupon>.stl ... --standard
+```
 
 ## Standard settings
 
@@ -44,12 +42,12 @@ print to the next: P2S, 0.4 mm nozzle, Textured PEI plate, Bambu PLA Basic, **0.
 [`bambu_plate.py --standard`](../tools/bambu_plate.py) adds them:
 
 ```bash
-uv run python tools/bambu_plate.py print/<plate>.3mf <part>.stl[@rx,ry,rz][:x,y][xN] ... --standard
+uv run python tools/bambu_plate.py print/<group>/<plate>.3mf <part>.stl[@rx,ry,rz][:x,y][xN] ... --standard
 ```
 
 `@rx,ry,rz` turns a part into its print orientation, `:x,y` places it by hand on the bed (nothing is arranged),
 `xN` repeats it. The tool writes the settings into the project as changed settings, so the GUI keeps them. A plate
-that needs something else says so, with the reason. A plate is committed once, for the version that is printed.
+that needs something else says so, with the reason.
 
 ## Earlier plates
 

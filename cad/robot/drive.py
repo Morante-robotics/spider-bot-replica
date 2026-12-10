@@ -53,7 +53,9 @@ COLLAR_R = PINR + F.TURN.side + 0.35
 COLLAR_X1 = P["XC"] - CL.TAIL - F.TURN.side - COLLAR_R * math.sin(math.radians(max(SH.FLARE_DEG)))
 IPR = 1.5                                           # M3 shank radius (idler and transfer axles, keel, holder)
 M3_HEAD_R, M3_HEAD_H = 2.75, 3.0                    # ISO 4762 M3 head Ø5.5 x 3 (hardware.md socket cap)
-M3_PILOT_R = 1.25                                   # self-tapping pilot Ø2.5 (plan m2-screws, assumed, coupon c2)
+M3_PILOT_R = 1.4                                    # self-tapping pilot Ø2.8 (Morante 2026-12-10). Coupon c4: no M3 went into Ø2.4-2.6; holes print
+                                                    # ≈ 0.2 under (c5: Ø3.1 stops an M3, Ø3.3 passes; c10: Ø3.2 presses on Ø3), so Ø2.8 prints ≈ 2.6, between
+                                                    # the M3 core Ø2.39 and its pitch Ø2.68 (assumed until the robot's screws go in)
 M3_HOLE_R = IPR + F.STEEL.side                      # clearance hole (STEEL)
 YTOP = max(c[1] + IPR + F.STEEL.side + W for c in I)          # wall top over the idler axles
 ZSP0 = Oz - JR - F.TURN.side - W - 0.3 * FE.K                         # wall bottom
@@ -62,12 +64,12 @@ SPF_GROW, SPB_GROW = 4.2, 1.5                       # upright stubs outboard of 
 SPB_TOP_GROW, SPB_STEP_Z = 1.0, 23.45                # +y end: the base's rear lip (z 23.75-25.75) is 1.35 off the old end, so above SPB_STEP_Z the stub grows only 1.0 (0.35 left)
 SPF, SPB = SPF0 + SPF_GROW, SPB0 + SPB_GROW
 ZK1 = min(ZSP0, Oz - rt(ZT) - F.GEAR_TIP.side - F.TURN.side)   # keel top under the gear tips (KEELFIX)
-KEEL_SCREW_Y = (-KY + 1.8 * FE.K, KY - 1.8 * FE.K)                # 2 M2 from below (check.py keel-screw)
-# keel M2 from below: each head sits in a counterbore of a boss on the base floor (shells.py), flush with the base foot
+KEEL_SCREW_Y = (-KY + 1.8 * FE.K, KY - 1.8 * FE.K)                # 2 M3 x 5 socket heads from below (check.py keel-screw)
+# keel M3 from below: each socket head sits in a counterbore of a boss on the base floor (shells.py), flush with the base foot
 # (z 0), bearing on the boss material above it, KEEL_BOSS_T thick; the spine's keel stands on the two boss tops.
 BASE_FLOOR = FE.BASE_WALL_R                         # bowl floor 0.84 thick (base WALL x S; base.stl ray at the keel)
 KEEL_BOSS_T = F.WALL_MIN                                   # boss material over the head (bearing slab)
-KEEL_HEAD_Z = M3_HEAD_H                                   # head bearing face: head Ø3.8 x 2 flush with the foot (0 .. 2)
+KEEL_HEAD_Z = M3_HEAD_H                                   # head bearing face: head Ø5.5 x 3 flush with the foot (0 .. 3)
 KEEL_LEN = 5.0                                      # M3 x 5 from the bearing face: 2 boss + 3 into the keel pilot (was 6: left 0.85 over the pilot, < WALL_MIN)
 KEEL_PILOT_OVER = 0.2                               # pilot past the screw tip; keel top over it = ZK1 - (3 + 5 + 0.2) >= WALL_MIN
 KEEL_SCREWS = [(0.0, y, KEEL_HEAD_Z, KEEL_LEN) for y in KEEL_SCREW_Y]    # (x, y, z of the head's bearing face, length), shank up
