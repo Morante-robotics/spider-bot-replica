@@ -30,6 +30,12 @@ The leg's end tube and the crank pin print with their axis horizontal (the leg a
 
 Remake: `uv run python tools/bambu_plate.py print/coupons.3mf cad/coupons/out/c*-*.stl --standard`
 
+| Plate | Parts | Time | PLA | Support |
+|---|---|---|---|---|
+| [`coupons-batch-2.3mf`](coupons-batch-2.3mf) | batch 2: c1 leg snap (4 tubes), c11 snap, each in its print orientation as modelled (no rotation, arranged by the tool); c12 is on hold | 11 min | 3.9 g | 0 g (0 %) |
+
+Remake: `uv run python tools/bambu_plate.py print/coupons-batch-2.3mf cad/coupons/out/c1-leg-snap.stl cad/coupons/out/c11-snap.stl --standard`
+
 ## Standard settings
 
 Every plate uses the same settings, so the measured fits in [`../cad/fits.py`](../cad/fits.py) stay valid from one

@@ -16,7 +16,7 @@ B = design(os.path.basename(HERE))
 
 NAMES = list(B.PARTS)
 # loose pieces per coupon (a pin plate + 3 tubes, a stand-in + 3 U's, one gear pair + the plate...): bodies is that count, on purpose
-BODIES = {"c1-leg-snap": 4, "c2-motor-seat": 4, "c3-gear-tip": 3, "c4-pilots": 2, "c5-seats": 2, "c6-marks": 3,
+BODIES = {"c1-leg-snap": 5, "c2-motor-seat": 4, "c3-gear-tip": 3, "c4-pilots": 2, "c5-seats": 2, "c6-marks": 3,
           "c7-leg-turn": 4, "c8-neighbour": 6, "c9-leg-window": 2, "c10-dshaft": 3, "c11-snap": 2, "c12-cell-lid": 4}
 PARTS = {n: {"stl": f"out/{n}.stl", "bench": True, "bodies": BODIES[n]} for n in NAMES}
 PARTS[NAMES[0]]["fixed"] = True
@@ -41,3 +41,38 @@ LABELS = {"es": {"c1-leg-snap": "cup처n enganche pierna", "c2-motor-seat": "cup�
                  "c9-leg-window": "cup처n ventana de pierna", "c10-dshaft": "cup처n eje en D", "c11-snap": "cup처n enganche cuerpo-base",
                  "c12-cell-lid": "cup처n tapa de pilas"}}
 MEASURE = []
+
+
+# ---- separate pieces of one coupon must not touch or come within NEIGHBOUR of each other in print layout (c11 batch 1 lesson:
+# the finger piece's grip overlapped the wall piece's footprint and they printed fused). Standalone:  ../../.venv/bin/python verify.py
+# Exempt by design: coupons whose pieces are a pair placed at a tested gap (c8: gaps 0.05-0.15;).
+PAIR_BY_DESIGN = {"c8-neighbour"}
+
+
+def piece_gaps(name):
+    """min distance (mm) between every two separate pieces (connected shells) of out/<name>.stl; None if one piece."""
+    import trimesh
+    m = trimesh.load(os.path.join(HERE, "out", f"{name}.stl"))
+    parts = m.split(only_watertight=False)
+    worst = None
+    for i in range(len(parts)):
+        for j in range(i + 1, len(parts)):
+            a, b = parts[i], parts[j]
+            dist = min(float(trimesh.proximity.ProximityQuery(a).on_surface(b.vertices)[1].min()),
+                       float(trimesh.proximity.ProximityQuery(b).on_surface(a.vertices)[1].min()))   # vertex-to-surface, both ways
+            worst = dist if worst is None else min(worst, dist)
+    return len(parts), worst
+
+
+if __name__ == "__main__":
+    from cad import fits as F
+    bad = 0
+    for n in NAMES:
+        k, g = piece_gaps(n)
+        if n in PAIR_BY_DESIGN:
+            print(f"SKIP {n}: {k} pieces, min gap {g:.3f} (pair at a tested gap, by design)")
+            continue
+        ok = g is None or g >= F.NEIGHBOUR.side
+        bad += not ok
+        print(f"{'PASS' if ok else 'FAIL'} {n}: {k} pieces, min gap {g:.3f} mm (need >= {F.NEIGHBOUR.side})")
+    sys.exit(1 if bad else 0)
