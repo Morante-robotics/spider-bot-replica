@@ -34,7 +34,7 @@ class Fit:
 
 TURN = Fit("printed part turning or sliding in a printed hole (journal, ball in its bore)", 0.25, "measured",
            "clearance block, 2026-11-11: +0.4 mm on the diameter turned roughly, +0.5 used since; test leg v2 and "
-           "gear train v2 turned freely with it")
+           "gear train v2 turned freely with it; coupon c7, 2026-12-04: 0.25 best of 0.15/0.25/0.35")
 STEEL = Fit("steel pin or screw in a printed hole (axle, pivot, screw shank)", 0.15, "measured",
             "clearance block, 2026-11-11 (M3 into Ø3.3); test leg v2 and gear train v2")
 WINDOW = Fit("printed part in a printed window, slot or opening (tongue, lid, cap, block, leg in its fork)", 0.5,
@@ -46,19 +46,19 @@ LOCATOR = Fit("short printed skirt or lip that centres a small part on another (
               "use WINDOW there")
 GEAR_AXIAL = Fit("spinning gear face to a stationary printed face, at the worst position of every loose part", 0.8,
                  "measured", "test cap v2.1, 2026-11-12 (0.25 mm jammed the train, v2 cap)")
-LEG_PATH = Fit("moving leg to anything it sweeps past", 0.5, "assumed",
-               "the measured WINDOW: test leg v2 swung in its fork with 0.5 a side (2026-11-11). Was 0.8, base v1's "
+LEG_PATH = Fit("moving leg to anything it sweeps past", 0.5, "measured",
+               "coupon c9, 2026-12-04: 0.40/0.50/0.60 a side all clear a 4.0 strip, no rubbing. The WINDOW: test leg v2 swung in its fork with 0.5 a side (2026-11-11). Was 0.8, base v1's "
                "LEG_CLR, never printed; lowered with Morante, 2026-11-21 («relaja las condiciones»). Coupon in the "
                "robot's batch")
 LEG_OPEN = Fit("moving leg neck in an open-top window: the leg is located by its pin, the window only clears it, "
-               "a rub is sanded", 0.4, "assumed",
-               "Morante, 2026-11-23: «Se laxo con tolerancias muy pequeñas en sitios no críticos»; leg-3 cleared the "
+               "a rub is sanded", 0.4, "measured",
+               "coupon c9, 2026-12-04: 0.40/0.50/0.60 a side all clear a 4.0 strip, no rubbing. Morante, 2026-11-23: «Se laxo con tolerancias muy pequeñas en sitios no críticos»; leg-3 cleared the "
                "base's neck window by 0.41 a side against LEG_PATH 0.5. Coupon in the robot's batch")
 NEIGHBOUR = Fit("two fixed printed parts side by side, with no joint between them (only must not touch once "
-                "printed)", 0.1, "assumed",
-                "Morante, 2026-11-21: was LOCATOR 0.2, a centring fit that never applied here; 0.1 covers the walls "
-                "coming out wider. Large parts (the body or base shell, > 40 mm) keep LOCATOR 0.2")
-PRESS = Fit("printed press fit or snap", 0.0, "assumed", "never printed: prove on a coupon")
+                "printed)", 0.15, "measured",
+                "coupon c8, 2026-12-05: 0.05 and 0.10 welded, 0.15 separated (was 0.1, Morante, 2026-11-21, "
+                "after LOCATOR 0.2 never applied here). Large parts (the body or base shell, > 40 mm) keep LOCATOR 0.2")
+PRESS = Fit("printed press fit or snap", 0.0, "assumed", "coupon c11, 2026-12-04: snap rib depth +0.2 (rib 3) snapped on all 3; fit itself stays 0.0")
 GEAR_THRUST_CRANK = Fit("crank gear face to a spine wall, a side (the crankshaft's webs on the walls locate it)", 0.25,
                         "measured", "gear train test v2, 2026-11-12: the train turned without the cap "
                         "(gear-train-test-v2-the-cap)")
@@ -66,11 +66,12 @@ GEAR_THRUST_IDLER = Fit("idler face to a spine wall, a side (idler on a steel pi
                         "measured", "gear train test v2, 2026-11-12: the train turned without the cap "
                         "(gear-train-test-v2-the-cap)")
 DSHAFT = Fit("printed D-bore pressed on a steel D-shaft (gear motor's Ø3, flat 0.5 deep), modelled at the shaft's "
-             "size", 0.0, "assumed", "never printed; printed holes come out smaller, which gives the press. A coupon "
-             "of 3 bores round this value waits for the motor")
-MOTOR_SEAT = Fit("bought metal motor (gearbox and can) against its printed seat faces and clamp", 0.2, "assumed",
-                 "as LOCATOR for a short printed part, not printed against a metal body yet. A coupon waits for the "
-                 "motor")
+             "size plus this a side", 0.1, "measured",
+             "coupon c10, 2026-12-10, on the N20 (Ø3.0, 2.5 over the flat): -0.10 and 0 did not go on; +0.10 went on "
+             "with a firm press and stayed fixed")
+MOTOR_SEAT = Fit("bought metal motor (gearbox and can) against its printed seat faces and clamp", 0.1, "measured",
+                 "coupon c2, 2026-12-10, on the N20 (12.0 x 10.0 measured): 0.10 a side dropped in with almost no "
+                 "rattle; 0.20 and 0.30 rattled")
 TONGUE_SHORT = Fit("short cap tongue (≤ 12 mm of slot) in a journal slot, a side", 0.15, "measured",
                    "test cap v2.1, 2026-11-12: went on and the train turned with the tongues 4.2 in a 4.5 slot "
                    "(CAP_CLR 0.3 on the width); see measurements.csv. A long tongue (70 mm, base v1) did not go in at "

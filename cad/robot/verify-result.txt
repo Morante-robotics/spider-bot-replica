@@ -1,8 +1,8 @@
-cad_verify: PASS (0 failures, 88 warnings)
+cad_verify: PASS (0 failures, 79 warnings)
 
 == 1 integrity (printed parts)
-  WARN  base: closed solid, 14606 mm³, 96.7 × 86.4 × 31.2 mm; 2.2% of the surface is thinner than 0.8 mm (thinnest 0.01 mm, e.g. at [[30.4, -33.0, 25.3], [-34.4, -23.8, 13.1], [-10.2, -42.7, 14.0]])
-  WARN  body: closed solid, 103874 mm³, 95.7 × 111.9 × 67.6 mm; 2.4% of the surface is thinner than 0.8 mm (thinnest 0.03 mm, e.g. at [[27.5, -44.9, 59.5], [-8.5, -52.3, 60.0], [-39.0, -1.1, 24.3]])
+  WARN  base: closed solid, 14609 mm³, 96.7 × 86.4 × 31.2 mm; 2.1% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[30.4, -33.0, 25.3], [36.2, 25.2, 16.0], [-41.6, -7.4, 13.7]])
+  WARN  body: closed solid, 103883 mm³, 95.7 × 111.9 × 67.6 mm; 2.5% of the surface is thinner than 0.8 mm (thinnest 0.01 mm, e.g. at [[-7.8, -50.8, 49.2], [-37.9, -1.4, 25.0], [31.2, -44.4, 61.2]])
   WARN  leg-0: closed solid, 23507 mm³, 73.7 × 65.2 × 100.1 mm; 1.3% of the surface is thinner than 0.8 mm (thinnest 0.01 mm, e.g. at [[58.4, -74.5, 42.4], [45.8, -30.3, 20.0], [52.2, -65.8, 61.2]])
   WARN  leg-1: closed solid, 23518 mm³, 101.5 × 35.1 × 100.1 mm; 1.4% of the surface is thinner than 0.8 mm (thinnest 0.01 mm, e.g. at [[69.5, -23.8, 73.8], [90.9, -12.6, 46.0], [68.3, -23.8, 78.3]])
   WARN  leg-2: closed solid, 23547 mm³, 101.9 × 39.2 × 100.1 mm; 1.1% of the surface is thinner than 0.8 mm (thinnest 0.02 mm, e.g. at [[72.6, 14.0, 72.2], [94.7, 37.3, 34.9], [75.5, 29.8, 63.3]])
@@ -12,25 +12,26 @@ cad_verify: PASS (0 failures, 88 warnings)
   WARN  leg-6: closed solid, 23547 mm³, 101.9 × 39.2 × 100.1 mm; 1.1% of the surface is thinner than 0.8 mm (thinnest 0.01 mm, e.g. at [[-78.4, 12.4, 69.1], [-71.1, 13.3, 78.2], [-75.3, 14.5, 65.7]])
   WARN  leg-7: closed solid, 23128 mm³, 74.0 × 66.2 × 100.1 mm; 1.1% of the surface is thinner than 0.8 mm (thinnest 0.02 mm, e.g. at [[-57.2, 49.8, 67.1], [-49.2, 61.2, 67.9], [-59.1, 75.4, 40.3]])
   ok    spine: closed solid, 3587 mm³, 8.8 × 67.6 × 21.1 mm; walls ≥ 0.8 mm
-  ok    crank-1: closed solid, 733 mm³, 11.5 × 12.5 × 27.6 mm; walls ≥ 0.8 mm
-  ok    crank-2: closed solid, 735 mm³, 12.0 × 12.5 × 27.6 mm; walls ≥ 0.8 mm
+  ok    crank-1: closed solid, 734 mm³, 11.5 × 12.5 × 27.6 mm; walls ≥ 0.8 mm
+  ok    crank-2: closed solid, 736 mm³, 12.0 × 12.5 × 27.6 mm; walls ≥ 0.8 mm
   ok    crank-3: closed solid, 735 mm³, 11.8 × 12.5 × 27.6 mm; walls ≥ 0.8 mm
-  ok    crank-4: closed solid, 729 mm³, 11.9 × 12.5 × 27.6 mm; walls ≥ 0.8 mm
+  ok    crank-4: closed solid, 728 mm³, 11.9 × 12.5 × 27.6 mm; walls ≥ 0.8 mm
   ok    idler-1: closed solid, 246 mm³, 12.0 × 11.8 × 3.9 mm; walls ≥ 0.8 mm
   ok    idler-2: closed solid, 246 mm³, 11.7 × 12.0 × 3.9 mm; walls ≥ 0.8 mm
   ok    idler-3: closed solid, 246 mm³, 11.7 × 12.0 × 3.9 mm; walls ≥ 0.8 mm
   ok    transfer: closed solid, 1445 mm³, 19.0 × 18.9 × 11.4 mm; walls ≥ 0.8 mm
   ok    journal-cap: closed solid, 2146 mm³, 10.8 × 61.5 × 13.5 mm; walls ≥ 0.8 mm
-  ok    motor-u: closed solid, 2738 mm³, 35.2 × 32.3 × 10.8 mm; walls ≥ 0.8 mm
-  ok    transfer-cheek: closed solid, 985 mm³, 27.1 × 13.1 × 18.7 mm; walls ≥ 0.8 mm
-  ok    pinion: closed solid, 593 mm³, 15.9 × 16.0 × 4.3 mm; walls ≥ 0.8 mm
+  ok    motor-u: closed solid, 2737 mm³, 35.1 × 32.3 × 10.8 mm; walls ≥ 0.8 mm
+  ok    transfer-cheek: closed solid, 971 mm³, 27.0 × 13.0 × 18.7 mm; walls ≥ 0.8 mm
+  ok    pinion: closed solid, 589 mm³, 15.9 × 16.0 × 4.3 mm; walls ≥ 0.8 mm
   ok    cell-holder: closed solid, 5642 mm³, 42.0 × 19.4 × 27.2 mm; walls ≥ 0.8 mm
   ok    cell-lid: closed solid, 1556 mm³, 42.0 × 18.7 × 7.0 mm; walls ≥ 0.8 mm
 
 == 2 motion: overlaps and gaps at every step   3 gears: backlash
   ok    no undeclared overlaps over 24 steps
-        1943 pair positions computed, 3645 repeats reused
-        swept envelopes (still part × moving part): 68 pairs clear at every step in one query each, 0 closer (gaps step by step, no overlap); scanned step by step: 0 overlapping or touching, 46 close last time, 0 close at their first step; 276 never near, 1 declared contacts skipped; 68 envelope results from the cache
+        2000 pair positions computed, 3672 repeats reused
+        swept envelopes (still part × moving part): 68 pairs clear at every step in one query each, 0 closer (gaps step by step, no overlap); scanned step by step: 0 overlapping or touching, 46 close last time, 1 close at their first step; 297 never near, 2 declared contacts skipped; 63 envelope results from the cache
+  WARN  n20-motor × transfer-cheek: gap 0.10 mm < 0.2 (at 0): coarse, fixed parts with no fit, within 0.4
         axle-3 × idler-3: gap 0.15 mm (closest at 21)
         transfer × transfer-pin: gap 0.15 mm (closest at 13)
         axle-1 × idler-1: gap 0.15 mm (closest at 23)
@@ -43,7 +44,6 @@ cad_verify: PASS (0 failures, 88 warnings)
         ag13-cells × cell-lid: gap 0.17 mm (closest at 0)
   WARN  body × ss12d00-switch: gap 0.20 mm < 0.2 (at 0): coarse, fixed parts with no fit, within 0.4
         body × leds: gap 0.20 mm (closest at 0)
-        n20-motor × transfer-cheek: gap 0.20 mm (closest at 0)
         crank-3 × motor-u: gap 0.20 mm (closest at 14)
         crank-2 × motor-u: gap 0.20 mm (closest at 10)
         crank-1 × motor-u: gap 0.20 mm (closest at 22)
@@ -64,17 +64,18 @@ cad_verify: PASS (0 failures, 88 warnings)
         idler-3 × journal-cap: gap 0.45 mm (closest at 0)
         journal-cap × transfer: gap 0.45 mm (closest at 0)
         motor-u × transfer: gap 0.45 mm (closest at 0)
-        pinion × transfer-cheek: gap 0.45 mm (closest at 8)
+        pinion × transfer-cheek: gap 0.45 mm (closest at 17)
         base × leg-3: gap 0.49 mm (closest at 0)
         base × leg-7: gap 0.49 mm (closest at 12)
-        body × leg-0: gap 0.59 mm (closest at 10)
-        body × leg-4: gap 0.61 mm (closest at 6)
-        leds × transfer-cheek: gap 0.61 mm (closest at 0)
+        body × leg-0: gap 0.60 mm (closest at 9)
+        body × leg-4: gap 0.62 mm (closest at 6)
+        body × leg-7: gap 0.63 mm (closest at 9)
         leg-1 × transfer: gap 0.64 mm (closest at 19)
-        body × leg-7: gap 0.65 mm (closest at 9)
         transfer-cheek × transfer-pin: gap 0.67 mm (closest at 0)
-        body × leg-3: gap 0.80 mm (closest at 7)
+        leds × transfer-cheek: gap 0.71 mm (closest at 0)
+        body × leg-3: gap 0.73 mm (closest at 7)
         transfer × transfer-cheek: gap 0.80 mm (closest at 0)
+        n20-shaft × transfer-cheek: gap 0.80 mm (closest at 0)
         motor-u × pinion: gap 0.80 mm (closest at 0)
         base × leg-2: gap 0.81 mm (closest at 18)
         base × leg-1: gap 0.82 mm (closest at 7)
@@ -82,9 +83,8 @@ cad_verify: PASS (0 failures, 88 warnings)
         base × leg-5: gap 0.84 mm (closest at 20)
         base × leg-0: gap 0.86 mm (closest at 19)
         base × leg-6: gap 0.86 mm (closest at 5)
-        body × leg-5: gap 0.90 mm (closest at 20)
-        body × leg-1: gap 0.97 mm (closest at 5)
-        body × leg-6: gap 0.97 mm (closest at 11)
+        body × leg-5: gap 0.89 mm (closest at 20)
+        body × leg-6: gap 0.95 mm (closest at 11)
         journal-cap × transfer-pin: gap 0.98 mm (closest at 0)
         axle-1 × crank-1: gap 0.99 mm (closest at 22)
         axle-1 × crank-2: gap 0.99 mm (closest at 2)
@@ -95,8 +95,10 @@ cad_verify: PASS (0 failures, 88 warnings)
         motor-u × spine: contact allowed (web and lugs 1, 2 on the -x wall's outer face (plan motor-u-on-spine))
         journal-cap × motor-u: contact allowed (ledge, boss and ear 2 on the cap top; web on the cap rail's -x face (plan motor-u-on-spine))
         motor-u × transfer-cheek: contact allowed (strap on the U wall tops and the -y ear (plan cheek-on-u))
-        motor-u × n20-motor: contact allowed (in its U at MOTOR_SEAT 0.2 (the JOINTS row checks the fit))
-        n20-motor × pinion: contact allowed (pressed on the D-shaft (fits.DSHAFT 0, assumed: coupon of 3 bores with the motor))
+        motor-u × n20-motor: contact allowed (in its U at MOTOR_SEAT 0.1, measured on coupon c2 (the JOINTS row checks the fit))
+        n20-shaft × pinion: contact allowed (pressed on the D-shaft (fits.DSHAFT 0.1, measured on coupon c10))
+        n20-motor × n20-shaft: contact allowed (the shaft leaves the gearbox face (one bought part))
+        n20-motor × pinion: contact allowed (the pinion's hub tip covers the gearbox face (pressed on the shaft))
         base × spine: contact allowed (keel foot on the bowl floor (plan spine-on-keel))
         axle-1 × spine: contact allowed (M3 thread in the -x wall's pilot Ø2.5, tip in the +x wall's STEEL hole (plan B))
         axle-2 × spine: contact allowed (M3 thread in the -x wall's pilot Ø2.5, tip in the +x wall's STEEL hole (plan B))
@@ -214,11 +216,11 @@ cad_verify: PASS (0 failures, 88 warnings)
         leg-0: not checked against crank-1 (the snap bead flexes over the pin tip (slit, fits.PRESS, coupon c1))
   ok    leg-3 goes in: down 30 mm, then -X-Y-Z 6.6 mm (machine at step 12)
         leg-3: not checked against crank-4 (the snap bead flexes over the pin tip (slit, fits.PRESS, coupon c1))
-  ok    cell-holder goes in: down 30 mm, then -Y 4.02199 mm, then down 0.3 mm
+  ok    cell-holder goes in: down 30 mm, then -Y 3.97199 mm, then down 0.3 mm
   ok    holder-screw goes in from +Z
         holder-screw: not checked against motor-u (self-tapping M3 in its pilot Ø2.5 (plan m3-screws, assumed, coupon c2))
   ok    pinion goes in from +X on the bench
-  ok    n20-motor + pinion (as one body) goes in from +Z
+  ok    n20-motor + n20-shaft + pinion (as one body) goes in from +Z
   ok    transfer-cheek goes in from +Z
   ok    strap-screw goes in from +Z
         strap-screw: not checked against motor-u (self-tapping M3 in its pilot Ø2.5 (plan m3-screws, assumed, coupon c2) (-y ear))
@@ -236,11 +238,11 @@ cad_verify: PASS (0 failures, 88 warnings)
   WARN  base: upright feature thinner than Ø4 (0.1 mm² section) from z 15.2 to 19.6 at [48.2, -1.1] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
   WARN  base: upright feature thinner than Ø4 (0.1 mm² section) from z 17.2 to 23.6 at [45.1, -16.9] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
   WARN  base: upright feature thinner than Ø4 (0.1 mm² section) from z 24.0 to 26.4 at [-30.3, 35.3] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  base: 6630 mm² of overhang needing support, 129 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [-12.1, 32.6, 23.7] in print orientation): open it, split the part, or give the reason in the design review
-  WARN  body: upright feature thinner than Ø4 (0.6 mm² section) from z -28.9 to -25.3 at [25.2, 17.6] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  body: upright feature thinner than Ø4 (0.8 mm² section) from z -28.9 to -25.3 at [-25.2, 17.7] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  body: upright feature thinner than Ø4 (8.2 mm² section) from z -34.9 to -13.7 at [-8.6, 41.7] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  body: 9312 mm² of overhang needing support, 2335 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [0.3, 22.8, -67.0] in print orientation): open it, split the part, or give the reason in the design review
+  WARN  base: 6633 mm² of overhang needing support, 132 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [-12.1, 32.6, 23.7] in print orientation): open it, split the part, or give the reason in the design review
+  WARN  body: upright feature thinner than Ø4 (0.7 mm² section) from z -28.9 to -25.3 at [25.2, 17.7] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
+  WARN  body: upright feature thinner than Ø4 (0.8 mm² section) from z -28.9 to -25.3 at [-25.3, 17.7] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
+  WARN  body: upright feature thinner than Ø4 (8.2 mm² section) from z -34.9 to -13.7 at [-8.6, 41.5] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
+  WARN  body: 9318 mm² of overhang needing support, 2338 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [0.3, 22.8, -67.0] in print orientation): open it, split the part, or give the reason in the design review
   WARN  leg-0: 394 mm² of overhang needing support, 72 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [58.3, -58.1, 68.0] in print orientation): open it, split the part, or give the reason in the design review
         leg-1: upright feature 1.8 mm² at [26.1, -11.9] excepted: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
   WARN  leg-1: 387 mm² of overhang needing support, 67 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [80.0, -20.6, 68.1] in print orientation): open it, split the part, or give the reason in the design review
@@ -264,13 +266,13 @@ cad_verify: PASS (0 failures, 88 warnings)
   WARN  crank-1: 137 mm² of overhang needing support, 63 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [-19.6, -29.3, 4.6] in print orientation): open it, split the part, or give the reason in the design review
   WARN  crank-2: upright feature thinner than Ø4 (6.4 mm² section) from z 9.0 to 11.0 at [-17.0, -7.5] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
   WARN  crank-2: upright feature thinner than Ø4 (6.4 mm² section) from z -11.0 to -9.0 at [-17.0, -14.2] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  crank-2: 137 mm² of overhang needing support, 64 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [-19.6, -9.4, 4.6] in print orientation): open it, split the part, or give the reason in the design review
+  WARN  crank-2: 138 mm² of overhang needing support, 64 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [-19.6, -9.4, 4.6] in print orientation): open it, split the part, or give the reason in the design review
   WARN  crank-3: upright feature thinner than Ø4 (6.4 mm² section) from z 9.0 to 11.0 at [-17.0, 3.0] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
   WARN  crank-3: upright feature thinner than Ø4 (6.4 mm² section) from z -11.0 to -9.0 at [-17.0, 9.7] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  crank-3: 137 mm² of overhang needing support, 65 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [-19.6, 4.9, 4.6] in print orientation): open it, split the part, or give the reason in the design review
+  WARN  crank-3: 138 mm² of overhang needing support, 65 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [-19.6, 4.9, 4.6] in print orientation): open it, split the part, or give the reason in the design review
   WARN  crank-4: upright feature thinner than Ø4 (6.4 mm² section) from z 9.0 to 11.0 at [-17.0, 28.2] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
   WARN  crank-4: upright feature thinner than Ø4 (6.4 mm² section) from z -11.0 to -9.0 at [-17.0, 21.6] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  crank-4: 137 mm² of overhang needing support, 64 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [-19.6, 26.3, 4.6] in print orientation): open it, split the part, or give the reason in the design review
+  WARN  crank-4: 138 mm² of overhang needing support, 64 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [-19.6, 26.3, 4.6] in print orientation): open it, split the part, or give the reason in the design review
         idler-1: no overhangs
         idler-2: no overhangs
         idler-3: no overhangs
@@ -300,7 +302,7 @@ cad_verify: PASS (0 failures, 88 warnings)
   ok    motor-u: reachable (pressed down by hand on the U's -x end)
   ok    transfer-cheek: reachable (pressed down by hand on the strap)
   ok    spine + crank-1 + crank-2 + crank-3 + crank-4 + idler-1 + idler-2 + idler-3 + journal-cap + axle-3 + transfer + motor-u + axle-1 + axle-2 + transfer-pin: reachable (set onto the keel seat by hand, pressed on the cap)
-  ok    n20-motor + pinion: reachable (pressed down into the U by hand)
+  ok    n20-motor + n20-shaft + pinion: reachable (pressed down into the U by hand)
   ok    holder-screw: reachable (2.5 mm hex key from above, through the U's key hole (motor not in yet))
   ok    nickel-strip: reachable (tweezers tip (Ø1) on the strip's top edge, down into its slot)
   ok    cell-springs: reachable (fingertip (Ø3) on the middle spring, pressed against the front wall)
@@ -312,23 +314,15 @@ cad_verify: PASS (0 failures, 88 warnings)
 
 == 9 joints: every fit at least its measured clearance, at every step
   ok    body × base (front snap fingers under the ribs and rear tab (plan body-front-snaps, body-rear-tab)): ≥ 0.00 mm a side (fit 0.00, assumed)
-  WARN  body × base: fit not measured yet (never printed: prove on a coupon): prove it on a coupon first
-  ok    leg-0 × base (leg neck in its open-top window (plan leg-path; LEG_OPEN, 2026-11-23)): ≥ 0.86 mm a side (fit 0.40, assumed)
-  WARN  leg-0 × base: fit not measured yet (Morante, 2026-11-23: «Se laxo con tolerancias muy pequeñas en sitios no críticos»; leg-3 cleared the base's neck window by 0.41 a side against LEG_PATH 0.5. Coupon in the robot's batch): prove it on a coupon first
-  ok    leg-1 × base (leg neck in its open-top window (plan leg-path; LEG_OPEN, 2026-11-23)): ≥ 0.82 mm a side (fit 0.40, assumed)
-  WARN  leg-1 × base: fit not measured yet (Morante, 2026-11-23: «Se laxo con tolerancias muy pequeñas en sitios no críticos»; leg-3 cleared the base's neck window by 0.41 a side against LEG_PATH 0.5. Coupon in the robot's batch): prove it on a coupon first
-  ok    leg-2 × base (leg neck in its open-top window (plan leg-path; LEG_OPEN, 2026-11-23)): ≥ 0.81 mm a side (fit 0.40, assumed)
-  WARN  leg-2 × base: fit not measured yet (Morante, 2026-11-23: «Se laxo con tolerancias muy pequeñas en sitios no críticos»; leg-3 cleared the base's neck window by 0.41 a side against LEG_PATH 0.5. Coupon in the robot's batch): prove it on a coupon first
-  ok    leg-3 × base (leg neck in its open-top window (plan leg-path; LEG_OPEN, 2026-11-23)): ≥ 0.49 mm a side (fit 0.40, assumed)
-  WARN  leg-3 × base: fit not measured yet (Morante, 2026-11-23: «Se laxo con tolerancias muy pequeñas en sitios no críticos»; leg-3 cleared the base's neck window by 0.41 a side against LEG_PATH 0.5. Coupon in the robot's batch): prove it on a coupon first
-  ok    leg-4 × base (leg neck in its open-top window (plan leg-path; LEG_OPEN, 2026-11-23)): ≥ 0.83 mm a side (fit 0.40, assumed)
-  WARN  leg-4 × base: fit not measured yet (Morante, 2026-11-23: «Se laxo con tolerancias muy pequeñas en sitios no críticos»; leg-3 cleared the base's neck window by 0.41 a side against LEG_PATH 0.5. Coupon in the robot's batch): prove it on a coupon first
-  ok    leg-5 × base (leg neck in its open-top window (plan leg-path; LEG_OPEN, 2026-11-23)): ≥ 0.84 mm a side (fit 0.40, assumed)
-  WARN  leg-5 × base: fit not measured yet (Morante, 2026-11-23: «Se laxo con tolerancias muy pequeñas en sitios no críticos»; leg-3 cleared the base's neck window by 0.41 a side against LEG_PATH 0.5. Coupon in the robot's batch): prove it on a coupon first
-  ok    leg-6 × base (leg neck in its open-top window (plan leg-path; LEG_OPEN, 2026-11-23)): ≥ 0.86 mm a side (fit 0.40, assumed)
-  WARN  leg-6 × base: fit not measured yet (Morante, 2026-11-23: «Se laxo con tolerancias muy pequeñas en sitios no críticos»; leg-3 cleared the base's neck window by 0.41 a side against LEG_PATH 0.5. Coupon in the robot's batch): prove it on a coupon first
-  ok    leg-7 × base (leg neck in its open-top window (plan leg-path; LEG_OPEN, 2026-11-23)): ≥ 0.49 mm a side (fit 0.40, assumed)
-  WARN  leg-7 × base: fit not measured yet (Morante, 2026-11-23: «Se laxo con tolerancias muy pequeñas en sitios no críticos»; leg-3 cleared the base's neck window by 0.41 a side against LEG_PATH 0.5. Coupon in the robot's batch): prove it on a coupon first
+  WARN  body × base: fit not measured yet (coupon c11, 2026-12-04: snap rib depth +0.2 (rib 3) snapped on all 3; fit itself stays 0.0): prove it on a coupon first
+  ok    leg-0 × base (leg neck in its open-top window (plan leg-path; LEG_OPEN, 2026-11-23)): ≥ 0.86 mm a side (fit 0.40, measured)
+  ok    leg-1 × base (leg neck in its open-top window (plan leg-path; LEG_OPEN, 2026-11-23)): ≥ 0.82 mm a side (fit 0.40, measured)
+  ok    leg-2 × base (leg neck in its open-top window (plan leg-path; LEG_OPEN, 2026-11-23)): ≥ 0.81 mm a side (fit 0.40, measured)
+  ok    leg-3 × base (leg neck in its open-top window (plan leg-path; LEG_OPEN, 2026-11-23)): ≥ 0.49 mm a side (fit 0.40, measured)
+  ok    leg-4 × base (leg neck in its open-top window (plan leg-path; LEG_OPEN, 2026-11-23)): ≥ 0.83 mm a side (fit 0.40, measured)
+  ok    leg-5 × base (leg neck in its open-top window (plan leg-path; LEG_OPEN, 2026-11-23)): ≥ 0.84 mm a side (fit 0.40, measured)
+  ok    leg-6 × base (leg neck in its open-top window (plan leg-path; LEG_OPEN, 2026-11-23)): ≥ 0.86 mm a side (fit 0.40, measured)
+  ok    leg-7 × base (leg neck in its open-top window (plan leg-path; LEG_OPEN, 2026-11-23)): ≥ 0.49 mm a side (fit 0.40, measured)
   ok    crank-1 × spine (journal in its open-top slot (plan crank-in-spine)): ≥ 0.24 mm a side (fit 0.25, measured)
   ok    crank-2 × spine (journal in its open-top slot (plan crank-in-spine)): ≥ 0.24 mm a side (fit 0.25, measured)
   ok    crank-3 × spine (journal in its open-top slot (plan crank-in-spine)): ≥ 0.24 mm a side (fit 0.25, measured)
@@ -348,10 +342,9 @@ cad_verify: PASS (0 failures, 88 warnings)
   WARN  transfer × journal-cap: fit not measured yet (a gear on a steel pin (STEEL 0.15) plus a wider printed wall (0.1) needs 0.25; was 0.5 (chassis rev 4), lowered with Morante, 2026-11-21. Proven by the drive coupon turning by hand): prove it on a coupon first
   ok    transfer × motor-u (small gear's -x face to the pin boss): ≥ 0.45 mm a side (fit 0.45, measured)
   ok    transfer × transfer-cheek (big gear's +x face to the cheek (plan transfer-on-pin)): ≥ 0.80 mm a side (fit 0.80, measured)
-  ok    n20-motor × motor-u (N20 in its U (plan motor-in-u)): ≥ 0.20 mm a side (fit 0.20, assumed)
-  WARN  n20-motor × motor-u: fit not measured yet (as LOCATOR for a short printed part, not printed against a metal body yet. A coupon waits for the motor): prove it on a coupon first
+  ok    n20-motor × motor-u (N20 in its U (plan motor-in-u)): ≥ 0.10 mm a side (fit 0.10, measured)
   ok    cell-lid × cell-holder (lid-on-holder: snap lips, LOCATOR 0.2 lips / 0.2 key (plan)): ≥ 0.00 mm a side (fit 0.00, assumed)
-  WARN  cell-lid × cell-holder: fit not measured yet (never printed: prove on a coupon): prove it on a coupon first
+  WARN  cell-lid × cell-holder: fit not measured yet (coupon c11, 2026-12-04: snap rib depth +0.2 (rib 3) snapped on all 3; fit itself stays 0.0): prove it on a coupon first
   ok    ag13-cells × cell-holder (cells in their cradles (bought part in a printed seat)): ≥ 0.15 mm a side (fit 0.15, measured)
   ok    holder-screw × journal-cap (M3 tip through the cap's hole): ≥ 0.15 mm a side (fit 0.15, measured)
   ok    leg-0 × crank-1 (leg pin in its bore and mouth on the web: a turning joint (fits.TURN)): ≥ 0.25 mm a side (fit 0.25, measured)
@@ -382,10 +375,10 @@ cad_verify: PASS (0 failures, 88 warnings)
   ok    leg-7: thinnest plane 71.7 mm2 at s 1.75 (>= 15.0; s 0.00..1.80): the tube's closed end wall and the rod running into it
 
 == 10 marks: can each part that must be lined up be lined up?
-  ok    crank-1: number 1 engraved (≈ 3 mm high, 0.5 deep) on the +x web hub (which crank, which end right); its gear is printed at its phase: set at crank pose 0
-  ok    crank-2: number 2 engraved (≈ 3 mm high, 0.5 deep) on the +x web hub (which crank, which end right); its gear is printed at its phase: set at crank pose 0
-  ok    crank-3: number 3 engraved (≈ 3 mm high, 0.5 deep) on the +x web hub (which crank, which end right); its gear is printed at its phase: set at crank pose 0
-  ok    crank-4: number 4 engraved (≈ 3 mm high, 0.5 deep) on the +x web hub (which crank, which end right); its gear is printed at its phase: set at crank pose 0
+  ok    crank-1: 1 round dot(s) Ø1.2 engraved (0.5 deep) on the +x web hub (which crank, which end right); its gear is printed at its phase: set at crank pose 0
+  ok    crank-2: 2 round dot(s) Ø1.2 engraved (0.5 deep) on the +x web hub (which crank, which end right); its gear is printed at its phase: set at crank pose 0
+  ok    crank-3: 3 round dot(s) Ø1.2 engraved (0.5 deep) on the +x web hub (which crank, which end right); its gear is printed at its phase: set at crank pose 0
+  ok    crank-4: 4 round dot(s) Ø1.2 engraved (0.5 deep) on the +x web hub (which crank, which end right); its gear is printed at its phase: set at crank pose 0
   ok    idler-1: any tooth: the cranks' phases are printed in their gears, the idler meshes as it drops in at pose 0
   ok    idler-2: any tooth: the cranks' phases are printed in their gears, the idler meshes as it drops in at pose 0
   ok    idler-3: any tooth: the cranks' phases are printed in their gears, the idler meshes as it drops in at pose 0
@@ -409,10 +402,10 @@ cad_verify: PASS (0 failures, 88 warnings)
   ok    transfer gear at [0.0, -5.7, 33.3]: module 1.00 (13 T, tip Ø15.0) ≥ 1.0
   ok    transfer gear at [7.3, -5.7, 33.3]: module 1.00 (17 T, tip Ø19.0) ≥ 1.0
   ok    pinion gear at [7.3, -2.5, 48.6]: module 1.00 (14 T, tip Ø16.0) ≥ 1.0
-  ok    crank-1: mark cut, 1 bodies, each ≥ 3.0 mm (≥ 3.0)
-  ok    crank-2: mark cut, 1 bodies, each ≥ 3.0 mm (≥ 3.0)
-  ok    crank-3: mark cut, 1 bodies, each ≥ 3.1 mm (≥ 3.0)
-  ok    crank-4: mark cut, 1 bodies, each ≥ 3.7 mm (≥ 3.0)
+  ok    crank-1: mark cut, 1 bodies, each ≥ 1.6 mm (≥ 1.2)
+  ok    crank-2: mark cut, 2 bodies, each ≥ 1.6 mm (≥ 1.2)
+  ok    crank-3: mark cut, 3 bodies, each ≥ 1.5 mm (≥ 1.2)
+  ok    crank-4: mark cut, 4 bodies, each ≥ 1.6 mm (≥ 1.2)
   ok    idler-1: no mark feature (any tooth: the cranks' phases are printed in their gears, the idler meshes as it drops in at pose 0)
   ok    idler-2: no mark feature (any tooth: the cranks' phases are printed in their gears, the idler meshes as it drops in at pose 0)
   ok    idler-3: no mark feature (any tooth: the cranks' phases are printed in their gears, the idler meshes as it drops in at pose 0)
@@ -421,14 +414,14 @@ cad_verify: PASS (0 failures, 88 warnings)
         spine: 4.1% of its surface excepted from the wall minimum: the two +y upright stubs (section 7.4 mm² lower, 2.0 x 3.2 top 2.7 mm tall): 59 % of Ø4; the spine set is lowered past the base's rear lip, which blocks growth over +1.5 (2.1 blocked); Morante 2026-11-28: «Opción 1»
   WARN  spine: 66.6% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
   WARN  spine: 0.7% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.32, e.g. at [0.0, 7.1, 7.0] (≤ 1%: edges or a few samples; look at it)
-  WARN  crank-1: 12.8% of its surface reads 0.02 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
-  WARN  crank-1: 0.1% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.38, e.g. at [6.6, -26.9, 14.2] (≤ 1%: edges or a few samples; look at it)
-  WARN  crank-2: 13.0% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
-  WARN  crank-2: 0.6% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.38, e.g. at [6.2, -11.7, 14.2] (≤ 1%: edges or a few samples; look at it)
-  WARN  crank-3: 13.6% of its surface reads 0.05 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
-  WARN  crank-3: 0.3% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.41, e.g. at [6.3, 6.2, 14.1] (≤ 1%: edges or a few samples; look at it)
-  WARN  crank-4: 12.9% of its surface reads 0.04 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
-  WARN  crank-4: 0.8% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.42, e.g. at [6.3, 25.3, 19.9] (≤ 1%: edges or a few samples; look at it)
+  WARN  crank-1: 13.0% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  ok    crank-1: walls ≥ 2.0 mm outside teeth and marks (thinnest 2.00)
+  WARN  crank-2: 12.5% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  WARN  crank-2: 0.5% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 0.95, e.g. at [6.3, -13.2, 15.3] (≤ 1%: edges or a few samples; look at it)
+  WARN  crank-3: 12.4% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  WARN  crank-3: 0.4% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.33, e.g. at [6.4, 5.3, 14.1] (≤ 1%: edges or a few samples; look at it)
+  WARN  crank-4: 11.6% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  WARN  crank-4: 0.8% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 0.98, e.g. at [6.3, 23.3, 14.6] (≤ 1%: edges or a few samples; look at it)
   ok    idler-1: walls ≥ 2.0 mm outside teeth and marks (thinnest 2.06)
   ok    idler-2: walls ≥ 2.0 mm outside teeth and marks (thinnest 2.06)
   ok    idler-3: walls ≥ 2.0 mm outside teeth and marks (thinnest 2.06)
@@ -436,11 +429,11 @@ cad_verify: PASS (0 failures, 88 warnings)
   ok    transfer: walls ≥ 2.0 mm outside teeth and marks (thinnest 1.99)
   WARN  journal-cap: 57.2% of its surface reads 0.05 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
   WARN  journal-cap: 0.8% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.20, e.g. at [-6.2, 18.3, 20.1] (≤ 1%: edges or a few samples; look at it)
-  WARN  motor-u: 47.1% of its surface reads 0.05 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
-  WARN  motor-u: 0.3% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.24, e.g. at [-3.1, -5.9, 30.9] (≤ 1%: edges or a few samples; look at it)
-  WARN  transfer-cheek: 76.6% of its surface reads 0.05 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
-  WARN  transfer-cheek: 0.5% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.60, e.g. at [-1.0, -15.2, 54.4] (≤ 1%: edges or a few samples; look at it)
-  ok    pinion: walls ≥ 2.0 mm outside teeth and marks (thinnest 4.22)
+  WARN  motor-u: 48.0% of its surface reads 0.05 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  WARN  motor-u: 0.4% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.24, e.g. at [-3.1, -5.9, 30.9] (≤ 1%: edges or a few samples; look at it)
+  WARN  transfer-cheek: 76.5% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  WARN  transfer-cheek: 0.7% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.60, e.g. at [-1.0, -15.1, 54.3] (≤ 1%: edges or a few samples; look at it)
+  ok    pinion: walls ≥ 2.0 mm outside teeth and marks (thinnest 4.12)
         leg-0: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-0: 94.9% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-0: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
@@ -531,12 +524,12 @@ cad_verify: PASS (0 failures, 88 warnings)
   WARN  leg-7: 0.8% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 0.06, e.g. at [-14.5, 22.0, 17.2] (≤ 1%: edges or a few samples; look at it)
 
 == 15 features: designed features present in the part's solid
-  ok    base: snap rib 1 100% inside the part's solid (box [4.5, -44.4, 13.8]..[12.6, -43.5, 14.8])
-  ok    base: snap rib 2 100% inside the part's solid (box [-12.6, -44.4, 13.8]..[-4.5, -43.5, 14.8])
-  ok    body: snap finger 1 100% inside the part's solid (box [5.0, -42.3, 12.9]..[12.1, -41.1, 24.9])
-  ok    body: snap hook 1 100% inside the part's solid (box [5.0, -43.3, 12.9]..[12.1, -42.2, 13.7])
-  ok    body: snap finger 2 100% inside the part's solid (box [-12.1, -42.3, 12.9]..[-5.0, -41.1, 24.9])
-  ok    body: snap hook 2 100% inside the part's solid (box [-12.1, -43.3, 12.9]..[-5.0, -42.2, 13.7])
+  ok    base: snap rib 1 100% inside the part's solid (box [4.5, -44.4, 13.8]..[12.6, -43.3, 14.8])
+  ok    base: snap rib 2 100% inside the part's solid (box [-12.6, -44.4, 13.8]..[-4.5, -43.3, 14.8])
+  ok    body: snap finger 1 100% inside the part's solid (box [5.0, -42.1, 12.9]..[12.1, -40.9, 24.9])
+  ok    body: snap hook 1 100% inside the part's solid (box [5.0, -43.3, 12.9]..[12.1, -42.0, 13.7])
+  ok    body: snap finger 2 100% inside the part's solid (box [-12.1, -42.1, 12.9]..[-5.0, -40.9, 24.9])
+  ok    body: snap hook 2 100% inside the part's solid (box [-12.1, -43.3, 12.9]..[-5.0, -42.0, 13.7])
 
 == 14 closed: windows that must be shut
   ok    body + base: Morante 2026-11-24: the mouth closed at the front: 4429 rays, deepest first hit 13.8 mm behind the outermost (limit 16); 225 rays through seams under 0.4 mm

@@ -17,7 +17,7 @@ Pipeline step 10–11 (plates and pre-print review). Done on 2026-11-28 (commit 
   bump was extruded the wrong way, fixed in `_prism_x`). A c13 for the body–base rim was built and dropped: the joint
   is the snap (c11) with the rim resting on the ledge, so c13 only repeated c8.
 - Plates (`print/README.md`): coupons; red body, red legs 0–3, red legs 4–7; yellow inner; **yellow motor** (pinion,
-  motor-u, transfer-cheek: printed only after the N20 arrives and c2/c10 are measured); blue base. The 0.70 red plate
+  motor-u, transfer-cheek: c2/c10 measured on the N20 2026-12-10, MOTOR_SEAT 0.1, DSHAFT 0.1); blue base. The 0.70 red plate
   is gone.
 - Snap ribs and fingers (bug found 2026-11-28): `shells.snap_geometry` scanned the cavity wall over y −40..−20, the S 0.70
   range; at S 1.0 the wall is at **yw −43.84**, the scan clipped it, the base ribs floated (dropped by the fuse) and the
@@ -70,7 +70,7 @@ and `GEAR_TIP` are still `assumed` (never on a coupon).
 
 - **Gears** (`drive.py`): module 1.0; crank and idlers 10 T, pinion 14 T, transfer 17 / 13 T. The crank turns 1.07 per
   pinion turn (`RATIO`). Pitch diameters are the S 0.70 ones (comment in `drive.py`).
-- **Motor**: generic GA12-N20 100:1, 3 V, Ø3 D shaft (`hardware.md`; modelled 12 × 10 × 24 mm, gearbox 9 + motor 15, to measure; `N20_*`). Torque need ≈ 0.09 kg·cm
+- **Motor**: generic GA12-N20 100:1, 3 V, Ø3 D shaft (`hardware.md`; 12 × 10 × 24 mm, shaft Ø3 × 10, 2.5 over the flat, measured 2026-12-10 as modelled; `N20_*`). Torque need ≈ 0.09 kg·cm
   at the cranks (estimate in `hardware.md`; the seller's rated 0.2 kg·cm; not measured).
 - **Drive unit** A + B + F: `journal-cap` (flat, also caps crank 4), `motor-u` (U closed by a strap), `transfer-cheek`;
   idlers and transfer on M3 shanks, no sleeves; the cell holder comes out without freeing crank 4.
@@ -132,4 +132,4 @@ A build or check over 60 s is a bug (`tools/timebudget.py`, `CAD_BUDGET` default
   `power_verify.py` are M3 (`hardware.md` as edited in the working tree, not yet committed).
 - `cad/README.md` «Time budget» says 40 s; the rule and `timebudget.py` are 60 s.
 - Optimizer proposals awaiting Morante: the fork failure in `--quick`, a stale-STL guard, one motion import.
-- On coupons, not printed yet: `PRESS` (c1, c11, c12), `GEAR_TIP` (c3), `DSHAFT` and `MOTOR_SEAT` (c10, c2: need the motor, not bought).
+- On coupons, not settled yet: `PRESS` (c1, c11, c12: batch 2), `GEAR_TIP` (c3: needs the M3 screws). `DSHAFT` and `MOTOR_SEAT` measured on c10 and c2, 2026-12-10.

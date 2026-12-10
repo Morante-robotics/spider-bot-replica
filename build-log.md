@@ -71,6 +71,7 @@ The robot's story in four parts, then what is left to do and a glossary.
    - [Pre-print review: spine stubs, a dropped snap and the kit](build-log/4-looks-first.md#pre-print-review-spine-stubs-a-dropped-snap-and-the-kit) · 2026-11-28 · 🔄 ready to print, coupons first
    - [Motor change: N10 07 to GA12-N20 3 V 100:1](build-log/4-looks-first.md#motor-change-n10-07-to-ga12-n20-3-v-1001) · 2026-12-01 · 🔄 model updated, motor to buy
    - [Where to buy: AliExpress dropped, EU shops only](build-log/4-looks-first.md#where-to-buy-aliexpress-dropped-eu-shops-only) · 2026-12-03 · 🔄 list rewritten, nothing bought
+   - [Coupons batch 1: results and the motor](build-log/4-looks-first.md#coupons-batch-1-results-and-the-motor) · 2026-12-10 · 🔄 8 of 12 measured, leg snap failed
 5. **[Open items](#open-items)**: everything still to do.
 6. **[Glossary](#glossary)**: the terms used in the entries.
 
@@ -89,7 +90,13 @@ archived in [Legs and drive](build-log/3-legs-and-drive.md).
 |---|---|---|
 | Speed, optional: the body skin (cad/body, 17–20 s) and the body's fixed stage (cold 40 s) are cached; make them faster if they get used often (`viewer/src/export.py` is down to 5 s) | [Fast shells](build-log/4-looks-first.md#fast-shells-clearances-designed-not-computed) | 3 |
 | Coupon for the leg snap: skipped by Morante; the leg joint (option D, groove and bead) is tested on the first plate (base + one leg) before the other 7 legs ([state](cad/robot/datasheet.md#3-leg--crank-joint-option-d-as-built)) | [N2 round r00](build-log/4-looks-first.md#n2-round-r00-the-inside-and-the-leg-hold) | 3 |
-| Print and measure the 12 coupons, c11 (the body–base snap) first ([kit](kits/02-s1-coupons-and-plates/kit.html)); c2 and c10 wait for the motor; the measured values go to `measurements.csv`, `cad/fits.py` follows | [Pre-print review](build-log/4-looks-first.md#pre-print-review-spine-stubs-a-dropped-snap-and-the-kit) | 5 |
+| Coupons c3, c4, c5 (gear tip, M3 pilots): tried with the M3 screws; values to `measurements.csv`, `cad/fits.py` follows | [Coupons batch 1](build-log/4-looks-first.md#coupons-batch-1-results-and-the-motor) | 5 |
+| **Resume here:** batch 2 coupons (c1 v2, c11 v2, c12 v2) are being designed in `cad/coupons/`; then review, plate, kit 02 and an entry | [Coupons batch 1](build-log/4-looks-first.md#coupons-batch-1-results-and-the-motor) | 5 |
+| Coupon c1 v2: no bead snapped over the pin (interference 0.29–0.46 a side); try 0.20 / 0.15 / 0.10 | [Coupons batch 1](build-log/4-looks-first.md#coupons-batch-1-results-and-the-motor) | 5 |
+| Coupon c11: finger piece printed fused to the wall piece (grip overlap); fix and check coupon pieces for overlap | [Coupons batch 1](build-log/4-looks-first.md#coupons-batch-1-results-and-the-motor) | 5 |
+| Coupon c12 v2: not testable (groove 2 layers deep, lip not held); wall printed standing, lid held as in the holder | [Coupons batch 1](build-log/4-looks-first.md#coupons-batch-1-results-and-the-motor) | 5 |
+| Kit 02: motor N10 → N20 | [Coupons batch 1](build-log/4-looks-first.md#coupons-batch-1-results-and-the-motor) | 5 |
+| Fit check (`cad/robot/fitcheck/check.py`) broken since the leg-joint redesign: `pocket_dr` undefined (line 672), 40 min a run | [Coupons batch 1](build-log/4-looks-first.md#coupons-batch-1-results-and-the-motor) | 3 |
 | One hardware order from EU shops, basket A or B: N20 3 V 100 rpm motor (the robot needs ≈ 0.09 kg·cm), springs, AG13 cells, M3 screws (ISO 7380 button heads and socket heads); measure the motor, springs and screw heads on arrival, see [`hardware.md`](hardware.md) | [Where to buy](build-log/4-looks-first.md#where-to-buy-aliexpress-dropped-eu-shops-only) | 5 |
 | Cold leg build over 40 s under load (`CAD_BUDGET`); a cold robot build takes 109 s and the full `cad_verify` ≈ 4 min with `--jobs 1`; its default second process does not finish (retention, print) | [Batch 1 result](build-log/4-looks-first.md#batch-1-result-the-mechanism-is-not-printable-at-this-size) | 3 |
 | Body: the curved top panels and the chin grille, if Morante wants them later (a build takes 60–80 s) | [Meshes become parameters](build-log/4-looks-first.md#meshes-become-parameters) | 3 |

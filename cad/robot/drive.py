@@ -77,8 +77,8 @@ TI = int(CL.TI); _a = math.radians(CL.TANG)
 T = (I[TI][0] + cc(ZS, ZI[TI]) * math.cos(_a), I[TI][1] + cc(ZS, ZI[TI]) * math.sin(_a))
 XB0 = WX1 + F.GEAR_AXIAL.side                       # big gear and pinion face (+x of the +x wall)
 _m = math.radians(CL.MANG); MC = (T[0] + cc(ZB, ZP) * math.cos(_m), T[1] + cc(ZB, ZP) * math.sin(_m))
-# N20 (hardware.md: generic GA12-N20 3 V metal gearbox, Ø3 D-shaft; 12 x 10 section, 24 long with its gearbox (9 + 15, sellers' drawings): check.py, to be
-# measured when bought, plan m5): its gearbox face at MX1, shaft to the pinion's far face
+# N20 (hardware.md: generic GA12-N20 3 V metal gearbox, Ø3 D-shaft, 2.5 over the flat; 12 x 10 section, 24 long with its gearbox:
+# measured 2026-12-10, measurements.csv; plan m5): its gearbox face at MX1, shaft to the pinion's far face
 N20_W, N20_H, N20_L = 12.0, 10.0, 24.0
 MX1 = XB0 - F.GEAR_AXIAL.side; MX0 = MX1 - N20_L
 SHAFT_R, SHAFT_FLAT = 1.5, 0.5                      # Ø3 D-shaft, flat 0.5 deep (fits.DSHAFT)
@@ -237,17 +237,18 @@ def spine():
     return sp
 
 
-MARK_H, MARK_DEPTH = 3.0, 0.5                      # engraved number: ≈ 3 mm high (datasheet Phase 1, mark), 0.5 deep into the hub face
+MARK_H, MARK_DEPTH = 3.0, 0.5                      # MARK_H, MARK_DEPTH: the coupon labels' digit (3 mm high, 0.5 deep); the crank marks are dots (below)
 MARK_FS = 4.2                                       # build123d Text font size whose digits stand 3.07 mm tall (bold)
+MARK_DOT_D, MARK_DOT_PITCH = 1.2, 2.0               # crank marks (Morante 2026-12-05: dots, digits blurred at 0.5): Ø1.2 dots, 0.5 deep (MARK_DEPTH), dice pattern, dot centres 2.0 apart
+# crank i+1 gets i+1 dots; centres within r 1.42 of the hub centre (+ 0.6 dot radius = 2.02 <= 2.2, inside the hub r 2.93)
+_d = MARK_DOT_PITCH / 2
+MARK_DOTS = {1: [(0, 0)], 2: [(-_d, -_d), (_d, _d)], 3: [(-_d, -_d), (0, 0), (_d, _d)], 4: [(-_d, -_d), (_d, -_d), (-_d, _d), (_d, _d)]}   # (dy, dz) in the robot frame, read from +x with z up
 
 
 def mark_cutter(i):
-    """Cutter of crank i's number (i+1) on the +x web hub face (x = WB1), read from +x with z up; centred on the hub."""
-    from build123d import Text, FontStyle
+    """Cutter of crank i's mark, i+1 round dots (dice pattern) on the +x web hub face (x = WB1), centred on the hub."""
     o = (Oy[i], Oz)
-    t = Text(str(i + 1), MARK_FS, font_style=FontStyle.BOLD, align=(Align.CENTER, Align.CENTER))
-    t = extrude(t.faces().sort_by(Axis.Z)[0], MARK_DEPTH + 0.5)               # z 0..depth+0.5 (the part past the face is air)
-    return Pos(WB1 - MARK_DEPTH, o[0], o[1]) * Rot(0, 90, 0) * Rot(0, 0, 90) * t
+    return fuse([cylx(o[0] + dy, o[1] + dz, MARK_DOT_D / 2, WB1 - MARK_DEPTH, WB1 + 0.5) for dy, dz in MARK_DOTS[i + 1]])
 
 
 def crank(i):
@@ -268,7 +269,7 @@ def crank(i):
         ca, cb = (WB1 - 0.01, COLLAR_X1) if sx > 0 else (-COLLAR_X1, -WB1 + 0.01)
         if COLLAR: parts.append(cylx(A[1], A[2], COLLAR_R, ca, cb))          # collar: the leg's inner stop along x (off: see report)
     c = fuse(parts)
-    c = c - mark_cutter(i)                                                  # engraved number i+1 on the +x web hub: which crank, which end
+    c = c - mark_cutter(i)                                                  # i+1 engraved dots on the +x web hub: which crank, which end
     return c
 
 

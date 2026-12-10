@@ -18,7 +18,7 @@ def tick(m): print(f"[{time.time() - _t0:5.1f}s] {m}", file=sys.stderr)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 # the layout chosen at the S 0.70 probe of 2026-11-21 (env values, overridable)
 LAYOUT = dict(MANG=78, PY=14.4, PZ=31, TANG=107.5, DSY1=8.3, DSY2=8.075, DBH=2.45, SWZ=22, JZ=43.5, WEBW=0.55, KEELFIX=1,
-              HSZ=1, RYO=1.3, CLX1=-2.1, CTX0=-7.0, NSX=18.5, BSA=44, PR=2.35, SNT=0.8, RIBD=0.9, SNZ=9, N=70, EARH2=1.0)
+              HSZ=1, RYO=1.3, CLX1=-2.1, CTX0=-7.0, NSX=18.5, BSA=44, PR=2.35, SNT=0.8, RIBD=1.04, SNZ=9, N=70, EARH2=1.0)
 for _k, _v in LAYOUT.items(): os.environ.setdefault(_k, str(_v))
 from fit_env import *
 import fit_legs as LR
@@ -437,7 +437,10 @@ for k in range(24):
             g_ = t_.query(lq, distance_upper_bound=4)[0].min()
             if g_ < gl_[0]: gl_ = (g_, (Lg, k, "own"))
 rows.append((gl_[0], F.LEG_PATH.side, "leg-arms", f"cranks (own web, other cranks; waived end excluded) leg {gl_[1][0]} pose {gl_[1][1]} {gl_[1][2]}", ""))
-rows.append((gw_[0], 0.0, "leg-end cranks 2/3", f"neighbour crank pin+webs (LEG_PATH waived to 0) leg {gw_[1][0]} pose {gw_[1][1]} crank {gw_[1][2]+1}", ""))
+if gw_[1] is None:                                     # no leg end within 4 mm of a neighbour crank: the waiver is unused
+    rows.append((4.0, 0.0, "leg-end cranks 2/3", "neighbour crank pin+webs: > 4 mm (waiver unused)", ""))
+else:
+    rows.append((gw_[0], 0.0, "leg-end cranks 2/3", f"neighbour crank pin+webs (LEG_PATH waived to 0) leg {gw_[1][0]} pose {gw_[1][1]} crank {gw_[1][2]+1}", ""))
 # signed (capsule) check of the leg ends: point clouds cannot see two solids that pass into each other
 def _segd(p0, p1, q0, q1, n=60):
     t = np.linspace(0, 1, n); p = p0 + t[:, None] * (p1 - p0); q = q0 + t[:, None] * (q1 - q0)

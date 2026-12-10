@@ -8,3 +8,35 @@ date,part,feature,nominal_mm,measured_mm,tool,result,entry
 2026-11-12,gear train test v2,crank gear face to spine wall a side,0.25,,by hand,turned without the cap,gear-train-test-v2-the-cap
 2026-11-12,gear train test v2,idler face to spine wall a side,0.45,,by hand,turned without the cap,gear-train-test-v2-the-cap
 2026-11-12,test cap v2.1 (gear train test),tongue in journal slot a side,0.15,,by hand,went on and the train turned (tongues 4.2 in 4.5 slot),gear-train-test-v2-the-cap
+2026-12-04,c11 snap coupon,body-base snap rib depth 1.09 (rib 1),1.09,,by hand,hook snaps over it,coupons-batch-1-results-and-the-motor
+2026-12-04,c11 snap coupon,body-base snap rib depth 1.29 (rib 2: robot value),1.29,,by hand,hook snaps over it,coupons-batch-1-results-and-the-motor
+2026-12-04,c11 snap coupon,body-base snap rib depth 1.49 (rib 3),1.49,,by hand,hook snaps over it; best catch; chosen (pull-out not judged reliably by hand),coupons-batch-1-results-and-the-motor
+2026-12-04,c1 leg snap coupon,bead inner r 1.68 (tube 1: neck + TURN; pin straight) on pin r 2.14,1.68,,by hand,tube starts on the pin and stops at the bead: does not snap over,coupons-batch-1-results-and-the-motor
+2026-12-04,c1 leg snap coupon,bead inner r 1.80 (tube 2: robot value leg 0/4) on pin r 2.14,1.80,,by hand,tube starts on the pin and stops at the bead: does not snap over,coupons-batch-1-results-and-the-motor
+2026-12-04,c1 leg snap coupon,bead inner r 1.85 (tube 3: leg 3/7) on pin r 2.14,1.85,,by hand,tube starts on the pin and stops at the bead: does not snap over,coupons-batch-1-results-and-the-motor
+2026-12-04,c7 leg turn coupon,leg tube bore on crank pin r 2.14: TURN 0.15 a side (tube 1),0.15,,by hand,rubs hard; does not turn,coupons-batch-1-results-and-the-motor
+2026-12-04,c7 leg turn coupon,leg tube bore on crank pin r 2.14: TURN 0.25 a side (tube 2: robot value),0.25,,by hand,turns and rocks a little; good; fits.TURN confirmed,coupons-batch-1-results-and-the-motor
+2026-12-04,c7 leg turn coupon,leg tube bore on crank pin r 2.14: TURN 0.35 a side (tube 3),0.35,,by hand,very loose,coupons-batch-1-results-and-the-motor
+2026-12-04,c12 cell lid coupon,lid lip bump 0.3 / 0.4 / 0.5 in the wall piece's groove (0.4 deep),0.4,,by hand,not testable: the groove (0.4 deep on the flat-printed wall's top face = 2 layers) is barely visible and nothing holds the lip against the wall; no lid snaps,coupons-batch-1-results-and-the-motor
+2026-12-04,c9 leg window coupon,slot round a 4.0 strip: 0.40 a side (slot 1; designed 4.80 wide),4.80,4.9,caliper (0.1 resolution),strip loose; no rubbing,coupons-batch-1-results-and-the-motor
+2026-12-04,c9 leg window coupon,slot round a 4.0 strip: 0.50 a side (slot 2: robot LEG_PATH; designed 5.00 wide),5.00,5.0,caliper (0.1 resolution),strip loose; no rubbing,coupons-batch-1-results-and-the-motor
+2026-12-04,c9 leg window coupon,slot round a 4.0 strip: 0.60 a side (slot 3; designed 5.20 wide),5.20,5.1,caliper (0.1 resolution),strip loose; no rubbing,coupons-batch-1-results-and-the-motor
+2026-12-04,c9 leg window coupon,strip width,4.00,4.0,caliper (0.1 resolution),as designed,coupons-batch-1-results-and-the-motor
+2026-12-04,c8 neighbour coupon,gap between two printed blocks 0.05 (pair 1),0.05,,by hand,welded: do not separate,coupons-batch-1-results-and-the-motor
+2026-12-04,c8 neighbour coupon,gap between two printed blocks 0.10 (pair 2: robot NEIGHBOUR),0.10,,by hand,welded: do not separate,coupons-batch-1-results-and-the-motor
+2026-12-04,c8 neighbour coupon,gap between two printed blocks 0.15 (pair 3),0.15,,by hand,separate by hand: NEIGHBOUR must be at least 0.15,coupons-batch-1-results-and-the-motor
+2026-12-05,c6 marks coupon,engraved digits 3 mm depth 0.3 (tile 1),0.3,,by eye at arm's length,digits blur together: not readable,coupons-batch-1-results-and-the-motor
+2026-12-05,c6 marks coupon,engraved digits 3 mm depth 0.5 (tile 2: robot MARK_DEPTH),0.5,,by eye at arm's length,digits blur together: not readable,coupons-batch-1-results-and-the-motor
+2026-12-05,c6 marks coupon,engraved digits 3 mm depth 0.7 (tile 3),0.7,,by eye at arm's length,reads well: MARK_DEPTH must be at least 0.7,coupons-batch-1-results-and-the-motor
+2026-12-10,N20 motor (CHANCS GA12-N20 3 V 100 rpm),body width,12.0,12.0,caliper (0.1 resolution),as modelled (drive.N20_W),coupons-batch-1-results-and-the-motor
+2026-12-10,N20 motor (CHANCS GA12-N20 3 V 100 rpm),body height,10.0,10.0,caliper (0.1 resolution),as modelled (drive.N20_H),coupons-batch-1-results-and-the-motor
+2026-12-10,N20 motor (CHANCS GA12-N20 3 V 100 rpm),body length gearbox + motor without shaft,24.0,24.0,caliper (0.1 resolution),as modelled (drive.N20_L),coupons-batch-1-results-and-the-motor
+2026-12-10,N20 motor (CHANCS GA12-N20 3 V 100 rpm),D-shaft diameter across the round sides,3.0,3.0,caliper (0.1 resolution),as modelled (drive.SHAFT_R),coupons-batch-1-results-and-the-motor
+2026-12-10,N20 motor (CHANCS GA12-N20 3 V 100 rpm),D-shaft flat to the opposite round side,2.5,2.5,caliper (0.1 resolution),as modelled (drive.SHAFT_FLAT 0.5),coupons-batch-1-results-and-the-motor
+2026-12-10,N20 motor (CHANCS GA12-N20 3 V 100 rpm),D-shaft length out of the gearbox,10.0,10.0,caliper (0.1 resolution),as modelled,coupons-batch-1-results-and-the-motor
+2026-12-10,c2 motor seat coupon,N20 in its U: 0.10 a side (U 1),0.10,,by hand,drops in; rattles very slightly (almost none); best,coupons-batch-1-results-and-the-motor
+2026-12-10,c2 motor seat coupon,N20 in its U: 0.20 a side (U 2: robot value),0.20,,by hand,drops in; rattles,coupons-batch-1-results-and-the-motor
+2026-12-10,c2 motor seat coupon,N20 in its U: 0.30 a side (U 3),0.30,,by hand,drops in; rattles,coupons-batch-1-results-and-the-motor
+2026-12-10,c10 D-shaft coupon,pinion D-bore on the N20 shaft: radius -0.10 (gear 1),-0.10,,by hand,does not go on,coupons-batch-1-results-and-the-motor
+2026-12-10,c10 D-shaft coupon,pinion D-bore on the N20 shaft: radius 0 (gear 2: robot value),0.00,,by hand,does not go on,coupons-batch-1-results-and-the-motor
+2026-12-10,c10 D-shaft coupon,pinion D-bore on the N20 shaft: radius +0.10 (gear 3),0.10,,by hand,goes on with a firm press and stays fixed; chosen,coupons-batch-1-results-and-the-motor
