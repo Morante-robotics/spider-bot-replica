@@ -19,3 +19,24 @@ Morante's decisions (2026-11-28):
 - Looks at S 1.0: «Se parece, adelante con lo siguiente».
 
 Residual risks: the c11 finger may crack (then print it lying down); the base support may leave marks in the slots; the motor fits (N20) are still assumed.
+
+# Design review, pre-print gate (2026-12-10, robot plates in print/robot/)
+
+**CHANGES (small), answered by Morante; first batch = robot-blue-base + robot-yellow + robot-red-leg-0 (3 h 30, 65 g).**
+
+- WARN (75): mesh chord noise and edge thinning as before; short uprights (crank tabs, journal-cap tongues, holder posts)
+  low risk, handle the cap gently; the base's 0.1 mm² sections at z 17–26 are the 0.1 flat left by the rib chamfer
+  (`shells.RIB_CH`, catch face untouched). Support over the part: crank pin underside (below), leg tube/window, base finger
+  slots and back pocket (cleaning step), cell-holder pockets, transfer. Body 2338 mm² not yet explained: to read before the
+  body plate (not in batch 1).
+- Base on its flank (`@0,-90,0`, 28 %): the keel counterbores print horizontal (no support inside, plater's G-code map);
+  if an M3×5 binds, ream with a 3 mm drill.
+- Crank pin: support lies on the pin underside (no pin-horizontal orientation avoids it; coupon c1 printed its pin on the
+  bed). Pin vertical rejected (layers across the bending load).
+- Leg tilted ±110°: hairline first layer held by the tree support base; Bambu lays no brim.
+- Lid tested without cells proves the click, not the stiffness with the stacks and springs.
+
+Morante's decisions (2026-12-10):
+- Crank pins: «Probar tal cual» (scrape and sand, photo before the leg; if it fails, a break-off foot and reprint the cranks).
+- Leg 0: «Imprimir y vigilar» (if it lifts, mouse ears on the plate).
+- Screws: «No los marques como que los tengo, pero me apañaré con otros tornillos que tengo para probar» (Have stays «?»).

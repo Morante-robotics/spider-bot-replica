@@ -1,0 +1,219 @@
+{
+ "title": "Spider-Bot S 1.0: robot batch 1 (base, mechanism, leg 0)",
+ "tests": "The first robot parts at S 1.0, on three plates (3 h 30, 65 g). Leg 0, the worst case (pushed on tilted 12.9 deg to the pin), snaps on crank 1's pin and turns. The crank turns in the spine on the base. The 2 keel M3×5 screws bite into the Ø2.8 pilots. The cell lid snaps on the holder (without cells: this proves the click, not the stiffness with 3 stacks and springs). The gear train turns by hand, then with the N20 motor (pinion pressed on the D-shaft). The body and legs 1 to 7 wait for this result.",
+ "works_if": "Leg 0 goes on, clicks, turns freely with its crank and does not fall off; the crank turns in the spine; both keel screws bite; the lid clicks and holds; the train turns by hand, and the motor turns it on 3 V with the cranks going the right way.",
+ "decisions": [
+  "Crank pins (Morante, 2026-12-10, «Probar tal cual»): the support lies on the underside of each crank pin. Scrape it and fine-sand it, PHOTOGRAPH the pin before the leg goes on. If the leg jams or is loose, the fix is a break-off foot and only the cranks are reprinted.",
+  "Leg 0 (Morante, 2026-12-10, «Imprimir y vigilar»): it touches the bed by a thin edge held by the tree support's base. Watch the first layers and the first hour. If it lifts, stop and tell Claude (fix: flat «mouse ears» on the plate).",
+  "Screws (Morante, 2026-12-10, «No los marques como que los tengo, pero me apañaré con otros tornillos que tengo para probar»): stand-ins are listed under Hardware; hardware.md «Have» stays untouched."
+ ],
+ "print": [
+  {
+   "plate": "print/robot/robot-blue-base.3mf",
+   "what_for": "Blue: the base, on its flank (keel counterbores print horizontal). Support 5.1 g (28 %).",
+   "grams": 23.2,
+   "hours": "1 h 03",
+   "image": "plate-blue-base.png"
+  },
+  {
+   "plate": "print/robot/robot-yellow.3mf",
+   "what_for": "Yellow: the whole mechanism: spine, cranks 1-4, idlers 1-3, transfer, pinion, motor U, transfer cheek, journal cap, cell lid, cell holder. Support 3.3 g (14 %).",
+   "grams": 27.5,
+   "hours": "1 h 37",
+   "image": "plate-yellow.png"
+  },
+  {
+   "plate": "print/robot/robot-red-leg-0.3mf",
+   "what_for": "Red: leg 0 alone, tilted on its side; brim 5 mm set (Bambu lays almost none). Support 1.4 g (11 %). Watch it.",
+   "grams": 14.5,
+   "hours": "0 h 49",
+   "image": "plate-red-leg-0.png"
+  }
+ ],
+ "not_yet": [
+  "robot-red-body, robot-red-legs-1-3, robot-red-legs-4-7: wait until leg 0 has snapped and turned on crank 1.",
+  "Nothing else: no cells, springs, nickel strip, switch, LEDs or JST yet (assembly steps 33-35 and 37-40)."
+ ],
+ "extra": [
+  {
+   "title": "Clean before assembly:",
+   "items": [
+    "Base: the finger slots and the back pocket (support). Tweezers or a toothpick, then a cutter.",
+    "Cell holder: the three pockets.",
+    "Transfer: the support in its gears.",
+    "Crank pins: scrape and fine-sand the underside; photograph (see Decisions). Hold the crank by its web, not by the pin.",
+    "Hold leg 0 by the arm, never by the end tube: levering on the arm bends it.",
+    "Keel counterbores print horizontal (base on its flank). If an M3×5 binds, ream the Ø2.8 pilot / Ø3.3 counterbore by hand with a 3 mm drill."
+   ]
+  },
+  {
+   "title": "Which assembly steps to do now (the pictures show the whole robot):",
+   "items": [
+    "Do: 1 to 18 (base, cranks, idlers, cap, transfer, motor U, axles, spine into the base, keel), 23 (leg 0), 27-32 (holder, pinion, motor, cheek, strap), 36 (lid).",
+    "Skip: 19-22, 24-26 (legs 1-7), 33-35 (nickel strip, springs, cells), 37-40 (JST, LEDs, switch, body).",
+    "Leg 0 goes on after the cranks have turned half a turn (pose 12) from where they went in (pose 0)."
+   ]
+  }
+ ],
+ "tools": [
+  "caliper",
+  "2.5 mm hex key (socket heads)",
+  "2 mm hex key (button heads)",
+  "pliers",
+  "cutter and fine sandpaper",
+  "tweezers or a toothpick",
+  "3 mm drill bit (only if a keel screw binds)",
+  "a 3 V source for the N20 (bench supply, or 2 AAA cells in series)",
+  "phone for photos and a video"
+ ],
+ "hardware_note": [
+  "Needed in batch 1: 2 keel screws, 2 M3×10 socket (strap, holder), 3 M3×10 + 1 M3×16 button, the N20 motor and its shaft. The rest of the list is for later steps.",
+  "Stand-ins for the test (these are not the robot's screws; throw them away after): keel M3×5 socket: any M3 of 5 mm or shorter, any head that fits Ø5.5 (do not use longer: 6 left the wall over the pilot too thin).",
+  "Strap and holder, M3×10 socket: any M3 from 8 to 12 mm, head up to Ø5.7; a long one must not poke out of the strap or holder.",
+  "Axles 1-3, M3×10 button (ISO 7380, head 1.65 tall): any M3 from 8 to 12 mm. A socket head is 3.0 tall: it may rub the next wall, so turn the idler by hand to check. Transfer axle M3×16 button: any M3 from 14 to 18 mm, same check.",
+  "Report in the results which screws you used, so Claude can tell a screw problem from a part problem."
+ ],
+ "steps": {
+  "crank-1": "Set the crank's journals in the spine's slots at pose 0 (its gear is printed at its phase). The dots on the +x web hub say which crank (1 dot = crank 1). Scrape the pin before the leg goes on, not now.",
+  "crank-2": "Same: 2 dots.",
+  "crank-3": "Same: 3 dots.",
+  "crank-4": "Same: 4 dots.",
+  "idler-1": "Drop the idler over its hole between two cranks; it meshes as it drops. Hold it by hand at its hole.",
+  "idler-2": "Same, the next hole.",
+  "idler-3": "Same, the last hole.",
+  "journal-cap": "Lower the cap over the cranks: rails flat on the wall tops, 8 tongues in the 4 slots, lug 3 on the -x side over idler hole 3. It also caps crank 4.",
+  "axle-3": "From the -x side, an M3×10 button screw through lug 3 and idler 3, with the 2 mm hex key. Snug, not forced: it is a shaft in plastic.",
+  "transfer": "Drop the double gear into the cap notch: the small gear meshes idler 2. It goes in before the motor U.",
+  "motor-u": "Lower the U: ledge on the cap, web lugs over idler holes 1 and 2, boss beside the transfer.",
+  "axle-1": "From the -x side, an M3×10 button screw through the U web lug and idler 1.",
+  "axle-2": "Same for idler 2.",
+  "transfer-pin": "From the -x side, the M3×16 button screw through the web, the boss and the transfer.",
+  "spine": "Lower the whole spine (cranks, idlers, cap, transfer, U) onto the keel bosses of the base, then slide it 1 mm.",
+  "keel-1": "Stand the base on its flank. From below, an M3×5 socket screw into the keel counterbore and its pilot, 2.5 mm hex key. Stop when the head sits in the counterbore.",
+  "keel-2": "Same for the second keel screw.",
+  "leg-2": "Not in batch 1: skip (not printed).",
+  "leg-4": "Not in batch 1: skip (not printed).",
+  "leg-5": "Not in batch 1: skip (not printed).",
+  "leg-7": "Not in batch 1: skip (not printed).",
+  "leg-0": "First scrape and sand crank 1's pin underside and photograph it. Turn the cranks half a turn by hand (pose 12). Drop leg 0 through its window by the arm and slide its end tube onto the pin, pushing along the pin. The tube is tilted about 12.9 deg to the pin here: expect more force than c1's 0.05. If a bead sticks, file it (Morante's decision) and tell Claude where.",
+  "leg-1": "Not in batch 1: skip (not printed).",
+  "leg-3": "Not in batch 1: skip (not printed).",
+  "leg-6": "Not in batch 1: skip (not printed).",
+  "cell-holder": "Lower the holder: post on the cap, tab on ear 2, screw hole over the U floor's key hole. No rubber band.",
+  "holder-screw": "An M3×10 socket screw through the holder tab, 2.5 mm hex key. Do not overtighten.",
+  "pinion": "On the bench: press the pinion on the N20's D-shaft to its stop, flat to the D. Hold the motor by its body, not the shaft.",
+  "n20-motor": "Drop the motor with its pinion into the U: the pinion meshes the big transfer gear.",
+  "transfer-cheek": "From above, put the cheek over the transfer pin end, strap over the motor U, on the +x side of the big gear.",
+  "strap-screw": "One M3×10 socket screw through the strap: the motor is clamped. Turn a crank gear by hand: the whole train turns.",
+  "nickel-strip": "Not in batch 1: skip.",
+  "cell-springs": "Not in batch 1: skip.",
+  "ag13-cells": "Not in batch 1: skip.",
+  "cell-lid": "Empty holder: press the lid down from above, back lips over the back wall, key in the back notch. It goes on one way. Then lift it off and on again twice.",
+  "jst-xh": "Not in batch 1: skip.",
+  "leds": "Not in batch 1: skip.",
+  "ss12d00-switch": "Not in batch 1: skip.",
+  "body": "Not in batch 1: skip (not printed)."
+ },
+ "check": {
+  "crank-1": "Journals sit in their slots, the dot is on the +x hub.",
+  "crank-2": "Journals in their slots.",
+  "crank-3": "Journals in their slots.",
+  "crank-4": "Journals in their slots.",
+  "idler-1": "It meshes both cranks and turns them by hand.",
+  "idler-2": "It meshes both cranks.",
+  "idler-3": "It meshes both cranks.",
+  "journal-cap": "Rails flat, no gap, the cranks still turn.",
+  "axle-3": "Idler 3 turns free, the cap is held.",
+  "transfer": "Small gear meshes idler 2 and turns it.",
+  "motor-u": "Ledge on the cap, lugs over the holes.",
+  "axle-1": "Idler 1 turns free.",
+  "axle-2": "Idler 2 turns free.",
+  "transfer-pin": "The double gear turns free.",
+  "spine": "Spine sits on the keel bosses, the cranks turn in the base.",
+  "keel-1": "Screw bites (resists, then seats); the head is not proud.",
+  "keel-2": "Both screws bite; the spine does not move on the base.",
+  "leg-2": "Nothing to check.",
+  "leg-4": "Nothing to check.",
+  "leg-5": "Nothing to check.",
+  "leg-7": "Nothing to check.",
+  "leg-0": "The bead clicks; the leg turns freely with the crank, does not rub the window, does not come off by itself. Write down the force (light / firm / very hard) and any filing.",
+  "leg-1": "Nothing to check.",
+  "leg-3": "Nothing to check.",
+  "leg-6": "Nothing to check.",
+  "cell-holder": "Seated on the post and the tab, no rocking.",
+  "holder-screw": "Holder held, nothing rubs the gears.",
+  "pinion": "Pressed to its stop; it does not spin on the shaft.",
+  "n20-motor": "Pinion meshes the big gear; the motor sits in the U.",
+  "transfer-cheek": "Cheek seated, strap over the motor.",
+  "strap-screw": "Motor clamped; the train turns by hand without binding.",
+  "nickel-strip": "Nothing to check.",
+  "cell-springs": "Nothing to check.",
+  "ag13-cells": "Nothing to check.",
+  "cell-lid": "It clicks and holds; it comes off with a firm pull. This is the click only, not the stiffness with cells and springs.",
+  "jst-xh": "Nothing to check.",
+  "leds": "Nothing to check.",
+  "ss12d00-switch": "Nothing to check.",
+  "body": "Nothing to check."
+ },
+ "when": {
+  "crank pin Ø3": "before the leg goes on, and again after sanding (crank 1 at least). The pin is Ø4.29 at S 1.0: «Ø3» in the name is the old S 0.70 size",
+  "journal slot width": "on the bare spine, before the cranks go in",
+  "cradle Ø (cell + 0.15 a side)": "on the cell holder pockets, after cleaning, before the lid",
+  "tab hole Ø (M3 + STEEL)": "on the holder tab hole, before its screw"
+ },
+ "record": [
+  "Plate leg 0 at minute 5 and after the first hour: a close-up of the first layer on the bed (is the thin edge holding?), side-on.",
+  "Plates fresh off the bed: one photo each, from above.",
+  "Crank 1's pin before the leg goes on: close-up from the side, underside toward the camera, a ruler beside it, after scraping and sanding.",
+  "Leg 0 going on: a short video from the front-above, the tilted push, and a photo of the leg on, from the front and from above.",
+  "The leg turning with its crank by hand: a 10 s video from the front.",
+  "The gear train: a 10 s video from above (cap off if it helps) turning by hand, and a short video of the N20 turning it on 3 V, with the cranks' direction visible (forward is -y).",
+  "Any piece that cracked, jammed or lifted: a close-up with a ruler beside it, and the screws you used."
+ ],
+ "glossary": [
+  [
+   "Spine",
+   "the yellow centre piece that holds the gears and cranks."
+  ],
+  [
+   "Crank",
+   "the printed shaft with a gear and an offset pin; each leg rides on one."
+  ],
+  [
+   "Pin",
+   "the short shaft of the crank where the leg's end tube snaps on."
+  ],
+  [
+   "Idler",
+   "a gear between two cranks so they turn together."
+  ],
+  [
+   "Keel",
+   "the bosses on the base where the spine is screwed from below."
+  ],
+  [
+   "Pilot",
+   "a small hole where a screw cuts its own thread (Ø2.8)."
+  ],
+  [
+   "Counterbore",
+   "a wider hole that sinks the screw head."
+  ],
+  [
+   "Support",
+   "thin extra plastic the printer lays under overhangs; it breaks off."
+  ],
+  [
+   "Mouse ears",
+   "flat discs at a part's corners that hold it to the bed."
+  ],
+  [
+   "Pose 12",
+   "the cranks half a turn from where they went in (pose 0)."
+  ],
+  [
+   "Push-on",
+   "the force to push the leg's tube over the pin's bead."
+  ]
+ ]
+}

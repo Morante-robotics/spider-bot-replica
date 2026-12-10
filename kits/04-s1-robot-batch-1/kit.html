@@ -1,0 +1,253 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Spider-Bot S 1.0: robot batch 1 (base, mechanism, leg 0)</title><style>body{font:17px/1.45 -apple-system,system-ui,sans-serif;margin:0 auto;max-width:760px;padding:16px;color:#1a1a1a;
+background:#fff}h1{font-size:1.5em;margin:.2em 0}h2{font-size:1.2em;border-bottom:2px solid #1a1a1a;margin-top:1.6em}
+img{width:100%;height:auto;border:1px solid #ddd;border-radius:6px}table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid #ddd;padding:6px 4px;text-align:left;vertical-align:top}.falta{color:#c0392b;
+font-weight:bold}.paso{border:1px solid #ccc;border-radius:8px;padding:10px;margin:14px 0}.n{display:inline-block;
+background:#1a1a1a;color:#fff;border-radius:50%;width:1.8em;height:1.8em;text-align:center;line-height:1.8em;
+font-weight:bold;margin-right:.4em}.ok{color:#1e7e34}.mark{background:#fff3cd;padding:2px 6px;border-radius:4px}</style>
+<h1>Spider-Bot S 1.0: robot batch 1 (base, mechanism, leg 0)</h1>
+<h2>1 · What this tests</h2>
+<p>The first robot parts at S 1.0, on three plates (3 h 30, 65 g). Leg 0, the worst case (pushed on tilted 12.9 deg to the pin), snaps on crank 1&#x27;s pin and turns. The crank turns in the spine on the base. The 2 keel M3×5 screws bite into the Ø2.8 pilots. The cell lid snaps on the holder (without cells: this proves the click, not the stiffness with 3 stacks and springs). The gear train turns by hand, then with the N20 motor (pinion pressed on the D-shaft). The body and legs 1 to 7 wait for this result.</p>
+<p><b>Works if:</b> Leg 0 goes on, clicks, turns freely with its crank and does not fall off; the crank turns in the spine; both keel screws bite; the lid clicks and holds; the train turns by hand, and the motor turns it on 3 V with the cranks going the right way.</p>
+<p><b>Decisions</b></p><ul><li>Crank pins (Morante, 2026-12-10, «Probar tal cual»): the support lies on the underside of each crank pin. Scrape it and fine-sand it, PHOTOGRAPH the pin before the leg goes on. If the leg jams or is loose, the fix is a break-off foot and only the cranks are reprinted.</li><li>Leg 0 (Morante, 2026-12-10, «Imprimir y vigilar»): it touches the bed by a thin edge held by the tree support&#x27;s base. Watch the first layers and the first hour. If it lifts, stop and tell Claude (fix: flat «mouse ears» on the plate).</li><li>Screws (Morante, 2026-12-10, «No los marques como que los tengo, pero me apañaré con otros tornillos que tengo para probar»): stand-ins are listed under Hardware; hardware.md «Have» stays untouched.</li></ul>
+<h2>2 · What to print</h2>
+<table><tr><th>Plate</th><th>What for</th><th>g</th><th>h</th></tr><tr><td>print/robot/robot-blue-base.3mf</td><td>Blue: the base, on its flank (keel counterbores print horizontal). Support 5.1 g (28 %).</td><td>23.2</td><td>1 h 03</td></tr><tr><td>print/robot/robot-yellow.3mf</td><td>Yellow: the whole mechanism: spine, cranks 1-4, idlers 1-3, transfer, pinion, motor U, transfer cheek, journal cap, cell lid, cell holder. Support 3.3 g (14 %).</td><td>27.5</td><td>1 h 37</td></tr><tr><td>print/robot/robot-red-leg-0.3mf</td><td>Red: leg 0 alone, tilted on its side; brim 5 mm set (Bambu lays almost none). Support 1.4 g (11 %). Watch it.</td><td>14.5</td><td>0 h 49</td></tr></table>
+<img src="plate-blue-base.png" loading="lazy">
+<img src="plate-yellow.png" loading="lazy">
+<img src="plate-red-leg-0.png" loading="lazy">
+<p><b>Do not print yet:</b></p><ul><li>robot-red-body, robot-red-legs-1-3, robot-red-legs-4-7: wait until leg 0 has snapped and turned on crank 1.</li><li>Nothing else: no cells, springs, nickel strip, switch, LEDs or JST yet (assembly steps 33-35 and 37-40).</li></ul>
+<p><b>Clean before assembly:</b></p><ul><li>Base: the finger slots and the back pocket (support). Tweezers or a toothpick, then a cutter.</li><li>Cell holder: the three pockets.</li><li>Transfer: the support in its gears.</li><li>Crank pins: scrape and fine-sand the underside; photograph (see Decisions). Hold the crank by its web, not by the pin.</li><li>Hold leg 0 by the arm, never by the end tube: levering on the arm bends it.</li><li>Keel counterbores print horizontal (base on its flank). If an M3×5 binds, ream the Ø2.8 pilot / Ø3.3 counterbore by hand with a 3 mm drill.</li></ul>
+<p><b>Which assembly steps to do now (the pictures show the whole robot):</b></p><ul><li>Do: 1 to 18 (base, cranks, idlers, cap, transfer, motor U, axles, spine into the base, keel), 23 (leg 0), 27-32 (holder, pinion, motor, cheek, strap), 36 (lid).</li><li>Skip: 19-22, 24-26 (legs 1-7), 33-35 (nickel strip, springs, cells), 37-40 (JST, LEDs, switch, body).</li><li>Leg 0 goes on after the cranks have turned half a turn (pose 12) from where they went in (pose 0).</li></ul>
+<h2>3 · What you need</h2>
+<p><b>Printed parts</b></p><ul><li>base</li><li>body</li><li>leg-0</li><li>leg-1</li><li>leg-2</li><li>leg-3</li><li>leg-4</li><li>leg-5</li><li>leg-6</li><li>leg-7</li><li>spine</li><li>crank-1</li><li>crank-2</li><li>crank-3</li><li>crank-4</li><li>idler-1</li><li>idler-2</li><li>idler-3</li><li>transfer</li><li>journal-cap</li><li>motor-u</li><li>transfer-cheek</li><li>pinion</li><li>cell-holder</li><li>cell-lid</li></ul>
+<p><b>Hardware</b></p><table><tr><td>1 ×</td><td>2 x 5 mm LED + resistor</td></tr><tr><td>1 ×</td><td>3 x conical spring 7 mm</td></tr><tr><td>1 ×</td><td>6 x AG13 / LR44 cell</td></tr><tr><td>1 ×</td><td>JST-XH 3-pin (pair)</td></tr><tr><td>3 ×</td><td>M3×10 button head (ISO 7380)</td></tr><tr><td>2 ×</td><td>M3×10 socket head</td></tr><tr><td>1 ×</td><td>M3×16 button head (ISO 7380)</td></tr><tr><td>2 ×</td><td>M3×5 socket head</td></tr><tr><td>1 ×</td><td>N20 motor 3 V (metal gearbox)</td></tr><tr><td>1 ×</td><td>N20 motor shaft (D Ø3)</td></tr><tr><td>1 ×</td><td>SS12D00G3 switch</td></tr><tr><td>1 ×</td><td>nickel strip 0.3</td></tr></table>
+<ul><li>Needed in batch 1: 2 keel screws, 2 M3×10 socket (strap, holder), 3 M3×10 + 1 M3×16 button, the N20 motor and its shaft. The rest of the list is for later steps.</li><li>Stand-ins for the test (these are not the robot&#x27;s screws; throw them away after): keel M3×5 socket: any M3 of 5 mm or shorter, any head that fits Ø5.5 (do not use longer: 6 left the wall over the pilot too thin).</li><li>Strap and holder, M3×10 socket: any M3 from 8 to 12 mm, head up to Ø5.7; a long one must not poke out of the strap or holder.</li><li>Axles 1-3, M3×10 button (ISO 7380, head 1.65 tall): any M3 from 8 to 12 mm. A socket head is 3.0 tall: it may rub the next wall, so turn the idler by hand to check. Transfer axle M3×16 button: any M3 from 14 to 18 mm, same check.</li><li>Report in the results which screws you used, so Claude can tell a screw problem from a part problem.</li></ul>
+<p><b>Tools:</b> caliper, 2.5 mm hex key (socket heads), 2 mm hex key (button heads), pliers, cutter and fine sandpaper, tweezers or a toothpick, 3 mm drill bit (only if a keel screw binds), a 3 V source for the N20 (bench supply, or 2 AAA cells in series), phone for photos and a video</p>
+<h2>4 · Assembly</h2>
+<p>Every part, with its step number:</p><img src="exploded.png" loading="lazy">
+<div class="paso"><p><span class="n">1</span><b>base</b> · start with</p>
+<img src="step-01.png" loading="lazy">
+
+
+</div>
+<div class="paso"><p><span class="n">2</span><b>crank-1</b> · on the bench: in from above</p>
+<img src="step-02.png" loading="lazy">
+<p>Set the crank&#x27;s journals in the spine&#x27;s slots at pose 0 (its gear is printed at its phase). The dots on the +x web hub say which crank (1 dot = crank 1). Scrape the pin before the leg goes on, not now.</p>
+<p><span class="mark">Mark: 1 round dot(s) Ø1.2 engraved (0.5 deep) on the +x web hub (which crank, which end right); its gear is printed at its phase: set at crank pose 0</span></p>
+<p class="ok">✓ Journals sit in their slots, the dot is on the +x hub.</p>
+</div>
+<div class="paso"><p><span class="n">3</span><b>crank-2</b> · on the bench: in from above</p>
+<img src="step-03.png" loading="lazy">
+<p>Same: 2 dots.</p>
+<p><span class="mark">Mark: 2 round dot(s) Ø1.2 engraved (0.5 deep) on the +x web hub (which crank, which end right); its gear is printed at its phase: set at crank pose 0</span></p>
+<p class="ok">✓ Journals in their slots.</p>
+</div>
+<div class="paso"><p><span class="n">4</span><b>crank-3</b> · on the bench: in from above</p>
+<img src="step-04.png" loading="lazy">
+<p>Same: 3 dots.</p>
+<p><span class="mark">Mark: 3 round dot(s) Ø1.2 engraved (0.5 deep) on the +x web hub (which crank, which end right); its gear is printed at its phase: set at crank pose 0</span></p>
+<p class="ok">✓ Journals in their slots.</p>
+</div>
+<div class="paso"><p><span class="n">5</span><b>crank-4</b> · on the bench: in from above</p>
+<img src="step-05.png" loading="lazy">
+<p>Same: 4 dots.</p>
+<p><span class="mark">Mark: 4 round dot(s) Ø1.2 engraved (0.5 deep) on the +x web hub (which crank, which end right); its gear is printed at its phase: set at crank pose 0</span></p>
+<p class="ok">✓ Journals in their slots.</p>
+</div>
+<div class="paso"><p><span class="n">6</span><b>idler-1</b> · on the bench: in from above</p>
+<img src="step-06.png" loading="lazy">
+<p>Drop the idler over its hole between two cranks; it meshes as it drops. Hold it by hand at its hole.</p>
+<p><span class="mark">Mark: any tooth: the cranks&#x27; phases are printed in their gears, the idler meshes as it drops in at pose 0</span></p>
+<p class="ok">✓ It meshes both cranks and turns them by hand.</p>
+</div>
+<div class="paso"><p><span class="n">7</span><b>idler-2</b> · on the bench: in from above</p>
+<img src="step-07.png" loading="lazy">
+<p>Same, the next hole.</p>
+<p><span class="mark">Mark: any tooth: the cranks&#x27; phases are printed in their gears, the idler meshes as it drops in at pose 0</span></p>
+<p class="ok">✓ It meshes both cranks.</p>
+</div>
+<div class="paso"><p><span class="n">8</span><b>idler-3</b> · on the bench: in from above</p>
+<img src="step-08.png" loading="lazy">
+<p>Same, the last hole.</p>
+<p><span class="mark">Mark: any tooth: the cranks&#x27; phases are printed in their gears, the idler meshes as it drops in at pose 0</span></p>
+<p class="ok">✓ It meshes both cranks.</p>
+</div>
+<div class="paso"><p><span class="n">9</span><b>journal-cap</b> · on the bench: in from above</p>
+<img src="step-09.png" loading="lazy">
+<p>Lower the cap over the cranks: rails flat on the wall tops, 8 tongues in the 4 slots, lug 3 on the -x side over idler hole 3. It also caps crank 4.</p>
+<p><span class="mark">Mark: one way: lug 3 on the -x side over idler hole 3, 8 tongues in the 4 slots</span></p>
+<p class="ok">✓ Rails flat, no gap, the cranks still turn.</p>
+</div>
+<div class="paso"><p><span class="n">10</span><b>axle-3</b> · on the bench: in from the −X side</p>
+<img src="step-10.png" loading="lazy">
+<p>From the -x side, an M3×10 button screw through lug 3 and idler 3, with the 2 mm hex key. Snug, not forced: it is a shaft in plastic.</p>
+<p class="ok">✓ Idler 3 turns free, the cap is held.</p>
+</div>
+<div class="paso"><p><span class="n">11</span><b>transfer</b> · on the bench: in from above</p>
+<img src="step-11.png" loading="lazy">
+<p>Drop the double gear into the cap notch: the small gear meshes idler 2. It goes in before the motor U.</p>
+<p><span class="mark">Mark: any tooth (meshes idler 2 and the pinion as it goes in)</span></p>
+<p class="ok">✓ Small gear meshes idler 2 and turns it.</p>
+</div>
+<div class="paso"><p><span class="n">12</span><b>motor-u</b> · on the bench: in from above</p>
+<img src="step-12.png" loading="lazy">
+<p>Lower the U: ledge on the cap, web lugs over idler holes 1 and 2, boss beside the transfer.</p>
+<p><span class="mark">Mark: one way: lugs over idler holes 1, 2 on the -x wall, U over the cap</span></p>
+<p class="ok">✓ Ledge on the cap, lugs over the holes.</p>
+</div>
+<div class="paso"><p><span class="n">13</span><b>axle-1</b> · on the bench: in from the −X side</p>
+<img src="step-13.png" loading="lazy">
+<p>From the -x side, an M3×10 button screw through the U web lug and idler 1.</p>
+<p class="ok">✓ Idler 1 turns free.</p>
+</div>
+<div class="paso"><p><span class="n">14</span><b>axle-2</b> · on the bench: in from the −X side</p>
+<img src="step-14.png" loading="lazy">
+<p>Same for idler 2.</p>
+<p class="ok">✓ Idler 2 turns free.</p>
+</div>
+<div class="paso"><p><span class="n">15</span><b>transfer-pin</b> · on the bench: in from the −X side</p>
+<img src="step-15.png" loading="lazy">
+<p>From the -x side, the M3×16 button screw through the web, the boss and the transfer.</p>
+<p class="ok">✓ The double gear turns free.</p>
+</div>
+<div class="paso"><p><span class="n">16</span><b>spine + crank-1 + crank-2 + crank-3 + crank-4 + idler-1 + idler-2 + idler-3 + journal-cap + axle-3 + transfer + motor-u + axle-1 + axle-2 + transfer-pin</b> · -Y-Z 30.0167 mm, then +Y 1 mm</p>
+<img src="step-16.png" loading="lazy">
+<p>Lower the whole spine (cranks, idlers, cap, transfer, U) onto the keel bosses of the base, then slide it 1 mm.</p>
+<p class="ok">✓ Spine sits on the keel bosses, the cranks turn in the base.</p>
+</div>
+<div class="paso"><p><span class="n">17</span><b>keel-1</b> · in from below</p>
+<img src="step-17.png" loading="lazy">
+<p>Stand the base on its flank. From below, an M3×5 socket screw into the keel counterbore and its pilot, 2.5 mm hex key. Stop when the head sits in the counterbore.</p>
+<p class="ok">✓ Screw bites (resists, then seats); the head is not proud.</p>
+</div>
+<div class="paso"><p><span class="n">18</span><b>keel-2</b> · in from below</p>
+<img src="step-18.png" loading="lazy">
+<p>Same for the second keel screw.</p>
+<p class="ok">✓ Both screws bite; the spine does not move on the base.</p>
+</div>
+<div class="paso"><p><span class="n">19</span><b>leg-2</b> · down 30 mm, then -X-Y-Z 6.6 mm</p>
+<img src="step-19.png" loading="lazy">
+<p>Not in batch 1: skip (not printed).</p>
+<p class="ok">✓ Nothing to check.</p>
+</div>
+<div class="paso"><p><span class="n">20</span><b>leg-4</b> · down 30 mm, then +X-Y-Z 6.6 mm</p>
+<img src="step-20.png" loading="lazy">
+<p>Not in batch 1: skip (not printed).</p>
+<p class="ok">✓ Nothing to check.</p>
+</div>
+<div class="paso"><p><span class="n">21</span><b>leg-5</b> · down 30 mm, then +X-Y-Z 10 mm</p>
+<img src="step-21.png" loading="lazy">
+<p>Not in batch 1: skip (not printed).</p>
+<p class="ok">✓ Nothing to check.</p>
+</div>
+<div class="paso"><p><span class="n">22</span><b>leg-7</b> · down 30 mm, then +X-Y-Z 6.6 mm</p>
+<img src="step-22.png" loading="lazy">
+<p>Not in batch 1: skip (not printed).</p>
+<p class="ok">✓ Nothing to check.</p>
+</div>
+<div class="paso"><p><span class="n">23</span><b>leg-0</b> · down 30 mm, then -X-Y-Z 6.6 mm</p>
+<img src="step-23.png" loading="lazy">
+<p>First scrape and sand crank 1&#x27;s pin underside and photograph it. Turn the cranks half a turn by hand (pose 12). Drop leg 0 through its window by the arm and slide its end tube onto the pin, pushing along the pin. The tube is tilted about 12.9 deg to the pin here: expect more force than c1&#x27;s 0.05. If a bead sticks, file it (Morante&#x27;s decision) and tell Claude where.</p>
+<p class="ok">✓ The bead clicks; the leg turns freely with the crank, does not rub the window, does not come off by itself. Write down the force (light / firm / very hard) and any filing.</p>
+</div>
+<div class="paso"><p><span class="n">24</span><b>leg-1</b> · down 30 mm, then -X-Y-Z 6.6 mm</p>
+<img src="step-24.png" loading="lazy">
+<p>Not in batch 1: skip (not printed).</p>
+<p class="ok">✓ Nothing to check.</p>
+</div>
+<div class="paso"><p><span class="n">25</span><b>leg-3</b> · down 30 mm, then -X-Y-Z 6.6 mm</p>
+<img src="step-25.png" loading="lazy">
+<p>Not in batch 1: skip (not printed).</p>
+<p class="ok">✓ Nothing to check.</p>
+</div>
+<div class="paso"><p><span class="n">26</span><b>leg-6</b> · down 30 mm, then +X-Y-Z 10 mm</p>
+<img src="step-26.png" loading="lazy">
+<p>Not in batch 1: skip (not printed).</p>
+<p class="ok">✓ Nothing to check.</p>
+</div>
+<div class="paso"><p><span class="n">27</span><b>cell-holder</b> · down 30 mm, then -Y 3.97199 mm, then down 0.3 mm</p>
+<img src="step-27.png" loading="lazy">
+<p>Lower the holder: post on the cap, tab on ear 2, screw hole over the U floor&#x27;s key hole. No rubber band.</p>
+<p class="ok">✓ Seated on the post and the tab, no rocking.</p>
+</div>
+<div class="paso"><p><span class="n">28</span><b>holder-screw</b> · in from above</p>
+<img src="step-28.png" loading="lazy">
+<p>An M3×10 socket screw through the holder tab, 2.5 mm hex key. Do not overtighten.</p>
+<p class="ok">✓ Holder held, nothing rubs the gears.</p>
+</div>
+<div class="paso"><p><span class="n">29</span><b>pinion</b> · on the bench: in from the +X side</p>
+<img src="step-29.png" loading="lazy">
+<p>On the bench: press the pinion on the N20&#x27;s D-shaft to its stop, flat to the D. Hold the motor by its body, not the shaft.</p>
+<p><span class="mark">Mark: any tooth</span></p>
+<p class="ok">✓ Pressed to its stop; it does not spin on the shaft.</p>
+</div>
+<div class="paso"><p><span class="n">30</span><b>n20-motor + n20-shaft + pinion</b> · in from above</p>
+<img src="step-30.png" loading="lazy">
+<p>Drop the motor with its pinion into the U: the pinion meshes the big transfer gear.</p>
+<p class="ok">✓ Pinion meshes the big gear; the motor sits in the U.</p>
+</div>
+<div class="paso"><p><span class="n">31</span><b>transfer-cheek</b> · in from above</p>
+<img src="step-31.png" loading="lazy">
+<p>From above, put the cheek over the transfer pin end, strap over the motor U, on the +x side of the big gear.</p>
+<p><span class="mark">Mark: one way: cheek on the +x side of the big gear, strap over the U</span></p>
+<p class="ok">✓ Cheek seated, strap over the motor.</p>
+</div>
+<div class="paso"><p><span class="n">32</span><b>strap-screw</b> · in from above</p>
+<img src="step-32.png" loading="lazy">
+<p>One M3×10 socket screw through the strap: the motor is clamped. Turn a crank gear by hand: the whole train turns.</p>
+<p class="ok">✓ Motor clamped; the train turns by hand without binding.</p>
+</div>
+<div class="paso"><p><span class="n">33</span><b>nickel-strip</b> · in from above</p>
+<img src="step-33.png" loading="lazy">
+<p>Not in batch 1: skip.</p>
+<p class="ok">✓ Nothing to check.</p>
+</div>
+<div class="paso"><p><span class="n">34</span><b>cell-springs</b> · down 30 mm, then -Y 2 mm</p>
+<img src="step-34.png" loading="lazy">
+<p>Not in batch 1: skip.</p>
+<p class="ok">✓ Nothing to check.</p>
+</div>
+<div class="paso"><p><span class="n">35</span><b>ag13-cells</b> · in from above</p>
+<img src="step-35.png" loading="lazy">
+<p>Not in batch 1: skip.</p>
+<p><span class="mark">Mark: + face toward the nickel strip (back); &#x27;+&#x27; engraved on the holder&#x27;s back wall</span></p>
+<p class="ok">✓ Nothing to check.</p>
+</div>
+<div class="paso"><p><span class="n">36</span><b>cell-lid</b> · in from above</p>
+<img src="step-36.png" loading="lazy">
+<p>Empty holder: press the lid down from above, back lips over the back wall, key in the back notch. It goes on one way. Then lift it off and on again twice.</p>
+<p><span class="mark">Mark: keyed: back lips over the back wall, key in the back notch (goes on one way)</span></p>
+<p class="ok">✓ It clicks and holds; it comes off with a firm pull. This is the click only, not the stiffness with cells and springs.</p>
+</div>
+<div class="paso"><p><span class="n">37</span><b>jst-xh</b> · in from above</p>
+<img src="step-37.png" loading="lazy">
+<p>Not in batch 1: skip.</p>
+<p class="ok">✓ Nothing to check.</p>
+</div>
+<div class="paso"><p><span class="n">38</span><b>leds</b> · on the bench: up 10 mm, then -Y 12 mm</p>
+<img src="step-38.png" loading="lazy">
+<p>Not in batch 1: skip.</p>
+<p class="ok">✓ Nothing to check.</p>
+</div>
+<div class="paso"><p><span class="n">39</span><b>ss12d00-switch</b> · on the bench: in from the −Y side</p>
+<img src="step-39.png" loading="lazy">
+<p>Not in batch 1: skip.</p>
+<p class="ok">✓ Nothing to check.</p>
+</div>
+<div class="paso"><p><span class="n">40</span><b>body + ss12d00-switch + leds</b> · in from above</p>
+<img src="step-40.png" loading="lazy">
+<p>Not in batch 1: skip (not printed).</p>
+<p><span class="mark">Mark: body-on mark: crank pose 12 (plan step 17)</span></p>
+<p class="ok">✓ Nothing to check.</p>
+</div>
+<h2>5 · Measure</h2>
+<img src="measure.png" loading="lazy">
+<table><tr><th>Measurement</th><th>When</th></tr>
+<tr><td>1. crank pin Ø3</td><td>before the leg goes on, and again after sanding (crank 1 at least). The pin is Ø4.29 at S 1.0: «Ø3» in the name is the old S 0.70 size</td></tr>
+<tr><td>2. journal slot width</td><td>on the bare spine, before the cranks go in</td></tr>
+<tr><td>3. cradle Ø (cell + 0.15 a side)</td><td>on the cell holder pockets, after cleaning, before the lid</td></tr>
+<tr><td>4. tab hole Ø (M3 + STEEL)</td><td>on the holder tab hole, before its screw</td></tr>
+</table>
+<h2>6 · What to film</h2>
+<ul><li>Plate leg 0 at minute 5 and after the first hour: a close-up of the first layer on the bed (is the thin edge holding?), side-on.</li><li>Plates fresh off the bed: one photo each, from above.</li><li>Crank 1&#x27;s pin before the leg goes on: close-up from the side, underside toward the camera, a ruler beside it, after scraping and sanding.</li><li>Leg 0 going on: a short video from the front-above, the tilted push, and a photo of the leg on, from the front and from above.</li><li>The leg turning with its crank by hand: a 10 s video from the front.</li><li>The gear train: a 10 s video from above (cap off if it helps) turning by hand, and a short video of the N20 turning it on 3 V, with the cranks&#x27; direction visible (forward is -y).</li><li>Any piece that cracked, jammed or lifted: a close-up with a ruler beside it, and the screws you used.</li></ul>
+<h2>Glossary</h2><table><tr><td><b>Spine</b></td><td>the yellow centre piece that holds the gears and cranks.</td></tr><tr><td><b>Crank</b></td><td>the printed shaft with a gear and an offset pin; each leg rides on one.</td></tr><tr><td><b>Pin</b></td><td>the short shaft of the crank where the leg&#x27;s end tube snaps on.</td></tr><tr><td><b>Idler</b></td><td>a gear between two cranks so they turn together.</td></tr><tr><td><b>Keel</b></td><td>the bosses on the base where the spine is screwed from below.</td></tr><tr><td><b>Pilot</b></td><td>a small hole where a screw cuts its own thread (Ø2.8).</td></tr><tr><td><b>Counterbore</b></td><td>a wider hole that sinks the screw head.</td></tr><tr><td><b>Support</b></td><td>thin extra plastic the printer lays under overhangs; it breaks off.</td></tr><tr><td><b>Mouse ears</b></td><td>flat discs at a part&#x27;s corners that hold it to the bed.</td></tr><tr><td><b>Pose 12</b></td><td>the cranks half a turn from where they went in (pose 0).</td></tr><tr><td><b>Push-on</b></td><td>the force to push the leg&#x27;s tube over the pin&#x27;s bead.</td></tr></table>

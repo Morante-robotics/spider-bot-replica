@@ -15,10 +15,53 @@ for the version that is printed; a re-slice replaces it.
 
 ## Robot plates
 
-The six plates sliced on 2026-11-28 (red body, red legs 0–3 and 4–7, yellow inner, yellow motor, blue base; 11 h 25 min)
-were never printed and no longer match the design (leg snap bead, cell lid, M3 pilots Ø2.8). They were removed on
-2026-12-10 and stay in the [history](https://github.com/Morante-robotics/spider-bot-replica/tree/2ce7627/print). The next
-plates go in `robot/`: the first one is the base and one leg, to try the leg joint before the other seven legs.
+Sliced 2026-12-10 from `cad/robot/out/*.stl` (rebuilt 14:10), standard settings, one plate per colour (legs split so leg 0
+prints alone first). Orientations chosen by slicing the candidates and keeping the least support (support in % of the part's own
+grams). Not printed yet. The plates of 2026-11-28 are in the
+[history](https://github.com/Morante-robotics/spider-bot-replica/tree/2ce7627/print).
+
+| Plate | Parts (orientation `@rx,ry,rz`) | Time | PLA | Support |
+|---|---|---|---|---|
+| [`robot-red-body.3mf`](robot/robot-red-body.3mf) | body, roof on the bed (`@180,0,0`) | 3 h 20 min | 78.2 g | 6.7 g (9 %) |
+| [`robot-red-leg-0.3mf`](robot/robot-red-leg-0.3mf) | leg 0 alone (`@-110,0,0`), tilted on its side; brim 5 mm set (see below) | 49 min | 14.5 g | 1.4 g (11 %) |
+| [`robot-red-legs-1-3.3mf`](robot/robot-red-legs-1-3.3mf) | legs 1, 2 (`@-110,0,0`), 3 (`@110,0,0`); brim 5 mm set | 2 h 39 min | 46.7 g | 7.9 g (20 %): leg 1 25 %, 2 24 %, 3 11 % |
+| [`robot-red-legs-4-7.3mf`](robot/robot-red-legs-4-7.3mf) | legs 4, 5, 6 (`@-110,0,0`), 7 (`@110,0,0`); brim 5 mm set | 3 h 22 min | 60.7 g | 9.2 g (18 %): leg 4 11 %, 5 26 %, 6 24 %, 7 11 % |
+| [`robot-yellow.3mf`](robot/robot-yellow.3mf) | spine (as modelled), cranks 1-4 (`@-90,0,0`), idlers 1-3, transfer, pinion (`@0,90,0`), motor U (`@0,-90,0`), transfer cheek (`@0,90,0`), journal cap, cell lid (`@180,0,0`), cell holder (as modelled, counterbore up) | 1 h 37 min | 27.5 g | 3.3 g (14 %): holder 22 %, spine 17 %, transfer 29 %, cranks 27-33 %, the rest 0 |
+| [`robot-blue-base.3mf`](robot/robot-blue-base.3mf) | base on its side (`@0,-90,0`) | 1 h 03 min | 23.2 g | 5.1 g (28 %) |
+
+Total of the six colour plates: 12 h 50 min, 251 g (34 g support).
+
+**First batch** (try the joints before the rest): `robot-blue-base` + `robot-yellow` + `robot-red-leg-0`, 3 h 30 min,
+65.2 g. Base: keel counterbores, M3 pilots Ø2.8, leg-0 window. Leg 0: worst-case tilted push-on. Yellow: spine,
+crank 1 (leg 0's pin), journal cap, cell holder and lid, plus the rest. Nothing is printed twice.
+
+**Brim on the leg plates.** Reason: a tilted leg touches the bed over about 30 mm² with 65 mm of height. The brim is set
+(`brim_type=outer_only`, `brim_width=5`) but Bambu Studio lays almost none (0.02 g): the leg's first layer is a hairline
+and the tree support's own base is what holds it. Check adhesion on the first print; a brim cannot be forced from the
+preset.
+
+**Crank pins.** The cranks' support (27-33 %) touches the pin surface: in the G-code, support lies within 0.5 mm of the
+pin surface under cranks 2 and 3 (hundreds of points; cranks 1 and 4 mapped less well). No orientation avoids it with the
+pin axis horizontal: the pin's lowest point is always at least 0.78 mm above the bed (the gear and web are lower). The
+scar is on the pin's underside: sand or scrape it before the leg goes on, or redesign (a break-off rib or foot under the
+lower pin).
+
+### Remake
+
+```bash
+O=cad/robot/out; R=print/robot; B="--standard --set brim_type=outer_only brim_width=5"
+uv run python tools/bambu_plate.py $R/robot-red-body.3mf $O/body.stl@180,0,0 --standard
+uv run python tools/bambu_plate.py $R/robot-blue-base.3mf $O/base.stl@0,-90,0 --standard
+uv run python tools/bambu_plate.py $R/robot-red-leg-0.3mf $O/leg-0.stl@-110,0,0 $B
+uv run python tools/bambu_plate.py $R/robot-red-legs-1-3.3mf $O/leg-1.stl@-110,0,0 $O/leg-2.stl@-110,0,0 $O/leg-3.stl@110,0,0 $B
+uv run python tools/bambu_plate.py $R/robot-red-legs-4-7.3mf $O/leg-4.stl@-110,0,0 $O/leg-5.stl@-110,0,0 $O/leg-6.stl@-110,0,0 $O/leg-7.stl@110,0,0 $B
+uv run python tools/bambu_plate.py $R/robot-yellow.3mf $O/spine.stl $O/crank-{1,2,3,4}.stl@-90,0,0 $O/cell-holder.stl \
+  $O/idler-{1,2,3}.stl@0,90,0 $O/transfer.stl@0,90,0 $O/pinion.stl@0,90,0 $O/motor-u.stl@0,-90,0 \
+  $O/transfer-cheek.stl@0,90,0 $O/journal-cap.stl@180,0,0 $O/cell-lid.stl@180,0,0 --standard
+```
+
+Previews in `robot/images/`. The leg's end tube and the crank pin print with their axis horizontal (about X rotations
+only keep it so). The base is 28 % (was 33 %); no support in the two keel counterbores (checked in the G-code).
 
 ## Coupon plates
 

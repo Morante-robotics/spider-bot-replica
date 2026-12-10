@@ -21,12 +21,15 @@ Notes file (JSON, in the kit's language), all keys optional (the old Spanish key
 imprimir/placa/para_que/gramos/horas, no_imprimir_aun, herramientas, piezas_previas, pasos, comprobar, grabar, mesa,
 cuando are still read):
     {"title": "...", "tests": "...", "works_if": "...",
-     "print": [{"plate": "print/x.3mf", "what_for": "...", "grams": 12, "hours": 1.5}],
+     "print": [{"plate": "print/x.3mf", "what_for": "...", "grams": 12, "hours": 1.5, "image": "plate.png"}],
      "not_yet": ["..."], "tools": ["1.5 mm hex key", "caliper"],
      "earlier_parts": ["red fork from plate legs-forks-v1"],
      "steps": {"<part name>": "what to do"}, "check": {"<part name>": "how to know it is right"},
      "record": ["..."], "bench": {"+X": "up", "+Z": "toward"},
      "when": {"<MEASURE what>": "when it is measured"}}
+Optional extras (not MISSING when absent): "decisions": ["..."] under section 1; "extra": [{"title": "...",
+"items": ["..."]}] after section 2 (cleaning, what not to do); "hardware_note": ["..."] under the hardware table
+(stand-ins, what is not needed yet); "glossary": [["term", "meaning"]] at the end.
 "bench": where the model axes point on the bench (up/down/toward/away/left/right; the spec's BENCH_POSE does the same
 and wins): a bench step then reads «on the bench: down» instead of «in from the +X side». MEASURE's "when" is shown
 per measurement (when_<lang>, or notes "when", or the "when" as given); none: a MISSING line.
@@ -72,7 +75,7 @@ TXT = {
            "nothing": "Nothing to measure in this step (no MEASURE in the spec).", "th_meas": ("Measurement", "When"),
            "m_when": "when it is measured", "s6": "6 · What to film",
            "m_record": "which photos and videos to take, and from which angle",
-           "files": ("exploded.png", "measure.png", "step")},
+           "files": ("exploded.png", "measure.png", "step"), "decisions": "Decisions", "glossary": "Glossary"},
     "es": {"title": "Paquete de taller", "missing": "FALTA", "s1": "1 · Qué se prueba", "works": "Funciona si:",
            "m_tests": "qué prueba esta impresión", "m_works": "qué resultado significa que funciona",
            "s2": "2 · Qué imprimir", "th_print": ("Placa", "Para qué", "g", "h"),
@@ -85,7 +88,7 @@ TXT = {
            "nothing": "Nada que medir en este paso (sin MEASURE en el spec).", "th_meas": ("Medida", "Cuándo"),
            "m_when": "cuándo se mide", "s6": "6 · Qué grabar",
            "m_record": "qué fotos y vídeos hacer, y desde qué ángulo",
-           "files": ("despiece.png", "medir.png", "paso")},
+           "files": ("despiece.png", "medir.png", "paso"), "decisions": "Decisiones", "glossary": "Glosario"},
 }
 # Old Spanish note keys → the English ones
 ALIASES = {"titulo": "title", "que_prueba": "tests", "funciona_si": "works_if", "imprimir": "print",
@@ -143,16 +146,27 @@ def main():
     out.append(f"<p>{esc(notes['tests'])}</p>" if notes.get("tests") else falta(T["m_tests"]))
     out.append(f"<p><b>{T['works']}</b> {esc(notes['works_if'])}</p>" if notes.get("works_if") else falta(T["m_works"]))
 
+    if notes.get("decisions"):
+        out.append(f"<p><b>{T['decisions']}</b></p><ul>" + "".join(f"<li>{esc(x)}</li>" for x in notes["decisions"])
+                   + "</ul>")
+
     out.append(f"<h2>{T['s2']}</h2>")
     if notes.get("print"):
         out.append("<table><tr>" + "".join(f"<th>{h}</th>" for h in T["th_print"]) + "</tr>" + "".join(
             f"<tr><td>{esc(p.get('plate', ''))}</td><td>{esc(p.get('what_for', ''))}</td>"
             f"<td>{esc(p.get('grams', '?'))}</td><td>{esc(p.get('hours', '?'))}</td></tr>"
             for p in notes["print"]) + "</table>")
+        for p in notes["print"]:        # optional "image": the plate's picture, a file in the kit's folder
+            if p.get("image"):
+                out.append(img(os.path.join(args.outdir, p["image"])))
     else:
         out.append(falta(T["m_print"]))
     if notes.get("not_yet"):
         out.append(f"<p><b>{T['not_yet']}</b></p><ul>" + "".join(f"<li>{esc(x)}</li>" for x in notes["not_yet"])
+                   + "</ul>")
+
+    for ex in notes.get("extra", []):
+        out.append(f"<p><b>{esc(ex['title'])}</b></p><ul>" + "".join(f"<li>{esc(x)}</li>" for x in ex["items"])
                    + "</ul>")
 
     out.append(f"<h2>{T['s3']}</h2>")
@@ -164,6 +178,8 @@ def main():
         out.append(f"<p>{T['earlier']} {esc(x)}</p>")
     out.append(f"<p><b>{T['hw']}</b></p><table>" + "".join(f"<tr><td>{c} ×</td><td>{esc(k)}</td></tr>"
                                                          for k, c in sorted(hw.items())) + "</table>")
+    if notes.get("hardware_note"):
+        out.append("<ul>" + "".join(f"<li>{esc(x)}</li>" for x in notes["hardware_note"]) + "</ul>")
     if unlabeled:
         out.append(falta(T["m_label"] + ", ".join(unlabeled)))
     out.append(f"<p><b>{T['tools']}</b> " + esc(", ".join(notes["tools"])) + "</p>" if notes.get("tools")
@@ -211,6 +227,10 @@ def main():
     out.append(f"<h2>{T['s6']}</h2>")
     out.append("<ul>" + "".join(f"<li>{esc(x)}</li>" for x in notes["record"]) + "</ul>" if notes.get("record")
                else falta(T["m_record"]))
+
+    if notes.get("glossary"):
+        out.append(f"<h2>{T['glossary']}</h2><table>" + "".join(
+            f"<tr><td><b>{esc(k)}</b></td><td>{esc(v)}</td></tr>" for k, v in notes["glossary"]) + "</table>")
 
     page = os.path.join(args.outdir, "kit.html")
     with open(page, "w") as f:
