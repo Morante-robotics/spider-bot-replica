@@ -54,7 +54,7 @@ BEAD_Z = BORE_DEPTH - (FLOOR_X - 0.5 * (GX0 + GX1))    # bead centre: on the gro
 BORE_R = SH.BORE_R[0]                                  # leg 0's designed bore (tilted-pin ellipse)
 # v2 (batch 1: bead inner r 1.68 / 1.80 / 1.85 on pin r 2.14 = interference 0.29-0.46 a side, no tube snapped over the pin):
 # the bead's inner r = PINR - interference, interference per side 0.20 / 0.15 / 0.10 (tube 1-3). The chosen step sets
-# shells.snap_bead_r later: bead r = PINR - SNAP_INTERF_STEPS[k].
+# shells.snap_bead_r: set to PINR - 0.05 (tube 4, the step that snapped on, held and turned; fits.SNAP_PIN; coupon c1 v2, 2026-12-10).
 SNAP_INTERF_STEPS = [0.20, 0.15, 0.10, 0.05]
 BEAD_STEPS = [PINR - i for i in SNAP_INTERF_STEPS]
 TURN_STEPS = [F.TURN.side - 0.10, F.TURN.side, F.TURN.side + 0.10]
@@ -368,47 +368,53 @@ def _prism_x(pts, x0, x1):
     return extrude(Plane(origin=(x0, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0)) * Polygon(*pts, align=None), amount=x1 - x0, dir=(1, 0, 0))
 
 
-# v2b: a thin x-slice of the real holder and lid (power.py), y measured from the front wall's outer face YF. Front lip INSIDE the
-# front wall (groove on its inner face), back lip OUTSIDE the back wall (groove on its outer face); nothing between the walls, so
-# each lip flexes freely (needs BUMP - LOCATOR = 0.2 of deflection to pass the wall; the room behind it is the whole 13.4 mm between
-# the walls / open air outside). The wall piece prints STANDING (grooves on vertical faces, depth from XY); lids flat, lips up.
+# v3: a thin x-slice of the real holder and lid (power.py), y measured from the front wall's outer face YF. BOTH lips OUTSIDE their
+# wall (grooves on the outer faces, each behind its local pad), bumps opposing (front +y, back -y): the lid is clamped between them,
+# a 0.2 shift frees at most one. Nothing between the walls. The wall piece prints STANDING (grooves on vertical faces); lids flat.
 Y_FI = PW.YFI - PW.YF                                  # front wall's inner face (= PW.W)
 Y_BI, Y_B = PW.YBI - PW.YF, PW.YB - PW.YF              # back wall's inner / outer face
+Y_FP, Y_BP = PW.YFP - PW.YF, PW.YBP - PW.YF            # outer faces at the pads (front -PAD, back Y_B + PAD)
 WALL_H = PW.LIP_L + 3.0                                # wall height above the base plate (the robot's wall is taller)
-SLICE_W = PW.LIP_W + 2 * F.LOCATOR.side + 8.0          # x width of the wall piece
+SLICE_W = PW.LIP_W + 2 * F.LOCATOR.side + 2 * PW.PAD_M + 8.0   # x width of the wall piece
 LID_W = PW.LIP_W + 4.0
+YS = -Y_FP + PW.LIP_T + F.LOCATOR.side                 # shift of all y so the front lip's outer face is at 0 (print y >= 0)
 
 
 def _lid_piece(bump, label):
     lw, lt = PW.LIP_W, PW.LIDT
-    yf, yb = Y_FI + F.LOCATOR.side, Y_B + F.LOCATOR.side           # lips' wall-side faces (front inside, back outside)
-    plate = box(-LID_W / 2, 0, 0, LID_W / 2, yb + PW.LIP_T, lt)
+    yf = YS + Y_FP - F.LOCATOR.side                        # front lip's wall-side face (lip spans yf - LIP_T .. yf, bump +y)
+    yb = YS + Y_BP + F.LOCATOR.side                        # back lip's wall-side face (lip spans yb .. yb + LIP_T, bump -y)
+    plate = box(-LID_W / 2, yf - PW.LIP_T, 0, LID_W / 2, yb + PW.LIP_T, lt)
     zc = lt + PW.LIP_L - 0.4 - PW.BUMP_H / 2           # bump centre: 0.4 + half under the lip's tip (power.zc, mirrored)
     hh = PW.BUMP_H / 2
     out = plate
-    for y0 in (yf, yb):
-        out = out + box(-lw / 2, y0, lt - 0.01, lw / 2, y0 + PW.LIP_T, lt + PW.LIP_L)
-        yo = y0 + 0.1
-        out = out + _prism_x([(yo, zc - hh), (y0, zc - hh), (y0 - bump, zc - hh + bump), (y0 - bump, zc + hh - bump), (y0, zc + hh), (yo, zc + hh)],
+    for y0, sgn, ylo in ((yf, +1, yf - PW.LIP_T), (yb, -1, yb)):
+        out = out + box(-lw / 2, ylo, lt - 0.01, lw / 2, ylo + PW.LIP_T, lt + PW.LIP_L)
+        yo = y0 - sgn * 0.1
+        out = out + _prism_x([(yo, zc - hh), (y0, zc - hh), (y0 + sgn * bump, zc - hh + bump), (y0 + sgn * bump, zc + hh - bump), (y0, zc + hh), (yo, zc + hh)],
                              -lw / 2, lw / 2)
-    return out - digits(label, 0, 0.5 * (yf + PW.LIP_T + yb), lt, depth=0.4)
+    return out - digits(label, 0, 0.5 * (yf + yb), lt, depth=0.4)
 
 
 def c12_cell_lid():
     lw = PW.LIP_W + 2 * F.LOCATOR.side
     hw = SLICE_W / 2
     ztop = PW.W + WALL_H                                # wall top = lid underside when seated; base plate PW.W thick
-    base = box(-hw, 0, 0, hw, Y_B, PW.W)
-    front = box(-hw, 0, 0, hw, Y_FI, ztop)
-    back = box(-hw, Y_BI, 0, hw, Y_B, ztop)
+    yf0, yfi, yb0, ybi = YS, YS + Y_FI, YS + Y_B, YS + Y_BI    # front outer / inner, back outer / inner (no pad)
+    base = box(-hw, yf0 - PW.PAD, 0, hw, yb0 + PW.PAD, PW.W)
+    front = box(-hw, yf0, 0, hw, yfi, ztop)
+    back = box(-hw, ybi, 0, hw, yb0, ztop)
     zc = ztop - PW.LIP_L + 0.4 + PW.BUMP_H / 2
     g0, g1 = zc - PW.BUMP_H / 2 - F.LOCATOR.side, zc + PW.BUMP_H / 2 + F.LOCATOR.side
+    pw_ = lw / 2 + PW.PAD_M
     wall = base + front + back
-    wall = wall - box(-lw / 2, Y_FI - PW.GROOVE, g0, lw / 2, Y_FI + 0.01, g1)          # front: inner face
-    wall = wall - box(-lw / 2, Y_B - PW.GROOVE, g0, lw / 2, Y_B + 0.01, g1)             # back: outer face
-    y_lid = Y_B + F.LOCATOR.side + PW.LIP_T + PIECE_GAP + 0.5
+    wall = wall + box(-pw_, yf0 - PW.PAD, g0 - PW.PAD_M, pw_, yf0 + 0.01, ztop)          # front pad, outer face
+    wall = wall + box(-pw_, yb0 - 0.01, g0 - PW.PAD_M, pw_, yb0 + PW.PAD, ztop)           # back pad, outer face
+    wall = wall - box(-lw / 2, yf0 - PW.PAD, g0, lw / 2, yf0 - PW.PAD + PW.GROOVE, g1)    # front groove, on the pad's outer face
+    wall = wall - box(-lw / 2, yb0 + PW.PAD - PW.GROOVE, g0, lw / 2, yb0 + PW.PAD + 0.01, g1)   # back groove
+    y_lid = yb0 + PW.PAD + PIECE_GAP + 0.5               # lid pieces start (their local y 0 = front lip's outer face) behind the wall piece
     pw = LID_W + PIECE_GAP
-    pieces = [wall] + [Pos((i - 1) * pw, y_lid + 0.0, 0) * _lid_piece(b, str(i + 1)) for i, b in enumerate(LIP_STEPS)]
+    pieces = [wall] + [Pos((i - 1) * pw, y_lid, 0) * _lid_piece(b, str(i + 1)) for i, b in enumerate(LIP_STEPS)]
     return compound(*pieces)
 
 

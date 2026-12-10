@@ -63,8 +63,7 @@ crank gear falls under 9 T. Printable minimums, measured on prints (`fits.py`, `
 | screw | M3 in Ø3.3 holes, `STEEL` 0.15 a side | `fits.STEEL` |
 | mark | engraved number, 3 mm | `MINIMUMS["mark"]` |
 
-Other fits: `LEG_PATH` 0.5 (moving leg to anything), `LEG_OPEN` 0.4, `WINDOW` 0.5, `GEAR_AXIAL` 0.8; `PRESS` (snap)
-and `GEAR_TIP` are still `assumed` (never on a coupon).
+Other fits: `LEG_PATH` 0.5 (moving leg to anything), `LEG_OPEN` 0.4, `WINDOW` 0.5, `GEAR_AXIAL` 0.8; `PRESS` (snap, c11 v2 2026-12-10) is `measured`; `SNAP_PIN` (leg bead over the crank pin, interference 0.05 a side, c1 v2 tube 4) is `measured`; `GEAR_TIP` is still `assumed` (never on a coupon).
 
 ## 2. Parts
 
@@ -132,4 +131,23 @@ A build or check over 60 s is a bug (`tools/timebudget.py`, `CAD_BUDGET` default
   `power_verify.py` are M3 (`hardware.md` as edited in the working tree, not yet committed).
 - `cad/README.md` «Time budget» says 40 s; the rule and `timebudget.py` are 60 s.
 - Optimizer proposals awaiting Morante: the fork failure in `--quick`, a stale-STL guard, one motion import.
-- On coupons, not settled yet: `PRESS` (c1, c11, c12: batch 2), `GEAR_TIP` (c3: needs the M3 screws). `DSHAFT` and `MOTOR_SEAT` measured on c10 and c2, 2026-12-10.
+- On coupons, not settled yet: `PRESS` lid lips (c12), `GEAR_TIP` (c3: needs the M3 screws). `DSHAFT` and `MOTOR_SEAT` measured on c10 and c2, 2026-12-10.
+
+## Leg snap push-on interference (2026-12-10, closed)
+
+`shells.snap_bead_r` = PINR - 0.05 (`fits.SNAP_PIN`, as c1 v2 tube 4, untilted) for every leg: retention overlap 0.05 at tilt 0. A tube tilted t to the pin has its
+bead corner at r cos t - SNAP_BW/2 sin t, so at the assembly pose (`cutters.ASM_POSE`) the push-on interference is, per leg
+(tilt from `shells.leg_frame`: the left legs 4-7 run 12 poses out of phase with the right legs 0-3; the first table, by k % 4, was wrong):
+
+| leg | assembly pose | tilt there | push-on interference |
+|---|---|---|---|
+| 0, 4 | 12, 0 | 12.88 deg | 0.184 |
+| 1, 6 | 12 (was 0: 10.99 deg, 0.157) | 0 | 0.050 |
+| 2, 3, 5, 7 | 0, 12, 0, 0 | 0 | 0.050 |
+
+Legs 1 and 6 moved to pose 12 (2026-12-10; their tilt-0 pose; path gaps 0.75 / 1.21 to the base, full check PASS). Legs 0 and 4
+have no tilt-0 pose whose path clears the base: at pose 0 (leg 0) / 12 (leg 4) the tube grazes the base front on the way out
+(gap 0.00, about 1.1 mm deep at the end of the slide); poses with a gap >= 0.35 are tilted >= 7.6 deg. Hand alignment gives
+about 1 deg before the leg meets the window. A per-leg bead pushed on at 0.05 leaves -0.086 overlap at tilt 0. Closed by Morante
+(2026-12-10): legs 0 and 4 stay as they are; on c1 v2 tube 4 went on by hand both straight and tilted, and he files the bead
+if one sticks. Coupon c1t was dropped unprinted.

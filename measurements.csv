@@ -40,3 +40,14 @@ date,part,feature,nominal_mm,measured_mm,tool,result,entry
 2026-12-10,c10 D-shaft coupon,pinion D-bore on the N20 shaft: radius -0.10 (gear 1),-0.10,,by hand,does not go on,coupons-batch-1-results-and-the-motor
 2026-12-10,c10 D-shaft coupon,pinion D-bore on the N20 shaft: radius 0 (gear 2: robot value),0.00,,by hand,does not go on,coupons-batch-1-results-and-the-motor
 2026-12-10,c10 D-shaft coupon,pinion D-bore on the N20 shaft: radius +0.10 (gear 3),0.10,,by hand,goes on with a firm press and stays fixed; chosen,coupons-batch-1-results-and-the-motor
+2026-12-10,c3 gear tip coupon,two 10 T gears on M3 screws: tip room 0.25 (pocket 1),0.25,,by hand,jams,build-log/4-looks-first.md#coupons-batch-2-results
+2026-12-10,c3 gear tip coupon,two 10 T gears on M3 screws: tip room 0.40 (pocket 2: robot GEAR_TIP),0.40,,by hand,turns freely; chosen,build-log/4-looks-first.md#coupons-batch-2-results
+2026-12-10,c3 gear tip coupon,two 10 T gears on M3 screws: tip room 0.50 (pocket 3),0.50,,by hand,loose (rattles),build-log/4-looks-first.md#coupons-batch-2-results
+2026-12-10,c5 seats coupon,M3 through the plate's hole: radius 1.55 (hole 1; Ø3.1),3.10,,by hand,M3 does not pass,build-log/4-looks-first.md#coupons-batch-2-results
+2026-12-10,c5 seats coupon,M3 through the plate's hole: radius 1.65 (hole 2: robot M3_HOLE_R; Ø3.3),3.30,,by hand,M3 passes normally,build-log/4-looks-first.md#coupons-batch-2-results
+2026-12-10,c5 seats coupon,M3 through the plate's hole: radius 1.75 (hole 3; Ø3.5),3.50,,by hand,M3 passes normally,build-log/4-looks-first.md#coupons-batch-2-results
+2026-12-10,c4 pilots coupon,M3 driven with the hex key into pilots Ø2.4 / 2.5 / 2.6 (block depths 3.2 and 4.0; through-wall on edge),2.50,,by hand,no screw went into any hole; test closed by Morante («obvia esta prueba»),build-log/4-looks-first.md#coupons-batch-2-results
+2026-12-10,c5 seats coupon,socket head into the bed-side counterbores (block),5.80,,by hand,not testable: the counterbores came out filled with plastic; test closed by Morante (heads as the maker states),build-log/4-looks-first.md#coupons-batch-2-results
+2026-12-10,c1 leg snap coupon v2,bead inner r on the Ø4.29 pin: interference 0.20 / 0.15 / 0.10 / 0.05 a side (tubes 1-4),0.05,,by hand,"tubes 1-3 would not go on; tube 4 snapped on, does not come off, turns freely",build-log/4-looks-first.md#coupons-batch-2-results
+2026-12-10,c11 body-base snap coupon v2,rib depth 1.29 / 1.49 / 1.69 (ribs 1-3; robot RIBD 1.49),1.49,,by hand,rib 1 pops off with little force; ribs 2 and 3 hold,build-log/4-looks-first.md#coupons-batch-2-results
+2026-12-10,c1 leg snap coupon v2,tube 4 (interference 0.05) pushed on by hand with the tube tilted to the pin,0.05,,by hand,goes on tilted as well as straight (Morante); legs 0 and 4 kept at their tilted assembly pose,build-log/4-looks-first.md#open-risk-the-snap-on-a-tilted-pin

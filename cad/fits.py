@@ -36,7 +36,8 @@ TURN = Fit("printed part turning or sliding in a printed hole (journal, ball in 
            "clearance block, 2026-11-11: +0.4 mm on the diameter turned roughly, +0.5 used since; test leg v2 and "
            "gear train v2 turned freely with it; coupon c7, 2026-12-04: 0.25 best of 0.15/0.25/0.35")
 STEEL = Fit("steel pin or screw in a printed hole (axle, pivot, screw shank)", 0.15, "measured",
-            "clearance block, 2026-11-11 (M3 into Ø3.3); test leg v2 and gear train v2")
+            "clearance block, 2026-11-11 (M3 into Ø3.3); test leg v2 and gear train v2; coupon c5, 2026-12-10: M3 passes Ø3.3 "
+            "and Ø3.5, not Ø3.1")
 WINDOW = Fit("printed part in a printed window, slot or opening (tongue, lid, cap, block, leg in its fork)", 0.5,
              "measured",
              "fork window 0.5 a side, test leg v2, 2026-11-11. Failed below it: base v1 cap 0.3 a side and its "
@@ -58,7 +59,10 @@ NEIGHBOUR = Fit("two fixed printed parts side by side, with no joint between the
                 "printed)", 0.15, "measured",
                 "coupon c8, 2026-12-05: 0.05 and 0.10 welded, 0.15 separated (was 0.1, Morante, 2026-11-21, "
                 "after LOCATOR 0.2 never applied here). Large parts (the body or base shell, > 40 mm) keep LOCATOR 0.2")
-PRESS = Fit("printed press fit or snap", 0.0, "assumed", "coupon c11, 2026-12-04: snap rib depth +0.2 (rib 3) snapped on all 3; fit itself stays 0.0")
+PRESS = Fit("printed press fit or snap", 0.0, "measured", "coupon c11, 2026-12-04: snap rib depth +0.2 (rib 3) snapped on all 3; fit itself stays 0.0; "
+            "coupon c11 v2, 2026-12-10: rib depth RIBD-0.2 (rib 1) pops off with little force; RIBD (rib 2) and RIBD+0.2 (rib 3) hold")
+SNAP_PIN = Fit("leg end-tube snap bead over the crank pin shoulder (side < 0: the bead's inner radius is this far inside the pin radius)", -0.05, "measured",
+               "coupon c1 v2, 2026-12-10: interference 0.05 (tube 4) snapped on, held, turned; 0.10-0.20 would not go on")
 GEAR_THRUST_CRANK = Fit("crank gear face to a spine wall, a side (the crankshaft's webs on the walls locate it)", 0.25,
                         "measured", "gear train test v2, 2026-11-12: the train turned without the cap "
                         "(gear-train-test-v2-the-cap)")
@@ -76,9 +80,9 @@ TONGUE_SHORT = Fit("short cap tongue (≤ 12 mm of slot) in a journal slot, a si
                    "test cap v2.1, 2026-11-12: went on and the train turned with the tongues 4.2 in a 4.5 slot "
                    "(CAP_CLR 0.3 on the width); see measurements.csv. A long tongue (70 mm, base v1) did not go in at "
                    "0.15: use WINDOW for one longer than 12 mm")
-GEAR_TIP = Fit("radial room round a gear's tip circle in its printed pocket", 0.4, "assumed",
-               "a gear on a steel pin (STEEL 0.15) plus a wider printed wall (0.1) needs 0.25; was 0.5 (chassis rev 4), "
-               "lowered with Morante, 2026-11-21. Proven by the drive coupon turning by hand")
+GEAR_TIP = Fit("radial room round a gear's tip circle in its printed pocket", 0.4, "measured",
+               "coupon c3, 2026-12-10: 0.25 jammed, 0.40 turned freely, 0.50 rattled. Was 0.5 (chassis rev 4), "
+               "lowered with Morante, 2026-11-21")
 # Removed 2026-11-21 (Morante: checks inherited from designs that no longer exist): TONGUE (base v1's 70 mm cap),
 # SLIP_BORE (the friction clutch), MOTOR_PRELOAD (the N20 clamp). Archive tag pre-redesign-2026-11-17 has them.
 

@@ -102,7 +102,7 @@ BZ = TABZ1 - CB_D                                     # head bearing face (tab l
 NOTCH = F.WINDOW.side                                 # front-bottom notch round block 2 / ear 2 (fixed printed part passed by)
 SEAT_W, SEAT_H = 0.8 * K, 0.8 * K                             # spring seat ring: 0.8 wall (two lines), 0.8 high
 WIRE_W, WIRE_D = 2.0, 1.5                             # wire slots in the wall tops (spring bus front, strip back), m3
-# ---------------------------------------------------------------- lid: plate, 2 front snap lips inside, 2 back lips outside
+# ---------------------------------------------------------------- lid: plate, 2 front snap lips + 2 back lips, all OUTSIDE their wall; bumps oppose (front +y, back -y)
 LIDT = CL.LIDT                                        # 1.2
 JZ = ZT + LIDT + 11.5 / 2                             # JST pair stands on the lid (probe CL.JZ 43.5 put it 0.4 into the lid)
 LIP_T, LIP_L = 0.8 * K, 3.5 * K                       # snap lip: 0.8 thick (two lines), 3.5 long
@@ -112,6 +112,9 @@ BUMP = 0.2 + F.LOCATOR.side                           # bump proud of the lip: 0
 BUMP_H = 0.8 * K                                          # bump height (45 deg both faces: snaps on, pulls off)
 EPS_SNAP = 1.5 * LIP_T * (BUMP - F.LOCATOR.side) / LIP_L ** 2   # y = eps L^2 / (1.5 t): 1.96 % (<= 2 %, rules 3.2)
 GROOVE = BUMP                                         # groove depth: the bump reaches 0.2 past the face, + LOCATOR 0.2
+PAD = round(max(0.0, F.WALL_MIN - (W - GROOVE)), 3)           # local pad on the outer face behind each groove: the wall under it stays >= WALL_MIN
+PAD_M = 0.8 * K                                       # pad margin round the groove (x and z, towards the top)
+YFP, YBP = YF - PAD, YB + PAD                         # front / back outer faces where the pads are (grooves and lips go from here)
 PLUS, PLUS_T, PLUS_D = 3.0 * K, 0.8 * K, 0.4 * K                  # '+' engraved on the back wall's outer face (wall left 0.8)
 KEY_END = 0.6 * K                                         # back wall left outside the key notch (a pocket, not through): the key's +y stop
 KEY_X, KEY_W, KEY_H = 10.0 * K, 3.0 * K, 1.0 * K                  # x-locating key in a notch on the back wall top (LOCATOR a side)
@@ -149,13 +152,16 @@ def holder():
     # wire slots in the wall tops at x 0: spring bus (front), strip lead (back)
     for y0 in (YF - 0.5, YBI - 0.5):
         b -= Pos(-WIRE_W / 2, y0, ZT - WIRE_D) * Box(WIRE_W, W + 1, WIRE_D + 1, align=MIN)
-    # lid snap grooves: front wall inner face (x +-LIP_X), back wall outer face; x key notch on the back wall top
+    # lid snap grooves (x +-LIP_X): both on the OUTER faces, each behind a local pad (wall under the groove >= WALL_MIN); x key notch on the back wall top
     zc = ZT - LIP_L + 0.4 + BUMP_H / 2
     for sx in (1, -1):
         x0, x1 = sx * LIP_X - LIP_W / 2 - F.LOCATOR.side, sx * LIP_X + LIP_W / 2 + F.LOCATOR.side
         g0, g1 = zc - BUMP_H / 2 - F.LOCATOR.side, zc + BUMP_H / 2 + F.LOCATOR.side
-        b -= Pos(x0, YFI - GROOVE, g0) * Box(x1 - x0, GROOVE + 0.01, g1 - g0, align=MIN)
-        b -= Pos(x0, YB - GROOVE, g0) * Box(x1 - x0, GROOVE + 0.01, g1 - g0, align=MIN)
+        if PAD > 0:
+            b += Pos(x0 - PAD_M, YFP, g0 - PAD_M) * Box(x1 - x0 + 2 * PAD_M, PAD + 0.01, ZT - (g0 - PAD_M), align=MIN)
+            b += Pos(x0 - PAD_M, YB - 0.01, g0 - PAD_M) * Box(x1 - x0 + 2 * PAD_M, PAD + 0.01, ZT - (g0 - PAD_M), align=MIN)
+        b -= Pos(x0, YFP, g0) * Box(x1 - x0, GROOVE, g1 - g0, align=MIN)
+        b -= Pos(x0, YBP - GROOVE, g0) * Box(x1 - x0, GROOVE, g1 - g0, align=MIN)
     b -= Pos(KEY_X - KEY_W / 2, YBI - 0.5, ZT - KEY_H) * Box(KEY_W, W - KEY_END + 0.5, KEY_H + 1, align=MIN)
     for bx, bz in ((PLUS, PLUS_T), (PLUS_T, PLUS)):                                            # '+' mark: polarity
         b -= Pos(-PITCH - bx / 2, YB - PLUS_D, CZ - bz / 2) * Box(bx, PLUS_D + 0.5, bz, align=MIN)
@@ -167,10 +173,11 @@ def lid():
     zc = ZT - LIP_L + 0.4 + BUMP_H / 2
     for sx in (1, -1):
         x0, x1 = sx * LIP_X - LIP_W / 2, sx * LIP_X + LIP_W / 2
-        yf = YFI + F.LOCATOR.side                                       # front lip: inside the front wall
-        l += Pos(x0, yf, ZT - LIP_L) * Box(LIP_W, LIP_T, LIP_L + 0.01, align=MIN)
-        l += lip_bump(yf, -1, x0, x1, zc)
-        yb = YB + F.LOCATOR.side                                        # back lip: outside the back wall, pull tab
+        yf = YFP - F.LOCATOR.side                                       # front lip's wall-side face: outside the front wall (and its pad), pull tab
+        l += Pos(x0, yf - LIP_T, ZT) * Box(LIP_W, YF - (yf - LIP_T) + 0.01, LIDT, align=MIN)
+        l += Pos(x0, yf - LIP_T, ZT - LIP_L) * Box(LIP_W, LIP_T, LIP_L + 0.01, align=MIN)
+        l += lip_bump(yf, +1, x0, x1, zc)                               # bump toward +y, the back one toward -y: the lid is clamped
+        yb = YBP + F.LOCATOR.side                                       # back lip: outside the back wall (and its pad), pull tab
         l += Pos(x0, YB, ZT) * Box(LIP_W, yb + LIP_T - YB, LIDT, align=MIN)
         l += Pos(x0, yb, ZT - LIP_L) * Box(LIP_W, LIP_T, LIP_L + 0.01, align=MIN)
         l += lip_bump(yb, -1, x0, x1, zc)

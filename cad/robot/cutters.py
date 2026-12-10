@@ -34,8 +34,10 @@ LEG_DROP = 30.0     # verify.py: each leg is lowered this far beside its pin, th
 LEG_SLIDE = {k: 6.6 for k in range(8)}          # shells.CL.LSL; legs 5 and 6 start 10 mm out (drive unit's lug)
 LEG_SLIDE.update({5: 10.0, 6: 10.0})
 ASM_POSE = {k: 0 for k in range(8)}             # crank pose each leg is put on at: legs 0 and 3 after half a turn (pose 12):
-ASM_POSE.update({0: 12, 3: 12})                 # leg 0 has no front relief (Morante 2026-11-23 «Lisa»), leg 3 grazes the back
-                                                # pocket's side at pose 0; at 12 they clear 1.32 / 1.33
+ASM_POSE.update({0: 12, 3: 12, 1: 12, 6: 12})   # leg 0 has no front relief (Morante 2026-11-23 «Lisa»), leg 3 grazes the back
+                                                # pocket's side at pose 0; at 12 they clear 1.32 / 1.33. Legs 1 and 6 at 12: their tube
+                                                # is coaxial with the pin there (tilt 0), so the bead pushes on at fits.SNAP_PIN 0.05 as
+                                                # on coupon c1 v2 (at pose 0 they were tilted 11.0°: 0.157)
 PAIRS = ((0, 1), (1, 2), (2, 3), (4, 5), (5, 6), (6, 7))
 
 

@@ -9,7 +9,7 @@ toy: the specification is now the toy and jenscolt's model, and the mechanism is
 went through a mock-up in simple shapes (N0), the real parts as light meshes (N1), and a first print-detail attempt
 that did not fit at 65 % (N2 rev 5). Meshes then proved a dead end, so every part was rebuilt as parameters and only
 those measure. Round r00 of N2 designed the inside (drive and power); the shells then took an hour to build, so their
-leg clearances were redesigned as simple shapes and every build and check came under 40 s, with 0 failures. Then the unused front sensor was removed and the mouth closed with a front panel, and the robot was split into one print plate per colour for a first test batch. That batch failed as a robot: the parts print, but the mechanism is too fine for the printer at this size. Morante then asked for a top-down redesign in three phases: the size (S 1.0, set by the smallest features the printer made well), whether the whole mechanism turns at that size (it does, with no large layout move), and what to simplify (a 3-part flat drive unit, M3 screws only, engraved marks, and a new leg ↔ crank joint). The design passes the full check. A pre-print review then found a snap that had silently dropped out at S 1.0 (now caught by a new check) and three thin spine stubs; Morante judged the looks himself, and the coupon plate was printed first. The planned N10 motor was not found in the body shape the design needs, so Morante chose the GA12-N20 3 V 100:1 and the model was updated. The coupons then set the fits: the body–base snap (c11), leg turn (c7), leg window (c9), neighbour gap (c8), motor seat (c2) and D-shaft (c10) are measured; the leg snap (c1) failed and the cell lid (c12) could not be tried, and both come back in batch 2. Older
+leg clearances were redesigned as simple shapes and every build and check came under 40 s, with 0 failures. Then the unused front sensor was removed and the mouth closed with a front panel, and the robot was split into one print plate per colour for a first test batch. That batch failed as a robot: the parts print, but the mechanism is too fine for the printer at this size. Morante then asked for a top-down redesign in three phases: the size (S 1.0, set by the smallest features the printer made well), whether the whole mechanism turns at that size (it does, with no large layout move), and what to simplify (a 3-part flat drive unit, M3 screws only, engraved marks, and a new leg ↔ crank joint). The design passes the full check. A pre-print review then found a snap that had silently dropped out at S 1.0 (now caught by a new check) and three thin spine stubs; Morante judged the looks himself, and the coupon plate was printed first. The planned N10 motor was not found in the body shape the design needs, so Morante chose the GA12-N20 3 V 100:1 and the model was updated. The coupons then set the fits: the body–base snap (c11), leg turn (c7), leg window (c9), neighbour gap (c8), motor seat (c2) and D-shaft (c10) are measured; the leg snap (c1) failed and the cell lid (c12) could not be tried. Batch 2 then set the leg snap (bead 0.05 inside the pin) and confirmed the snap rib; it also exposed a risk (four legs are assembled with the tube tilted) and a cell lid that could not snap, both for batch 3. Older
 entries are shortened to their summary; the full text is in git (links).
 
 ### Redesign: looks first
@@ -825,7 +825,7 @@ the EU.
 
 ### Coupons batch 1: results and the motor
 
-**Phase 5 · Final build · 2026-12-10** · Status: 🔄 8 of 12 coupons measured; leg snap failed; c3, c4, c5 and batch 2 open
+**Phase 5 · Final build · 2026-12-10** · Status: ✅ results in; the leg snap and the leftovers are in [batch 2](#coupons-batch-2-results)
 
 > **In short.** Morante printed the batch-1 coupon plate at S 1.0 ([kit](../kits/02-s1-coupons-and-plates/kit.html)) and
 > tried it by hand on 2026-12-04 and 05. The body–base snap, leg turn, leg window and neighbour gap gave numbers; the leg
@@ -880,9 +880,89 @@ from the flat to the opposite round side. The two problems:
   does not run (Open items).
 - **Kit 02** still says N10 for the motor; it is not regenerated now.
 
+### Coupons batch 2 results
+
+**Phase 5 · Final build · 2026-12-10** · Status: ✅ leg snap and body–base snap set; batch 3 dropped
+
+> **In short.** Morante tried the M3 coupons left from batch 1 and the printed batch 2. The gears turn freely at 0.40 tip
+> room; the M3 pilot test (c4) and counterbore test (c5) gave nothing the robot can use and were closed. In batch 2 only
+> the leg-snap tube with 0.05 interference went on, and it holds and turns, so every leg's bead is now 0.05 inside the
+> pin. That value goes on straight. Four legs were put on with the tube tilted 11–13° to the pin (push-on 0.157–0.184):
+> legs 1 and 6 now go on half a crank turn later, where they are straight; legs 0 and 4 stay, as tube 4 also went on
+> tilted in Morante's hands. The cell lid's snaps were found wrong before printing and are redesigned. The full
+> check passes (0 FAIL, 75 WARN).
+
+#### Batch 1 leftovers (M3 screws, 2026-12-10)
+
+<table><tr>
+<td width="50%"><img src="images/s1-coupons-batch-2-1.jpg" width="480" alt="Coupon c3 with two 10-tooth gears in pocket 2 and an M3 screw in one of them"></td>
+</tr><tr>
+<td><em>Fig. 1 · Coupon c3, pocket 2 (0.40): its two gears, one on an M3 screw, turn freely.</em></td>
+</tr></table>
+
+| Coupon | Result by hand | Set |
+|---|---|---|
+| c3 gear tip | 0.25 jammed; 0.40 turned freely; 0.50 rattled | `GEAR_TIP` 0.4 measured |
+| c4 pilots | no M3 went into any pilot Ø2.4–2.6 | closed by Morante («obvia esta prueba») |
+| c5 seats | M3 passes Ø3.3 and Ø3.5, not Ø3.1; the counterbores came out filled with support plastic | `STEEL` note; counterbore test closed |
+
+Screws are taken as the maker states. The robot uses the same Ø2.5 pilots and bed-side counterbores, so both stay as a
+risk to check on the robot plates (Open items).
+
+#### Pre-print review: the cell lid
+
+Before batch 2 was printed, the review found both snap bumps of the cell lid pointing −y: a 0.2 shift frees both, so the
+lid could not snap. A probe compared the options and Morante chose **b**: the
+front lips move outside the front wall, the two bumps oppose each other (front +y, back −y) and 0.4 pads on the outer
+faces keep 2.0 mm of wall under each groove (`power.py`). c12 v3 is rebuilt for it and goes to batch 3.
+
+#### Result
+
+<table><tr>
+<td width="50%"><img src="images/s1-coupons-batch-2-2.jpg" width="400" alt="Coupon c1 tube 4 on its crank pin"></td>
+</tr><tr>
+<td><em>Fig. 2 · Coupon c1 v2, tube 4 (0.05) on its pin: it went on, does not come off and turns freely.</em></td>
+</tr></table>
+
+| Coupon | What was tried | Result by hand | Set |
+|---|---|---|---|
+| c1 v2 leg snap | bead interference 0.20 / 0.15 / 0.10 / 0.05 a side | only tube 4 (0.05) went on; it does not come off and turns freely | `SNAP_PIN` −0.05; `shells.snap_bead_r` = `PINR` − 0.05 for every leg |
+| c11 v2 body–base snap | rib depth 1.29 / 1.49 / 1.69 | rib 1 pops off with little force; ribs 2 and 3 hold | `RIBD` 1.49 (rib 2) confirmed; `PRESS` measured |
+
+#### Open risk: the snap on a tilted pin
+
+Coupon c1 pushed the tube on straight. On the robot, legs 0, 1, 4 and 6 were assembled at a pose where the tube is tilted
+11–13° to the pin, which raises the push-on interference to 0.157–0.184, above the 0.10 that did not go on (table in
+[`datasheet.md`](../cad/robot/datasheet.md), «Open risk»). A first count grouped the left legs with the right ones and
+named legs 5 and 7; `shells.leg_frame` puts the left legs 12 poses out of phase, which a probe confirmed.
+
+A probe then compared four ways out, per leg: assemble at the pose where the tube is straight on its pin; hold it straight
+by hand; give those legs a bead of their own; or test the tilted push-on with a coupon (c1t, three tubes tilted
+11.0 / 12.9 / 15.9°, built but not printed). Legs 1 and 6 have a straight pose whose path clears the base (gaps 0.75 and
+1.21 mm), so they now go on at crank pose 12 (`cutters.ASM_POSE`; full check PASS, 0 FAIL, 75 WARN). For legs 0 and 4 none
+works cleanly: at their straight pose the tube grazes the base front on the way in (Fig. 3); the hand gives only about 1°
+before the leg meets its window; a bead of their own leaves no overlap at the straight pose; c1t would very likely fail
+(0.184 against the 0.10 that did not go on). The pre-print review also found c1t's guide walls 8.0 mm instead of 11.6 (a
+constant defined twice) and its tube walls stiffer than the leg's.
+
+Morante settled it: on c1 v2, tube 4 went on by hand both straight and tilted, and if a leg sticks he files its bead. Legs 0
+and 4 stay as they are, c1t was removed unprinted, and batch 3 (c12 v3 for the cell lid) is not printed: the lid is tried on
+the robot itself.
+
+<img src="images/s1-leg0-straight-push.png" alt="Leg 0 slid off its pin at crank pose 12 (tilted, clear) and at pose 0 (straight, the tube cuts into the base front in red)">
+
+*Fig. 3 · Leg 0 near the base front, as it slides off its pin. Left: at crank pose 12, tilted 12.9°, clear. Right: at pose 0,
+straight on its pin, its tube cuts into the base front (red).*
+
+#### Decisions
+
+- **Constants** (`cad/fits.py`): `GEAR_TIP` 0.4, `PRESS` and `SNAP_PIN` −0.05 measured; `STEEL` notes c5.
+- **Assembly pose**: legs 1 and 6 go on at crank pose 12 (straight on their pins).
+- **Cell lid, option b** applied in `power.py`; tested in batch 3 with c12 v3.
+- **Check.** Full `cad_verify` PASS, 0 FAIL, 75 WARN (was 79): [`verify-result.txt`](../cad/robot/verify-result.txt). Viewer regenerated.
+
 #### Next
 
-c3, c4 and c5 need M3 screws; Morante has them and tries them with the batch-1 prints. Batch 2 (c1 v2, c11 v2 without
-the overlap, c12 v2) is being designed and gets its own entry.
+The robot's plates. Before slicing them, check the Ø2.5 pilots and the bed-side counterbores (Open items).
 
 [↑ Contents](../build-log.md#contents)

@@ -40,7 +40,7 @@ JOINTS = {("body", "base"): {"fit": fits.PRESS, "why": "front snap fingers under
 import cutters as CU                              # the leg path is the one the base windows are cut for (cutters.py)
 LEG_DROP = CU.LEG_DROP                            # leg path: lowered LEG_DROP beside its pin with its tube LEG_SLIDE[k] outboard along the pin's own axis
 LEG_SLIDE = CU.LEG_SLIDE                          # (u: crank pin end -> leg pivot at its crank pose), then slid inward along -u: the bead clicks in.
-ASM_POSE = CU.ASM_POSE                            # legs 5 and 6 start 10 mm out (the drive unit's lug); legs 0 and 3 go on after half a crank turn (pose 12)
+ASM_POSE = CU.ASM_POSE                            # legs 5 and 6 start 10 mm out (the drive unit's lug); legs 0, 1, 3 and 6 go on after half a crank turn (pose 12)
 def _leg_u(k):
     u = np.asarray(SH.PIV[k], float) - np.asarray(SH.A_ALL[k, ASM_POSE[k]], float)
     return u / np.linalg.norm(u)

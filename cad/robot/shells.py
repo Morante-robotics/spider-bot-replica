@@ -69,7 +69,7 @@ PIN_X1 = P["XC"] + CL.PINX - PIN_TRIM   # pin tip (|x|)
 # leg end tube (option D): the bore is the tilted pin's ellipse, PINR / cos(tilt) + TURN; the wall is fits.WALL_MIN; per leg, set below
 # (BORE_R, END_RS, TUBE_X1 after pin_swing); END_R is the largest, the envelope the checks box
 # leg snap on the crank pin (option A, build-log N2 r00): a groove on the pin, a ring bead in the end tube's bore, an axial slit
-# in the tube so it opens over the pin tip. The snap fit is fits.PRESS (assumed): coupon list, not printed now.
+# in the tube so it opens over the pin tip. The snap fit is fits.SNAP_PIN (measured, coupon c1 v2).
 SNAP_NECK_R = 1.0 * FE.K                       # pin neck r in the groove (Ø2.0, brief: neck Ø >= 2.0)
 SNAP_BW = 0.5 * FE.K                           # bead width (axial)
 SNAP_WALL = F.WALL_MIN                         # solid end wall closing the tube beyond the bore floor: the neck rod runs into it (print 2026-11-24: the rod only butted the open rim, leg 3 snapped)
@@ -77,10 +77,10 @@ END_PAD = 0.05                                 # end wall starts this far past t
 SLIT_END, SLIT_CHAMFER = 0.03, 0.5            # slit stops this far past the bore floor; 45 deg chamfer on its outer edges
 SNAP_SLIT = 0.6 * FE.K                         # slit width (tangential)
 def snap_bead_r(i):
-    """bead inner r: the ring (circle of radius r, width SNAP_BW, plane normal to the tube's axis) sits tilted by the pin's swing on the
-    neck: its edge corner is at distance r cos(tilt) - SNAP_BW / 2 sin(tilt) from the pin axis, which must be neck + TURN."""
-    t = math.radians(PIN_TILT[i])
-    return (SNAP_NECK_R + F.TURN.side + SNAP_BW / 2 * math.sin(t)) / math.cos(t)
+    """bead inner r: PINR + SNAP_PIN.side (interference 0.05 a side over the pin shoulder, coupon c1 v2 tube 4: snapped on, held, turned).
+    Same for every leg. At tilt 0 the bead overlaps the shoulder by 0.05 (the least of the 24 poses: retention); a tilted tube's edge corner
+    sits at r cos t - SNAP_BW/2 sin t, so the push-on interference grows with the tilt at the assembly pose (open risk, datasheet.md)."""
+    return PINR + F.SNAP_PIN.side
 SNAP_MARGIN = F.TURN.side + 0.05             # axial room each side of the bead's travel (TURN; 0.10 left crank x leg 0.06-0.09 over the poses; slide stays within RETAIN 1.25)
 def snap_groove(i):
     """(x0, x1) of the pin groove (robot |x|, right side): the axial span the bead's inner edge sweeps where it is within the pin's
