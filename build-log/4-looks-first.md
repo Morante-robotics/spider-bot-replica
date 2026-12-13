@@ -1004,20 +1004,44 @@ _Fig. 1a · Sanding a gear face and the teeth._
 _Video pending._
 <!-- Video: spider-bot-replica-robot-batch-1-1.mp4 -->
 
+
+
+https://github.com/user-attachments/assets/5c7cf2b8-ccd1-4a05-8b02-cf9eb52f1707
+
+
+
 _Fig. 1b · Sanding the crank journals and the spine slots._
 
 _Video pending._
 <!-- Video: spider-bot-replica-robot-batch-1-2.mp4 -->
+
+
+
+https://github.com/user-attachments/assets/8d15bc6a-25e8-450a-a8aa-f7fc02d5d04c
+
+
 
 _Fig. 2 · The sanded train turned by hand in the base: smooth._
 
 _Video pending._
 <!-- Video: spider-bot-replica-robot-batch-1-3.mp4 -->
 
+
+
+https://github.com/user-attachments/assets/5d0409a8-e37a-4f10-bb64-bd43960fb323
+
+
+
 _Fig. 3 · The N20 at 3 V turns the train, leg 0 on._
 
 _Video pending._
 <!-- Video: spider-bot-replica-robot-batch-1-4.mp4 -->
+
+
+
+https://github.com/user-attachments/assets/faed2cda-252a-4be7-82f5-22504f14cc46
+
+
 
 | «Works if» (kit 04) | Result |
 |---|---|
