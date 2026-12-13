@@ -27,8 +27,12 @@ Residual risks: the c11 finger may crack (then print it lying down); the base su
 - WARN (75): mesh chord noise and edge thinning as before; short uprights (crank tabs, journal-cap tongues, holder posts)
   low risk, handle the cap gently; the base's 0.1 mm² sections at z 17–26 are the 0.1 flat left by the rib chamfer
   (`shells.RIB_CH`, catch face untouched). Support over the part: crank pin underside (below), leg tube/window, base finger
-  slots and back pocket (cleaning step), cell-holder pockets, transfer. Body 2338 mm² not yet explained: to read before the
-  body plate (not in batch 1).
+  slots and back pocket (cleaning step), cell-holder pockets, transfer. Body 2338 mm² (Bambu warns «overhangs without support»):
+  explained 2026-12-13 from the plate's G-code, every region is a Bridge anchored at both ends or short overhang-wall
+  arcs, none a cantilever, all hidden: front-cavity ceiling (model z 67, span up to ~50 mm along x, may sag 0.5–1 mm
+  into the empty roof space; the LEDs sit 2.7 mm below it, nothing rests on it), back-pocket ceiling (z 26, ~38 mm),
+  front pocket ceilings (z 45, 8–10 mm), eye bores (round ceilings), side strips (z 59, ~5 mm). Print as is; no support
+  enforcer (it would stand inside pockets out of reach).
 - Base on its flank (`@0,-90,0`, 28 %): the keel counterbores print horizontal (no support inside, plater's G-code map);
   if an M3×5 binds, ream with a 3 mm drill.
 - Crank pin: support lies on the pin underside (no pin-horizontal orientation avoids it; coupon c1 printed its pin on the
