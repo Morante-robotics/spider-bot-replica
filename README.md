@@ -60,5 +60,5 @@ versions in `uv.lock`. Then `uv run python tools/<script>.py --help`, or `uv run
 Code is licensed under the [MIT License](LICENSE). Texts, photos, videos and designs are licensed under
 [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/),
 except the carcass files based on [Spidey-Bot by jenscolt](https://www.thingiverse.com/thing:5196618) and everything
-derived from them (the robot's shells and legs), which are CC BY-NC-SA like the original
+derived from them (the robot's shells and legs, and the [assembly manual](kits/assembly-manual/), which shows them), which are CC BY-NC-SA like the original
 ([`LICENSE.txt`](cad/carcass-jenscolt/LICENSE.txt)).

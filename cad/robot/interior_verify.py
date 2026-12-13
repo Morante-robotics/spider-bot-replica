@@ -4,7 +4,8 @@ ALLOWED_CONTACT, MINIMUMS, GEAR_GEOM, MARK_GEOM. Missing modules are skipped."""
 import importlib
 
 PARTS, RETAIN, JOINTS, MARKS, PRINT_ORIENT, ALLOWED_CONTACT = {}, {}, {}, {}, {}, {}
-LABELS, MEASURE, ACCESS, ASSEMBLY, GEARS = {"es": {}}, [], [], [], []
+LABELS, MEASURE, ACCESS, ASSEMBLY, GEARS = {"es": {}, "en": {}}, [], [], [], []
+SUBASSEMBLY, WIRING = {}, {}
 PAIR_GAP, KEEP_OUT, MARK_GEOM = {}, {}, {}
 GEAR_GEOM, MINIMUMS = [], None
 _MODS = []
@@ -18,7 +19,9 @@ for _v in _MODS:
                    (PRINT_ORIENT, "PRINT_ORIENT"), (ALLOWED_CONTACT, "ALLOWED_CONTACT"),
                    (PAIR_GAP, "PAIR_GAP"), (KEEP_OUT, "KEEP_OUT"), (MARK_GEOM, "MARK_GEOM")):
         _d.update(getattr(_v, _n, {}))
-    LABELS["es"].update(getattr(_v, "LABELS", {}).get("es", {}))
+    for _l, _d in getattr(_v, "LABELS", {}).items():
+        LABELS.setdefault(_l, {}).update(_d)
+    SUBASSEMBLY.update(getattr(_v, "SUBASSEMBLY", {})); WIRING.update(getattr(_v, "WIRING", {}))
     MEASURE += getattr(_v, "MEASURE", []); ACCESS += getattr(_v, "ACCESS", []); ASSEMBLY += getattr(_v, "ASSEMBLY", []); GEARS += getattr(_v, "GEARS", [])
     GEAR_GEOM += getattr(_v, "GEAR_GEOM", [])
     if getattr(_v, "MINIMUMS", None):                # one MINIMUMS for the interior: the parts lists joined

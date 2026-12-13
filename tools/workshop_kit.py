@@ -33,9 +33,30 @@ Optional extras (not MISSING when absent): "decisions": ["..."] under section 1;
 "bench": where the model axes point on the bench (up/down/toward/away/left/right; the spec's BENCH_POSE does the same
 and wins): a bench step then reads «on the bench: down» instead of «in from the +X side». MEASURE's "when" is shown
 per measurement (when_<lang>, or notes "when", or the "when" as given); none: a MISSING line.
+Manual mode (--manual, --lang en or es; --name kit-movil.html names the page): the same pictures and notes, but for the public: an assembly MANUAL of the whole robot,
+manual.html in the output folder. Sections: 1 What you build (one render of the whole robot, notes "what"), 2 What to
+print (every plate of print/robot/*.3mf with its plate PNG from print/robot/images/, grams and hours from notes
+"print"), 3 What you need (printed parts, the spec's hardware table with a link to hardware.md for where to buy,
+tools), 4 Assembly (every step: title = the part's name and its motion in plain words, the tool; the picture, the spec's
+step note or notes "steps", the alignment mark), 5 Wiring (figures.wiring_diagram), 6 First run (notes "first_run"),
+Glossary (built in, plus notes "glossary"). No «what this tests», «works if», «measure» or «what to film». A notes key
+the manual needs and the notes lack shows as MISSING. The tool paths (translucent pink) are left out of the pictures; the
+tool is named in the step's title (ACCESS "tool_en"). Needs: --print-dir (default <spec>/../../print/robot).
+    New notes keys (manual mode only): "what" (paragraph for section 1), "first_run" (list of strings, or one string),
+    "glossary" ({"term": "meaning"}, added to the built-in ones), "title" (page title, as before), "extra" and "hardware_note"
+    (as in a kit), "hardware_extra" (list of rows with no count, e.g. «hook-up wire, thin»), "check" (the ✓ line of a step);
+    per plate in "print": "plate" (file name), "what_for", "grams", "hours" (a number of hours, or a string shown as given
+    like «1 h 03»; "image" is not needed: the PNG is found by the plate's name).
+    The hardware table sums the spec's hardware parts by name: PARTS[n]["hw"] = {"en": [[count, name], ...], "es": [...]}
+    gives a part's rows ([] for a part of another one, like the motor's shaft); without it the part counts once under its
+    label_<lang> / label. MARK_TEXT = {"en": {part: text}, "es": {...}} in the spec is the builder's text of a MARKS line
+    (no axis names); without it the MARKS text is shown.
+    python3 tools/workshop_kit.py <spec.py> <out dir> --manual --notes notes.json [--print-dir print/robot]
+
 Spec fields used (see cad_verify.py and figures.py): PARTS (with "label" for hardware, e.g. "M2×6 Allen", and
 "label_<lang>" when the kit's language differs),
-ASSEMBLY, ACCESS, MARKS, MEASURE, LABELS[lang] (part names; without them the file names are used).
+ASSEMBLY, ACCESS, MARKS, MEASURE, LABELS[lang] (part names; without them the file names are used), PRINT_COLOUR,
+SUBASSEMBLY, WIRING (figures.py docstring).
 
     python3 tools/workshop_kit.py <spec.py> kits/<NN-step> --notes kits/<NN-step>/notes.json [--lang en] [--embed]
     → <out dir>/kit.html plus the PNGs (linked; --embed puts them inside the page, one file to send)
@@ -108,12 +129,208 @@ def esc(s):
     return html.escape(str(s))
 
 
+GLOSSARY = {
+    "crank": "A shaft with an offset pin; a leg rides on the pin, so turning the crank moves the leg in a circle.",
+    "idler": "A gear between two other gears, only there to pass the turning on.",
+    "double gear": "Two gears of different sizes on one axle (the «transfer»): the small one meshes the idler, the big one the motor's pinion.",
+    "pinion": "The small gear pressed on the motor's shaft.",
+    "journal": "The smooth part of a shaft that turns inside a bearing seat (here a slot in the spine).",
+    "pilot hole": "A hole printed a little smaller than a screw; a self-tapping screw cuts its own thread in it.",
+    "button head / socket head": "Two screw head shapes: low and round (button) or cylindrical with a hex socket (socket head). Both need a hex key.",
+    "hex key": "The L-shaped tool for a hex socket; its size is the distance across the flats (2 mm, 2.5 mm).",
+    "snap fit": "A joint with a small flexible hook or bead that clicks into a groove; push until you hear the click.",
+    "support": "Thin scaffolding the printer adds under overhangs; break it off and clean the part before assembly.",
+    "AG13 (LR44)": "A 1.5 V button cell, 11.6 mm wide.",
+    "series / parallel": "Cells in series add their voltage (2 × 1.5 V = 3 V); stacks in parallel add capacity at the same voltage.",
+    "multimeter": "A meter that reads voltage and continuity; use it to check polarity and wiring.",
+}
+
+
+# Fixed text of the manual, per language (the notes carry the rest)
+MT = {
+    "en": {"title": "Spider-Bot: assembly manual", "missing": "MISSING", "s1": "1 · What you build",
+           "s2": "2 · What to print", "s3": "3 · What you need", "s4": "4 · Assembly", "s5": "5 · Wiring",
+           "s6": "6 · First run", "glossary": "Glossary", "printed": "Printed parts", "hw": "Hardware",
+           "buy": "where to buy each", "tools": "Tools:", "exploded": "Every part, with its step number:",
+           "bench": "Do this step on the table, away from the robot.", "mark": "Mark:", "robot": "the finished robot",
+           "exploded_alt": "exploded view", "wiring_alt": "wiring diagram", "plate": "plate", "step": "step",
+           "hw_extra_head": "Also"},
+    "es": {"title": "Spider-Bot: manual de montaje", "missing": "FALTA", "s1": "1 · Qué construyes",
+           "s2": "2 · Qué imprimir", "s3": "3 · Qué necesitas", "s4": "4 · Montaje", "s5": "5 · Cableado",
+           "s6": "6 · Primer arranque", "glossary": "Glosario", "printed": "Piezas impresas",
+           "hw": "Tornillería y componentes", "buy": "dónde comprar cada cosa", "tools": "Herramientas:",
+           "exploded": "Todas las piezas, con su número de paso:",
+           "bench": "Haz este paso sobre la mesa, lejos del robot.", "mark": "Marca:", "robot": "el robot terminado",
+           "exploded_alt": "vista despiezada", "wiring_alt": "esquema de cableado", "plate": "placa", "step": "paso",
+           "hw_extra_head": "Además"},
+}
+GLOSSARY_ES = {
+    "cigüeñal": "Un eje con un pivote desplazado; una pata se apoya en el pivote, así que al girar el cigüeñal la pata describe un círculo.",
+    "engranaje loco": "Un engranaje entre otros dos que solo sirve para pasar el giro.",
+    "engranaje doble": "Dos engranajes de distinto tamaño en un mismo eje: el pequeño engrana con el loco y el grande con el piñón del motor.",
+    "piñón": "El engranaje pequeño que se encaja a presión en el eje del motor.",
+    "eje de apoyo": "La parte lisa de un eje que gira dentro de su asiento (aquí, una ranura de la columna).",
+    "agujero guía": "Un agujero impreso un poco más pequeño que el tornillo; el tornillo autorroscante se hace su propia rosca en él.",
+    "cabeza alomada / cabeza cilíndrica": "Dos formas de cabeza de tornillo: baja y redonda (alomada) o cilíndrica con hueco hexagonal. Las dos se aprietan con llave Allen.",
+    "llave Allen": "La herramienta en L para un hueco hexagonal; su medida es la distancia entre caras (2 mm, 2,5 mm).",
+    "encaje a presión": "Una unión con un pequeño gancho o resalte flexible que entra en una ranura; empuja hasta oír el clic.",
+    "soporte (impresión)": "Andamio fino que la impresora añade bajo los voladizos; hay que quitarlo y limpiar la pieza antes de montar.",
+    "AG13 (LR44)": "Una pila de botón de 1,5 V y 11,6 mm de ancho.",
+    "serie / paralelo": "Las pilas en serie suman su tensión (2 × 1,5 V = 3 V); las columnas en paralelo suman capacidad con la misma tensión.",
+    "polímetro": "Un medidor de tensión y continuidad; sirve para comprobar la polaridad y el cableado.",
+}
+
+
+def hw_rows(spec, lang):
+    """The hardware table: [(count, name)] summed by name. A part's PARTS entry may carry "hw": {"en": [[count, name], ...],
+    "es": [...]} (several rows, or none for a part of another one, like the motor's shaft); else its label_<lang> / label
+    counts once. Order of first appearance."""
+    rows = collections.OrderedDict()
+    for n, p in spec.PARTS.items():
+        if not p.get("hardware"):
+            continue
+        given = (p.get("hw") or {}).get(lang)
+        for c, name in (given if given is not None else [[1, p.get(f"label_{lang}") or p.get("label", n)]]):
+            rows[name] = rows.get(name, 0) + c
+    return list(rows.items())
+
+
+def _hours(h):
+    """Plate time as given when a string («1 h 03»), else decimal hours in «1 h 03» style."""
+    if isinstance(h, str):
+        return h
+    m = round(float(h) * 60)
+    return f"{m // 60} h {m % 60:02d}" if m >= 60 else f"{m} min"
+
+
+def mark_text(spec, n, lang):
+    """A part's alignment mark for the builder: the spec's MARK_TEXT[lang][part] when present, else MARKS[part]."""
+    return getattr(spec, "MARK_TEXT", {}).get(lang, {}).get(n) or getattr(spec, "MARKS", {}).get(n)
+
+
+def manual(args, spec, meshes, notes):
+    """The public assembly manual: manual.html in args.outdir (see the module docstring), in --lang en or es."""
+    import shutil
+    lang, out_dir = args.lang, args.outdir
+    M = MT[lang]
+    L = lambda n: figures.label(spec, n, lang)  # noqa: E731
+
+    def falta(what):
+        return f'<p class="falta">{M["missing"]}: {esc(what)}</p>'
+
+    def img(path, alt=""):
+        if not args.embed:
+            return f'<img src="{esc(os.path.relpath(path, out_dir))}" alt="{esc(alt)}" loading="lazy">'
+        with open(path, "rb") as f:
+            return f'<img src="data:image/png;base64,{base64.b64encode(f.read()).decode()}" alt="{esc(alt)}">'
+
+    def listing(head, items):
+        return f"<p><b>{esc(head)}</b></p><ul>" + "".join(f"<li>{esc(x)}</li>" for x in items) + "</ul>"
+
+    from cad_verify import steps
+    seq = steps(spec)
+    title = notes.get("title", M["title"])
+    out = [f"<!doctype html><html lang={lang}><meta charset=utf-8>"
+           f"<meta name=viewport content='width=device-width,initial-scale=1'>"
+           f"<title>{esc(title)}</title><style>{CSS}</style>", f"<h1>{esc(title)}</h1>"]
+
+    out.append(f"<h2>{M['s1']}</h2>")
+    out.append(f"<p>{esc(notes['what'])}</p>" if notes.get("what") else falta('notes "what"'))
+    out.append(img(figures.robot_render(spec, meshes, os.path.join(out_dir, "robot.png")), M["robot"]))
+
+    out.append(f"<h2>{M['s2']}</h2>")
+    pdir = args.print_dir or os.path.join(os.path.dirname(os.path.abspath(args.spec)), "..", "..", "print", "robot")
+    plates = sorted(f for f in os.listdir(pdir) if f.endswith(".3mf")) if os.path.isdir(pdir) else []
+    given = {os.path.basename(p.get("plate", "")): p for p in notes.get("print", [])}
+    if not plates:
+        out.append(falta(f"no plates (.3mf) in {pdir}"))
+    for f in plates:
+        p, stem = given.get(f, {}), f[:-4]
+        out.append(f'<div class="paso"><p><b>{esc(f)}</b></p>')
+        png = os.path.join(pdir, "images", stem + ".png")
+        if os.path.exists(png):
+            os.makedirs(os.path.join(out_dir, "plates"), exist_ok=True)
+            dst = os.path.join(out_dir, "plates", stem + ".png")
+            shutil.copyfile(png, dst)
+            out.append(img(dst, f"{M['plate']} {stem}"))
+        else:
+            out.append(falta(f"print/robot/images/{stem}.png"))
+        out.append(f"<p>{esc(p['what_for'])}</p>" if p.get("what_for") else falta(f'notes "print": what_for, {f}'))
+        out.append(f"<p>{esc(p['grams'])} g · {esc(_hours(p['hours']))}</p>" if p.get("grams") is not None and p.get("hours") is not None
+                   else falta(f'notes "print": grams, hours, {f}'))
+        out.append("</div>")
+    if notes.get("not_yet"):
+        out.append("<ul>" + "".join(f"<li>{esc(x)}</li>" for x in notes["not_yet"]) + "</ul>")
+    for ex in notes.get("extra", []):
+        out.append(listing(ex["title"], ex["items"]))
+
+    out.append(f"<h2>{M['s3']}</h2>")
+    printed = [n for n, p in spec.PARTS.items() if not p.get("hardware")]
+    out.append(listing(M["printed"], [L(n) for n in printed]))
+    out.append(f"<p><b>{M['hw']}</b> ({M['buy']}: "
+               "<a href='https://github.com/Morante-robotics/spider-bot-replica/blob/main/hardware.md'>hardware.md</a>)</p>"
+               "<table>" + "".join(f"<tr><td>{c} ×</td><td>{esc(k)}</td></tr>" for k, c in hw_rows(spec, lang))
+               + "".join(f"<tr><td></td><td>{esc(x)}</td></tr>" for x in notes.get("hardware_extra", [])) + "</table>")
+    if notes.get("hardware_note"):
+        out.append("<ul>" + "".join(f"<li>{esc(x)}</li>" for x in notes["hardware_note"]) + "</ul>")
+    out.append(f"<p><b>{M['tools']}</b> {esc(', '.join(notes['tools']))}</p>" if notes.get("tools") else falta('notes "tools"'))
+
+    out.append(f"<h2>{M['s4']}</h2>")
+    ex = figures.exploded(spec, meshes, os.path.join(out_dir, "exploded.png"), lang=lang)
+    if ex:
+        out.append(f"<p>{M['exploded']}</p>" + img(ex, M["exploded_alt"]))
+    pics = figures.step_pictures(spec, meshes, out_dir, lang=lang, prefix="step", manual=True)
+    for k, (st, pic) in enumerate(zip(seq, pics)):
+        n = " + ".join(st["names"])
+        if n not in notes.get("steps", {}):
+            n = st["names"][0]
+        text = notes.get("steps", {}).get(n) or st.get("note")
+        out.append(f'<div class="paso"><p><span class="n">{k + 1}</span><b>{esc(figures.step_title(st, spec, lang))}</b></p>')
+        out.append(img(pic, f"{M['step']} {k + 1}"))
+        if st["bench"] is not None:
+            out.append(f"<p><i>{M['bench']}</i></p>")
+        if text:
+            out.append(f"<p>{esc(text[0].upper() + text[1:])}{'' if text.endswith('.') else '.'}</p>")
+        mk = mark_text(spec, n, lang) or mark_text(spec, st["names"][0], lang)
+        if mk:
+            out.append(f'<p><span class="mark">{M["mark"]} {esc(mk)}</span></p>')
+        if notes.get("check", {}).get(n):
+            out.append(f'<p class="ok">✓ {esc(notes["check"][n])}</p>')
+        out.append("</div>")
+    if not seq:
+        out.append(falta("ASSEMBLY"))
+
+    out.append(f"<h2>{M['s5']}</h2>")
+    out.append(img(figures.wiring_diagram(os.path.join(out_dir, "wiring.png"), spec, lang=lang), M["wiring_alt"]))
+
+    out.append(f"<h2>{M['s6']}</h2>")
+    fr = notes.get("first_run")
+    if fr:
+        out.append("<ol>" + "".join(f"<li>{esc(x)}</li>" for x in ([fr] if isinstance(fr, str) else fr)) + "</ol>")
+    else:
+        out.append(falta('notes "first_run"'))
+
+    gl = {**(GLOSSARY if lang == "en" else GLOSSARY_ES), **notes.get("glossary", {})}
+    out.append(f"<h2>{M['glossary']}</h2><table>" + "".join(f"<tr><td><b>{esc(k)}</b></td><td>{esc(v)}</td></tr>"
+                                                           for k, v in gl.items()) + "</table>")
+    page = os.path.join(out_dir, args.name or "manual.html")
+    with open(page, "w") as f:
+        f.write("\n".join(out))
+    n_falta = sum(x.count('class="falta"') for x in out)
+    print(page)
+    print(f"{n_falta} {M['missing']}" if n_falta else "complete")
+    sys.exit(1 if n_falta else 0)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("spec")
     ap.add_argument("outdir")
     ap.add_argument("--notes", help="kit notes (JSON) in the kit's language")
     ap.add_argument("--lang", default="en", choices=sorted(TXT))
+    ap.add_argument("--manual", action="store_true", help="the public assembly manual (manual.html), see the docstring")
+    ap.add_argument("--print-dir", help="manual: folder of the plates (.3mf) and images/ (default <spec>/../../print/robot)")
+    ap.add_argument("--name", help="manual: file name of the page in the output folder (default manual.html)")
     ap.add_argument("--embed", action="store_true", help="images inside the page (one file to send); default: linked")
     args = ap.parse_args()
     lang, T = args.lang, TXT[args.lang]
@@ -123,6 +340,8 @@ def main():
     if notes.get("bench") and not hasattr(spec, "BENCH_POSE"):
         spec.BENCH_POSE = notes["bench"]    # bench steps read as seen on the bench (the spec's own BENCH_POSE wins)
     os.makedirs(args.outdir, exist_ok=True)
+    if args.manual:
+        return manual(args, spec, meshes, notes)
     L = lambda n: figures.label(spec, n, lang)  # noqa: E731
 
     def falta(what):
@@ -171,13 +390,13 @@ def main():
 
     out.append(f"<h2>{T['s3']}</h2>")
     printed = [n for n, p in spec.PARTS.items() if not p.get("hardware")]
-    hw = collections.Counter(p.get(f"label_{lang}") or p.get("label", n) for n, p in spec.PARTS.items() if p.get("hardware"))
+    hw = hw_rows(spec, lang)
     unlabeled = [n for n, p in spec.PARTS.items() if p.get("hardware") and "label" not in p]
     out.append(f"<p><b>{T['printed']}</b></p><ul>" + "".join(f"<li>{esc(L(n))}</li>" for n in printed) + "</ul>")
     for x in notes.get("earlier_parts", []):
         out.append(f"<p>{T['earlier']} {esc(x)}</p>")
     out.append(f"<p><b>{T['hw']}</b></p><table>" + "".join(f"<tr><td>{c} ×</td><td>{esc(k)}</td></tr>"
-                                                         for k, c in sorted(hw.items())) + "</table>")
+                                                         for k, c in hw) + "</table>")
     if notes.get("hardware_note"):
         out.append("<ul>" + "".join(f"<li>{esc(x)}</li>" for x in notes["hardware_note"]) + "</ul>")
     if unlabeled:
@@ -197,9 +416,7 @@ def main():
         n = " + ".join(st["names"])
         if n not in notes.get("steps", {}) and n not in notes.get("check", {}):
             n = st["names"][0]
-        how = figures.step_words(st, spec, lang)
-        name = " + ".join(L(x) for x in st["names"])
-        out.append(f'<div class="paso"><p><span class="n">{k + 1}</span><b>{esc(name)}</b> · {esc(how)}</p>')
+        out.append(f'<div class="paso"><p><span class="n">{k + 1}</span><b>{esc(figures.step_title(st, spec, lang))}</b></p>')
         out.append(img(pic))
         out.append(f"<p>{esc(notes['steps'][n])}</p>" if notes.get("steps", {}).get(n)
                    else (falta(T["m_step"].format(k + 1)) if d is not None else ""))

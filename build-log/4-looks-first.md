@@ -737,7 +737,7 @@ and Morante's own look at the result.
 - **Base support 33 %** accepted, with a cleaning step.
 - **Looks accepted** as they are at S 1.0.
 - **Print order:** the coupon plate first, c11 before the others, then the robot plates. The yellow motor plate waits
-  for the N10 and coupons c2 and c10. The kit is [`kits/02-s1-coupons-and-plates`](../kits/README.md).
+  for the N10 and coupons c2 and c10. The kit is [`kits/02-s1-coupons-and-plates`](https://github.com/Morante-robotics/spider-bot-replica/tree/kits-archive-2026-12-13/kits/02-s1-coupons-and-plates).
 
 ### Motor change: N10 07 to GA12-N20 3 V 100:1
 
@@ -827,7 +827,7 @@ the EU.
 
 **Phase 5 · Final build · 2026-12-10** · Status: ✅ results in; the leg snap and the leftovers are in [batch 2](#coupons-batch-2-results)
 
-> **In short.** Morante printed the batch-1 coupon plate at S 1.0 ([kit](../kits/02-s1-coupons-and-plates/kit.html)) and
+> **In short.** Morante printed the batch-1 coupon plate at S 1.0 ([kit](https://github.com/Morante-robotics/spider-bot-replica/tree/kits-archive-2026-12-13/kits/02-s1-coupons-and-plates)) and
 > tried it by hand on 2026-12-04 and 05. The body–base snap, leg turn, leg window and neighbour gap gave numbers; the leg
 > snap did not snap on any of its three tubes and the cell lid could not be tried. The N20 motor arrived on 2026-12-10
 > and matches the model, and its two coupons set the motor seat (0.1 a side) and the D-shaft bore (+0.1). The robot
@@ -978,7 +978,7 @@ The robot's plates in `print/robot/`, the base and one leg first, with no suppor
 **Phase 5 · Final build · 2026-12-13** · Status: 🔄 leg 0 and the motor work after sanding; turning sense not checked
 
 > **In short.** Morante printed the three batch-1 plates (base, mechanism, leg 0) and assembled steps 1–18, 23, 27–32 and 36
-> of [kit 04](../kits/04-s1-robot-batch-1/kit.html). The gear train was hard to turn and jammed often. He took it apart and
+> of [kit 04](https://github.com/Morante-robotics/spider-bot-replica/tree/kits-archive-2026-12-13/kits/04-s1-robot-batch-1). The gear train was hard to turn and jammed often. He took it apart and
 > sanded the gear faces, the teeth, the crank journals, the spine slots and the support left in the transfer gear; after
 > that it turns by hand and the N20 motor on 3 V turns it. Leg 0 snaps on, turns and stays on. Every bed-side gear face and
 > journal needed sanding, so the first-layer flare is real; the turning sense is not checked yet.

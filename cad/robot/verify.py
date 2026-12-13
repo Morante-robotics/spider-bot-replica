@@ -54,7 +54,10 @@ ACCESS = [{"at": "body", "tool": tool("finger", [0, 0, BODY_TOP], [0, 0, 1]), "w
 PRINT_ORIENT = {"base": np.eye(4),                                # foot down
                 "body": np.diag([1.0, -1.0, -1.0, 1.0])}           # rim up (roof on the bed): 180 deg about x
 MARKS = {"body": "body-on mark: crank pose 12 (plan step 17)"}
-LABELS = {"es": {"base": "base", "body": "cuerpo", **{n: f"pata {k + 1}" for k, n in enumerate(LEGS)}}}
+LABELS = {"es": {"base": "base", "body": "cuerpo", **{n: f"pata {k}" for k, n in enumerate(LEGS)}},
+          "en": {"base": "base", "body": "body", **{n: f"leg {k}" for k, n in enumerate(LEGS)}}}      # builder names (the manual)
+SUBASSEMBLY, WIRING = {}, {}
+SEE_THROUGH = {"ss12d00-switch": ["body"]}          # the manual draws the body translucent where the switch hides inside it
 MEASURE = []
 def _junction_sections():
     """The thinnest plane through each leg's tube -> neck rod -> arm junction (shells.JOINT_R, SNAP_WALL): planes normal to the
@@ -78,7 +81,9 @@ if IV is not None:
     PARTS.update(getattr(IV, "PARTS", {}))
     for nm in ("RETAIN", "JOINTS", "MARKS", "PRINT_ORIENT", "ALLOWED_CONTACT"):
         globals()[nm].update(getattr(IV, nm, {}))
-    LABELS["es"].update(getattr(IV, "LABELS", {}).get("es", {}))
+    for _l, _d in getattr(IV, "LABELS", {}).items():
+        LABELS.setdefault(_l, {}).update(_d)
+    SUBASSEMBLY.update(getattr(IV, "SUBASSEMBLY", {})); WIRING.update(getattr(IV, "WIRING", {}))
     GEARS = list(getattr(IV, "GEARS", []))
     if getattr(IV, "PAIR_GAP", None): PAIR_GAP = dict(IV.PAIR_GAP)
     if getattr(IV, "KEEP_OUT", None): KEEP_OUT = dict(IV.KEEP_OUT)
@@ -93,6 +98,30 @@ if IV is not None:
                 + [s for s in ia if _st(s) > _cut] + ASSEMBLY[-1:])                  # holder, motor…, body last
     if any(s[0] == "ss12d00-switch" for s in ia):                                        # switch and LEDs are fitted to the body on the bench: they go on with it
         ASSEMBLY[-1] = (("body", "ss12d00-switch", "leds"), [0, 0, 1], {"note": "body with its switch and LEDs, pressed on from above", "at": SH.KC})
+# the builder's text of each MARKS line for the manual (tools/workshop_kit.py): the robot's right is +x, front is -y; no axis names here
+_IDL = ("idler-1", "idler-2", "idler-3")
+MARK_TEXT = {"en": {"body": "put the body on with the cranks at pose 12",
+                    **{f"crank-{i}": f"{i} dot{'s' if i > 1 else ''} on the hub on the robot's right side: it is crank {i}. Its gear is printed at the crank's phase, so set the crank at pose 0" for i in range(1, 5)},
+                    **{n: "any tooth: the cranks' phases are printed in their gears, so the idler meshes as it drops in at pose 0" for n in _IDL},
+                    "transfer": "any tooth (it meshes idler 2 and the pinion as it goes in)", "pinion": "any tooth",
+                    "journal-cap": "it goes on one way: lug 3 on the robot's left side over idler hole 3, the 8 tongues in the 4 slots",
+                    "motor-u": "it goes on one way: its lugs over idler holes 1 and 2 on the left wall, the U over the cap",
+                    "transfer-cheek": "it goes on one way: the cheek on the right side of the big gear, the strap over the motor holder",
+                    "cell-lid": "keyed: the back lips over the back wall and the key in the back notch (it goes on one way)",
+                    "ag13-cells": "the + face toward the nickel strip (the back); a + is engraved on the holder's back wall"},
+             "es": {"body": "pon el cuerpo con los cigüeñales en la posición 12",
+                    **{f"crank-{i}": f"{i} punto{'s' if i > 1 else ''} en el cubo, en el lado derecho del robot: es el cigüeñal {i}. Su engranaje está impreso con la fase del cigüeñal, así que ponlo en la posición 0" for i in range(1, 5)},
+                    **{n: "cualquier diente: las fases de los cigüeñales ya están impresas en sus engranajes, así que el loco engrana al caer en la posición 0" for n in _IDL},
+                    "transfer": "cualquier diente (engrana con el loco 2 y con el piñón al entrar)", "pinion": "cualquier diente",
+                    "journal-cap": "entra de una sola manera: la oreja 3 en el lado izquierdo del robot, sobre el agujero del loco 3, y las 8 lengüetas en las 4 ranuras",
+                    "motor-u": "entra de una sola manera: sus orejas sobre los agujeros de los locos 1 y 2 en la pared izquierda, y la U sobre la tapa",
+                    "transfer-cheek": "entra de una sola manera: la mejilla en el lado derecho del engranaje grande, y la brida sobre el soporte del motor",
+                    "cell-lid": "con llave: los labios traseros sobre la pared de atrás y la llave en la muesca trasera (entra de una sola manera)",
+                    "ag13-cells": "la cara + hacia la tira de níquel (atrás); hay un + grabado en la pared trasera del portapilas"}}
+SUBASSEMBLY[("body", "ss12d00-switch", "leds")] = {"en": "body with its switch and LEDs", "es": "cuerpo con su interruptor y sus LED"}
+# the filament each printed part is made of (print/README.md: blue base; yellow mechanism, cell holder and lid; red body and legs)
+PRINT_COLOUR = {n: ("blue" if n == "base" else "red" if n == "body" or n in LEGS else "yellow")
+                for n, p in PARTS.items() if not p.get("hardware")}
 # Gap Morante accepted under 0.2 (2026-11-23): the snap bead against its groove's neck on crank 4 (0.19 at poses 19/7,
 # a turning part). The body's hairlines to the fixed parts inside are the coarse class now (cad_verify COARSE).
 PAIR_GAP = {**globals().get("PAIR_GAP", {}), ("crank-4", "leg-3"): 0.18, ("crank-4", "leg-7"): 0.18}
