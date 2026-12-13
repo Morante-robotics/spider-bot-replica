@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Keeps the generated documentation in step with the robot: the 3D viewer (viewer/) and the assembly manual
+(kits/assembly-manual/).
+
+Each one stores, in its sources.json, the sha256 of every file it was made from. `check` hashes them again and names
+every output whose sources changed since, with the command that makes it again. CI and the pre-commit hook
+(.githooks/pre-commit) run it, so a change to the CAD, the fits or the plates cannot land without both.
+
+    python3 tools/fresh.py check            # exit 1 and the commands to run if anything is stale
+    python3 tools/fresh.py stamp viewer     # written by viewer/src/export.py when it finishes
+    python3 tools/fresh.py stamp manual     # written by tools/workshop_kit.py --manual (English, in the repo)
+
+Standard library only: CI runs it without installing the CAD libraries.
+"""
+import glob
+import hashlib
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# The robot's CAD: every part's code, its spec and the shared modules it imports.
+CAD = ["cad/robot/*.py", "cad/robot/spec.json", "cad/legs/*.py", "cad/body/*.py", "cad/base/*.py", "cad/eyes/*.py",
+       "cad/motion.py", "cad/fits.py", "cad/common.py"]
+
+TARGETS = {
+    "viewer": {
+        "stamp": "viewer/sources.json",
+        "make": "uv run python viewer/src/export.py",
+        "inputs": CAD + ["cad/robot/verify-result.txt", "viewer/src/*"],
+    },
+    "manual": {
+        "stamp": "kits/assembly-manual/sources.json",
+        "make": "uv run python tools/workshop_kit.py cad/robot/verify.py kits/assembly-manual --manual "
+                "--notes kits/assembly-manual/notes.json",
+        "inputs": CAD + ["kits/assembly-manual/notes.json", "print/robot/*.3mf", "tools/workshop_kit.py",
+                         "tools/figures.py"],
+    },
+}
+
+
+def sources(name, root=ROOT):
+    """{relative path: sha256} of every input file of a target, as the files stand now."""
+    out = {}
+    for pattern in TARGETS[name]["inputs"]:
+        for path in sorted(glob.glob(os.path.join(root, pattern))):
+            if os.path.isfile(path) and "__pycache__" not in path:
+                with open(path, "rb") as f:
+                    out[os.path.relpath(path, root).replace(os.sep, "/")] = hashlib.sha256(f.read()).hexdigest()
+    return out
+
+
+def stamp(name, root=ROOT):
+    path = os.path.join(root, TARGETS[name]["stamp"])
+    with open(path, "w") as f:
+        json.dump(sources(name, root), f, indent=1, sort_keys=True)
+        f.write("\n")
+    print(f"{name}: sources stamped in {TARGETS[name]['stamp']}")
+
+
+def stale(name, root=ROOT):
+    """The input files that changed, appeared or went away since the target was made ([] when it is current)."""
+    try:
+        with open(os.path.join(root, TARGETS[name]["stamp"])) as f:
+            old = json.load(f)
+    except FileNotFoundError:
+        return ["(never stamped)"]
+    new = sources(name, root)
+    return sorted(p for p in set(old) | set(new) if old.get(p) != new.get(p))
+
+
+def check(root=ROOT):
+    bad = 0
+    for name, t in TARGETS.items():
+        changed = stale(name, root)
+        if changed:
+            bad += 1
+            print(f"STALE {name}: {', '.join(changed[:8])}{' …' if len(changed) > 8 else ''}\n  make it again: {t['make']}")
+        else:
+            print(f"ok    {name}")
+    return bad
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1:2]
+    if cmd == ["check"]:
+        sys.exit(1 if check() else 0)
+    if cmd == ["stamp"] and len(sys.argv) == 3 and sys.argv[2] in TARGETS:
+        stamp(sys.argv[2])
+        sys.exit(0)
+    sys.exit(__doc__)

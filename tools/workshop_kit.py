@@ -319,6 +319,12 @@ def manual(args, spec, meshes, notes):
     n_falta = sum(x.count('class="falta"') for x in out)
     print(page)
     print(f"{n_falta} {M['missing']}" if n_falta else "complete")
+    # The repo's English manual records what it was made from (tools/fresh.py), so a stale manual cannot be committed.
+    repo_manual = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "kits", "assembly-manual")
+    if (not n_falta and lang == "en" and not args.embed and not args.name
+            and os.path.realpath(out_dir) == os.path.realpath(repo_manual)):
+        import fresh
+        fresh.stamp("manual")
     sys.exit(1 if n_falta else 0)
 
 

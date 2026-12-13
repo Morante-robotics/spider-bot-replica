@@ -1,0 +1,8 @@
+#!/bin/sh
+# Refuses a commit while the 3D viewer or the assembly manual is older than the CAD, fits or plates it shows.
+# Turn it on once per clone:  git config core.hooksPath .githooks
+python3 tools/fresh.py check >/dev/null 2>&1 && exit 0
+python3 tools/fresh.py check
+echo "Commit stopped: make the STALE outputs again (commands above) and stage them with the change."
+echo "(A commit that must go in anyway: git commit --no-verify, and say why in its message.)"
+exit 1

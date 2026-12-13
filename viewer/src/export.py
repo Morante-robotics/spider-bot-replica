@@ -125,4 +125,6 @@ with open(os.path.join(VIEWER, "robot-data.js"), "w") as f:
     f.write("window.ROBOT_DATA=" + json.dumps(meta) + ";\n")
 print(f"robot-data.js {os.path.getsize(os.path.join(VIEWER, 'robot-data.js')) / 1e6:.1f} MB")
 write_page()
+# Record what the viewer was made from (tools/fresh.py): CI and the pre-commit hook refuse a stale viewer.
+sys.path.insert(0, os.path.join(ROOT, "tools")); import fresh; fresh.stamp("viewer")
 print(f"done {time.time() - t0:.0f} s")

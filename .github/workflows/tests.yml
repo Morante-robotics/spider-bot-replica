@@ -1,14 +1,19 @@
 name: tests
 
-# The shared tools (tools/) must keep catching every failure that once reached a print.
+# The shared tools (tools/) must keep catching every failure that once reached a print, and the viewer and the
+# assembly manual must be made again whenever the CAD, the fits or the plates they show change (tools/fresh.py).
 on:
   workflow_dispatch:          # run by hand from the Actions tab
   push:
-    paths: ["tools/**", "pyproject.toml", "uv.lock", ".github/workflows/tests.yml"]
-  pull_request:
-    paths: ["tools/**", "pyproject.toml", "uv.lock"]
+    paths: ["tools/**", "cad/**", "print/**", "kits/**", "viewer/**", "pyproject.toml", "uv.lock",
+            ".github/workflows/tests.yml"]
 
 jobs:
+  fresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/fresh.py check
   tools:
     runs-on: ubuntu-latest
     steps:
