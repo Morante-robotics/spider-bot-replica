@@ -34,6 +34,8 @@ title, a line linking back to the index, then the `## <Topic>` section with its 
 intro, Contents (linking into the files), Open items and Glossary. A new topic is a new numbered file and a new item
 in Contents. Links between files are relative (`3-legs-and-drive.md#anchor`, `../build-log.md#open-items`), and
 paths to images and CAD from a topic file start with `../`. Check that no link breaks before committing.
+Spider-Bot's topics: `1-workshop`, `2-carcass`, `3-legs-and-drive` (the first design, archived), `4-looks-first` (the
+design and its coupons), `5-final-assembly` (since 2026-12-13: every print and assembly of the robot itself).
 
 **Keeping it small.** A topic file holds **one design**; a new design starts a new topic file. When a design or an
 entry is superseded, its entries collapse to the heading, the status line, the «In short» box, at most one figure and

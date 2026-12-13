@@ -20,7 +20,7 @@ walk, driven by one motor, and lit eyes.</em></td>
 
 ## Contents
 
-The robot's story in four parts, then what is left to do and a glossary.
+The robot's story in five parts, then what is left to do and a glossary.
 
 1. **[Workshop](build-log/1-workshop.md#workshop)**: getting the printer ready.
    - [Printer calibration](build-log/1-workshop.md#printer-calibration) · 2026-10 · ✅ done
@@ -73,9 +73,10 @@ The robot's story in four parts, then what is left to do and a glossary.
    - [Where to buy: AliExpress dropped, EU shops only](build-log/4-looks-first.md#where-to-buy-aliexpress-dropped-eu-shops-only) · 2026-12-03 · 🔄 list rewritten, nothing bought
    - [Coupons batch 1: results and the motor](build-log/4-looks-first.md#coupons-batch-1-results-and-the-motor) · 2026-12-10 · ✅ 8 of 12 measured, leg snap failed
    - [Coupons batch 2 results](build-log/4-looks-first.md#coupons-batch-2-results) · 2026-12-10 · 🔄 leg snap set; batch 3 next
-   - [Robot batch 1: the train jams until it is sanded](build-log/4-looks-first.md#robot-batch-1-the-train-jams-until-it-is-sanded) · 2026-12-13 · 🔄 leg 0 and motor work after sanding; turning sense open
-5. **[Open items](#open-items)**: everything still to do.
-6. **[Glossary](#glossary)**: the terms used in the entries.
+5. **[Final assembly](build-log/5-final-assembly.md#final-assembly)**: the robot printed and put together, after the coupons.
+   - [Robot batch 1: the train jams until it is sanded](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) · 2026-12-13 · 🔄 leg 0 and motor work after sanding; turning sense open
+6. **[Open items](#open-items)**: everything still to do.
+7. **[Glossary](#glossary)**: the terms used in the entries.
 
 Status: ✅ done · 🔄 in progress · ❌ ruled out · ↩️ reversed by a later entry.
 
@@ -85,20 +86,18 @@ Everything still to do on the build, in one place. Each row links to the entry w
 done, its row is removed and the entry that closes it says so. Plan-level tasks (study, purchases) are tracked
 outside the repo.
 
-Since 2026-11-17 the robot is designed looks-first ([Looks first](build-log/4-looks-first.md)); the first design is
-archived in [Legs and drive](build-log/3-legs-and-drive.md).
+Since 2026-11-17 the robot is designed looks-first ([Looks first](build-log/4-looks-first.md)) and since 2026-12-13
+printed and assembled ([Final assembly](build-log/5-final-assembly.md)); the first design is archived in
+[Legs and drive](build-log/3-legs-and-drive.md).
 
 | Pending | Came up in | Phase |
 |---|---|---|
 | Speed, optional: the body skin (cad/body, 17–20 s) and the body's fixed stage (cold 40 s) are cached; make them faster if they get used often (`viewer/src/export.py` is down to 5 s) | [Fast shells](build-log/4-looks-first.md#fast-shells-clearances-designed-not-computed) | 3 |
-| Print the rest: `robot-red-body`, legs 1–3 and legs 4–7 (unblocked: leg 0 snapped on and turned); then design-reviewer, KIT, `rounds.py ready cad/robot --kit …` (its m14 looks FAIL predates the coupons) | [Robot batch 1](build-log/4-looks-first.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
-| Turning sense: motor powered, from the right side (front to the left) the cranks must turn clockwise; if not, swap the motor's two wires | [Robot batch 1](build-log/4-looks-first.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
-| Chamfer 0.4 mm on the bed-side edges of the gears and journals in `cad/robot/drive.py` (the flare needed sanding), when the mechanism is next printed; then measure `FIRST_LAYER` | [Robot batch 1](build-log/4-looks-first.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
-| Kit 04, step 32: do not turn a crank by hand with the motor in (back-drives the gearbox); future kits test the hand turn before the motor goes in | [Robot batch 1](build-log/4-looks-first.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
-| Counterbores on the bed side came out filled with support in c5; the base's keel counterbores are open (screws bit). Pilots Ø2.8 hold for the 2 keel screws; the other screw seats are not reported | [Robot batch 1](build-log/4-looks-first.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
-| Cell lid click (option b, `power.py`): not reported on the robot; try it (c12 v3 kept, unprinted, if it fails) | [Robot batch 1](build-log/4-looks-first.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
-| Kit 02: motor N10 → N20 | [Coupons batch 1](build-log/4-looks-first.md#coupons-batch-1-results-and-the-motor) | 5 |
-| Fit check (`cad/robot/fitcheck/check.py`) broken since the leg-joint redesign: `pocket_dr` undefined (line 672), 40 min a run | [Coupons batch 1](build-log/4-looks-first.md#coupons-batch-1-results-and-the-motor) | 3 |
+| Print the rest: `robot-red-1` without leg 0 (body, legs 3, 4, 7) and `robot-red-2` (legs 1, 2, 5, 6), unblocked as leg 0 snapped on and turned; then design-reviewer and `rounds.py ready cad/robot --kit kits/assembly-manual/manual.html` (its m14 looks FAIL predates the coupons) | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
+| Turning sense: motor powered, from the right side (front to the left) the cranks must turn clockwise; if not, swap the motor's two wires | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
+| Chamfer 0.4 mm on the bed-side edges of the gears and journals in `cad/robot/drive.py` (the flare needed sanding), when the mechanism is next printed; then measure `FIRST_LAYER` | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
+| Counterbores on the bed side came out filled with support in c5; the base's keel counterbores are open (screws bit). Pilots Ø2.8 hold for the 2 keel screws; the other screw seats are not reported | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
+| Cell lid click (option b, `power.py`): not reported on the robot; try it (c12 v3 kept, unprinted, if it fails) | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
 | One hardware order from EU shops, basket A or B: N20 3 V 100 rpm motor (the robot needs ≈ 0.09 kg·cm), springs, AG13 cells, M3 screws (ISO 7380 button heads and socket heads); measure the motor, springs and screw heads on arrival, see [`hardware.md`](hardware.md) | [Where to buy](build-log/4-looks-first.md#where-to-buy-aliexpress-dropped-eu-shops-only) | 5 |
 | Cold leg build over 40 s under load (`CAD_BUDGET`); a cold robot build takes 109 s and the full `cad_verify` ≈ 4 min with `--jobs 1`; its default second process does not finish (retention, print) | [Batch 1 result](build-log/4-looks-first.md#batch-1-result-the-mechanism-is-not-printable-at-this-size) | 3 |
 | Body: the curved top panels and the chin grille, if Morante wants them later (a build takes 60–80 s) | [Meshes become parameters](build-log/4-looks-first.md#meshes-become-parameters) | 3 |
@@ -156,6 +155,6 @@ Terms used in the entries, in the order they first appear, with a link to that e
 | **Reference mesh** | A downloaded STL kept only to measure a parametric rebuild against; no printed part is a mesh. | [Meshes become parameters](build-log/4-looks-first.md#meshes-become-parameters) |
 | **Spine and sections** | A part's skin described by a curve of 5 points (spine) and a few cross-sections along it; changing the spine bends the part. | [Meshes become parameters](build-log/4-looks-first.md#meshes-become-parameters) |
 | **Fidelity (p95, max)** | How far a rebuild's surface is from its reference, both ways: 95 % of points within p95, the max on the 99.9th percentile. | [Meshes become parameters](build-log/4-looks-first.md#meshes-become-parameters) |
-| **First-layer flare** | The first printed layers come out wider than the model, so faces and journals on the bed side bind until sanded or chamfered. | [Robot batch 1](build-log/4-looks-first.md#robot-batch-1-the-train-jams-until-it-is-sanded) |
+| **First-layer flare** | The first printed layers come out wider than the model, so faces and journals on the bed side bind until sanded or chamfered. | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) |
 
 [↑ Contents](#contents)

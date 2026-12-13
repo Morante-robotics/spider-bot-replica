@@ -5,7 +5,7 @@ one robot at a time.
 
 Replica of the Spider-Bot from Avengers Campus: 8 legs moved by a single motor, LED eyes, and it walks as soon
 as it is switched on (no remote control). It starts from [Spidey-Bot by jenscolt](https://www.thingiverse.com/thing:5196618),
-a static display model, rebuilt as parametric CAD at 70 % with the mechanism fitted inside.
+a static display model, rebuilt as parametric CAD at full size (S 1.0) with the mechanism fitted inside.
 
 **Hardware:** no microcontroller. One N20 gear motor turns four crankshafts that move the eight legs, six button
 cells (AG13) power it, and two 5 mm LEDs light the eyes. Full list: [`hardware.md`](hardware.md).
@@ -15,12 +15,21 @@ cells (AG13) power it, and two 5 mm LEDs light the eyes. Full list: [`hardware.m
 *The robot as it stands today. **[Open it in 3D](https://morante-robotics.github.io/spider-bot-replica/)** in the
 browser: turn it, look inside, step the legs, see the check's warnings where they happen.*
 
-**Follow the build:** the [build log](build-log.md) tells the story step by step, dead ends included, so it can be
-repeated. Its contents show where each step stands, and its **Open items** list what is left. The
-[AI log](ai-log.md) records what was designed with AI help and how it was checked.
+## Start here
 
-**Where it stands (2026-11-24):** the whole robot passes its CAD check with 0 failures, and it is split into three
-print plates, one per colour. The first test batch (base, inner mechanisms and one leg) is next.
+1. **[See it in 3D](https://morante-robotics.github.io/spider-bot-replica/)**: the robot as it stands today.
+2. **[Build it](https://morante-robotics.github.io/spider-bot-replica/kits/assembly-manual/manual.html)**: the assembly
+   manual, from the print plates to the first run, one picture per step.
+3. **[Follow the build](build-log.md)**: the story step by step, dead ends included, so it can be repeated; its
+   **Open items** list what is left. The [AI log](ai-log.md) records what was designed with AI help and how it was
+   checked.
+
+The viewer and the manual are made from the CAD and the plates, and CI refuses a change that leaves them behind
+([`tools/fresh.py`](tools/fresh.py)).
+
+**Where it stands (2026-12-13):** the fits are set by two coupon batches, and the first robot plates (base, mechanism,
+leg 0) are printed and assembled: leg 0 snaps on and the N20 motor turns the train, after sanding the first-layer
+flare. Next: the turning sense, then the body and legs 1–7 ([final assembly](build-log/5-final-assembly.md)).
 
 ## Phases
 
@@ -37,23 +46,27 @@ print plates, one per colour. The first test batch (base, inner mechanisms and o
 
 | Folder | What |
 |---|---|
-| [cad/robot/](cad/robot/) | **The robot**: shells, legs, drive and power at 70 %, with its full check and datasheet |
+| [cad/robot/](cad/robot/) | **The robot**: shells, legs, drive and power at S 1.0, with its full check and datasheet |
 | [cad/legs/](cad/legs/), [eyes/](cad/eyes/), [base/](cad/base/), [body/](cad/body/) | jenscolt's parts rebuilt as parameters (build123d), each checked against its mesh; `cad/robot` builds the printed parts from them |
 | [cad/carcass-jenscolt/](cad/carcass-jenscolt/) | jenscolt's model, unmodified (CC BY-NC-SA): the looks reference the conversions are measured against |
 | [cad/](cad/) | The rules every design follows: axes, folder layout, rounds, time budget; [`_template/`](cad/_template/) to start a new design |
 | [cad/motion.py](cad/motion.py), [cad/fits.py](cad/fits.py) | The approved leg motion over a crank turn, and the measured clearances every design takes its holes and gaps from |
-| [print/](print/) | Print plates: `robot/` (one per colour) and the printed `coupons/` batches, with the standard print settings |
-| [kits/](kits/) | The workshop kits: what to print, assemble, measure and film at each step, [one page per step](kits/README.md) for the phone |
+| [print/](print/) | Print plates: `robot/` (one per colour; pick single parts in Bambu Studio) and the printed `coupons/` batches, with the standard print settings |
+| [kits/](kits/) | The [assembly manual](kits/assembly-manual/) of the whole robot, and the [archived step kits](kits/README.md) of the coupon and test prints |
 | [viewer/](viewer/) | The whole robot in 3D: [open it in the browser](https://morante-robotics.github.io/spider-bot-replica/) |
 | [hardware.md](hardware.md) | The shopping list: motor, cells, springs, switch, connector, screws, LEDs |
 | [measurements.csv](measurements.csv) | Every caliper measurement of a printed part, the source of the fits |
 | [sim/](sim/) | The leg simulators that chose the toy leg; `cad/motion.py` takes its geometry from them |
-| [tools/](tools/) | Scripts: `cad_verify.py` checks a mechanism before printing, `rounds.py` runs a design in rounds, `mesh_ref.py` measures a part against its mesh, `bambu_plate.py` lays out and slices plates, `figures.py` and `workshop_kit.py` make the assembly sheets; `tests/` keeps them honest |
+| [tools/](tools/) | Scripts: `cad_verify.py` checks a mechanism before printing, `fresh.py` keeps the viewer and the manual current, `rounds.py` runs a design in rounds, `mesh_ref.py` measures a part against its mesh, `bambu_plate.py` lays out and slices plates, `figures.py` and `workshop_kit.py` make the assembly sheets; `tests/` keeps them honest |
 
 ## Run the code
 
 Install [uv](https://docs.astral.sh/uv/), then run `uv sync` here: it sets up Python 3.12 and every library at the
 versions in `uv.lock`. Then `uv run python tools/<script>.py --help`, or `uv run python build.py` in a CAD folder.
+
+Once per clone, turn on the pre-commit check that the viewer and the manual are current:
+`git config core.hooksPath .githooks`. `python3 tools/fresh.py check` names what is stale and the command that
+makes it again.
 
 ## License
 
