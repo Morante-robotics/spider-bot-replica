@@ -836,7 +836,7 @@
   },
   {
    "id": "s5",
-   "text": "N1: every pair at the 24 poses with no overlap (fitcheck/n1.py), drive pairs at their fits",
+   "text": "N1: every pair at the 24 poses with no overlap (retired 2026-12-13; cad_verify checks the pairs), drive pairs at their fits",
    "how": "verify",
    "check": "motion",
    "priority": "must"
@@ -844,5 +844,5 @@
  ],
  "open_questions": [],
  "diagram": "base > keel 2 M3x5 > spine set [spine, cranks, idlers, journal-cap (slots 1-4) + axle 3, transfer, motor-u + axles 1-2, transfer-pin (from -x)] > legs > cell-holder (M3x10 into ear 2) > N20 + pinion > transfer-cheek (1 M3x10 strap) > cells > lid > body",
- "_validated": "268ec9330083014c:e11136de7d29"
+ "_validated": "6fac7f12b2c84036:4fe713b66597"
 }

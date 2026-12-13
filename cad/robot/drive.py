@@ -3,8 +3,7 @@ compound on M3 shanks (plan B: no sleeves), the drive unit as 3 flat parts screw
 (tongues over journals 1-4, F), motor-u (web, U for the N20, ear 2) and transfer-cheek (pin pocket + strap), and the
 pinion. The N20 and the M3 screws are hardware: their meshes are in drive_verify.py, their numbers here.
 
-Every layout number is the fit check's (fitcheck/check.py LAYOUT and its E() defaults, read by shells.CL; 0 failing
-of 319 with the real legs), re-derived here with the same formulas, never typed. Clearances only from cad/fits.py.
+Every layout number is layout.py's (the retired fit check's layout, read by shells.CL), re-derived here with the same formulas, never typed. Clearances only from cad/fits.py.
 Robot frame, mm: x across (right legs +x), y along (front -y), z up; crank axes along x.
 
     ../../.venv/bin/python drive.py [--part spine] [--fine]
@@ -12,21 +11,21 @@ Robot frame, mm: x across (right legs +x), y along (front -y), z up; crank axes 
 import os, sys, math
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-for p in (ROOT, ROOT + "/cad", HERE, HERE + "/fitcheck"):
+for p in (ROOT, ROOT + "/cad", HERE):
     if p not in sys.path: sys.path.insert(0, p)
 from build123d import Box, Cylinder, Pos, Rot, Plane, Polygon, extrude, Align, Compound, Sphere, Axis
 from cad import common, fits as F
-import shells as SH                        # CL (check.py layout), FE (S, P, patched pivots, A_ALL)
+import shells as SH                        # CL (layout.py), FE (S, P, patched pivots, A_ALL)
 FE, CL, P, A_ALL = SH.FE, SH.CL, SH.P, SH.A_ALL
 OUT = SH.OUT
 
-# ---------------- gear train (check.py: m 0.6 from the scale; teeth)
+# ---------------- gear train (m 0.6 from the scale; teeth)
 M = F.MODULE_MIN; ZT, ZP, ZB, ZS = 10, 14, 17, 13   # crank gear, pinion, transfer big, transfer small: the S 0.70 pitch
                                                     # diameters x K at module 1.0, fewer teeth (datasheet «Phase 1 result»)
 W, GW = CL.W, CL.GW                                 # wall fits.WALL_MIN, gear width 3.0 x K
 rp = lambda z: M * z / 2
 rt = lambda z: M * z / 2 + M
-cc = lambda za, zb: rp(za) + rp(zb) + F.GEAR_BACKLASH / 2          # centre distance with backlash (check.py)
+cc = lambda za, zb: rp(za) + rp(zb) + F.GEAR_BACKLASH / 2          # centre distance with backlash
 O = [FE.motion.pivot(i, P)[1] for i in range(4)]    # crank centres (motion.py)
 Oy = [float(o[1]) for o in O]; Oz = float(O[0][2])
 def _zfor(gap):                                     # smallest idler (>= ZT) bridging two crank gears, h >= 2
@@ -43,7 +42,7 @@ WX0, WX1 = GX + TH, GX + TH + W                     # spine walls at |x| WX0..WX
 JR = 1.5 * FE.K                                     # crank journal Ø3 x K (Ø4.3, TURN)
 PINR = CL.PINR                                      # crank pin Ø3 (legs' bore TURN over it)
 WEB_T = CL.WEB_T; WB0 = WX1 + TH; WB1 = WB0 + WEB_T  # webs just outside the walls (THRUST)
-WEBR = PINR + CL.WEBW                               # web stadium half-width (check.py WEBR)
+WEBR = PINR + CL.WEBW                               # web stadium half-width (WEBR)
 WEB_SWEEP = [math.hypot(A_ALL[i + 4, 0][1] - Oy[i], A_ALL[i + 4, 0][2] - Oz) + WEBR for i in range(4)]   # -x webs' reach round each crank centre
 PIN_TRIM, PIN_X1 = SH.PIN_TRIM, SH.PIN_X1             # pin tip (|x|), set in shells.py (the legs' bore floor is cut from it)
 # pin collar (leg-on-pin "+x crank web"): the leg's end tube starts at XC - TAIL; the collar stops it TURN short, less
@@ -64,7 +63,7 @@ SPF_GROW, SPB_GROW = 4.2, 1.5                       # upright stubs outboard of 
 SPB_TOP_GROW, SPB_STEP_Z = 1.0, 23.45                # +y end: the base's rear lip (z 23.75-25.75) is 1.35 off the old end, so above SPB_STEP_Z the stub grows only 1.0 (0.35 left)
 SPF, SPB = SPF0 + SPF_GROW, SPB0 + SPB_GROW
 ZK1 = min(ZSP0, Oz - rt(ZT) - F.GEAR_TIP.side - F.TURN.side)   # keel top under the gear tips (KEELFIX)
-KEEL_SCREW_Y = (-KY + 1.8 * FE.K, KY - 1.8 * FE.K)                # 2 M3 x 5 socket heads from below (check.py keel-screw)
+KEEL_SCREW_Y = (-KY + 1.8 * FE.K, KY - 1.8 * FE.K)                # 2 M3 x 5 socket heads from below
 # keel M3 from below: each socket head sits in a counterbore of a boss on the base floor (shells.py), flush with the base foot
 # (z 0), bearing on the boss material above it, KEEL_BOSS_T thick; the spine's keel stands on the two boss tops.
 BASE_FLOOR = FE.BASE_WALL_R                         # bowl floor 0.84 thick (base WALL x S; base.stl ray at the keel)
@@ -74,7 +73,7 @@ KEEL_LEN = 5.0                                      # M3 x 5 from the bearing fa
 KEEL_PILOT_OVER = 0.2                               # pilot past the screw tip; keel top over it = ZK1 - (3 + 5 + 0.2) >= WALL_MIN
 KEEL_SCREWS = [(0.0, y, KEEL_HEAD_Z, KEEL_LEN) for y in KEEL_SCREW_Y]    # (x, y, z of the head's bearing face, length), shank up
 ZKEEL0 = KEEL_HEAD_Z + KEEL_BOSS_T                  # keel foot on the boss tops (3.5); boss rises from the floor top to here
-# transfer compound over idler TI, pinion on the N20 (check.py)
+# transfer compound over idler TI, pinion on the N20
 TI = int(CL.TI); _a = math.radians(CL.TANG)
 T = (I[TI][0] + cc(ZS, ZI[TI]) * math.cos(_a), I[TI][1] + cc(ZS, ZI[TI]) * math.sin(_a))
 XB0 = WX1 + F.GEAR_AXIAL.side                       # big gear and pinion face (+x of the +x wall)
@@ -86,7 +85,7 @@ MX1 = XB0 - F.GEAR_AXIAL.side; MX0 = MX1 - N20_L
 SHAFT_R, SHAFT_FLAT = 1.5, 0.5                      # Ø3 D-shaft, flat 0.5 deep (fits.DSHAFT)
 SHAFT_X1 = XB0 + GW
 XO = XB0 + GW + F.GEAR_AXIAL.side                   # transfer cheek inner face
-# drive unit (check.py)
+# drive unit
 DZT = CL.DZT; DBH = CL.DBH                           # ear-2 top (holder tab seat) and half-depth: the holder tab's place (power.py), unchanged
 LUGR = IPR + F.STEEL.side + W                       # lug round an idler axle: STEEL hole + wall
 BLOCK_Y = (T[0] - CL.DSY1, T[0] + CL.DSY2)          # ear 2 (holder screw) at BLOCK_Y[1], as in phase 2

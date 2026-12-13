@@ -4,18 +4,18 @@ from their datasheets: 6 x AG13, 3 conical springs + nickel strip, SS12D00 switc
 
     ../../.venv/bin/python power.py [--part cell-holder] [--fine]
 
-Every layout number is the plan's probe (fitcheck/check.py LAYOUT, read by shells.CL), every clearance cad/fits.py.
+Every layout number is the plan's probe (layout.py, read by shells.CL), every clearance cad/fits.py.
 The drive interface (crank 4 slot, spine wall tops under the post, drive block / ear 2) is derived from the same probe
 here until drive.py publishes it: `iface()` prefers drive.py's constants when they exist (never edited here).
 Robot frame, mm: x right, y back, z up.
 """
 import os, sys, math
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-for p in (ROOT, ROOT + "/cad", HERE, HERE + "/fitcheck"):
+for p in (ROOT, ROOT + "/cad", HERE):
     if p not in sys.path: sys.path.insert(0, p)
 from build123d import Box, Cylinder, Cone, Sphere, Pos, Rot, Align, Compound, Polygon, extrude, Plane
 from cad import common, fits as F
-import fit_env as FE
+import layout as FE
 import shells as SH
 
 CL, S, P, motion = SH.CL, FE.S, FE.P, FE.motion
@@ -25,13 +25,13 @@ MIN = (Align.MIN, Align.MIN, Align.MIN)
 # ---------------------------------------------------------------- drive interface (probe; drive.py when published)
 def iface():
     """Crank centres, spine wall x faces and tops, crank-4 slot, drive block / ear 2: drive.py's numbers if it
-    publishes them (POWER_IFACE dict), else the plan's probe (fitcheck/check.py gear layout, same sources)."""
+    publishes them (POWER_IFACE dict), else the plan's probe (gear layout, same sources)."""
     try:
         import drive
         if hasattr(drive, "POWER_IFACE"): return dict(drive.POWER_IFACE)
     except ImportError:
         pass
-    M, ZT, ZS, W, GW = 0.6, 12, 15, CL.W, CL.GW         # check.py: m 0.6, 12 T cranks/idlers, 15 T transfer small
+    M, ZT, ZS, W, GW = 0.6, 12, 15, CL.W, CL.GW         # m 0.6, 12 T cranks/idlers, 15 T transfer small
     rp = lambda z: M * z / 2; rt = lambda z: M * z / 2 + M
     cc = lambda a, b: rp(a) + rp(b) + F.GEAR_BACKLASH / 2
     O = [motion.pivot(i, P)[1] for i in range(4)]; Oy = [float(o[1]) for o in O]; Oz = float(O[0][2])
@@ -50,7 +50,7 @@ def iface():
             [Oz + rt(ZT) for o in Oy if abs(o - y) < rt(ZT) + 2.6]
         return max(t + [ytop])
     y2 = T[0] + CL.DSY2; zb2 = top_below(y2) + F.GEAR_TIP.side
-    def tip_over(y0, y1, n=61):                       # highest gear tip + GEAR_TIP over y0..y1 (check.py _tip_over)
+    def tip_over(y0, y1, n=61):                       # highest gear tip + GEAR_TIP over y0..y1
         best = ytop
         for k in range(n):
             y = y0 + (y1 - y0) * k / (n - 1)

@@ -36,7 +36,7 @@
   "crank_2_3_extra_dy": {
    "value": 4.3,
    "unit": "mm extra Y spacing, cranks 2-3 only",
-   "source": "S 1.0 n1 (cad/robot/fitcheck/n1.py): legs 1-2 and 5-6 overlap 0.93 mm; concept approved at 0.70 (Morante, 2026-11-21: «Ok»)"
+   "source": "S 1.0, layout from the retired fit check, now cad/robot/layout.py: legs 1-2 and 5-6 overlap 0.93 mm; concept approved at 0.70 (Morante, 2026-11-21: «Ok»)"
   },
   "back_sheet_pocket": {
    "value": [3.0, 17.2, 10.0, 23.7],

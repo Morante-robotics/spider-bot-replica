@@ -1,6 +1,6 @@
 # Robot datasheet
 
-The robot as it stands (branch `phase3-s1`): status, where each topic lives, the commands. Every number is read from
+The robot as it stands: status, where each topic lives, the commands. Every number is read from
 the file named next to it. How it got here: [Top-down redesign, phases 1–3](../../build-log/4-looks-first.md#top-down-redesign-phase-1-size-s-10) and
 [the leg ↔ crank joint](../../build-log/4-looks-first.md#top-down-redesign-phase-3-simplify-and-the-leg-joint). What is left: [Open items](../../build-log.md#open-items).
 
@@ -109,23 +109,20 @@ Run from `cad/robot/` with `../../.venv/bin/python`:
 | `../../tools/cad_verify.py verify.py --out verify-result.txt --render images/verify` | full; add `--jobs 1` (the second process does not finish) | ≈ 4 min with `--jobs 1` (2026-11-28) |
 | same with `--smoke [--only <part>]` | rest pose only | seconds (not timed) |
 | same with `--quick --jobs 1` | no wall check, retention at the first step | not timed |
-| `fitcheck/n1.py` | whole robot, 24 poses at 1 mm (41 parts) | 18 s (2026-11-26) |
 
 A build or check over 60 s is a bug (`tools/timebudget.py`, `CAD_BUDGET` default 60, commit 3794e1a; `cad/README.md` «Time budget» still says 40): the full check is over it.
-`fitcheck/check.py` (19 min) is the old layout planner, not a gate.
 
 ## 6. Lessons that still hold
 
 - Rebuild `out/` (`build.py`) after switching branches and before any check: stale STLs gave false FAILs.
-- One motion module: import `SH.motion` / `FE.motion`, never `cad.motion` (a second copy that fit_env had not scaled).
+- One motion module: import `SH.motion` / `FE.motion`, never `cad.motion` (a second copy that the old fit check had not scaled).
 - Read a feature's comment before deleting it (the `END_REL` recess brought back the FAIL it was made for).
 - Each check asks its pair's own fit (leg ↔ crank `TURN`, leg ↔ other `LEG_PATH`, base `LEG_OPEN`), not a blanket 0.2.
 
 ## 7. Open
 
 - Grams: the check prints volumes only; `plan.json` grams are from volumes × 1.24 and nothing was weighed.
-- Still saying M2: `cad/robot/README.md` (70 %, sleeves,
-  «M2 screws»); comments and names in `shells.py`, `drive.py`,
+- Still saying M2: comments and names in `shells.py`, `drive.py`,
   `power.py`. `hardware.md`, `drive_verify.py` and
   `power_verify.py` are M3 (`hardware.md` as edited in the working tree, not yet committed).
 - `cad/README.md` «Time budget» says 40 s; the rule and `timebudget.py` are 60 s.

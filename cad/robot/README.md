@@ -1,6 +1,6 @@
 # Robot
 
-The whole Spider-Bot as one assembly, at 70 % of jenscolt's model: the shells and legs converted in
+The whole Spider-Bot as one assembly, at jenscolt's size (S 1.0): the shells and legs converted in
 [`../base/`](../base/), [`../body/`](../body/), [`../eyes/`](../eyes/) and [`../legs/`](../legs/), placed with
 [`../motion.py`](../motion.py), and the drive and power fitted inside them. Level N2: these are the printed parts.
 State, numbers and decisions: [`datasheet.md`](datasheet.md).
@@ -16,16 +16,16 @@ so [CC BY-NC-SA](../carcass-jenscolt/LICENSE.txt); the drive and power parts are
 
 | Part (`out/`) | What it is | Size (mm) | Colour |
 |---|---|---|---|
-| `body` | The top shell with the eyes, the front panel and the two front snap fingers | 69.4 × 78.3 × 47.3 | red |
-| `leg-0` … `leg-7` | The eight legs: 0–3 on the right, front to rear, 4–7 their mirrors on the left; each snaps onto its crank pin | 52–72 × 25–47 × 70 | red |
-| `base` | The bottom bowl with the leg windows | 67.6 × 60.5 × 21.7 | blue |
-| `spine` | The beam that carries the four crankshafts | 5.9 × 43.3 × 15.9 | yellow |
-| `crank-1` … `crank-4` | The crankshafts, each with the crank pins of one pair of legs and its gear | 8.4 × 8.8 × 19.0 | yellow |
-| `idler-1` … `idler-3`, `sleeve-1` … `sleeve-3` | The idler gears between the cranks, on printed sleeves | 8.4 × 8.4 × 2.6 | yellow |
-| `transfer`, `transfer-sleeve` | The compound gear from the pinion to the idlers | 13.2 × 13.2 × 8.0 | yellow |
-| `drive-unit` | Holds the motor, the transfer gear and the caps of cranks 1–3 | 23.8 × 28.8 × 28.1 | yellow |
-| `pinion` | The gear on the motor's shaft | 10.8 × 10.8 × 3.0 | yellow |
-| `cell-holder`, `cell-lid` | The six AG13 cells (2S3P), with a snap lid | 39.7 × 23.3 × 21.0 | yellow |
+| `body` | The top shell with the eyes, the front panel and the snap fingers | 95.7 × 111.9 × 67.6 | red |
+| `leg-0` … `leg-7` | The eight legs: 0–3 on the right, front to rear, 4–7 their mirrors on the left; each snaps onto its crank pin | 74–102 × 35–66 × 100 | red |
+| `base` | The bottom bowl with the leg windows and the keel | 97.0 × 86.4 × 31.2 | blue |
+| `spine` | The beam that carries the four crankshafts | 8.8 × 67.6 × 21.1 | yellow |
+| `crank-1` … `crank-4` | The crankshafts, each with the crank pins of one pair of legs and its gear | 27.6 × 12.5 × 12 | yellow |
+| `idler-1` … `idler-3` | The idler gears between the cranks (10 teeth, identical) | 3.9 × 12 × 12 | yellow |
+| `transfer`, `pinion` | The compound gear from the pinion to the idlers, and the gear on the motor's shaft | 11.4 × 18.9 × 19.0, 4.3 × 16.0 × 15.9 | yellow |
+| `motor-u`, `transfer-cheek` | The N20's clamp and the transfer gear's outer bearing | 10.8 × 32.3 × 35.1, 18.7 × 13.3 × 27.0 | yellow |
+| `journal-cap` | Holds the four crank journals down in the spine's slots | 10.8 × 61.5 × 13.5 | yellow |
+| `cell-holder`, `cell-lid` | The six AG13 cells (2S3P), with a snap lid | 42.0 × 27.6 × 19.4, 42.0 × 20.9 × 7.0 | yellow |
 
 Hardware (N20 motor, cells, springs, nickel strip, switch, JST-XH, LEDs, M3 screws): [`../../hardware.md`](../../hardware.md).
 `out/` is not in git: `build.py` writes it. The STLs to print go on the [print plates](../../print/README.md#robot-plates).
@@ -39,26 +39,27 @@ Hardware (N20 motor, cells, springs, nickel strip, switch, JST-XH, LEDs, M3 scre
 | `verify-result.txt` | The last full check: PASS, 0 FAIL |
 | `views.py` | The judge's views: the robot and jenscolt's assembled model in the same four views |
 | `spec.json`, `plan.json`, `design-plan.md` | The request, the plan and the plan as tables |
-| `fitcheck/` | The layout planner used before the parts were modelled (not a gate) |
+| `layout.py` | The layout numbers every shell and the drive take (from the retired pre-CAD fit check) |
 
 ## Print
 
-One plate per colour in `print/robot/`, base and one leg first: [`../../print/README.md`](../../print/README.md#robot-plates).
+One plate per colour in `print/robot/`: [`../../print/README.md`](../../print/README.md#robot-plates).
 
 ## Assemble
 
-Steps: [`images/verify/assembly-steps.png`](images/verify/assembly-steps.png). Legs 1, 2 and 4–7 go on with the
-cranks at pose 0; then the cranks turn half a turn (pose 12) for legs 0 and 3 and the body. The robot walks forward
-with the poses running backward (k 23, 22, …), so the motor's leads must turn the cranks that way.
+The [assembly manual](../../kits/assembly-manual/) gives every step with its picture, made from `verify.py`'s
+assembly order. The robot walks forward with the poses running backward (k 23, 22, …), so the motor's leads must turn
+the cranks that way.
 
 ## Rebuild and check
 
-From this folder (each under 40 s):
+From this folder (each under 60 s, the full check excepted):
 
 ```bash
-../../.venv/bin/python build.py
-../../.venv/bin/python ../../tools/cad_verify.py verify.py --smoke
-../../.venv/bin/python ../../tools/cad_verify.py verify.py --out verify-result.txt --render images/verify
+uv run python build.py
+uv run python ../../tools/cad_verify.py verify.py --smoke
+uv run python ../../tools/cad_verify.py verify.py --out verify-result.txt --render images/verify
 ```
 
-Then `viewer/src/export.py` from the repo root updates the [3D viewer](../../viewer/). Rules: [the CAD rules](../README.md#a-design-folder).
+Then, from the repo root, `viewer/src/export.py` and the manual's command ([`kits/README.md`](../../kits/README.md))
+make the [3D viewer](../../viewer/) and the manual again; `python3 tools/fresh.py check` says when they are due. Rules: [the CAD rules](../README.md#a-design-folder).

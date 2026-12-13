@@ -12,7 +12,7 @@ new one starts from the same layout, the same axes and the same clearances. Set 
 |---|---|
 | Units | Millimetres, degrees in arguments, radians inside the maths |
 | Axes | As [`motion.py`](motion.py) and the [simulator](../sim/): **Z up**, **forward = −Y**, **+X = the robot's right** (the right legs' side) |
-| Origin | The robot frame: on the body's axis, z = 0 at the base's bottom, at the robot's scale (0.70 of jenscolt). The converted parts keep jenscolt's frame and `robot/shells.py` moves them into it (`motion.to_frame`); each part is exported in its own print frame |
+| Origin | The robot frame: on the body's axis, z = 0 at the base's bottom, at the robot's scale (S 1.0: jenscolt's size). The converted parts keep jenscolt's frame and `robot/shells.py` moves them into it (`motion.to_frame`); each part is exported in its own print frame |
 | Crank angle | 0° = every crank level; it turns positive about +X |
 | Left and right | Seen from behind the robot, looking forward: as the robot's own right and left |
 | Clearances | Only from [`fits.py`](fits.py): measured on real prints, never typed in a design |
@@ -36,7 +36,6 @@ what to run and where the result is:
 | `out/` | STEP (for Onshape) and STL (for printing) of every part, written by `build.py` |
 | `verify.py` | The [`cad_verify`](../tools/cad_verify.py) spec: every part, motion, joints with their fits, marks, assembly, access, measurements |
 | `verify-result.txt` | The last full verification (`PASS`, not `PARTIAL`) |
-| `fitcheck/` | Only the whole robot ([`robot/fitcheck/`](robot/fitcheck/)): the fit check that finds the layout before the parts are modelled, every gap against `fits.py` |
 | `design-review.md` | Fits, strength, retention, assembly, seats, print, marks, carry-over, pre-mortem: each with the number or picture that shows it |
 | `images/` | Figures made by scripts (`verify/` from `cad_verify --render`, others from [`tools/figures.py`](../tools/figures.py)) |
 
@@ -162,8 +161,8 @@ What keeps it fast:
   along its path) in a few seconds, inside the build.
 - **One cache per slow input that does not depend on the moving parts** (a skin, a part's fixed features), keyed by the
   text of the files it comes from. No chains of stage caches.
-- `cad/robot/fitcheck/check.py` (19 min) is the pre-CAD layout planner: not a gate. The gate is `cad_verify` on the
-  real parts.
+- The gate is `cad_verify` on the real parts. The whole robot's layout numbers are in `cad/robot/layout.py` (they came
+  from the pre-CAD fit check, retired on 2026-12-13).
 
 ## What is printed and kept in git
 

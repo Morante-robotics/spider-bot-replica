@@ -127,7 +127,7 @@ Level N2 · purpose: The whole looks Spider-Bot as one assembly: the parametric 
 | s2 | B: no printed sleeves; idlers on M3 shanks, transfer on a Ø3 pin | verify | joints | must |
 | s3 | F: crank 4 capped by the journal cap; the holder lifts out with crank 4 held | verify | retention | must |
 | s4 | hardware labelled M3 (not M2), at most 2 screw lengths (M3x5, M3x10) | visual |  | must |
-| s5 | N1: every pair at the 24 poses with no overlap (fitcheck/n1.py), drive pairs at their fits | verify | motion | must |
+| s5 | N1: every pair at the 24 poses with no overlap (retired 2026-12-13; cad_verify checks the pairs), drive pairs at their fits | verify | motion | must |
 
 ## Diagram
 

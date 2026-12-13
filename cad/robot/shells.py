@@ -1,7 +1,6 @@
 """Robot shells at S (spec.json S_start, 1.0): cad/base, cad/body, cad/eyes and cad/legs built as they are, moved into
 the robot frame (motion.to_frame: (q - ORIGIN) x S) and given the plan's local features here, without editing those
-designs. Every shell number is the fit check's (cad/robot/fitcheck/check.py LAYOUT and fit_env.py, 0 failing of 327),
-imported, never copied:
+designs. Every shell number comes from layout.py (the layout of the retired fit check), imported, never copied:
   base   leg windows (the real legs' neck sweep, RN 8 + WR 0.9, pushed up past the rim, slid LSL off the pin),
          two front snap ribs
   body   two front snap fingers (SNT 0.8 x SNW 5, L RIMR - SNZ), the two eye cups (cad/eyes) in their bores
@@ -13,7 +12,7 @@ import os, sys, math, hashlib, pickle, time
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-for p in (ROOT, ROOT + "/cad", HERE + "/fitcheck", ROOT + "/tools"):
+for p in (ROOT, ROOT + "/cad", HERE, ROOT + "/tools"):
     if p not in sys.path: sys.path.insert(0, p)
 from build123d import (Torus, Shape, Box, Cylinder, Sphere, Pos, Rot, Solid, Shell, Face, Wire, Compound, Vector, Align,
                        export_step, export_stl, import_brep, export_brep, extrude, Plane, Polygon)
@@ -21,41 +20,16 @@ from OCP.BRepBuilderAPI import BRepBuilderAPI_Transform
 from OCP.ShapeUpgrade import ShapeUpgrade_UnifySameDomain
 from OCP.gp import gp_Trsf, gp_Vec, gp_Ax2, gp_Pnt, gp_Dir
 from scipy.spatial import ConvexHull, cKDTree
-import fit_env as FE                    # S, P (motion lengths x S/0.60), PIV, A_ALL, inside()
+import layout as FE                    # S, K, P (motion lengths x S/0.60), PIV, A_ALL, CL, inside()
 from cad import design, fits as F
 import timebudget as _tb
 motion = FE.motion
-class _Layout:
-    """the fit check's numbers, read from check.py's source (importing it would run the 8-minute check): LAYOUT
-    first, then each E("NAME", default) and the plain constants it uses."""
-    FIXED = {"MANG", "TANG", "BSA", "KEELFIX", "HSZ", "N", "TI", "HNOTCH", "HOPEN", "DSCREW", "POSTSPINE", "LEGLEG",
-             "LEGSONLY", "PSOLID", "SEATS", "FIG", "FIGLEG", "SNG", "WR", "LIFTC", "SPR", "HSINK2"}   # angles, flags, fits, bought spring
-    WALLS = {"W", "WEB_T", "LIDT", "HNS", "SNAP_WALL"}                                         # walls / plates: fits.WALL_MIN
-    DELETED = {"RELD", "BRELD", "PKR", "TAIL"}                                                  # 0.70 fit tweaks (phase 2 step 1)
-    def __init__(self):
-        import re, ast
-        src = open(os.path.join(HERE, "fitcheck", "check.py")).read()
-        blk = re.search(r"LAYOUT = dict\((.*?)\)\n", src, re.S).group(1)
-        lay = {k: v for k, v in re.findall(r"(\w+)=([-\d.]+)", blk)}
-        for m in re.finditer(r'E\("(\w+)",\s*([-\d.]+)\)', src): setattr(self, m.group(1), float(m.group(2)))
-        for k in ("PINR", "W", "HUBCUT", "GW", "WEB_T"):
-            setattr(self, k, float(re.search(rf"\b{k} = ([\d.]+)", src).group(1)))
-        for k, v in lay.items(): setattr(self, k, float(v))
-        for k in list(vars(self)):
-            if k in self.FIXED: continue
-            setattr(self, k, max(F.WALL_MIN, getattr(self, k)) if k in self.WALLS else getattr(self, k) * FE.K)
-        for k in self.DELETED: delattr(self, k)
-        self.TAIL_CUT = 1.5                # phase 3: the tube's mouth stops this much short of a wall's tail (tilt + axial drift put its rim 0.0-0.75 into the crank webs, n1 2026-11-27)
-        self.TAIL = self.W - self.TAIL_CUT  # tube face XC - TAIL (was XC - W)
-        TH = F.GEAR_THRUST_CRANK.side; wb1 = self.GW / 2 + TH + self.W + TH + self.WEB_T
-        self.LSL = (P["XC"] + self.PINX) - wb1 + 1.0
-CL = None
 BA, BO, EY, LB = design("base"), design("body"), design("eyes"), design("legs")
 S, P, PIV, A_ALL, ORIGIN = FE.S, FE.P, FE.PIV, FE.A_ALL, motion.ORIGIN
-CL = _Layout()
+CL = FE.CL
 OUT = os.path.join(HERE, "out"); CACHE = os.path.join(OUT, ".cache"); os.makedirs(CACHE, exist_ok=True)
 
-# ---- numbers (sources in the comments; nothing typed that fits.py or the fit check holds)
+# ---- numbers (sources in the comments; nothing typed that fits.py or layout.py holds)
 BASE_WALL = FE.BASE_WALL_R              # mm robot: the base wall (BA.WALL x S, 0.84); no pads: the open-top windows carry no load
 RN, WR = CL.RN, CL.WR                   # window: neck within RN of the pivot, dilated WR (LEG_PATH + sampling)
 STRIP_X, STRIP_X2, STRIP_Y0, STRIP_Y1, STRIP_Z0, STRIP_Z1, STRIP_Z2 = (FE.K * v for v in (20.05, 19.25, 6.4, 12.8, 19.0, 23.65, 23.9))   # body strip under the cell holder, cut away
@@ -366,7 +340,7 @@ def rib_profile(depth):
     face 0.1 high at the catch face, the 45 deg ramp up to the wall plane side of the end."""
     return [(-0.6, 0.0), (depth, 0.0), (depth, RIB_H - RIB_CH), (depth - RIB_CH, RIB_H), (-0.6, RIB_H)]
 def snap_boxes():
-    """the snap's designed boxes (lo, hi) per side: {"yw", "rib", "finger", "hook"}, as check.py (innermost wall face yw from inside();
+    """the snap's designed boxes (lo, hi) per side: {"yw", "rib", "finger", "hook"}, (innermost wall face yw from inside();
     the scan range is the S 0.70 one, -40..-20, grown with S by K: a constant clipped yw at S 1.0 and the ribs floated, 2026-11-28)."""
     out = []
     for sx in (1, -1):
@@ -496,7 +470,7 @@ SW_SLOT_Y = 12.0 * FE.K                             # lever slot length along y 
 SW_KEEP_REACH = 0.0                          # keeper ribs/top bar reach this far behind the switch's back face (the switch sits embedded in the wall: they end on that face, inside the skin)
 W_KEEP = F.WALL_MIN                                 # keeper wall (loaded, rules 3.2)
 def led_pos(sx):
-    """LED sx (+-1) axis point on the big eye's bore floor, robot frame (check.py: ex, ey, ez)."""
+    """LED sx (+-1) axis point on the big eye's bore floor, robot frame."""
     return sx * BO.EYE_DX * S, (BO.EYE_BORE_BACK - ORIGIN[1]) * S, (BO.EYE_Z - ORIGIN[2]) * S
 LEDB0, LEDB1 = 0.3 * FE.K, 1.3 * FE.K  # LED through-bore: from 0.3 behind the bore floor to 1.3 past it (cavity face is 0.7 past, ray scan of body.stl)
 LEDF = 0.7 * FE.K                                   # the bore floor's back (cavity) face, behind led_pos's y (ray scan of body.stl): the LED's flange stops on it
