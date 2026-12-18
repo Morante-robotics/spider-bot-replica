@@ -133,6 +133,15 @@ the print (39 MPa in the layers, half across them, assumed until a coupon): `PRI
 formula fails a real batch-1 failure in `tools/tests/test_strength.py`. A spec declares it in
 `STRENGTH = {"snaps", "gears", "hand", "orient", "fea"}` (cad/robot/verify.py).
 
+## Walk: `tools/walk.py`
+
+Whether the whole robot walks, checked before printing (`cad_verify.py` check 21 «walk», full check only; `tools/walk.py
+<spec>` alone): MuJoCo walks the model of `tools/mjcf_export.py` 4 s on a table. FAIL if it does not walk forward,
+tips over, asks the motor for more than its stall torque, or two parts touch at a crank angle between the sweep's
+24 poses; WARN under a torque margin of 1.5, for feet that slip and for parts touching the table besides the feet.
+Masses, friction and the motor's line are estimates until the robot is weighed and its motor measured
+([sim/README](../sim/README.md#walking-in-mujoco-check-21)). A spec declares its mechanism in `WALK` (cad/robot/verify.py).
+
 ## From a mesh
 
 A part that exists only as a mesh is converted once, by the `mesh-to-cad` agent, into a design folder like any

@@ -2,12 +2,13 @@ name: verify
 
 # The heavy checks, off the Mac (Morante 2026-12-18, plan C3): on every push that touches the CAD or its checks, a
 # Linux runner (public repo: 4 cores, 16 GB, free) builds the whole robot from its code, runs the full cad_verify
-# (with check 20 «strength» and its FEA), the strength report alone and the tests that need the built STLs, and keeps
-# the reports as the run's artifact «verify-report». The Mac stays free; one heavy job at a time no longer binds here.
+# (with check 20 «strength» and its FEA, and check 21 «walk», the MuJoCo walk of plan C2), the strength report alone
+# and the tests that need the built STLs, and keeps the reports as the run's artifact «verify-report». The Mac stays free; one heavy job at a time no longer binds here.
 on:
   workflow_dispatch:          # run by hand from the Actions tab
   push:
-    paths: ["cad/**", "tools/cad_verify.py", "tools/strength.py", "tools/timebudget.py", "tools/tests/**",
+    paths: ["cad/**", "tools/cad_verify.py", "tools/strength.py", "tools/walk.py", "tools/mjcf_export.py",
+            "tools/timebudget.py", "tools/tests/**",
             "pyproject.toml", "uv.lock", ".github/workflows/verify.yml"]
 
 concurrency:                  # a newer push makes the older run pointless
@@ -35,7 +36,13 @@ jobs:
           s=$(date +%s)
           uv run --no-sync python cad/robot/build.py 2>&1 | tee report/build-log.txt
           echo "build $(( $(date +%s) - s )) s" >> report/times.txt
-      - name: Full cad_verify (check 20 strength and its FEA included)
+      - name: Collision hulls of the walk (CoACD, ~2-3 min cold), kept by each STL's hash
+        uses: actions/cache@v4
+        with:
+          path: cad/robot/out/mjcf/hulls
+          key: mjcf-hulls-${{ hashFiles('cad/**/*.py', 'tools/mjcf_export.py') }}
+          restore-keys: mjcf-hulls-
+      - name: Full cad_verify (check 20 strength and its FEA, check 21 walk included)
         run: |
           s=$(date +%s)
           set +e
@@ -43,6 +50,10 @@ jobs:
           code=$?
           echo "cad_verify $(( $(date +%s) - s )) s, exit $code" >> report/times.txt
           exit $code
+      - name: Walk report (check 21's numbers, from the full cad_verify)
+        if: always()
+        run: |
+          cp cad/robot/out/walk.json report/ 2>/dev/null || echo "no walk.json, check 21 did not run" > report/walk-missing.txt
       - name: Strength report alone
         if: always()
         run: |
@@ -61,7 +72,7 @@ jobs:
       - name: Summary
         if: always()
         run: |
-          { echo '### verify'; echo '```'; cat report/times.txt; head -1 report/verify-result.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '### verify'; echo '```'; cat report/times.txt; head -1 report/verify-result.txt 2>/dev/null; grep " walk: " report/verify-result.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

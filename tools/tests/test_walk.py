@@ -1,0 +1,128 @@
+"""Check 21 «walk» (tools/walk.py, tools/mjcf_export.py): the MuJoCo robot moves as the sweep says, its motor is the
+N20's line, and the check fails on what would stop the real robot: the motor wired the wrong way round (it backs off),
+a motor too weak for the walk (it stalls), and two parts that touch while it walks.
+
+The model tests need no STLs; the walking ones need cad/robot/out (GitHub Actions builds it, verify.yml) and skip
+without it.
+"""
+import glob
+import os
+import sys
+
+import numpy as np
+import pytest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+sys.path.insert(0, os.path.join(HERE, ".."))
+sys.path.insert(0, ROOT)
+mujoco = pytest.importorskip("mujoco")
+import cad_verify as CV  # noqa: E402
+import mjcf_export as MX  # noqa: E402
+import walk as W  # noqa: E402
+
+SPEC_PATH = os.path.join(ROOT, "cad", "robot", "verify.py")
+OUT = os.path.join(ROOT, "cad", "robot", "out")
+HULLS = os.path.join(OUT, "mjcf", "hulls")
+
+
+@pytest.fixture(scope="module")
+def spec():
+    return CV.load_spec(SPEC_PATH)
+
+
+@pytest.fixture(scope="module")
+def meshes(spec):
+    if not glob.glob(os.path.join(OUT, "leg-*.stl")) or not os.path.exists(os.path.join(OUT, "crank-1.stl")):
+        pytest.skip("cad/robot/out not built: run cad/robot/build.py first")
+    return CV.load_meshes(spec, SPEC_PATH)
+
+
+@pytest.fixture(scope="module")
+def bare(spec):
+    """The joints and the motor, no hulls (no STL, no CoACD)."""
+    md = MX.build(spec, None, geoms=False)
+    return md, mujoco.MjModel.from_xml_string(md.xml)
+
+
+# ---------------------------------------------------------------- the model
+
+
+def test_legs_and_gears_move_as_the_sweep(spec, bare):
+    """At each of the 24 crank poses every leg and gear sits where cad_verify's sweep puts it (shells.leg_frame,
+    drive_verify.poses_interior), and the pins are on their legs."""
+    import drive
+    md, m = bare
+    d = mujoco.MjData(m)
+    sign = float(np.dot(spec.WALK["axis"], [1.0, 0.0, 0.0]))
+    parts = list(spec.WALK["legs"]) + list(spec.WALK["cranks"]) + list(spec.WALK["gears"]) + ["n20-shaft"]
+    for k in range(24):
+        d.qpos[:] = MX.qpos_at(m, spec, sign * drive.crank_angle(k))
+        mujoco.mj_fwdPosition(m, d)
+        assert np.abs(d.efc_pos[:d.ne]).max() < 1e-6                  # m: every connect and gear tie holds
+        P, ref = MX.part_poses(m, d, md, parts), spec.poses(k)
+        for n in parts:
+            assert np.abs(P[n] - ref[n]).max() < 1e-3, (k, n)
+
+
+def test_motor_is_the_n20_line(spec, bare):
+    """Stall torque at standstill, none at the free speed (cad/cots/n20.py)."""
+    from cad.cots import n20
+    _, m = bare
+    d = mujoco.MjData(m)
+    d.ctrl[0] = 1.0
+    jm = m.jnt_dofadr[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, "pinion")]
+    mujoco.mj_forward(m, d)
+    assert d.actuator_force[0] * 1e3 == pytest.approx(n20.STALL_TORQUE, rel=1e-6)
+    d.qvel[jm] = n20.FREE_RPM * 2 * np.pi / 60
+    mujoco.mj_forward(m, d)
+    assert abs(d.actuator_force[0]) < 1e-6                           # N m (the XML keeps 6-7 digits)
+
+
+def test_pose_numbers(spec):
+    """The report's crank pose numbers are the sweep's: a walking-turn angle of one pose step is pose 1 or 23."""
+    assert W.pose_of(spec, 0.0) == pytest.approx(0.0)
+    assert W.pose_of(spec, 2 * np.pi / 24) in (pytest.approx(1.0), pytest.approx(23.0))
+
+
+# ---------------------------------------------------------------- the robot walking (cad/robot/out)
+
+
+def test_robot_walks_today(spec, meshes):
+    """Check 21 on today's robot: it walks forward, does not tip, the N20 has its margin and no part touches another
+    between the sweep's poses: no FAIL."""
+    rep = CV.Report()
+    W.report(W.run(spec, meshes, cache=HULLS), rep)
+    assert rep.fails == 0, "\n".join(ln for ln in rep.lines if "FAIL" in ln)
+
+
+def test_motor_wired_backwards_fails(spec, meshes):
+    """The N20's leads swapped: the robot backs off, and the check says it does not walk forward."""
+    rep = CV.Report()
+    W.report(W.run(spec, meshes, seconds=2.5, cache=HULLS, reverse=True, screen=False), rep)
+    assert any("FAIL" in ln and "does not walk forward" in ln for ln in rep.lines), "\n".join(rep.lines)
+
+
+def test_weak_motor_fails(spec, meshes, monkeypatch):
+    """A motor with a quarter of the N20's stall torque cannot carry the walk: torque margin under 1."""
+    monkeypatch.setitem(spec.WALK["motor"], "stall", spec.WALK["motor"]["stall"] / 4)
+    rep = CV.Report()
+    W.report(W.run(spec, meshes, seconds=2.5, cache=HULLS, screen=False), rep)
+    assert any("FAIL" in ln and "margin" in ln for ln in rep.lines), "\n".join(rep.lines)
+
+
+def test_fat_post_touches_its_leg(spec, meshes):
+    """Leg 0's guide post 0.5 mm fatter a side than its slot allows: the screening finds post and leg touching."""
+    import trimesh
+    m = meshes["leg-post-0"].copy()
+    P = np.asarray(spec.WALK["legs"]["leg-0"]["pivot"], float)
+    r = np.linalg.norm(m.vertices[:, :2] - P[:2], axis=1).max()
+    m.apply_transform(trimesh.transformations.translation_matrix([P[0], P[1], 0]) @
+                      np.diag([(r + 0.5) / r, (r + 0.5) / r, 1.0, 1.0]) @
+                      trimesh.transformations.translation_matrix([-P[0], -P[1], 0]))
+    fat = dict(meshes, **{"leg-post-0": m})
+    md = MX.build(spec, fat, cache=HULLS)
+    model = mujoco.MjModel.from_xml_string(md.xml)
+    states = [(a, MX.qpos_at(model, spec, np.radians(a))) for a in np.arange(0.0, 360.0, 7.5)]
+    found, _, _ = W.screen_parts(model, md, spec, fat, states, only=["leg-post-0"])
+    assert ("leg-0", "leg-post-0") in found, found

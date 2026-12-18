@@ -15,6 +15,8 @@ LEVER = (1.5, 3.0, 1.5)             # lever 1.5 x 1.5, 3.0 proud (G3; a G4 stand
 THROW = 1.5                         # lever travel between positions (the usual SS12D00 pitch; hardware.md gives no figure)
 PIN_L = 4.0                         # solder pins out of the -y face, bent (datasheet typical; assumed, not measured)
 POCKET_FIT = F.STEEL                # bought part in its printed pocket (shells: st = F.STEEL.side round the switch)
+MASS = 0.6                          # g (estimate for a body this size; weigh on arrival)
+MASS_SOURCE = "estimated from its size, not weighed"
 
 MEASURED_ON_ARRIVAL = False
 MEASURED = {}

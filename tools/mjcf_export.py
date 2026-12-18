@@ -1,0 +1,382 @@
+"""MJCF (MuJoCo) model of a crank walker from its cad_verify spec: the Spider-Bot as cad/robot/verify.py describes it.
+
+    uv run python tools/mjcf_export.py cad/robot/verify.py [--out cad/robot/out/mjcf]
+
+Writes robot.xml (and nothing else: the collision hulls are inline) and prints the masses. The mechanism comes from
+the spec's WALK dict (cad/robot/verify.py builds it from layout.py, drive.py and shells.leg_frame):
+
+  chassis   every part that never moves (base, body, spine, motor, cells, screws ...): one body on a free joint
+  cranks    {part: {"centre": (y, z), "axis": [-1, 0, 0]}}: a hinge each, qpos 0 = crank pose 0, + = walking turn
+  gears     {part: {"centre": (y, z), "ratio": r, "with": [parts]}}: a hinge each, tied to the first crank by
+            r (drive.RATIO: the real tooth counts), so the whole train is one degree of freedom
+  legs      {part: {"pivot": P, "pin": A0, "crank": part, "pose0": 4x4}}: the toy leg as shells.leg_frame moves it:
+            a gimbal at the pivot P (yaw about z, pitch about the level sideways axis), a slide along the leg, and its
+            pin point held on the crank pin (MuJoCo «connect»): the leg's line always passes through P and A
+  motor     {"part": "pinion", "stall": N mm, "free_rpm": rpm, "rotor": kg m², "gearbox": N}: the N20 as its
+            torque-speed line, torque = stall * (1 - speed / free speed), on the pinion's joint
+  mass      {part: (grams, source)} for bought parts (cad/cots/); printed parts are their volume x PLA density,
+            screws their volume x steel density (cad/cots/m3.py)
+
+Collision: each part's convex hull, or its CoACD decomposition where one hull is too coarse (hull volume over
+HULL_RATIO x the part's); decompositions are cached in <out>/hulls by the mesh's hash. In the walking simulation only
+the floor collides with the robot (the joints hold the mechanism); tools/walk.py turns part-part contacts on to look
+for touching parts in motion.
+
+Units in the file are SI (m, kg, s); the robot frame (mm, z up, forward = -Y) scaled by 1e-3. Every number that is
+not measured on the real robot is marked «estimated» in the masses table and the report (tools/walk.py).
+"""
+import hashlib
+import os
+import sys
+
+import numpy as np
+import trimesh
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+for p in (HERE, ROOT):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+from strength import Value  # noqa: E402
+
+RHO_PLA = Value(1.24e-3, "datasheet", "g/mm³, Bambu PLA Basic TDS 1.24 g/cm³ (print_report.py uses it too); solid: "
+                                      "the slicer's infill makes the printed part lighter, so this is an upper bound")
+MU_TABLE = Value(0.35, "assumed", "PLA foot on a wooden or laminate table, dry (literature 0.3-0.5); not measured")
+HULL_RATIO = 1.3          # one hull is enough while its volume is at most this x the part's
+SMALL = 300.0             # mm³: parts under this volume always get one hull (screws, LEDs, the shaft)
+COACD = dict(threshold=0.1, max_convex_hull=16, preprocess_resolution=30, mcts_iterations=60, mcts_nodes=12,
+             mcts_max_depth=2, resolution=500)      # ~4 s a leg, ~30 s the body on the Mac (2026-12-18)
+TINY = 1e-5               # kg: the gimbal's two massless links (MuJoCo needs a mass on a moving body)
+MM = 1e-3
+
+
+def mesh_key(m):
+    h = hashlib.sha1(np.ascontiguousarray(m.vertices, np.float64).tobytes())
+    h.update(np.ascontiguousarray(m.faces, np.int64).tobytes())
+    h.update(repr(sorted(COACD.items())).encode())
+    return h.hexdigest()[:16]
+
+
+def hulls(name, mesh, cache=None):
+    """Convex pieces [(V, F)] of a part (mm, its own frame): one hull, or CoACD where one is too coarse."""
+    h = mesh.convex_hull
+    vol = abs(mesh.volume) if mesh.is_volume else h.volume
+    if vol < SMALL or h.volume <= HULL_RATIO * vol:
+        return [(np.asarray(h.vertices), np.asarray(h.faces))]
+    f = os.path.join(cache, f"{name}-{mesh_key(mesh)}.npz") if cache else None
+    if f and os.path.exists(f):
+        z = np.load(f)
+        return [(z[f"v{i}"], z[f"f{i}"]) for i in range(int(z["n"]))]
+    import coacd
+    coacd.set_log_level("error")
+    parts = coacd.run_coacd(coacd.Mesh(np.asarray(mesh.vertices), np.asarray(mesh.faces)), **COACD)
+    out = []
+    for v, fc in parts:
+        t = trimesh.Trimesh(v, fc).convex_hull
+        out.append((np.asarray(t.vertices), np.asarray(t.faces)))
+    if f:
+        os.makedirs(cache, exist_ok=True)
+        np.savez_compressed(f, n=len(out), **{f"v{i}": v for i, (v, _) in enumerate(out)},
+                            **{f"f{i}": fc for i, (_, fc) in enumerate(out)})
+    return out
+
+
+def part_mass(name, mesh, spec):
+    """(grams, density g/mm³ or None, source): a bought part from WALK["mass"], else the mesh's volume x density."""
+    w = spec.WALK
+    if name in w.get("mass", {}):
+        g, src = w["mass"][name]
+        return float(g), None, src
+    for prefix, (rho, src) in w.get("density", {}).items():
+        if name.startswith(prefix):
+            return abs(mesh.volume) * rho, rho, src
+    return abs(mesh.volume) * RHO_PLA.value, RHO_PLA.value, "estimated: volume x PLA 1.24 g/cm³ (solid)"
+
+
+def mass_props(mesh, grams):
+    """(mass g, centre mm, inertia g mm² about the centre, robot axes) of a mesh carrying `grams` spread through it."""
+    m = mesh.copy()
+    if not m.is_volume or abs(m.volume) < 1e-6:     # a non-closed hardware mesh: its hull carries the mass
+        m = m.convex_hull
+    m.density = grams / abs(m.volume)
+    return grams, np.asarray(m.center_mass, float), np.asarray(m.moment_inertia, float)
+
+
+def combine(props):
+    """One (mass, centre, inertia) from several, parallel axes."""
+    M = sum(p[0] for p in props)
+    c = sum(p[0] * p[1] for p in props) / M
+    I = np.zeros((3, 3))
+    for m, ci, Ii in props:
+        d = ci - c
+        I += Ii + m * (np.dot(d, d) * np.eye(3) - np.outer(d, d))
+    return M, c, I
+
+
+def fmt(v, k=7):
+    return " ".join(f"{float(x):.{k}g}" for x in np.ravel(v))
+
+
+def inertial(M, c, I, origin):
+    """<inertial> in SI for mass M g at centre c mm, inertia I g mm², body origin `origin` mm."""
+    I = (I + I.T) / 2 * 1e-9
+    w = np.linalg.eigvalsh(I)
+    if w.min() <= 0:                                  # a thin part: lift it to a valid inertia
+        I = I + np.eye(3) * max(1e-14, 1e-6 * w.max())
+    return (f'<inertial pos="{fmt((c - origin) * MM)}" mass="{M * 1e-3:.7g}" '
+            f'fullinertia="{fmt([I[0, 0], I[1, 1], I[2, 2], I[0, 1], I[0, 2], I[1, 2]], 6)}"/>')
+
+
+def unit(v):
+    v = np.asarray(v, float)
+    return v / np.linalg.norm(v)
+
+
+class Model:
+    """What build() made: the XML and the maps tools/walk.py needs."""
+
+    def __init__(self):
+        self.xml = ""
+        self.body_of = {}        # part -> MuJoCo body name
+        self.pose0 = {}          # part -> 4x4 that places its STL at qpos 0 (robot frame, mm)
+        self.origin = {}         # body -> its origin at qpos 0 (robot frame, mm)
+        self.geom_part = []      # geom index -> part ('' for the floor), in the order written
+        self.masses = []         # (part, grams, source)
+        self.feet = {}           # leg -> foot point in the leg body's frame (mm)
+        self.z0 = 0.0            # chassis drop height (mm): the lowest foot 0.5 mm over the floor at pose 0
+
+
+def build(spec, meshes=None, cache=None, geoms=True):
+    """MJCF for the spec's WALK. meshes: {part: trimesh} (cad_verify.load_meshes); geoms=False gives the joints and
+    masses only (no collision hulls: for the kinematics tests, which need no CoACD)."""
+    w = spec.WALK
+    mv = set(w["cranks"]) | set(w["gears"]) | set(w["legs"]) | {p for g in w["gears"].values() for p in g.get("with", [])}
+    fixed = [n for n in spec.PARTS if n not in mv]
+    md = Model()
+    lines_asset, ix = [], [0]
+
+    def posed(n):
+        P = md.pose0.get(n, np.eye(4))
+        m = meshes[n].copy()
+        m.apply_transform(P)
+        return m
+
+    for n in spec.PARTS:
+        md.pose0[n] = np.eye(4)
+    for n, lg in w["legs"].items():
+        md.pose0[n] = np.asarray(lg["pose0"], float)
+
+    def geom_lines(parts, origin, body):
+        out = []
+        if not geoms:
+            return out
+        for n in parts:
+            m = posed(n)
+            for k, (V, F) in enumerate(hulls(n, m, cache)):
+                nm = f"{n}~{k}"
+                lines_asset.append(f'<mesh name="{nm}" vertex="{fmt((V - origin) * MM)}" face="{fmt(F)}" '
+                                   f'inertia="shell"/>')
+                out.append(f'<geom name="{nm}" type="mesh" mesh="{nm}" rgba="{rgba(n)}"/>')
+                md.geom_part.append(n)
+        return out
+
+    def props(parts):
+        ps = []
+        for n in parts:
+            if meshes is None:                        # kinematics only: 1 g at the body's origin
+                ps.append((1.0, md.origin.get(md.body_of.get(n), np.zeros(3)), np.eye(3) * 10.0))
+                continue
+            g, _, src = part_mass(n, meshes[n], spec)
+            md.masses.append((n, g, src))
+            ps.append(mass_props(posed(n), g))
+        return combine(ps)
+
+    for extra, (g, src) in w.get("extra_mass", {}).items():
+        md.masses.append((extra, float(g), src))
+
+    # ---- chassis
+    md.geom_part.append("")                           # the floor is geom 0
+    for n in fixed:
+        md.body_of[n] = "chassis"
+    ch = props(fixed)
+    ex = [(float(g), np.asarray(w["extra_at"], float), np.eye(3) * 1e-3) for g, _ in w.get("extra_mass", {}).values()]
+    ch = combine([ch] + ex) if ex else ch
+    feet_z = [-100.0]
+    for n, lg in w["legs"].items():
+        md.feet[n] = np.zeros(3)
+        if meshes is None:
+            continue
+        m = posed(n)
+        i = int(np.argmin(m.vertices[:, 2]))
+        feet_z.append(m.vertices[i, 2])
+        md.feet[n] = m.vertices[i] - np.asarray(lg["pivot"], float)
+    md.z0 = -min(feet_z) + 0.5
+    o0 = np.zeros(3)
+    md.origin["chassis"] = o0
+    body = [f'<body name="chassis" pos="0 0 {md.z0 * MM:.6g}">', '<freejoint name="root"/>',
+            inertial(*ch, o0), *geom_lines(fixed, o0, "chassis")]
+
+    # ---- cranks and gears: hinges about x through their centres, + = the walking turn
+    first = next(iter(w["cranks"]))
+    eq, act = [], []
+    for n, c in list(w["cranks"].items()) + list(w["gears"].items()):
+        o = np.array([0.0, c["centre"][0], c["centre"][1]])
+        ratio = float(c.get("ratio", 1.0))
+        axis = np.asarray(w["axis"], float) * np.sign(ratio)
+        parts = [n] + list(c.get("with", []))
+        md.origin[n] = o
+        for p in [n] + list(c.get("with", [])):
+            md.body_of[p] = n
+        arm = w["motor"]["rotor"] * w["motor"]["gearbox"] ** 2 if n == w["motor"]["part"] else 0.0
+        body += [f'<body name="{n}" pos="{fmt(o * MM)}">',
+                 f'<joint name="{n}" type="hinge" axis="{fmt(axis)}" armature="{arm:.4g}"/>',
+                 inertial(*props(parts), o), *geom_lines(parts, o, n)]
+        for k, lg in w["legs"].items():
+            if lg["crank"] == n:
+                body.append(f'<site name="pin-{k}" pos="{fmt((np.asarray(lg["pin"], float) - o) * MM)}" size="0.0008"/>')
+        body.append("</body>")
+        if n != first:
+            eq.append(f'<joint joint1="{n}" joint2="{first}" polycoef="0 {abs(ratio):.9g} 0 0 0"/>')
+
+    # ---- legs: gimbal at the pivot (yaw about z, pitch about the level sideways axis), slide along the leg
+    for n, lg in w["legs"].items():
+        P, A0 = np.asarray(lg["pivot"], float), np.asarray(lg["pin"], float)
+        u0 = unit(P - A0)
+        side = unit(np.cross([0, 0, 1.0], u0))
+        md.origin[n] = P
+        md.body_of[n] = n
+        tiny = f'<inertial pos="0 0 0" mass="{TINY}" diaginertia="1e-12 1e-12 1e-12"/>'
+        body += [f'<body name="{n}-yaw" pos="{fmt(P * MM)}">', f'<joint name="{n}-yaw" type="hinge" axis="0 0 1"/>', tiny,
+                 f'<body name="{n}-pitch">', f'<joint name="{n}-pitch" type="hinge" axis="{fmt(side)}"/>', tiny,
+                 f'<body name="{n}">', f'<joint name="{n}-slide" type="slide" axis="{fmt(u0)}"/>',
+                 inertial(*props([n]), P), *geom_lines([n], P, n),
+                 f'<site name="leg-pin-{n}" pos="{fmt((A0 - P) * MM)}" size="0.0008"/>',
+                 f'<site name="foot-{n}" pos="{fmt(md.feet[n] * MM)}" size="0.001"/>',
+                 "</body></body></body>"]
+        eq.append(f'<connect body1="{n}" body2="{lg["crank"]}" anchor="{fmt((A0 - P) * MM)}"/>')
+    body.append("</body>")
+
+    mo = w["motor"]
+    stall = mo["stall"] * 1e-3                         # N m
+    wfree = mo["free_rpm"] * 2 * np.pi / 60            # rad/s at the pinion
+    act.append(f'<general name="motor" joint="{mo["part"]}" gainprm="{stall:.6g}" biastype="affine" '
+               f'biasprm="0 0 {-stall / wfree:.6g}" ctrlrange="0 1"/>')
+    mu = w.get("friction", MU_TABLE.value)
+    dt = w.get("timestep", 2.5e-4)
+    md.xml = "\n".join([
+        '<mujoco model="spider-bot">',
+        '<compiler angle="radian" inertiafromgeom="false" autolimits="true"/>',
+        f'<option timestep="{dt}" integrator="implicitfast" cone="elliptic"/>',
+        '<default>',
+        f'<geom contype="2" conaffinity="1" condim="3" friction="{mu} 0.005 0.0001" solref="0.002 1" '
+        'solimp="0.9 0.95 0.001"/>',
+        '<equality solref="0.001 1" solimp="0.95 0.99 0.001"/>',
+        '</default>',
+        '<asset>', *lines_asset, '</asset>',
+        '<worldbody>',
+        f'<geom name="floor" type="plane" size="1 1 0.01" contype="1" conaffinity="2" friction="{mu} 0.005 0.0001"/>',
+        '<light pos="0 -0.3 0.5" dir="0 0.5 -1"/>',
+        *body,
+        '</worldbody>',
+        '<equality>', *eq, '</equality>',
+        '<actuator>', *act, '</actuator>',
+        '</mujoco>'])
+    return md
+
+
+def qpos_at(model, spec, theta, base=None):
+    """Joint values with every crank at angle `theta` (rad, + = the walking turn; crank pose k is 2 pi k / 24): the
+    gears by their ratios, each leg's gimbal and slide so its pin point sits on its crank pin. base: the free joint's
+    7 values (default: as compiled)."""
+    import mujoco
+    w = spec.WALK
+    q = model.qpos0.copy()
+    if base is not None:
+        q[:7] = base
+
+    def put(name, v):
+        q[model.jnt_qposadr[mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, name)]] = v
+
+    for n in w["cranks"]:
+        put(n, theta)
+    for n, g in w["gears"].items():
+        put(n, abs(float(g["ratio"])) * theta)
+    ax = np.asarray(w["axis"], float)
+    for n, lg in w["legs"].items():
+        P, A0 = np.asarray(lg["pivot"], float), np.asarray(lg["pin"], float)
+        c = w["cranks"][lg["crank"]]["centre"]
+        O = np.array([A0[0], c[0], c[1]])
+        A = O + rotate(ax, theta) @ (A0 - O)
+        u0, u = unit(P - A0), unit(P - A)
+        put(f"{n}-yaw", np.arctan2(u[1], u[0]) - np.arctan2(u0[1], u0[0]))
+        put(f"{n}-pitch", np.arcsin(np.clip(u0[2], -1, 1)) - np.arcsin(np.clip(u[2], -1, 1)))
+        put(f"{n}-slide", (np.linalg.norm(P - A0) - np.linalg.norm(P - A)) * MM)
+    return q
+
+
+def rotate(axis, a):
+    """3x3 rotation by a about the unit axis."""
+    x, y, z = unit(axis)
+    K = np.array([[0, -z, y], [z, 0, -x], [-y, x, 0]])
+    return np.eye(3) + np.sin(a) * K + (1 - np.cos(a)) * K @ K
+
+
+def part_poses(model, data, md, parts):
+    """{part: 4x4} placing each part's STL (its own frame, mm) where the MuJoCo state has it, in the chassis frame
+    (robot frame, mm): the body's move from qpos 0, then md.pose0 (a leg's crank pose 0)."""
+    import mujoco
+    ic = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "chassis")
+    Rc, pc = data.xmat[ic].reshape(3, 3), data.xpos[ic]
+    out = {}
+    for n in parts:
+        b = md.body_of[n]
+        ib = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, b)
+        R = Rc.T @ data.xmat[ib].reshape(3, 3)
+        t = Rc.T @ (data.xpos[ib] - pc) / MM                     # body origin in the chassis frame, mm
+        T = np.eye(4)
+        T[:3, :3] = R
+        T[:3, 3] = t - R @ md.origin[b]
+        out[n] = T @ md.pose0[n]
+    return out
+
+
+def rgba(n):
+    if n.startswith("leg-") and not n.startswith("leg-post"):
+        return "0.8 0.2 0.2 1"
+    if n in ("body",):
+        return "0.85 0.25 0.25 0.6"
+    if n == "base":
+        return "0.2 0.3 0.8 1"
+    return "0.9 0.8 0.2 1"
+
+
+def load(spec_path):
+    """(spec, meshes) as cad_verify loads them (FAIL and exit on a stale or missing STL)."""
+    import cad_verify as CV
+    spec = CV.load_spec(spec_path)
+    return spec, CV.load_meshes(spec, spec_path)
+
+
+def main():
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("spec")
+    ap.add_argument("--out", default=None, help="folder for robot.xml (default: <spec folder>/out/mjcf)")
+    a = ap.parse_args()
+    out = a.out or os.path.join(os.path.dirname(os.path.abspath(a.spec)), "out", "mjcf")
+    spec, meshes = load(a.spec)
+    md = build(spec, meshes, cache=os.path.join(out, "hulls"))
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "robot.xml"), "w") as f:
+        f.write(md.xml)
+    import mujoco
+    m = mujoco.MjModel.from_xml_path(os.path.join(out, "robot.xml"))
+    print(f"robot.xml: {m.nbody} bodies, {m.ngeom} geoms, {m.njnt} joints, {m.neq} equalities")
+    tot = sum(g for _, g, _ in md.masses)
+    print(f"mass {tot:.1f} g (estimated: nothing weighed yet)")
+    for n, g, src in sorted(md.masses, key=lambda r: -r[1]):
+        print(f"  {n:16s} {g:7.2f} g  {src}")
+
+
+if __name__ == "__main__":
+    main()

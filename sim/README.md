@@ -54,6 +54,37 @@ cranks stay inside the base read the 120 % carcass mesh and are archived at
 
 ![Toy leg in 3D, animated](https://github.com/Morante-robotics/spider-bot-replica/blob/pre-redesign-2026-11-17/sim/images/toy-3d.gif?raw=true)
 
+## Walking in MuJoCo (check 21)
+
+[`../tools/mjcf_export.py`](../tools/mjcf_export.py) turns today's robot (the STLs of `cad/robot/out` and the mechanism
+in `cad/robot/verify.py` `WALK`) into a MuJoCo model; [`../tools/walk.py`](../tools/walk.py) lets it walk 4 s on a
+table and reports what the 24-pose sweep of `cad_verify` cannot see. It is `cad_verify`'s check 21 (full check only;
+GitHub Actions runs it on every push, `verify.yml`).
+
+- **Model.** Every part that never moves is one body on a free joint. The 4 cranks, 3 idlers, the transfer and the
+  pinion are hinges tied by the real tooth counts (`drive.RATIO`). Each leg hangs on a gimbal at its pivot (yaw, and
+  pitch about a level sideways axis), slides along itself, and keeps its pin point on its crank pin: the motion of
+  `shells.leg_frame`, matched to 0.001 mm at the 24 poses by the tests. The N20 drives the pinion with its
+  torque–speed line (stall 1.2 kg cm, 100 rpm free). Collision: each part's convex hull, or a CoACD decomposition where
+  one hull is too coarse (cached in `cad/robot/out/mjcf/hulls`, ~3 min the first time on the Mac).
+- **What it answers.** Forward speed and stride per crank turn, against the legs' own quasi-static stride (the formula
+  of `toy_leg_3d.py`) and against `toy_leg_3d.py`'s CAD geometry scaled to the robot; whether it tips over; the
+  motor's torque margin at the worst moment; parts touching the table besides the feet; parts touching each other at
+  any degree of the crank turn (convex hulls first, then confirmed on the real meshes).
+- **Estimated, not measured.** The robot's mass (solid PLA from the volumes, so an upper bound, plus the bought parts'
+  listing masses in `cad/cots/`), the foot–table friction (0.35, PLA on wood), the N20's line (sellers' stall torque,
+  listed free speed) and the printed train's efficiency (70 %). It is calibrated on the assembled robot: its weight,
+  the N20's rpm and current while it walks, and a video of the walk.
+- **Direction.** The robot walks forward when the cranks turn counter-clockwise seen from its right side (the pins go
+  down at the front): the opposite of `motion.py`'s pose order. If it backs off, swap the N20's two leads.
+
+```
+uv run python tools/mjcf_export.py cad/robot/verify.py            # writes cad/robot/out/mjcf/robot.xml, prints the masses
+uv run python tools/walk.py cad/robot/verify.py --json walk.json  # the check alone (~45 s); --reverse: leads swapped
+```
+
+The model opens in MuJoCo's viewer: `uv run python -m mujoco.viewer --mjcf cad/robot/out/mjcf/robot.xml`.
+
 ## Motor sizing (archived)
 
 The first design's N20 sizing (`motor_sizing.py`) weighed the robot from meshes and designs that no longer exist

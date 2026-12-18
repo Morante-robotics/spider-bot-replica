@@ -14,6 +14,8 @@ PITCH, PINS = 2.5, 3                # hardware.md: 2.5 pitch (shops say 2.54: th
 LEAD_ROOM = 5.0                     # leads' bend room at each end (assumed, not measured)
 UNPLUG = 6.0                        # the plug's travel to come apart (assumed: its pins' engagement + margin)
 SEAT_FIT = F.LOCATOR                # a short printed lip locating it (today it stands on the cell lid, glued)
+MASS = 1.5                          # g, the mated pair with ~10 cm of leads (estimate; weigh on arrival)
+MASS_SOURCE = "estimated: housings ~0.3 g + leads, not weighed"
 
 MEASURED_ON_ARRIVAL = False
 MEASURED = {}

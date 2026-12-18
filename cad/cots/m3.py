@@ -32,6 +32,7 @@ BUTTON_KEY = 2.0                                  # hex key (hardware.md)
 M3X5, M3X10, M3X16 = 5.0, 10.0, 16.0              # the lengths bought (hardware.md): drive.KEEL_LEN, STRAP_L / power.M3_L, TP_L
 
 HOLE_FIT = F.STEEL                                # screw shank in a printed hole (coupon c5)
+DENSITY = 7.85e-3                   # g/mm³, steel (usual value): a screw's mass is its modelled volume x DENSITY
 HOLE_R = SHANK_R + HOLE_FIT.side                  # 1.65: drive.M3_HOLE_R, power.HOLE_R (= fits.bore(D, STEEL) / 2)
 HOLE_D = 2 * HOLE_R                               # 3.3
 PILOT_R = 1.4                                     # self-tapping pilot (see above): drive.M3_PILOT_R

@@ -48,6 +48,11 @@ one is at every step of the motion, and what is allowed. The tool then runs eigh
                   >= size - 0.15 inside the section at size + 0.05 (holes too), else FAIL (Robot batch 1, build-log 5:
                   the first-layer flare on every bed-side gear face and journal jammed the train until sanded).
                   Runs in --smoke (checks 16-18 are described in their functions)
+ 21. walk         a spec with WALK walks a few seconds on a table in MuJoCo (tools/walk.py, model tools/mjcf_export.py):
+                  FAIL if it does not walk forward, tips over, asks more than the motor's stall torque, or two parts
+                  touch at a crank angle between the sweep's poses; WARN below 1.5 torque margin, for slipping feet and
+                  for parts touching the table besides the feet. Inputs estimated until the robot is weighed and its
+                  motor measured. Skipped by --quick and --smoke (Morante 2026-12-18, plan C2)
 
 Two classes of tolerance (Morante, 2026-11-23: «ignorar cualquier cosa por debajo de 0.4 mm dada la boquilla»):
   * fits: pairs where a part moves (over MOTION), GEARS, JOINTS, PAIR_GAP pairs, retention, seats, assembly paths:
@@ -143,6 +148,7 @@ Spec file (all names optional except PARTS and poses):
     MARK_GEOM = {"shaft": "out/shaft-marks.stl", "idler": None}   # the engraving's cutter (mesh or STL path), or
                                               # None: no mark feature (MARKS says why, e.g. «any tooth»)
     STRENGTH = {"snaps": [...], "gears": {...}, "hand": True, "fea": [...]}   # check 20: see tools/strength.py check()
+    WALK = {"cranks": {...}, "gears": {...}, "legs": {...}, "motor": {...}, ...}  # check 21: tools/mjcf_export.py
 
 Usage:
     python3 tools/cad_verify.py path/to/spec.py [--out check-result.txt] [--render images/check] [--quick]
@@ -155,8 +161,8 @@ GROUPS = {name: [parts]} in a spec names one interface's parts, for --only <name
 the whole robot).
 --smoke checks the rest pose only, without the motion sweep, assembly, access and print checks: seconds, after
 every small fix (always PARTIAL).
---quick skips the wall thickness and the FEA (check 20) and checks retention at the first motion step only: use
-it while iterating (PARTIAL).
+--quick skips the wall thickness, the FEA (check 20) and the walk (check 21), and checks retention at the first
+motion step only: use it while iterating (PARTIAL).
 --only checks only what involves these parts (pairs with them, their retention, joints, marks): after a change to
 one part, run with --only that part, and the full check once at the end.
 Pairs whose relative position repeats (static parts, parts moving together) are computed once and reused, and the
@@ -2119,6 +2125,14 @@ def check_strength(spec, meshes, rep, only=None, fea=True):
 
 # ---------------------------------------------------------------- pictures
 
+def check_walk(spec, meshes, rep, only=None):
+    """Check 21 (tools/walk.py): a spec with WALK walks a few seconds on a table in MuJoCo: forward speed and stride,
+    tipping, the motor's torque margin, parts on the table besides the feet, parts touching between the sweep's poses.
+    Skipped by --quick and --smoke (a sweep of its own, ~45 s on the Mac; GitHub Actions runs it on every push)."""
+    import walk
+    walk.check(spec, meshes, rep, only, spec_dir=os.path.dirname(SPEC_PATH or "."))
+
+
 def render(spec, meshes, outdir):
     import matplotlib
     matplotlib.use("Agg")
@@ -2216,7 +2230,7 @@ def main():
                     help="print the full report; by default only a summary is printed (verdict, FAILs, closest gaps)")
     ap.add_argument("--json", metavar="PATH", help="also write the report as data (for tools/rounds.py)")
     ap.add_argument("--render", metavar="DIR", help="write assembly.png and section-N.png here")
-    ap.add_argument("--quick", action="store_true", help="skip wall thickness and FEA; retention at the first step only")
+    ap.add_argument("--quick", action="store_true", help="skip wall thickness, FEA and the walk; retention at the first step only")
     ap.add_argument("--smoke", action="store_true",
                     help="seconds: the rest pose only (first MOTION step, no sweep), no wall thickness, assembly, "
                          "access or print checks; the check after every small fix (always PARTIAL)")
@@ -2253,7 +2267,7 @@ def main():
         rep.lines.append("PARTIAL CHECK: smoke (rest pose only; no motion sweep, assembly, access or print checks)")
     elif args.quick:                # --quick alone: every part, but retention at the first motion step only
         rep.partial = True
-        rep.lines.append("PARTIAL CHECK: quick (no wall thickness or FEA; retention at the first motion step only)")
+        rep.lines.append("PARTIAL CHECK: quick (no wall thickness, FEA or walk; retention at the first motion step only)")
     if only:
         rep.partial = True
         rep.lines.append(f"PARTIAL CHECK: only what involves {', '.join(sorted(only))}. Run the full check before "
@@ -2301,7 +2315,8 @@ def run_checks(spec, meshes, rep, args, only):
                 ("openings", lambda r: check_openings(spec, meshes, r, only)),
                 ("nozzle", lambda r: check_nozzle(spec, meshes, r, only)),
                 ("bed-chamfer", lambda r: check_bed_chamfer(spec, meshes, r, only)),
-                ("strength", lambda r: check_strength(spec, meshes, r, only, fea=not args.quick))]
+                ("strength", lambda r: check_strength(spec, meshes, r, only, fea=not args.quick)),
+                ("walk", None if args.quick else lambda r: check_walk(spec, meshes, r, only))]
     sections = [(lb, fn) for lb, fn in sections if fn is not None]
 
     def run(names):

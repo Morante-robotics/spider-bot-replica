@@ -331,3 +331,35 @@ STRENGTH = {
     "fea": [{"part": LEGS[i], "step": f"out/{LEGS[i]}.step", "origin": SECTION_MIN[2 * i]["origin"], "axis": SECTION_MIN[2 * i]["axis"],
              "s_load": 0.0, "s_fix": 14.0, "radius": 6.0, "why": f"tube -> rod -> arm junction (leg {i}, mirror leg {i + 4})"} for i in range(4)],
 }
+
+
+# ---- check 21 «walk» (tools/walk.py, MuJoCo; the model is tools/mjcf_export.py): the mechanism and the estimates
+import drive as _DR
+from cad.cots import ag13 as _ag13, jst_xh as _jst, led5 as _led5, m3 as _m3, n20 as _n20, ss12d00 as _ss
+_STEEL = (_m3.DENSITY, "estimated: modelled volume x steel 7.85 g/cm³ (cad/cots/m3.py)")
+WALK = {
+    # the walking turn: about +x, i.e. motion.py's crank angle FALLS (pose 23, 22, ...): the other way the robot walks
+    # backwards (+Y), 26 mm a turn (walk.py --reverse, 2026-12-18). Seen from the robot's right side the cranks turn
+    # counter-clockwise: their pins go down at the front. The N20's two leads decide it (swap them if it backs off).
+    "axis": [1.0, 0.0, 0.0],
+    "forward": [0.0, -1.0, 0.0],           # cad/README.md: forward = -Y
+    "cranks": {f"crank-{i + 1}": {"centre": _DR.CENTRE[f"crank-{i + 1}"]} for i in range(4)},
+    "gears": {**{n: {"centre": _DR.CENTRE[n], "ratio": _DR.RATIO[n]} for n in ("idler-1", "idler-2", "idler-3", "transfer")},
+              "pinion": {"centre": _DR.CENTRE["pinion"], "ratio": _DR.RATIO["pinion"], "with": ["n20-shaft"]}},
+    "legs": {n: {"pivot": SH.FE.PIV[k], "pin": SH.FE.A_ALL[k, 0], "crank": f"crank-{k % 4 + 1}", "pose0": SH.leg_frame(k, 0)}
+             for k, n in enumerate(LEGS)},
+    "motor": {"part": "pinion", "stall": _n20.STALL_TORQUE, "free_rpm": _n20.FREE_RPM, "rotor": _n20.ROTOR_INERTIA,
+              "gearbox": _n20.GEARBOX, "source": f"{_n20.TORQUE_SOURCE}; free speed {_n20.FREE_RPM:g} rpm (listings)"},
+    "mass": {"n20-motor": (_n20.MASS, _n20.MASS_SOURCE), "ag13-cells": (6 * _ag13.MASS, "6 x " + _ag13.MASS_SOURCE),
+             "ss12d00-switch": (_ss.MASS, _ss.MASS_SOURCE), "leds": (2 * _led5.MASS, "2 x " + _led5.MASS_SOURCE),
+             "jst-xh": (_jst.MASS, _jst.MASS_SOURCE)},
+    "density": {"post-screw": _STEEL, "axle-": _STEEL, "transfer-pin": _STEEL, "strap-screw": _STEEL, "keel-": _STEEL,
+                "holder-screw": _STEEL, "n20-shaft": _STEEL, "cell-springs": _STEEL,
+                "nickel-strip": (8.9e-3, "estimated: modelled volume x nickel 8.9 g/cm³")},
+    "extra_mass": {"wires": (2.0, "estimated: ~30 cm of thin leads and solder, not weighed")},
+    "extra_at": [0.0, 0.0, 30.0],          # the leads lie round the cell holder (robot frame, mm)
+    "friction": 0.35,                      # mjcf_export.MU_TABLE: PLA on a table, estimated
+    "train_efficiency": 0.7,               # printed spur train, 4 meshes to the far crank (estimated 0.9 a mesh); not modelled in the sim
+    "seconds": 4.0, "settle": 0.4,         # simulated time; the motor starts after `settle` s on the floor
+    "scale": SH.FE.S,                      # robot scale vs jenscolt (sim/toy_leg_3d.py works at 1.2)
+}
