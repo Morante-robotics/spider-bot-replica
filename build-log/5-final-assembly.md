@@ -112,9 +112,7 @@ Axle screws used: not recorded; not a problem.
 
 Video, body on the base (it rocks):
 
-_Video 
 https://github.com/user-attachments/assets/b13e85ac-4c13-4cab-9756-4449ba1bb659
-ng._
 
 #### Why the checks passed it
 
@@ -164,9 +162,7 @@ side). The pieces: a body ring, a base ring, a socket bar and a loose Ø4 pin (F
 | 4 Off by hand, 10 times | in the video the body ring comes off at the front with one finger; cycles not reported |
 | 5 Pin in the socket bar (row 20 or 25) | not reported |
 
-Video:
-
-_Video pending._
+Video, the body ring coming off at the front:
 
 https://github.com/user-attachments/assets/a8cd8d8b-1ec1-4a79-89d7-49a46324082b
 
