@@ -341,6 +341,7 @@ WALK = {
     # the walking turn: about +x, i.e. motion.py's crank angle FALLS (pose 23, 22, ...): the other way the robot walks
     # backwards (+Y), 26 mm a turn (walk.py --reverse, 2026-12-18). Seen from the robot's right side the cranks turn
     # counter-clockwise: their pins go down at the front. The N20's two leads decide it (swap them if it backs off).
+    # Confirmed on the real robot, motor powered (Morante, 2026-12-18): it walks forward turning this way.
     "axis": [1.0, 0.0, 0.0],
     "forward": [0.0, -1.0, 0.0],           # cad/README.md: forward = -Y
     "cranks": {f"crank-{i + 1}": {"centre": _DR.CENTRE[f"crank-{i + 1}"]} for i in range(4)},
@@ -356,6 +357,8 @@ WALK = {
     "density": {"post-screw": _STEEL, "axle-": _STEEL, "transfer-pin": _STEEL, "strap-screw": _STEEL, "keel-": _STEEL,
                 "holder-screw": _STEEL, "n20-shaft": _STEEL, "cell-springs": _STEEL,
                 "nickel-strip": (8.9e-3, "estimated: modelled volume x nickel 8.9 g/cm³")},
+    "sliced": ["print/robot/robot-red-1.3mf", "print/robot/robot-red-2.3mf", "print/robot/robot-yellow.3mf",
+               "print/robot/robot-blue.3mf"],      # printed parts weigh what the slicer lays down (mjcf_export.sliced)
     "extra_mass": {"wires": (2.0, "estimated: ~30 cm of thin leads and solder, not weighed")},
     "extra_at": [0.0, 0.0, 30.0],          # the leads lie round the cell holder (robot frame, mm)
     "friction": 0.35,                      # mjcf_export.MU_TABLE: PLA on a table, estimated

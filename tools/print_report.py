@@ -89,6 +89,32 @@ def report(path, plate=1):
             "objects": sorted(parts, key=lambda x: -x["support_g"])}
 
 
+def object_masses(path, plate=1):
+    """[{name, part_g, volume}] of a sliced plate: each object's grams as printed (walls and infill, no support) and the
+    volume of the mesh that was sliced (mm³), so part_g / volume is the part's printed density. Names come from
+    slice_info.config, or else from model_settings.config: Bambu numbers the G-code labels in object order (checked
+    on robot-yellow.3mf, whose slice_info has both)."""
+    r = report(path, plate)
+    with zipfile.ZipFile(path) as z:
+        ms = ET.fromstring(z.read("Metadata/model_settings.config"))
+    order = []                                   # (object name, its mesh part ids)
+    for o in ms.iter("object"):
+        nm = next((m.get("value") for m in o.findall("metadata") if m.get("key") == "name"), o.get("id"))
+        order.append((nm, [p.get("id") for p in o.findall("part")]))
+    import trimesh
+    geo = trimesh.load(path, force="scene").geometry
+    vol = {nm: sum(abs(geo[i].volume) for i in ids if i in geo) for nm, ids in order}
+    labels = sorted((o["object"] for o in r["objects"] if o["object"].isdigit()), key=int)
+    names = dict(zip(labels, (nm for nm, _ in order))) if len(labels) == len(order) else {}
+    if not r["objects"] and len(order) == 1:     # one object and no labels in the G-code: the plate is that object
+        return [{"name": order[0][0], "part_g": round(r["total_g"] - r["support_g"], 2), "volume": vol[order[0][0]]}]
+    out = []
+    for o in r["objects"]:
+        nm = names.get(o["object"], o["object"])
+        out.append({"name": nm, "part_g": o["part_g"], "volume": vol.get(nm)})
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("project")

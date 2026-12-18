@@ -24,8 +24,8 @@ TORQUE_SOURCE = "sellers' stall 0.8-1.2 kg cm (Tronic.lk, Zbotic, Kamami), top o
 FREE_RPM = 100.0                    # output shaft, no load, 3 V: the listings' «100 rpm» (not measured)
 GEARBOX = 100                       # gearbox ratio (the listings' 100:1)
 ROTOR_INERTIA = 1.0e-8              # kg m², the can's rotor (estimate: Ø8 x 10 copper-iron, ~1.5 g; no listing gives it)
-MASS = 10.0                         # g, motor + gearbox (estimate: listings give 9.5-12 g; weigh on arrival)
-MASS_SOURCE = "estimated: listings 9.5-12 g, not weighed"
+MASS = 10.0                         # g, motor + gearbox: N20 gearmotor datasheet «net weight 10 g» (HESTORE)
+MASS_SOURCE = "datasheet: N20 gearmotor net weight 10 g (HESTORE; listings 9.5-12 g)"
 
 SEAT_FIT = F.MOTOR_SEAT             # body in its printed U and under its strap (coupon c2)
 BORE_FIT = F.DSHAFT                 # printed D-bore pressed on the shaft (coupon c10)

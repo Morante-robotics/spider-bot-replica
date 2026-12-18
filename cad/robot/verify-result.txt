@@ -679,7 +679,7 @@ cad_verify: PASS (0 failures, 85 warnings)
   ok    body × base: 0.002 mm³ shared outside the snap boxes (≤ 0.05; total 0.22 in them)
 
 == 17 openings: every opening has a function; LEDs are seen
-  ok    body + base + leg-post-0 + leg-post-1 + leg-post-2 + leg-post-3 + leg-post-4 + leg-post-5 + leg-post-6 + leg-post-7 + post-screw-0 + post-screw-1 + post-screw-2 + post-screw-3 + post-screw-4 + post-screw-5 + post-screw-6 + post-screw-7: 1167 grid points, 700 in cavities, 41173 escaping rays (786 through walls under 0.4): all inside the 21 declared openings of 21
+  ok    body + base + leg-post-0 + leg-post-1 + leg-post-2 + leg-post-3 + leg-post-4 + leg-post-5 + leg-post-6 + leg-post-7 + post-screw-0 + post-screw-1 + post-screw-2 + post-screw-3 + post-screw-4 + post-screw-5 + post-screw-6 + post-screw-7: 1167 grid points, 700 in cavities, 41175 escaping rays (788 through walls under 0.4): all inside the 21 declared openings of 21
   ok    leds: big-eye LED +x visible from the front: the ray from [13.3, -100.0, 54.8] along [0, 1, 0] hits it first (42.1 mm)
   ok    leds: big-eye LED -x visible from the front: the ray from [-13.3, -100.0, 54.8] along [0, 1, 0] hits it first (42.1 mm)
 
@@ -757,16 +757,16 @@ cad_verify: PASS (0 failures, 85 warnings)
   ok    section leg-6 at s 1.75 (the tube's closed end wall and the rod running into it): 55.5 mm2, Z 57.1 mm3, 1.1 MPa under the hand, allow 39, SF 36.9
   ok    section leg-7 at s 16.09 (tube -> neck rod -> arm, planes normal to the rod (rod alone 17.3)): 35.3 mm2, Z 29.5 mm3, 2.0 MPa under the hand, allow 38, SF 19.3
   ok    section leg-7 at s 1.75 (the tube's closed end wall and the rod running into it): 71.7 mm2, Z 77.7 mm3, 0.8 MPa under the hand, allow 39, SF 49.8
-  ok    FEA leg-0 (tube -> rod -> arm junction (leg 0, mirror leg 4)): 4.2 MPa max principal at s 12.8 under 10 N across the axis, allow 37 (cos 0.35 to the print's up), SF 8.7; 6075 nodes, 6 s
-  ok    FEA leg-1 (tube -> rod -> arm junction (leg 1, mirror leg 5)): 5.9 MPa max principal at s 3.7 under 10 N across the axis, allow 38 (cos 0.27 to the print's up), SF 6.4; 5849 nodes, 6 s
+  ok    FEA leg-0 (tube -> rod -> arm junction (leg 0, mirror leg 4)): 4.2 MPa max principal at s 12.8 under 10 N across the axis, allow 37 (cos 0.35 to the print's up), SF 8.7; 6075 nodes, 7 s
+  ok    FEA leg-1 (tube -> rod -> arm junction (leg 1, mirror leg 5)): 5.9 MPa max principal at s 3.7 under 10 N across the axis, allow 38 (cos 0.27 to the print's up), SF 6.4; 5849 nodes, 7 s
   ok    FEA leg-2 (tube -> rod -> arm junction (leg 2, mirror leg 6)): 5.9 MPa max principal at s 3.9 under 10 N across the axis, allow 39 (cos 0.00 to the print's up), SF 6.6; 5986 nodes, 6 s
   ok    FEA leg-3 (tube -> rod -> arm junction (leg 3, mirror leg 7)): 7.1 MPa max principal at s 3.3 under 10 N across the axis, allow 39 (cos 0.13 to the print's up), SF 5.4; 6071 nodes, 7 s
 
-== 21 walk: MuJoCo, a few seconds on a table (inputs estimated: tools/walk.py)
-  inputs (estimated, nothing weighed or measured yet): robot 466 g, foot friction 0.35, N20 stall 118 N mm and 100 rpm free, printed train 70% efficient
-  ok    walk: 42.7 mm/s forward (estimated), 25.8 mm per crank turn at 99 rpm; the legs' quasi-static stride 28.4 mm/turn, sim/toy_leg_3d.py 16.1 mm/turn at this scale; sideways drift 0.0 mm over 5.0 turns
+== 21 walk: MuJoCo, a few seconds on a table (inputs computed: tools/walk.py)
+  inputs (computed from the sliced plates and datasheets, not measured on the robot): robot 273 g, foot friction 0.35 (literature), N20 stall 118 N mm and 100 rpm free, printed train 70% efficient (literature)
+  ok    walk: 42.9 mm/s forward (computed), 25.0 mm per crank turn at 103 rpm; the legs' quasi-static stride 28.4 mm/turn, sim/toy_leg_3d.py 16.1 mm/turn at this scale; sideways drift 1.0 mm over 5.2 turns
   ok    walk: does not tip: largest body tilt 1.2° while walking (1.2° overall)
-  ok    walk: motor torque margin 1.95 (estimated): N20 stall 118 N mm over a peak of 42.2 N mm (mean 18.7) near crank pose 11.3, / 70% train efficiency = 60.2; slowest 64 of 100 rpm
+  ok    walk: motor torque margin 3.31 (computed): N20 stall 118 N mm over a peak of 24.9 N mm (mean 11.0) near crank pose 23.3, / 70% train efficiency = 35.5; slowest 79 of 100 rpm
   ok    walk: only the feet touch the table
   ok    walk: no part touches another between the sweep's poses (hulls over one crank turn every 1°, 5061 hull hits, settled on the meshes in 46 queries, 23 s)
-  sim 4.0 s simulated in 10 s; pin-to-leg error 0.015 mm (the joints' softness)
+  sim 4.0 s simulated in 11 s; pin-to-leg error 0.018 mm (the joints' softness)

@@ -71,19 +71,41 @@ GitHub Actions runs it on every push, `verify.yml`).
   of `toy_leg_3d.py`) and against `toy_leg_3d.py`'s CAD geometry scaled to the robot; whether it tips over; the
   motor's torque margin at the worst moment; parts touching the table besides the feet; parts touching each other at
   any degree of the crank turn (convex hulls first, then confirmed on the real meshes).
-- **Estimated, not measured.** The robot's mass (solid PLA from the volumes, so an upper bound, plus the bought parts'
-  listing masses in `cad/cots/`), the foot–table friction (0.35, PLA on wood), the N20's line (sellers' stall torque,
-  listed free speed) and the printed train's efficiency (70 %). It is calibrated on the assembled robot: its weight,
-  the N20's rpm and current while it walks, and a video of the walk.
+- **Computed, not measured.** The robot's mass (273 g): each printed part weighs what the slicer lays down for it
+  (walls and infill, no support) in the plates of [`../print/robot/`](../print/robot/), as `tools/print_report.py`
+  reads them; a part changed since its plate carries that plate's density over today's volume, and says so. The
+  bought parts weigh what their makers' datasheets say (`cad/cots/`: the N20 10 g, an LR44 cell 1.85 g). The
+  foot–table friction (0.35, PLA on wood) and the printed train's efficiency (70 %) are literature values; the N20's
+  line is its sellers' (stall 1.2 kg cm, 100 rpm free).
 - **Direction.** The robot walks forward when the cranks turn counter-clockwise seen from its right side (the pins go
-  down at the front): the opposite of `motion.py`'s pose order. If it backs off, swap the N20's two leads.
+  down at the front): the opposite of `motion.py`'s pose order. The real robot does (motor powered, 2026-12-18). If
+  it backs off, swap the N20's two leads.
 
 ```
 uv run python tools/mjcf_export.py cad/robot/verify.py            # writes cad/robot/out/mjcf/robot.xml, prints the masses
 uv run python tools/walk.py cad/robot/verify.py --json walk.json  # the check alone (~45 s); --reverse: leads swapped
 ```
 
-The model opens in MuJoCo's viewer: `uv run python -m mujoco.viewer --mjcf cad/robot/out/mjcf/robot.xml`.
+![The Spider-Bot walking in MuJoCo](images/walk.gif)
+
+## The MuJoCo model
+
+[`mujoco/spider-bot.xml`](mujoco/spider-bot.xml) is the robot as check 21 simulates it, ready to open in MuJoCo:
+the same bodies, joints, masses, motor and collision hulls, with the real printed parts shown
+([`mujoco/meshes/`](mujoco/meshes/), one STL per part in its body's frame) and the hulls hidden in geom group 3.
+[`mujoco/masses.json`](mujoco/masses.json) lists every part's mass and where it comes from. It is made from the CAD
+by `tools/mjcf_export.py --publish sim/mujoco` and remade with the viewer and the assembly manual at each milestone
+(`tools/fresh.py`). Units SI; forward is −Y, up +Z.
+
+```
+uv sync                                                  # once, at the repo root: installs mujoco
+uv run python sim/watch.py                               # opens MuJoCo's viewer: the robot walks at once
+uv run python sim/watch.py --gif sim/images/walk.gif     # the clip above, from the camera that follows it
+```
+
+In the viewer: Space pauses; Backspace resets (then **Simulation → Load key** turns the motor on again); **Rendering
+→ Camera → follow** keeps the robot in frame; **Rendering → Group 3** shows the convex hulls that collide. Without
+this repo, any MuJoCo 3 opens it: `python -m mujoco.viewer --mjcf=sim/mujoco/spider-bot.xml`, then **Load key**.
 
 ## Motor sizing (archived)
 

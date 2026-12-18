@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Keeps the generated documentation in step with the robot: the 3D viewer (viewer/) and the assembly manual
-(kits/assembly-manual/).
+"""Keeps the generated documentation in step with the robot: the 3D viewer (viewer/), the assembly manual
+(kits/assembly-manual/) and the MuJoCo model (sim/mujoco/).
 
 Each one stores, in its sources.json, the sha256 of every file it was made from. `check` hashes them again and names
 every output whose sources changed since, with the command that makes it again.
 
-Both are remade per milestone, not per CAD change (Morante, 2026-12-18): a commit that touches a print plate, a kit
+All are remade per milestone, not per CAD change (Morante, 2026-12-18): a commit that touches a print plate, a kit
 or the build log (MILESTONE) must carry them current; a CAD iteration in between may leave them stale. The
 pre-commit hook (.githooks/pre-commit) and CI run `gate` with the commit's files.
 
@@ -13,6 +13,7 @@ pre-commit hook (.githooks/pre-commit) and CI run `gate` with the commit's files
     python3 tools/fresh.py gate FILE ...    # exit 1 only if a FILE is a milestone file and something is stale
     python3 tools/fresh.py stamp viewer     # written by viewer/src/export.py when it finishes
     python3 tools/fresh.py stamp manual     # written by tools/workshop_kit.py --manual (English, in the repo)
+    python3 tools/fresh.py stamp mjcf       # written by tools/mjcf_export.py --publish sim/mujoco
 
 Standard library only: CI runs it without installing the CAD libraries.
 """
@@ -40,6 +41,12 @@ TARGETS = {
                 "--notes kits/assembly-manual/notes.json",
         "inputs": CAD + ["kits/assembly-manual/notes.json", "print/robot/*.3mf", "tools/workshop_kit.py",
                          "tools/figures.py"],
+    },
+    "mjcf": {
+        "stamp": "sim/mujoco/sources.json",
+        "make": "uv run python tools/mjcf_export.py cad/robot/verify.py --publish sim/mujoco",
+        "inputs": CAD + ["cad/robot/verify.py", "cad/cots/*.py", "print/robot/*.3mf", "tools/mjcf_export.py",
+                         "tools/print_report.py"],
     },
 }
 

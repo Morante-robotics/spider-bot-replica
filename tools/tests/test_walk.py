@@ -104,8 +104,9 @@ def test_motor_wired_backwards_fails(spec, meshes):
 
 
 def test_weak_motor_fails(spec, meshes, monkeypatch):
-    """A motor with a quarter of the N20's stall torque cannot carry the walk: torque margin under 1."""
-    monkeypatch.setitem(spec.WALK["motor"], "stall", spec.WALK["motor"]["stall"] / 4)
+    """A motor with a tenth of the N20's stall torque cannot carry the walk: torque margin under 1. (A quarter still
+    walks, margin 1.4 WARN, since the robot weighs its sliced 273 g instead of solid PLA's 466 g.)"""
+    monkeypatch.setitem(spec.WALK["motor"], "stall", spec.WALK["motor"]["stall"] / 10)
     rep = CV.Report()
     W.report(W.run(spec, meshes, seconds=2.5, cache=HULLS, screen=False), rep)
     assert any("FAIL" in ln and "margin" in ln for ln in rep.lines), "\n".join(rep.lines)
@@ -126,3 +127,18 @@ def test_fat_post_touches_its_leg(spec, meshes):
     states = [(a, MX.qpos_at(model, spec, np.radians(a))) for a in np.arange(0.0, 360.0, 7.5)]
     found, _, _ = W.screen_parts(model, md, spec, fat, states, only=["leg-post-0"])
     assert ("leg-0", "leg-post-0") in found, found
+
+
+def test_printed_parts_weigh_what_the_slicer_lays_down(spec):
+    """2026-12-18 (Morante: «tienes todos los datos»): solid PLA made the robot 466 g; the sliced plates give each
+    part its walls and infill. Bambu numbers unnamed G-code labels in object order: the red plate's first object is
+    the body, 71.3 g, not the 129 g of its solid volume."""
+    import print_report as PR
+    body = PR.object_masses(os.path.join(ROOT, "print", "robot", "robot-red-1.3mf"))
+    assert {o["name"] for o in body} == {"body-0.stl", "leg-0-1.stl", "leg-4-2.stl", "leg-3-3.stl", "leg-7-4.stl"}
+    b = next(o for o in body if o["name"] == "body-0.stl")
+    assert b["part_g"] == pytest.approx(71.3, abs=0.1) and b["part_g"] / b["volume"] < 0.8 * MX.RHO_PLA.value
+    base = PR.object_masses(os.path.join(ROOT, "print", "robot", "robot-blue.3mf"))
+    assert base[0]["name"] == "base.stl" and base[0]["part_g"] == pytest.approx(18.1, abs=0.1)
+    sl = MX.sliced(spec.WALK["sliced"], spec.PARTS)
+    assert {f"leg-{i}" for i in range(8)} <= set(sl) and "crank-2" in sl and "body" in sl

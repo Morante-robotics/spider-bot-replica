@@ -1,8 +1,11 @@
 """MJCF (MuJoCo) model of a crank walker from its cad_verify spec: the Spider-Bot as cad/robot/verify.py describes it.
 
     uv run python tools/mjcf_export.py cad/robot/verify.py [--out cad/robot/out/mjcf]
+    uv run python tools/mjcf_export.py cad/robot/verify.py --publish sim/mujoco     # the model in the repo
 
-Writes robot.xml (and nothing else: the collision hulls are inline) and prints the masses. The mechanism comes from
+Writes robot.xml (and nothing else: the collision hulls are inline) and prints the masses. --publish writes the model
+that is shared (sim/mujoco/spider-bot.xml): the same physics, the real parts shown (meshes/<part>.stl) and the
+collision hulls hidden (group 3), masses.json, and stamps it for tools/fresh.py (remade per milestone). The mechanism comes from
 the spec's WALK dict (cad/robot/verify.py builds it from layout.py, drive.py and shells.leg_frame):
 
   chassis   every part that never moves (base, body, spine, motor, cells, screws ...): one body on a free joint
@@ -14,8 +17,10 @@ the spec's WALK dict (cad/robot/verify.py builds it from layout.py, drive.py and
             pin point held on the crank pin (MuJoCo «connect»): the leg's line always passes through P and A
   motor     {"part": "pinion", "stall": N mm, "free_rpm": rpm, "rotor": kg m², "gearbox": N}: the N20 as its
             torque-speed line, torque = stall * (1 - speed / free speed), on the pinion's joint
-  mass      {part: (grams, source)} for bought parts (cad/cots/); printed parts are their volume x PLA density,
-            screws their volume x steel density (cad/cots/m3.py)
+  mass      {part: (grams, source)} for bought parts (cad/cots/, their makers' datasheets); screws are their volume x
+            steel density (cad/cots/m3.py)
+  sliced    the sliced plates (print/robot/*.3mf): each printed part weighs its volume x the density the slicer gives
+            it (grams of walls and infill over the volume sliced; print_report.object_masses)
 
 Collision: each part's convex hull, or its CoACD decomposition where one hull is too coarse (hull volume over
 HULL_RATIO x the part's); decompositions are cached in <out>/hulls by the mesh's hash. In the walking simulation only
@@ -81,8 +86,32 @@ def hulls(name, mesh, cache=None):
     return out
 
 
+_SLICED = {}
+
+
+def sliced(plates, parts):
+    """{part: (printed density g/mm³, sliced volume mm³, plate)} from the sliced plates (print_report.object_masses):
+    the grams the slicer lays down for the part (walls and infill, no support) over the volume it sliced. A plate's
+    object «leg-3-3» is the part «leg-3» (Bambu adds the copy number) when only the shorter name is a part."""
+    key = (tuple(plates), tuple(sorted(parts)))
+    if key not in _SLICED:
+        import print_report
+        out = {}
+        for pl in plates:
+            for o in print_report.object_masses(os.path.join(ROOT, pl)):
+                nm = o["name"][:-4] if o["name"].endswith(".stl") else o["name"]
+                if nm not in parts and "-" in nm and nm.rsplit("-", 1)[1].isdigit() and nm.rsplit("-", 1)[0] in parts:
+                    nm = nm.rsplit("-", 1)[0]
+                if nm in parts and o["volume"]:
+                    out[nm] = (o["part_g"] / o["volume"], o["volume"], os.path.basename(pl))
+        _SLICED[key] = out
+    return _SLICED[key]
+
+
 def part_mass(name, mesh, spec):
-    """(grams, density g/mm³ or None, source): a bought part from WALK["mass"], else the mesh's volume x density."""
+    """(grams, density g/mm³ or None, source): a bought part from WALK["mass"]; a metal one from WALK["density"]; a
+    printed one its volume x its printed density from the sliced plates in WALK["sliced"] (one not on a plate yet:
+    the density of the sliced part nearest in volume); with no plates, solid PLA (an upper bound)."""
     w = spec.WALK
     if name in w.get("mass", {}):
         g, src = w["mass"][name]
@@ -90,7 +119,19 @@ def part_mass(name, mesh, spec):
     for prefix, (rho, src) in w.get("density", {}).items():
         if name.startswith(prefix):
             return abs(mesh.volume) * rho, rho, src
-    return abs(mesh.volume) * RHO_PLA.value, RHO_PLA.value, "estimated: volume x PLA 1.24 g/cm³ (solid)"
+    vol = abs(mesh.volume)
+    sl = sliced(w["sliced"], spec.PARTS) if w.get("sliced") else {}
+    if name in sl:
+        rho, v0, pl = sl[name]
+        same = abs(vol - v0) <= 0.02 * v0
+        return vol * rho, rho, (f"sliced: {pl}, walls and infill as printed" if same else
+                                f"sliced: {pl} density {rho * 1e3:.2f} g/cm³ x today's volume ({100 * (vol / v0 - 1):+.0f} % "
+                                f"since: slice it again for its exact grams)")
+    if sl:
+        near = min(sl, key=lambda n: abs(np.log(sl[n][1] / vol)))
+        rho = sl[near][0]
+        return vol * rho, rho, f"not sliced yet: {near}'s printed density {rho * 1e3:.2f} g/cm³ (nearest in volume)"
+    return vol * RHO_PLA.value, RHO_PLA.value, "estimated: volume x PLA 1.24 g/cm³ (solid)"
 
 
 def mass_props(mesh, grams):
@@ -146,9 +187,11 @@ class Model:
         self.z0 = 0.0            # chassis drop height (mm): the lowest foot 0.5 mm over the floor at pose 0
 
 
-def build(spec, meshes=None, cache=None, geoms=True):
+def build(spec, meshes=None, cache=None, geoms=True, visual=None):
     """MJCF for the spec's WALK. meshes: {part: trimesh} (cad_verify.load_meshes); geoms=False gives the joints and
-    masses only (no collision hulls: for the kinematics tests, which need no CoACD)."""
+    masses only (no collision hulls: for the kinematics tests, which need no CoACD). visual: a dict that gets {part:
+    its mesh in its body's frame, mm}, and the model shows those real parts (meshes/<part>.stl, no contacts, group 1)
+    with the collision hulls hidden in group 3: the published model (--publish)."""
     w = spec.WALK
     mv = set(w["cranks"]) | set(w["gears"]) | set(w["legs"]) | {p for g in w["gears"].values() for p in g.get("with", [])}
     fixed = [n for n in spec.PARTS if n not in mv]
@@ -172,11 +215,20 @@ def build(spec, meshes=None, cache=None, geoms=True):
             return out
         for n in parts:
             m = posed(n)
+            hidden = ' group="3"' if visual is not None else ""
             for k, (V, F) in enumerate(hulls(n, m, cache)):
                 nm = f"{n}~{k}"
                 lines_asset.append(f'<mesh name="{nm}" vertex="{fmt((V - origin) * MM)}" face="{fmt(F)}" '
                                    f'inertia="shell"/>')
-                out.append(f'<geom name="{nm}" type="mesh" mesh="{nm}" rgba="{rgba(n)}"/>')
+                out.append(f'<geom name="{nm}" type="mesh" mesh="{nm}" rgba="{rgba(n)}"{hidden}/>')
+                md.geom_part.append(n)
+            if visual is not None:
+                v = m.copy()
+                v.apply_translation(-np.asarray(origin, float))
+                visual[n] = v
+                lines_asset.append(f'<mesh name="{n}" file="meshes/{n}.stl" scale="{MM} {MM} {MM}" inertia="shell"/>')
+                out.append(f'<geom name="{n}" type="mesh" mesh="{n}" rgba="{rgba(n)}" contype="0" conaffinity="0" '
+                           f'group="1"/>')
                 md.geom_part.append(n)
         return out
 
@@ -214,6 +266,7 @@ def build(spec, meshes=None, cache=None, geoms=True):
     o0 = np.zeros(3)
     md.origin["chassis"] = o0
     body = [f'<body name="chassis" pos="0 0 {md.z0 * MM:.6g}">', '<freejoint name="root"/>',
+            '<camera name="follow" mode="trackcom" pos="0.22 -0.30 0.16" xyaxes="0.81 0.59 0 -0.25 0.34 0.91"/>',
             inertial(*ch, o0), *geom_lines(fixed, o0, "chassis")]
 
     # ---- cranks and gears: hinges about x through their centres, + = the walking turn
@@ -272,14 +325,22 @@ def build(spec, meshes=None, cache=None, geoms=True):
         'solimp="0.9 0.95 0.001"/>',
         '<equality solref="0.001 1" solimp="0.95 0.99 0.001"/>',
         '</default>',
-        '<asset>', *lines_asset, '</asset>',
+        '<visual><global offwidth="1280" offheight="720"/><quality shadowsize="4096"/></visual>',
+        '<asset>',
+        '<texture type="skybox" builtin="gradient" rgb1="0.92 0.94 0.97" rgb2="0.55 0.62 0.72" width="256" height="256"/>',
+        '<texture name="grid" type="2d" builtin="checker" rgb1="0.86 0.86 0.84" rgb2="0.78 0.78 0.76" width="512" '
+        'height="512"/>',
+        '<material name="grid" texture="grid" texrepeat="40 40" reflectance="0.02"/>',
+        *lines_asset, '</asset>',
         '<worldbody>',
-        f'<geom name="floor" type="plane" size="1 1 0.01" contype="1" conaffinity="2" friction="{mu} 0.005 0.0001"/>',
+        f'<geom name="floor" type="plane" size="1 1 0.01" contype="1" conaffinity="2" friction="{mu} 0.005 0.0001" '
+        'material="grid"/>',
         '<light pos="0 -0.3 0.5" dir="0 0.5 -1"/>',
         *body,
         '</worldbody>',
         '<equality>', *eq, '</equality>',
         '<actuator>', *act, '</actuator>',
+        '<keyframe><key name="walk" ctrl="1"/></keyframe>',      # the viewer's «Load key»: motor on, walking turn
         '</mujoco>'])
     return md
 
@@ -362,20 +423,42 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("spec")
     ap.add_argument("--out", default=None, help="folder for robot.xml (default: <spec folder>/out/mjcf)")
+    ap.add_argument("--publish", default=None, metavar="DIR",
+                    help="the published model instead: DIR/spider-bot.xml with the real parts in DIR/meshes/ (sim/mujoco)")
     a = ap.parse_args()
-    out = a.out or os.path.join(os.path.dirname(os.path.abspath(a.spec)), "out", "mjcf")
+    spec_out = os.path.join(os.path.dirname(os.path.abspath(a.spec)), "out", "mjcf")
+    out = a.publish or a.out or spec_out
     spec, meshes = load(a.spec)
-    md = build(spec, meshes, cache=os.path.join(out, "hulls"))
+    visual = {} if a.publish else None
+    md = build(spec, meshes, cache=os.path.join(a.out or spec_out, "hulls"), visual=visual)
     os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "robot.xml"), "w") as f:
+    xml = os.path.join(out, "spider-bot.xml" if a.publish else "robot.xml")
+    if a.publish:
+        mdir = os.path.join(out, "meshes")
+        os.makedirs(mdir, exist_ok=True)
+        for f in os.listdir(mdir):
+            if f.endswith(".stl") and f[:-4] not in visual:
+                os.remove(os.path.join(mdir, f))
+        for n, v in visual.items():
+            v.export(os.path.join(mdir, f"{n}.stl"))
+    with open(xml, "w") as f:
         f.write(md.xml)
     import mujoco
-    m = mujoco.MjModel.from_xml_path(os.path.join(out, "robot.xml"))
+    m = mujoco.MjModel.from_xml_path(xml)
     print(f"robot.xml: {m.nbody} bodies, {m.ngeom} geoms, {m.njnt} joints, {m.neq} equalities")
     tot = sum(g for _, g, _ in md.masses)
-    print(f"mass {tot:.1f} g (estimated: nothing weighed yet)")
+    print(f"mass {tot:.1f} g (computed: sliced plates and datasheets; nothing weighed)")
     for n, g, src in sorted(md.masses, key=lambda r: -r[1]):
         print(f"  {n:16s} {g:7.2f} g  {src}")
+    if a.publish:
+        import json
+        with open(os.path.join(out, "masses.json"), "w") as f:
+            json.dump({"total_g": round(tot, 1), "parts": [{"part": n, "g": round(g, 2), "source": src}
+                                                          for n, g, src in sorted(md.masses, key=lambda r: -r[1])]},
+                      f, indent=1)
+            f.write("\n")
+        import fresh
+        fresh.stamp("mjcf")
 
 
 if __name__ == "__main__":

@@ -13,7 +13,7 @@ on and the N20 motor turns the train; the turning sense is still to check before
 
 ### Robot batch 1: the train jams until it is sanded
 
-**Phase 5 · Final build · 2026-12-13** · Status: 🔄 leg 0 and the motor work after sanding; turning sense not checked
+**Phase 5 · Final build · 2026-12-13** · Status: 🔄 leg 0 and the motor work after sanding; turning sense confirmed later ([2026-12-18](#process-lessons-from-a-physics-verified-robot))
 
 > **In short.** Morante printed the three batch-1 plates (base, mechanism, leg 0) and assembled steps 1–18, 23, 27–32 and 36
 > of [kit 04](https://github.com/Morante-robotics/spider-bot-replica/tree/kits-archive-2026-12-13/kits/04-s1-robot-batch-1). The gear train was hard to turn and jammed often. He took it apart and
@@ -85,7 +85,7 @@ clockwise, so the pin goes over the top from front to back (superseded 2026-12-1
 
 ### Process: lessons from a physics-verified robot
 
-**Phase 5 · Final build · 2026-12-18** · Status: ✅ checks added; the robot's numbers are estimates until it is weighed and filmed
+**Phase 5 · Final build · 2026-12-18** · Status: ✅ checks added; turning sense confirmed on the robot; masses computed, speed still to film
 
 > **In short.** DeepMind's write-up of its pumpkin robot («[Beyond Generating CAD: Building Physics-Verified Robots with
 > Gemini and Antigravity](https://www.linkedin.com/pulse/beyond-generating-cad-building-physics-verified-robots-aaron-saunders-9zuic/)», Shlens and Saunders, LinkedIn, 2026-12-17) turned 43 of 65 human fixes into checks.
@@ -127,6 +127,25 @@ Forward is **counter-clockwise** seen from the robot's right side with the front
 The 2026-12-13 rule (clockwise) came from reasoning and was never verified; it is superseded in Open items, the assembly
 manual and [the batch-1 entry](#robot-batch-1-the-train-jams-until-it-is-sanded). Morante's first powered test decides; swapping the
 motor's two wires fixes either answer.
+
+See the later note below: the powered test confirmed counter-clockwise.
+
+#### Later note, 2026-12-18
+
+- **Direction confirmed.** Powered, the robot walks forward when the cranks turn counter-clockwise seen from its right
+  side, as check 21 predicted; the clockwise of 2026-12-13 was wrong (Morante: «el manual estaba equivocado y tiene que
+  girar al revés para que el robot avance»). The Open item «Turning sense» is closed.
+- **Masses computed, not estimated.** Printed parts: grams of walls and infill per object from the sliced plates in
+  `print/robot/` (`tools/print_report.py`); bought parts from datasheets (AG13 cell 1.85 g, N20 10 g). The robot weighs
+  273 g, not 466 g (solid PLA). The base and body changed after their plates (base +66 % volume), so their mass is the
+  plate's density times today's volume; a scratch re-slice gave base 24.2 g (model 30.1) and body 68.3 g (model 70.3).
+- **Check 21 now:** 42.9 mm/s, 25.0 mm per crank turn, tilt 1.2°, motor margin 3.31 (was 1.95). Full check: 0 FAIL, 85 WARN.
+- **The model is published** for anyone to open in MuJoCo: [`sim/mujoco/`](../sim/mujoco/), remade at each milestone;
+  see [The MuJoCo model](../sim/README.md#the-mujoco-model).
+
+<img src="../sim/images/walk.gif" width="480" alt="The robot walking in MuJoCo">
+
+*Fig. 1 · Check 21's walk, from the published model. It advances along its front (−Y) at 42.9 mm/s.*
 
 #### Decisions
 

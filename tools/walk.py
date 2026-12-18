@@ -14,9 +14,11 @@ What it answers, which the 24-pose kinematic sweep (check 2) cannot:
     on the real meshes with manifold3d, like check 2).
 
 The joints are ideal (no play), so the parts move against each other only as the crank turns: part-part contacts
-here are the sweep's question asked at every degree. Every input not measured on the real robot (masses, friction,
-the motor's line, the train's efficiency) is «estimated» and the report says so: it is calibrated once the robot is
-assembled (its weight, the N20's rpm and current under load, a video of the walk).
+here are the sweep's question asked at every degree. The inputs are computed, not measured on the robot: the
+printed parts weigh what the slicer lays down for them (the plates in print/robot/), the bought parts their makers'
+datasheets, the N20's line its sellers' figures; the foot friction and the printed train's efficiency are literature
+values. The report says so («computed»); the robot walking forward with the cranks turning the way this check says
+(Morante, 2026-12-18) is the first comparison with the real one.
 """
 import json
 import os
@@ -270,11 +272,11 @@ def run(spec, meshes, seconds=None, cache=None, reverse=False, screen=True):
 
 def report(res, rep):
     """Check 21 lines into a cad_verify Report."""
-    est = "estimated"
+    est = "computed"
     q, toy = res["quasi_static_mm_per_turn"], res.get("toy_leg_mm_per_turn")
-    rep.lines.append(f"  inputs ({est}, nothing weighed or measured yet): robot {res['mass_g']:.0f} g, foot friction "
-                     f"{res['friction']:.2f}, N20 stall {res['stall_Nmm']:.0f} N mm and {res['free_rpm']:.0f} rpm free, "
-                     f"printed train {res['efficiency']:.0%} efficient")
+    rep.lines.append(f"  inputs (computed from the sliced plates and datasheets, not measured on the robot): robot "
+                     f"{res['mass_g']:.0f} g, foot friction {res['friction']:.2f} (literature), N20 stall {res['stall_Nmm']:.0f} N mm and {res['free_rpm']:.0f} rpm free, "
+                     f"printed train {res['efficiency']:.0%} efficient (literature)")
     walk = (f"{res['speed_mm_s']:.1f} mm/s forward ({est}), {res['stride_mm_per_turn']:.1f} mm per crank turn at "
             f"{res['crank_rpm']:.0f} rpm; the legs' quasi-static stride {q:.1f} mm/turn"
             + (f", sim/toy_leg_3d.py {toy:.1f} mm/turn at this scale" if toy else "")
@@ -327,7 +329,7 @@ def check(spec, meshes, rep, only=None, spec_dir="."):
     """cad_verify check 21: only for a spec with WALK, and only on a whole-robot run (no --only)."""
     if not hasattr(spec, "WALK"):
         return
-    rep.head("21 walk: MuJoCo, a few seconds on a table (inputs estimated: tools/walk.py)")
+    rep.head("21 walk: MuJoCo, a few seconds on a table (inputs computed: tools/walk.py)")
     if only:
         rep.lines.append("  skipped: --only (the walk needs the whole robot)")
         return

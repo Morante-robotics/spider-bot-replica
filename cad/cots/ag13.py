@@ -11,8 +11,8 @@ SOURCE = ("https://www.amazon.es/dp/B098SLL8GW",
 D, H = 11.6, 5.4                    # IEC LR44 datasheet; hardware.md Ø11.6 x 5.4
 R = D / 2
 CRADLE_FIT = F.STEEL                # bought part in a printed cradle (power.PD = CELL_D + 2 * STEEL.side)
-MASS = 2.0                          # g per cell (estimate: LR44 datasheets ~1.9-2.0 g; weigh on arrival)
-MASS_SOURCE = "estimated: LR44 datasheets 1.9-2.0 g a cell, not weighed"
+MASS = 1.85                         # g per cell: Energizer A76 (LR44) datasheet, typical weight
+MASS_SOURCE = "datasheet: Energizer A76 (LR44) typical 1.85 g a cell"
 
 MEASURED_ON_ARRIVAL = False
 MEASURED = {}                       # nothing measured yet: datasheet sizes
