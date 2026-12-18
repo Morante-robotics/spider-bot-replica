@@ -1,8 +1,10 @@
 #!/bin/sh
-# Refuses a commit while the 3D viewer or the assembly manual is older than the CAD, fits or plates it shows.
+# Refuses a milestone commit (a plate, a kit or the build log: tools/fresh.py MILESTONE) while the 3D viewer or the
+# assembly manual is older than the CAD, fits or plates it shows. CAD iterations in between pass.
 # Turn it on once per clone:  git config core.hooksPath .githooks
-python3 tools/fresh.py check >/dev/null 2>&1 && exit 0
-python3 tools/fresh.py check
+FILES=$(git diff --cached --name-only)
+python3 tools/fresh.py gate $FILES >/dev/null 2>&1 && exit 0
+python3 tools/fresh.py gate $FILES
 echo "Commit stopped: make the STALE outputs again (commands above) and stage them with the change."
 echo "(A commit that must go in anyway: git commit --no-verify, and say why in its message.)"
 exit 1

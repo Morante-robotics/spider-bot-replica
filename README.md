@@ -64,7 +64,8 @@ flare. Next: the turning sense, then the body and legs 1–7 ([final assembly](b
 Install [uv](https://docs.astral.sh/uv/), then run `uv sync` here: it sets up Python 3.12 and every library at the
 versions in `uv.lock`. Then `uv run python tools/<script>.py --help`, or `uv run python build.py` in a CAD folder.
 
-Once per clone, turn on the pre-commit check that the viewer and the manual are current:
+Once per clone, turn on the pre-commit check that the viewer and the manual are current in every milestone
+commit (one that touches a plate, a kit or the build log; CAD changes in between may leave them for later):
 `git config core.hooksPath .githooks`. `python3 tools/fresh.py check` names what is stale and the command that
 makes it again.
 

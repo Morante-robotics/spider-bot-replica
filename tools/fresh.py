@@ -3,10 +3,14 @@
 (kits/assembly-manual/).
 
 Each one stores, in its sources.json, the sha256 of every file it was made from. `check` hashes them again and names
-every output whose sources changed since, with the command that makes it again. CI and the pre-commit hook
-(.githooks/pre-commit) run it, so a change to the CAD, the fits or the plates cannot land without both.
+every output whose sources changed since, with the command that makes it again.
+
+Both are remade per milestone, not per CAD change (Morante, 2026-12-18): a commit that touches a print plate, a kit
+or the build log (MILESTONE) must carry them current; a CAD iteration in between may leave them stale. The
+pre-commit hook (.githooks/pre-commit) and CI run `gate` with the commit's files.
 
     python3 tools/fresh.py check            # exit 1 and the commands to run if anything is stale
+    python3 tools/fresh.py gate FILE ...    # exit 1 only if a FILE is a milestone file and something is stale
     python3 tools/fresh.py stamp viewer     # written by viewer/src/export.py when it finishes
     python3 tools/fresh.py stamp manual     # written by tools/workshop_kit.py --manual (English, in the repo)
 
@@ -38,6 +42,16 @@ TARGETS = {
                          "tools/figures.py"],
     },
 }
+
+
+# A commit touching one of these is a milestone (a print or a result): the viewer and the manual go with it.
+MILESTONE = ("print/", "kits/", "build-log/", "build-log.md")
+
+
+def is_milestone(paths):
+    """A kit is its folder (kits/<NN-step>/...): kits/README.md alone is an index, not a milestone."""
+    norm = [p.replace(os.sep, "/") for p in paths]
+    return any(p.startswith(MILESTONE) and not (p.startswith("kits/") and p.count("/") < 2) for p in norm)
 
 
 def sources(name, root=ROOT):
@@ -85,6 +99,12 @@ def check(root=ROOT):
 if __name__ == "__main__":
     cmd = sys.argv[1:2]
     if cmd == ["check"]:
+        sys.exit(1 if check() else 0)
+    if cmd == ["gate"]:
+        files = sys.argv[2:]
+        if not is_milestone(files):
+            print("not a milestone commit (no print/, kits/ or build-log file): viewer and manual may wait")
+            sys.exit(0)
         sys.exit(1 if check() else 0)
     if cmd == ["stamp"] and len(sys.argv) == 3 and sys.argv[2] in TARGETS:
         stamp(sys.argv[2])

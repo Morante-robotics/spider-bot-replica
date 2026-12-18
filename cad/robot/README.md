@@ -62,4 +62,4 @@ uv run python ../../tools/cad_verify.py verify.py --out verify-result.txt --rend
 ```
 
 Then, from the repo root, `viewer/src/export.py` and the manual's command ([`kits/README.md`](../../kits/README.md))
-make the [3D viewer](../../viewer/) and the manual again; `python3 tools/fresh.py check` says when they are due. Rules: [the CAD rules](../README.md#a-design-folder).
+make the [3D viewer](../../viewer/) and the manual again; `python3 tools/fresh.py check` says when they are stale; they are due with the next plate, kit or build-log entry. Rules: [the CAD rules](../README.md#a-design-folder).

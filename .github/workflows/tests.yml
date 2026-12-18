@@ -1,11 +1,13 @@
 name: tests
 
 # The shared tools (tools/) must keep catching every failure that once reached a print, and the viewer and the
-# assembly manual must be made again whenever the CAD, the fits or the plates they show change (tools/fresh.py).
+# assembly manual must be current in every milestone push: one that touches a plate, a kit or the build log
+# (tools/fresh.py gate; CAD iterations in between may leave them stale, Morante 2026-12-18).
 on:
   workflow_dispatch:          # run by hand from the Actions tab
   push:
-    paths: ["tools/**", "cad/**", "print/**", "kits/**", "viewer/**", "pyproject.toml", "uv.lock",
+    paths: ["tools/**", "cad/**", "print/**", "kits/**", "viewer/**", "build-log/**", "build-log.md", "pyproject.toml",
+            "uv.lock",
             ".github/workflows/tests.yml"]
 
 jobs:
@@ -13,7 +15,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/fresh.py check
+        with:
+          fetch-depth: 0
+      - name: Viewer and manual current if this push is a milestone
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            FILES=$(git diff --name-only "$BEFORE" "$GITHUB_SHA")
+          else
+            FILES=build-log.md   # a manual run or a new branch: check as a milestone
+          fi
+          python3 tools/fresh.py gate $FILES
   tools:
     runs-on: ubuntu-latest
     steps:

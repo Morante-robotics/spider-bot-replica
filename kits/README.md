@@ -13,7 +13,8 @@ and how to know it is right, when to solder, the wiring and the first run.
 
 It prints `complete`, or the number of MISSING lines the notes still have to fill, and records what it was made from
 in `sources.json`: a change to the CAD, the fits, the plates or the notes makes it stale until it is made again
-(`python3 tools/fresh.py check`, run by CI and the pre-commit hook). `--embed --name <file>.html` writes a one-file
+(`python3 tools/fresh.py check`; CI and the pre-commit hook refuse a stale one in a milestone commit: a plate, a kit
+or the build log). `--embed --name <file>.html` writes a one-file
 copy to send to a phone.
 
 ## Archived step kits
