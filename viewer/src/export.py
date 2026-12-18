@@ -37,9 +37,12 @@ os.chdir(RB); sys.path.insert(0, RB)
 import verify as V                                       # the spec cad_verify runs: PARTS, poses(t), LABELS
 print(f"spec imported {time.time() - t0:.1f} s", flush=True)
 
+LEG = re.compile(r"^leg-\d+$")                         # leg-0..7; leg-post-k is the guide post under leg k
+
+
 def group(n):
     if n in ("base", "body"): return "carcasas"
-    if n.startswith("leg-"): return "patas"
+    if LEG.match(n) or n.startswith("leg-post-"): return "patas"   # the posts are the legs' guide
     if n in ("cell-holder", "cell-lid"): return "energia"
     if V.PARTS[n].get("hardware"): return "comprado"
     return "motriz"                                      # spine, cranks, idlers, sleeves, transfer, drive unit, pinion
@@ -55,7 +58,8 @@ EN = {"base": "base", "body": "body", "n20-motor": "N20 motor, 3 V (metal gearbo
       "ss12d00-switch": "SS12D00G3 switch", "leds": "2 × 5 mm LED + resistor", "jst-xh": "JST-XH 3-pin (pair)"}
 def en_label(n):                                          # the public viewer is in English; LABELS["es"] is the workshop kit's
     if n in EN: return EN[n]
-    if n.startswith("leg-"): return f"leg {int(n[4:]) + 1}"
+    if LEG.match(n): return f"leg {int(n[4:]) + 1}"
+    if n.startswith("leg-post-"): return f"leg post {int(n[9:]) + 1}"
     lab = V.PARTS[n].get("label", "")
     if V.PARTS[n].get("hardware") and lab.startswith("M2"): return f"{lab.replace('x', '×').replace(' Allen', '').replace('.0', '')} socket screw ({n})"
     return n.replace("-", " ")
@@ -101,7 +105,7 @@ for lvl, sec_, msg in raw:
     if a not in meshes or b not in meshes: continue
     at, dist = closest(a, b)
     if lvl == "WARN" and sec_ == 9 and "not measured" in rest:
-        if a.startswith("leg-") and b == "base": leg_base.append((a, at)); continue
+        if LEG.match(a) and b == "base": leg_base.append((a, at)); continue
         issues.append(dict(level="warn", kind="unmeasured", parts=[a, b], at=[at], dist=round(dist, 2), text=rest[:160]))
     elif lvl == "WARN" and "coarse" in rest:
         g = re.search(r"gap ([\d.]+) mm", rest)
