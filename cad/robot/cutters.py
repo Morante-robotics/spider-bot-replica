@@ -130,20 +130,29 @@ def ccw(poly):
 
 def leg_gaps(base, legs, frames, piv, A, need=0.4):
     """every leg against the base (trimesh) at the 24 poses and along its assembly path (slide, then the drop) at its
-    ASM_POSE: [(leg, 'poses' | 'path', min gap, where)], gaps capped at 2 mm. manifold3d, a few seconds."""
+    ASM_POSE: [(leg, 'poses' | 'path', min gap, where)], gaps capped at 1 mm. manifold3d, a few seconds."""
     from manifold3d import Manifold, Mesh
     def M(m):
         x = Manifold(Mesh(vert_properties=np.asarray(m.vertices, np.float32), tri_verts=np.asarray(m.faces, np.uint32)))
         if x.status().name != "NoError" or x.volume() <= 0: raise ValueError(f"leg_gaps: mesh is not a closed manifold ({x.status()})")
         return x
     b = M(base); rows = []
+    cap = 1.0                                        # gaps reported up to cap (need 0.4): a smaller search radius is fewer pairs to test
     for Lg in range(8):
         lm = M(legs[Lg]); k0 = ASM_POSE[Lg]; u = piv[Lg] - A[Lg, k0]; u /= np.linalg.norm(u)
-        g = min((b.min_gap(lm.transform(frames(Lg, k)[:3, :]), 2.0), k) for k in range(24)); rows.append((Lg, "poses", *g))
         path = [s * u for s in np.linspace(0, LEG_SLIDE[Lg], 12)] + [LEG_SLIDE[Lg] * u + [0, 0, dz] for dz in np.arange(0.5, LEG_DROP + 0.1, 1.0)]
-        best = (9.0, None)
+        Ts = [frames(Lg, k) for k in range(24)]
+        Tp = []
         for o in path:
-            T = frames(Lg, k0).copy(); T[:3, 3] += o; gg = b.min_gap(lm.transform(T[:3, :]), 2.0)
+            T = frames(Lg, k0).copy(); T[:3, 3] += o; Tp.append(T)
+        # the base cut to the box the leg sweeps (+ cap): min_gap over a few thousand triangles, not the whole bowl (45 s -> s)
+        bb = np.asarray(legs[Lg].bounds, float); cn = np.array([[bb[i][0], bb[j][1], bb[k][2]] for i in (0, 1) for j in (0, 1) for k in (0, 1)])
+        allp = np.concatenate([cn @ T[:3, :3].T + T[:3, 3] for T in Ts + Tp]); lo, hi = allp.min(0) - cap - 0.5, allp.max(0) + cap + 0.5
+        bl = b ^ Manifold.cube(list(hi - lo)).translate(list(lo))
+        g = min((bl.min_gap(lm.transform(T[:3, :]), cap), k) for k, T in enumerate(Ts)); rows.append((Lg, "poses", *g))
+        best = (9.0, None)
+        for o, T in zip(path, Tp):
+            gg = bl.min_gap(lm.transform(T[:3, :]), cap)
             if gg < best[0]: best = (gg, tuple(np.round(o, 1)))
         rows.append((Lg, f"path@k{k0}", *best))
     return rows
@@ -164,7 +173,7 @@ def _hull_outline(R, fr):
     return p
 
 
-def body_cutters(body, samples, frames, piv, r_pose, r_lift, kc, liftd, rimr, reach=22.0):
+def body_cutters(body, samples, frames, piv, r_pose, r_lift, kc, liftd, rimr, reach=22.0, path=None, path_poses=None, path_legs=()):
     """prisms (outline, frame, (d0, d1)) that clear every leg from the body: samples {Lg: leg surface samples (neutral)};
     a wall sample is hit when a leg comes within r_pose of it at one of the 24 poses, or within r_lift while the body is
     lifted off at crank pose kc (the leg slid down 0..liftd). Hits are split into connected patches: a patch that reaches
@@ -176,7 +185,13 @@ def body_cutters(body, samples, frames, piv, r_pose, r_lift, kc, liftd, rimr, re
     for Lg in range(8):
         V = samples[Lg]; V = V[np.linalg.norm(V - piv[Lg], axis=1) <= reach]          # the leg near its pivot (pose-invariant)
         at = lambda k: V @ frames(Lg, k)[:3, :3].T + frames(Lg, k)[:3, 3]
-        clouds[Lg] = (np.vstack([at(k) for k in range(24)]), np.vstack([at(kc) - [0, 0, s] for s in np.arange(0, liftd + 0.01, 0.5)]))
+        if path is None or Lg not in path_legs:
+            clouds[Lg] = (np.vstack([at(k) for k in range(24)]), np.vstack([at(kc) - [0, 0, s] for s in np.arange(0, liftd + 0.01, 0.5)]))
+        else:       # the body's way on/off (4x4 moves of the body): the leg seen from the body, at every crank pose in path_poses
+            iv = [np.linalg.inv(T) for T in path]
+            Vd = V[::3]; atd = lambda k: Vd @ frames(Lg, k)[:3, :3].T + frames(Lg, k)[:3, 3]      # every 3rd sample: r_lift carries the coarser spacing
+            clouds[Lg] = (np.vstack([at(k) for k in range(24)]),
+                          np.vstack([atd(k) @ M[:3, :3].T + M[:3, 3] for k in path_poses for M in iv]))
     m = max(r_pose, r_lift) + SLACK + 0.1; boxes = []
     for pose, lift in clouds.values():
         q = np.vstack([pose, lift]); boxes.append((q.min(0) - m, q.max(0) + m))
@@ -219,7 +234,7 @@ def body_cutters(body, samples, frames, piv, r_pose, r_lift, kc, liftd, rimr, re
     return out
 
 
-def body_gaps(body, legs, frames, kc, liftd, need_pose=0.2, need_lift=0.1):
+def body_gaps(body, legs, frames, kc, liftd, need_pose=0.2, need_lift=0.1, path=None, path_poses=(), path_legs=()):
     """every leg against the body (trimesh) at the 24 poses, and while the body is put on from above at crank pose kc
     (lowered from liftd + 30 mm to its seat): [(leg, what, min gap, where)], capped at 1 mm."""
     from manifold3d import Manifold, Mesh
@@ -229,6 +244,11 @@ def body_gaps(body, legs, frames, kc, liftd, need_pose=0.2, need_lift=0.1):
         return x
     b = M(body); rows = []
     for Lg in range(8):
+        if path is not None:                                             # the body goes on tilted (path), not straight down
+            lm = M(legs[Lg]); g = min((b.min_gap(lm.transform(frames(Lg, k)[:3, :]), 1.0), k) for k in range(24)); rows.append((Lg, "poses", *g))
+            pp = [(k, P) for k, P in path_poses if Lg in path_legs or k == kc]
+            g = min((b.transform(np.ascontiguousarray(T[:3, :])).min_gap(lm.transform(frames(Lg, k)[:3, :]), 1.0), k, i) for k, P in pp for i, T in enumerate(P))
+            rows.append((Lg, "path", min(g[0], 1.0), (g[1], g[2]))); continue
         lm = M(legs[Lg])
         g = min((b.min_gap(lm.transform(frames(Lg, k)[:3, :]), 1.0), k) for k in range(24)); rows.append((Lg, "poses", *g))
         lk = lm.transform(frames(Lg, kc)[:3, :]); s, g = 0.0, (9.0, 0.0)                # lowered from liftd + 30 to its seat:
@@ -236,4 +256,8 @@ def body_gaps(body, legs, frames, kc, liftd, need_pose=0.2, need_lift=0.1):
             gg = b.translate([0, 0, s]).min_gap(lk, 2.0); g = min(g, (gg, round(s, 1)))      # cannot reach anything farther)
             s += max(0.25, gg - 0.02)
         rows.append((Lg, f"lift@k{kc}", min(g[0], 1.0), g[1]))
+        if path is not None:        # the body's tilted way on/off (plan joint body-on-base), at every crank pose in path_poses
+            g = min((b.transform(np.ascontiguousarray(T[:3, :])).min_gap(lm.transform(frames(Lg, k)[:3, :]), 1.0), k, i)
+                    for k, P in path_poses for i, T in enumerate(P))
+            rows.append((Lg, "path", min(g[0], 1.0), (g[1], g[2])))
     return rows

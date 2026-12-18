@@ -29,3 +29,7 @@ One page per print-and-assemble step, used before the manual existed; each is ke
 
 A new step kit (a coupon or a test the manual does not cover) goes in `kits/<NN-step>/`:
 `uv run python tools/workshop_kit.py cad/robot/verify.py kits/<NN-step> --notes kits/<NN-step>/notes.json`.
+
+| Kit | Step |
+|---|---|
+| [05-c14-joint](https://morante-robotics.github.io/spider-bot-replica/kits/05-c14-joint/kit.html) | Coupon c14: body-base joint (5 tests on the real joint cut as rings) |

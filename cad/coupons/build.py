@@ -418,10 +418,156 @@ def c12_cell_lid():
     return compound(*pieces)
 
 
+# ---------------------------------------------------------------- c14: body-on-base joint (rings cut from the real built parts)
+# The body's lower ring (z 12.8..31: rim, the two Ø4 pins on their pads, the back pad, the tab foot and hook relief, the seam lips,
+# the front snap fingers) and the base's upper ring (z 13..31.2: the two sockets +x round / -x slot, the back rib, the front snap
+# ribs) are the robot's own parts cut by two horizontal planes (their STEP, from `robot/build.py`): the fit at rest is the robot's.
+# A flange FLANGE_W wide x FLANGE_H high along each cut (body: the top cut, on the bed when the body is printed roof-on-bed
+# turned over; base: the bottom cut) joins the loose pieces and stops the ring flexing, which would hide a rocking seat.
+# The flange is kept FLANGE_CLEAR off the other ring's walls at those heights. A socket bar (round and slot holes at two
+# clearances) and a loose Ø4 test pin finish the coupon.
+import joint as JT  # noqa: E402
+from build123d import Cone, import_step, Wire, Face, Vector, Solid, extrude as _extrude  # noqa: E402
+from shapely.geometry import Polygon as _SP  # noqa: E402
+from shapely.ops import unary_union  # noqa: E402
+
+BODY_Z0, BODY_Z1 = 12.8, 31.0                          # body ring: the rim's low point .. the top cut
+BASE_Z0, BASE_Z1 = 13.0, 31.2                          # base ring: the bottom cut .. the walls' top
+FLANGE_W, FLANGE_H, FLANGE_CLEAR = 6.0, 2.0, 0.6       # flange hoop width (from the ring's outline in; no neck under it), height, off the other ring
+FLANGE_CLOSE = 8.0                                     # closing radius that bridges the gaps between the ring's loose pieces
+SOCKET_STEPS = [0.20, 0.25]                            # socket bar: bore / slot clearance a side (rows 1, 2); the robot's is fits.TURN
+BAR_T, BAR_WALL, BAR_PITCH_X = JT.SOCK + 1.2, 2.0, 2.0   # bar thickness (bore depth + a floor), wall round a bore
+TPIN_L = 8.0                                           # loose test pin length (printed standing)
+C14_GAP = 6.0                                          # clear space between the c14 pieces on the plate
+_STEP = {}
+
+
+def _robot_step(name):
+    if name not in _STEP:
+        _STEP[name] = import_step(os.path.join(ROBOT, "out", f"{name}.step"))
+    return _STEP[name]
+
+
+def _slab(z0, z1):
+    return Pos(0, 0, (z0 + z1) / 2) * Box(300, 300, z1 - z0)
+
+
+def _loop_pts(wire):
+    """closed wire -> ordered (x, y) points (edges chained by their end points)."""
+    segs = []
+    for e in wire.edges():
+        p = [(float(q.X), float(q.Y)) for q in (e @ (i / 8) for i in range(9))]
+        segs.append(p)
+    out = segs.pop(0)
+    while segs:
+        for k, s in enumerate(segs):
+            if np_close(s[0], out[-1]): out += s[1:]; segs.pop(k); break
+            if np_close(s[-1], out[-1]): out += s[::-1][1:]; segs.pop(k); break
+        else:
+            raise RuntimeError("c14: section loop does not close")
+    return out
+
+
+def np_close(a, b): return abs(a[0] - b[0]) + abs(a[1] - b[1]) < 1e-4
+
+
+def _footprint(shape, z):
+    """shapely footprint of `shape` (build123d) at height z: the faces of its thin slab z..z+0.02 lying at z."""
+    thin = shape & _slab(z, z + 0.02)
+    polys = []
+    for f in thin.faces():
+        if abs(f.center().Z - z) < 1e-3 and abs(f.normal_at().Z) > 0.99:
+            polys.append(_SP(_loop_pts(f.outer_wire()), [_loop_pts(w) for w in f.inner_wires()]).buffer(0))
+    return unary_union(polys)
+
+
+def _hoop(fp, avoid=None):
+    """the ring's footprint closed into one hoop band: the loose pieces joined by the closing of the footprint (FLANGE_CLOSE round,
+    so the gaps between them bridge along the ring's own outline), the hole inside left open, the band FLANGE_W wide from the outline in."""
+    from shapely.geometry import Polygon
+    closed = fp.buffer(FLANGE_CLOSE, join_style=1).buffer(-FLANGE_CLOSE, join_style=1)
+    if hasattr(closed, "geoms"): raise RuntimeError("c14: the footprint does not close into one piece: raise FLANGE_CLOSE")
+    filled = Polygon(closed.exterior)
+    band = unary_union([fp, filled.difference(filled.buffer(-FLANGE_W, join_style=1))])
+    if avoid is not None and not avoid.is_empty:     # where the other ring's parts cut the band, a pad FLANGE_W wide round them keeps the loop's neck
+        band = unary_union([band, avoid.buffer(FLANGE_W, join_style=1).intersection(filled)])
+    return band
+
+
+def _flange(ring, z_cut, up, other, zs_other):
+    """flange solid along the cut at z_cut (up = +1: it grows up from the cut, -1: down): a closed hoop FLANGE_W wide round the whole
+    ring's footprint (ring = the wall footprint plus the band that closes it), less FLANGE_CLEAR round the other part's footprints at zs_other."""
+    zz = z_cut - FLANGE_H if up < 0 else z_cut
+    fp = unary_union([_footprint(ring, z) for z in ([z_cut - 0.1, z_cut - FLANGE_H + 0.1] if up < 0 else [z_cut + 0.02, z_cut + FLANGE_H - 0.1])])   # the walls flare (monotone): both ends of the flange's height cover the footprint over all of it
+    avoid = unary_union([_footprint(other, z) for z in zs_other]).buffer(FLANGE_CLEAR + 0.05, join_style=1).simplify(0.03)
+    reg = _hoop(fp, avoid).buffer(0.3, join_style=1).simplify(0.1)     # grown 0.3 then simplified 0.1: fewer faces (the fuse time), a clear ledge off the ring's walls
+    reg = reg.difference(avoid).buffer(-0.15, join_style=1).buffer(0.15, join_style=1)   # no slivers (the mesher failed on one)
+    solids = []
+    for g in (reg.geoms if hasattr(reg, "geoms") else [reg]):
+        if g.area < 1.0: continue
+        outer = Wire.make_polygon([Vector(x, y, zz) for x, y in list(g.exterior.coords)[:-1]], close=True)
+        inner = [Wire.make_polygon([Vector(x, y, zz) for x, y in list(i.coords)[:-1]], close=True) for i in g.interiors]
+        solids.append(_extrude(Face(outer, inner), amount=FLANGE_H, dir=(0, 0, 1)))
+    return solids
+
+
+def c14_rings():
+    """(body ring, base ring) in the robot's frame, as assembled (rest pose), flanges included."""
+    body, base = _robot_step("body"), _robot_step("base")
+    bring = body & _slab(BODY_Z0, BODY_Z1)
+    aring = base & _slab(BASE_Z0, BASE_Z1)
+    bfl = _flange(bring, BODY_Z1, -1, aring, [BODY_Z1 - FLANGE_H + 0.1, BODY_Z1 - 0.1])
+    afl = _flange(aring, BASE_Z0, +1, bring, [BASE_Z0 + 0.1, BASE_Z0 + FLANGE_H - 0.1])
+    for s in bfl: bring = bring + s
+    for s in afl: aring = aring + s
+    return bring, aring
+
+
+def _socket_bar():
+    """2 rows x (round, slot): the base sockets' bores at SOCKET_STEPS, through, lead-in on top, 2 mm walls; standing on the bed."""
+    hx = JT.HOLE_R + 0.25 + JT.SLOT + BAR_WALL
+    pitch_y = 2 * (JT.HOLE_R + 0.25 + BAR_WALL)
+    cw = 2 * hx
+    lab = 9.0
+    L, Wd = lab + 2 * cw, 2 * pitch_y
+    bar = box(0, 0, 0, L, Wd, BAR_T)
+    for i, s in enumerate(SOCKET_STEPS):
+        r = JT.PIN_R + s
+        cy = (i + 0.5) * pitch_y
+        for j, slot in enumerate((False, True)):
+            cx = lab + (j + 0.5) * cw
+            xs = (-JT.SLOT, JT.SLOT) if slot else (0.0,)
+            for dx in xs:
+                bar = bar - cylz(cx + dx, cy, r, -0.1, BAR_T + 0.1)
+                bar = bar - Pos(cx + dx, cy, BAR_T - JT.LEAD / 2 + 0.005) * Cone(r, r + JT.LEAD, JT.LEAD + 0.01)
+            if slot: bar = bar - box(cx - JT.SLOT, cy - r, -0.1, cx + JT.SLOT, cy + r, BAR_T + 0.1)
+        bar = bar - digits(f"{round(s * 100):d}", lab / 2, cy, BAR_T, fs=LABEL_FS)
+    return bar
+
+
+def c14_joint():
+    bring, aring = c14_rings()
+    # body: turned over (roof on the bed equivalent: the rim up), top cut on the bed
+    b = Rot(180, 0, 0) * bring
+    b = Pos(0, 0, -b.bounding_box().min.Z) * b
+    a = Pos(0, 0, -BASE_Z0) * aring
+    bb, ab = b.bounding_box(), a.bounding_box()
+    dx = bb.max.X - ab.min.X + C14_GAP
+    a = Pos(dx, 0, 0) * a
+    ab = a.bounding_box()
+    bar = _socket_bar(); bbar = bar.bounding_box()
+    bar = Pos(ab.max.X + C14_GAP - bbar.min.X, ab.min.Y - bbar.min.Y, 0) * bar
+    pin = Pos(0, 0, 0) * (cylz(0, 0, JT.PIN_R, 0, TPIN_L - JT.PIN_CH) + Pos(0, 0, TPIN_L - JT.PIN_CH) * Cone(JT.PIN_R, JT.PIN_R - JT.PIN_CH, JT.PIN_CH, align=(Align.CENTER, Align.CENTER, Align.MIN)))
+    bb2 = bar.bounding_box()
+    pin = Pos(bb2.min.X + JT.PIN_R, bb2.max.Y + C14_GAP + JT.PIN_R, 0) * pin
+    a.tessellate(*common.STL_TOL[False])    # the base meshed alone first: meshed in one pass with the others its STL came out with a hairline gap
+    return compound(b, a, bar, pin)
+
+
 PARTS = {"c1-leg-snap": c1_leg_snap, "c2-motor-seat": c2_motor_seat, "c3-gear-tip": c3_gear_tip, "c4-pilots": c4_pilots,
          "c5-seats": c5_seats, "c6-marks": c6_marks, "c7-leg-turn": c7_leg_turn, "c8-neighbour": c8_neighbour,
          "c9-leg-window": c9_leg_window, "c10-dshaft": c10_dshaft,
-         "c11-snap": c11_snap, "c12-cell-lid": c12_cell_lid}
+         "c11-snap": c11_snap, "c12-cell-lid": c12_cell_lid, "c14-joint": c14_joint}
 
 
 def main():

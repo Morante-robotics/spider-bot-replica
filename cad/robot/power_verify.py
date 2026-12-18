@@ -58,6 +58,7 @@ import drive as _DR
 _DY = _DR.UY1 + fits.NEIGHBOUR.side - (PW.HSYY - PW.TABHW) + 0.3         # tab's front edge clear of the U's +y wall
 _DZ = 0.3                                                                   # tab 0.3 over ear 2, under the U floor (UZ0 - tab top 0.83)
 HOLDER_PATH = [[0, 0, -30.0], [0, -_DY, 0], [0, 0, -_DZ]]   # lowered with its tab behind the U, slid toward -y under the U floor, set on ear 2
+LED_UP, LED_IN = 20.0, 25.5    # the LEDs' way in: up into the bore's open underside (y -35..-18 at the eye's x), then -y along the bore to the seat
 ASSEMBLY = [("cell-holder", HOLDER_PATH, {"step": 14, "note": "lowered with its tab behind the U, slid in under the U floor, set on ear 2 and the cap"}),
             ("holder-screw", UP, {"step": 14, "except": {"motor-u": "self-tapping M3 in its pilot Ø2.5 (plan m3-screws, assumed, coupon c2)"}}),   # M3 down through the tab and the U's key hole
             ("nickel-strip", UP, {"step": 19}),              # contact (wired) before the cells
@@ -65,7 +66,7 @@ ASSEMBLY = [("cell-holder", HOLDER_PATH, {"step": 14, "note": "lowered with its 
             ("ag13-cells", UP, {"step": 19}),                # + toward the strip
             ("cell-lid", UP, {"step": 20, "except": {"cell-holder": "the lid's snap lips flex into the holder's grooves (fits.PRESS, coupon c1)"}}),
             ("jst-xh", UP, {"step": 21}),
-            ("leds", [[0, 0, 10.0], [0, -12.0, 0]], {"step": 22, "bench": ["body"], "note": "bench: into the body's eye bores from inside, before the body goes on"}),
+            ("leds", [[0, 0, LED_UP], [0, -LED_IN, 0]], {"step": 22, "bench": ["body"], "note": "bench, body upside down: each LED with its resistor dropped into the eye bore's open underside behind the eye (y -32..-20), then pushed forward along the bore until the flange stops on the seat tube (dome 2.5 out of the eye)"}),
             ("ss12d00-switch", [0, -1, 0], {"step": 23, "bench": ["body"], "note": "bench: lever out the back, in from the front against the keeper, a drop of glue (Morante 2026-11-23), before the body goes on"})]
 ACCESS = [{"at": "holder-screw", "tool": tool("hex-key", [0, PW.HSYY, PW.BZ + PW.M3_HEAD_H], UP), "why": "2.5 mm hex key from above, through the U's key hole (motor not in yet)", "tool_en": "2.5 mm hex key", "tool_es": "llave Allen de 2,5 mm"},
           {"at": "nickel-strip", "tool": tool("finger", [0, PW.YBI - fits.STEEL.side - PW.STRIP_T / 2, PW.ZT - 0.25], UP, d=1.0, reach=30.0), "why": "tweezers tip (Ø1) on the strip's top edge, down into its slot", "tool_en": "tweezers", "tool_es": "pinzas"},

@@ -70,6 +70,7 @@ BLOCK_Y, BLOCK_Z0, BLOCK_Z1 = -20.0, 82.0, 105.0   # eye block behind the face (
 BLOCK_HW = 27.0                     # eye block half-width (q1 y = -35: frame walls at x 8.6 / 62.6)
 SEYE_DX, SEYE_Z = 28.0, 100.0       # small eyes at x = CX -+ SEYE_DX (p1 ring pieces x 7.5 / 63.3, z 95.8-103)
 SEYE_R_OUT, SEYE_BORE, SEYE_Y = 4.6, 3.0, -47.3     # small eye tube outer, bore radius, front y (q3 z = 100)
+SEYE_CUT_BACK = -44.0               # the bore is cut only to the small-eye cup's flat back (robot/shells.EYES): solid behind it, no sealed void
 SEYE_BACK = -21.0                   # small eye bore floor y (q3: rays down the bore stop at y -21.0)
 REAR_LIP = (14.0, 42.0, 49.0, 102.3)  # rear lip on the top: half-width, y0, y1, flat top z (q3: ref z 101.6-102.3
                                     # at y 46-48 for x 24-45, then a step down to 96.9 at y 50)
@@ -216,8 +217,7 @@ def body(wall=1.0, ks=1.0, k=None):
               + box(CX - BLOCK_HW, CX - BLOCK_HW + FRAME_T, -60, BLOCK_Y, FRAME_Z0, EYE_Z + 1)
               + box(CX + BLOCK_HW - FRAME_T, CX + BLOCK_HW, -60, BLOCK_Y, FRAME_Z0, EYE_Z + 1)
               + box(CX - BRIDGE[0], CX + BRIDGE[0], -60, BRIDGE[1], BRIDGE[2], BLOCK_Z0 + 1))
-    for sx in (-1, 1):
-        inside += Pos(CX + sx * BOSS_DX, BOSS_Y, (BOSS_Z0 + 110) / 2) * Cylinder(BOSS_R, 110 - BOSS_Z0)
+    # (the two jenscolt screw bosses on the roof are closed: no inner tube, no hole; Morante 2026-12-15 «Cerrarlos»)
     inside = inside & outer
     add = [inside]
     # proud of the skin: rings, nose plate, small eye tubes, rear tab
@@ -245,9 +245,7 @@ def body(wall=1.0, ks=1.0, k=None):
     for ex in eyes_x:
         cuts.append(ycyl(EYE_BORE_R, -70, EYE_BORE_BACK, ex, EYE_Z))
     for sx in seyes_x:
-        cuts.append(ycyl(SEYE_BORE, -70, SEYE_BACK, sx, SEYE_Z))
-    for sx in (-1, 1):
-        cuts.append(Pos(CX + sx * BOSS_DX, BOSS_Y, (BOSS_Z0 + 125) / 2) * Cylinder(BOSS_HOLE, 125 - BOSS_Z0))
+        cuts.append(ycyl(SEYE_BORE, -70, SEYE_CUT_BACK, sx, SEYE_Z))
     cw, ch = CHIN
     chin = Pos(CX, -40, Z_RIM) * Rot(90, 0, 0) * Cylinder(1, 40)
     cuts.append(scaled_xz(chin, cw, ch, (CX, Z_RIM)))

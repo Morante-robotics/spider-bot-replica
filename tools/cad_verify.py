@@ -62,9 +62,21 @@ Spec file (all names optional except PARTS and poses):
     ALLOWED_CONTACT = {("pin", "frame"): "press fit"}  # pairs allowed to touch or overlap, with the reason
     GEARS = [("shaft", "idler")]              # meshing pairs
     RETAIN = {"shaft": {"spin": [1, 0, 0], "slide": None, "play": 1.0}}   # free rotation axis, free slide axis
+                                              # "with": {"screw": "its thread in the part's pilot"}: the fastener moves with
+                                              # the part (a thread is not a shape the mesh can hold); its head holds the pair
     ASSEMBLY = [("frame", None), ("shaft", [0, 0, 1])]   # order, and the direction each part comes in from
                                               # or a PATH: ("body", [[0, 0, -30], [0, 4, 0]]) = lowered 30 mm, then
                                               # slid 4 mm along +Y into place (moves in mm, in the order it goes in)
+                                              # a way on with ROTATIONS: opts "path" = the moves from the SEATED pose
+                                              # outward, in order: {"move": [dx, dy, dz]} a world translation, or
+                                              # {"rot": [ax, ay, az], "deg": d, "about": [x, y, z]} a turn about an axis
+                                              # given in the seated pose that travels with the part (so a lift first,
+                                              # then a tilt about the seated pivot, tilts about the lifted pivot).
+                                              # Swept in samples of <= 0.5 mm of travel at the part's farthest point;
+                                              # fails on any new overlap, reports the smallest gap and where:
+                                              # ("body", [0, 0, 1], {"path": [{"move": [0, 0, 0.7]},
+                                              #   {"rot": [-1, 0, 0], "deg": 6, "about": [0, 36.6, 21]},
+                                              #   {"move": [0, 1.4, 0]}, {"move": [0, 0, 20]}]})
                                               # a step may move parts as one body: (("motor", "pinion"), d); and
                                               # take opts: (("pinion",), d, {"bench": ["motor", "jig"],
                                               # "except": {"shaft": "press fit"}, "note": "..."}): done on the bench,
@@ -113,6 +125,14 @@ Spec file (all names optional except PARTS and poses):
                "why": "mouth closed"}]              # max_step optional: for a skin that curves away deeper than any hole's edge
                                               # window: the two axes across `dir`, in order (x, z for dir y; x, y for
                                               # dir z; y, z for dir x), each as (min, max)
+    SEAT = [{"pair": ("body", "base"), "allow": [((x0, y0, z0), (x1, y1, z1))], "max": 0.05}]   # fixed parts touch, they do not
+                                              # interpenetrate (printed they rock); allow: designed interference (snap hooks)
+    RETAIN = {"body": {"by": ["base"], ...}}  # by: only these parts count as holding it (check 4)
+    OPENINGS = {"parts": ["body", "base"], "known": [{"name": "leg window 0", "centre": (x, y, z), "radius": 12.0,
+                                              "function": "..."}]}      # every through-opening of the shells declared (check 17)
+    LED_VISIBLE = [{"part": "leds", "before": ["body"], "from": [x, y, z], "dir": [0, 1, 0], "why": "..."}]
+    NOZZLE = {"min": 0.4, "area": 5.0}        # no connected region over `area` mm² thinner than `min` (check 18; the
+                                              # MINIMUMS["except"] boxes are skipped)
     GEAR_GEOM = [{"part": "shaft", "origin": [0, 0, 0], "axis": [1, 0, 0], "width": 3.0, "teeth": 12}]
                                               # origin: on the gear's axis at its mid-face, the part's STL frame
     MARK_GEOM = {"shaft": "out/shaft-marks.stl", "idler": None}   # the engraving's cutter (mesh or STL path), or
@@ -793,8 +813,12 @@ def check_retention(spec, meshes, rep, quick, only=None):
         for t in samples:
             ms = placed(spec, meshes, t)
             me = ms.pop(name)
+            for w in r.get("with", {}):      # opt-in: a fastener whose thread is in this part moves with it (RETAIN[name]["with"] =
+                me = me + ms.pop(w)          # {screw: why}); its head then holds the pair against what it bears on. Other parts unchanged
             for other in not_by:
                 ms.pop(other, None)
+            if r.get("by") is not None:      # only these parts may hold it: a neighbour it merely passes (legs through the body's
+                ms = {k: v for k, v in ms.items() if k in r["by"]}      # notches, pockets, LEDs, switch) is not a holder
             bme = mbox(me)
             # every pair is cut to what can touch (≈ 10× faster with a 74k-triangle body on either side, same volumes):
             # no point moves farther than `reach` (push, or tilt about the box centre), so only the neighbour within
@@ -835,9 +859,10 @@ def check_retention(spec, meshes, rep, quick, only=None):
                         problems.append(f"tilts {max_tilt:g}+° about "
                                         f"{'+' if sgn > 0 else '-'}{'XYZ'[int(np.argmax(ax))]} (at {t})")
         if problems:
-            rep.fail(f"{name} is not held: " + "; ".join(dict.fromkeys(problems)))
+            rep.fail(f"{name} is not held{' by ' + ', '.join(r['by']) if r.get('by') is not None else ''}: " + "; ".join(dict.fromkeys(problems)))
         else:
-            rep.ok(f"{name}: held within {play} mm / {max_tilt}° "
+            rep.ok(f"{name}: held{' by ' + ', '.join(r['by']) if r.get('by') is not None else ''}"
+                   f"{' (moved with ' + '; '.join(f'{w}: {y}' for w, y in r['with'].items()) + ')' if r.get('with') else ''} within {play} mm / {max_tilt}° "
                    f"(free: {'spin' if spin is not None else ''}{' slide' if slide is not None else ''})")
 
 
@@ -903,7 +928,7 @@ def steps(spec):
         exc = exc if isinstance(exc, dict) else {n: "" for n in exc}
         out.append({"names": names, "d": None if d is None else np.asarray(d, float) / np.linalg.norm(d), "path": path,
                     "bench": list(opts["bench"]) if opts.get("bench") is not None else None, "except": exc,
-                    "note": opts.get("note", ""), "at": opts.get("at")})
+                    "note": opts.get("note", ""), "at": opts.get("at"), "moves": opts.get("path")})
     return out
 
 
@@ -979,6 +1004,66 @@ def sweep_path(me, others, path):
     return None
 
 
+def path_poses(moves, pts, max_step=0.5):
+    """The poses of a part along `moves` (a rotation path, see the ASSEMBLY docs) from the seated pose outward: a list
+    of (4x4 matrix, move number, amount into the move: mm or deg). pts: the part's vertices at its seat, to size the
+    samples (<= max_step mm of travel at the farthest point). A move is a world translation (left-multiplied); a rot
+    turns about an axis fixed in the seated pose that travels with the part (right-multiplied)."""
+    E = np.eye(4)
+    out = [(E.copy(), 0, 0.0)]
+    for i, mv in enumerate(moves, 1):
+        if "move" in mv:
+            v = np.asarray(mv["move"], float)
+            ln = float(np.linalg.norm(v))
+            n = max(1, int(np.ceil(ln / max_step - 1e-9)))
+            for j in range(1, n + 1):
+                f = j / n
+                M = E.copy(); M[:3, 3] += v * f
+                out.append((M, i, ln * f))
+            E[:3, 3] += v
+        elif "rot" in mv:
+            ax = np.asarray(mv["rot"], float); about = np.asarray(mv.get("about", [0, 0, 0]), float)
+            deg = float(mv["deg"])
+            a = ax / np.linalg.norm(ax)
+            Pc = E[:3, :3] @ pts.T + E[:3, 3:4]             # the part now; the axis is carried with it
+            c0 = E[:3, :3] @ about + E[:3, 3]; ax_w = E[:3, :3] @ a
+            d = Pc.T - c0
+            r = float(np.linalg.norm(d - np.outer(d @ ax_w, ax_w), axis=1).max())
+            n = max(1, int(np.ceil(np.radians(abs(deg)) * r / max_step - 1e-9)))
+            for j in range(1, n + 1):
+                out.append((E @ rot(a, deg * j / n, about), i, deg * j / n))
+            E = E @ rot(a, deg, about)
+        else:
+            raise ValueError(f"path move {i}: needs 'move' or 'rot'")
+    return out
+
+
+def sweep_poses(me, others, moves, reach=2.0, names=None):
+    """Sweep `me` (seated) along a rotation path against `others`. Returns (blocked, min_gap): blocked = (move number,
+    amount, part) of the first new overlap or None; min_gap = (gap mm, move number, amount, part) the smallest clearance over the
+    samples after the seat (against parts clear at the seat), capped at `reach`."""
+    base = [overlap(me, o) for o in others]
+    obox = [mbox(o) for o in others]
+    v = me.to_mesh().vert_properties[:, :3].astype(float)
+    names = names or [f'#{j}' for j in range(len(others))]
+    nm = dict(zip(map(id, others), names))
+    best = (reach, 0, 0.0, '')
+    for k, (M, i, amt) in enumerate(path_poses(moves, v)):
+        m2 = me.transform(M[:3, :])
+        b2 = mbox(m2)
+        live = [(o, b0) for o, b0, bo in zip(others, base, obox) if boxes_near(b2, bo, reach)]
+        for o, b0 in live:
+            if overlap(m2, o) > b0 + EPS_VOL:
+                return (i, amt, nm[id(o)]), best
+        if k:
+            for o, b0 in live:
+                if b0 <= EPS_VOL:
+                    g = m2.min_gap(o, reach)
+                    if g < best[0]:
+                        best = (g, i, amt, nm[id(o)])
+    return None, best
+
+
 def check_assembly(spec, meshes, rep):
     seq = steps(spec)
     rep.head("5 assembly order")
@@ -1008,6 +1093,18 @@ def check_assembly(spec, meshes, rep):
         skip = set(names) | set(st["except"]) | gear_partners(spec, names)
         others = [ms[n] for n in before_step(spec, seq, k) if n not in skip]
         what = step_label(st) + (" (as one body)" if len(names) > 1 else "")
+        if st.get("moves"):
+            mv = st["moves"]
+            words = ", then ".join(f"turn {m['deg']:g} deg" if "rot" in m else move_words(m["move"]) for m in mv)
+            hit, (g, gi, ga, gp) = sweep_poses(me, others, mv, names=[n for n in before_step(spec, seq, k) if n not in skip])
+            if hit is None:
+                rep.ok(f"{what} goes in (way on, swept from the seat): {words}{where}; smallest gap {g:.2f} mm"
+                       + (f" against {gp} in move {gi} at {ga:.2f}" if g < 2.0 else " (over 2 mm)"))
+            else:
+                rep.fail(f"{what} cannot go in: way off {words}{where}: blocked by {hit[2]} on move {hit[0]} at {hit[1]:.2f}")
+            for n, why in st["except"].items():
+                rep.info(f"{what}: not checked against {n}" + (f" ({why})" if why else ""))
+            continue
         if st["path"] is not None:
             words = ", then ".join(move_words(m) for m in st["path"])
             hit = sweep_path(me, others, st["path"])
@@ -1696,6 +1793,230 @@ def check_minimums(spec, meshes, rep, only=None):
             rep.ok(f"{n}: walls ≥ {w_min:.1f} mm outside teeth and marks (thinnest {tk.min():.2f})")
 
 
+def check_seat_fit(spec, meshes, rep, only=None):
+    """SEAT: two parts that are fixed to each other (a body on its base) touch with zero gap or not at all. CAD locks them
+    when they interpenetrate over curved faces (the volume is shared, so nothing moves), but printed they ride on the high
+    spots and rock (Spider-Bot body on base, 2026-12). The pair's overlap at MOTION[0], outside the `allow` boxes (a snap's
+    hook in its rib: a designed interference), must be at most `max` (default 0.05 mm³); touching is fine."""
+    seat = getattr(spec, "SEAT", [])
+    if not seat:
+        return
+    rep.head("16 seat fit: fixed parts touch, they do not interpenetrate")
+    motion = list(getattr(spec, "MOTION", [0]))
+    for e in seat:
+        a, b = e["pair"]
+        if a not in spec.PARTS or b not in spec.PARTS or not involves(only, a, b):
+            continue
+        ms = placed(spec, meshes, motion[0], names={a, b})
+        inter = ms[a] ^ ms[b]
+        total = inter.volume()
+        for lo, hi in e.get("allow", []):
+            lo, hi = np.asarray(lo, float), np.asarray(hi, float)
+            inter = inter - Manifold.cube(list(hi - lo)).translate(list(lo))
+        left, mx = inter.volume(), e.get("max", 0.05)
+        label = f"{a} × {b}"
+        if left > mx:
+            bb = np.asarray(inter.bounding_box()).reshape(2, 3)
+            parts = sorted((p.volume() for p in inter.decompose()), reverse=True)
+            rep.fail(f"{label}: fixed parts seated with negative clearance: printed, they ride on high spots: {left:.2f} mm³ shared "
+                     f"outside the snap boxes (total {total:.2f}; limit {mx:g}; {len(parts)} regions, largest {parts[0]:.2f}; "
+                     f"within {bb[0].round(1).tolist()}..{bb[1].round(1).tolist()})")
+        else:
+            rep.ok(f"{label}: {left:.3f} mm³ shared outside the snap boxes (≤ {mx:g}; total {total:.2f} in them)")
+
+
+def _sphere_dirs(n):
+    i = np.arange(n) + 0.5
+    ph, th = np.arccos(1 - 2 * i / n), np.pi * (1 + 5 ** 0.5) * i
+    return np.c_[np.cos(th) * np.sin(ph), np.sin(th) * np.sin(ph), np.cos(ph)]
+
+
+def check_openings(spec, meshes, rep, only=None):
+    """OPENINGS: every through-opening of a shell must have a function (a leg window, a lever slot...); LED_VISIBLE: an LED
+    must be seen from outside along its axis. Four 0.4 mm lines is the smallest thing a print holds, so a hole nobody
+    designed (a leftover cutter, a bore for something that is not there) is as much a FAIL as a missing one.
+    Method (OPENINGS = {"parts": [...], "known": [{"name", "centre", "radius", "function"}], "step": 8, "rays": 1500}):
+      1. the listed parts, placed at MOTION[0], are one mesh (a body on its base: the rim's big opening is closed);
+      2. cavity points: a grid of `step` mm; a point is in a cavity when it is not in the material and 80 % of `rays`
+         directions (a Fibonacci sphere) hit the mesh;
+      3. a ray from a cavity point that escapes (hits nothing) goes through an opening; so does one whose first hit is a wall
+         thinner than the nozzle (0.4 mm along the normal: the slicer drops it, e.g. a 0.3 mm dome) and that finds nothing
+         behind it, cast again from the far side of that wall;
+      4. the opening's place on an escaping ray: the last local minimum of the ray's distance to the mesh (the waist, found
+         on a 400k-point surface sample, 1.5 mm steps); a waist narrower than COARSE (twice its distance to the walls)
+         is a seam under the nozzle, not an opening; a thin wall's place is its hit;
+      5. a waist inside a `known` sphere (centre, radius) is that opening; the others are clustered (3 mm linking; a cluster
+         counts from `min_rays` (10) escaping rays or 3 rays through a thin wall) and each cluster is a FAIL with its centre, extent and the part it is nearest to.
+    LED_VISIBLE = [{"part": "leds", "before": ["body"], "from": [x, y, z], "dir": [0, 1, 0], "why": "..."}]: the first hit of
+    that ray over all the listed parts and `part` must be `part`."""
+    op, leds = getattr(spec, "OPENINGS", None), getattr(spec, "LED_VISIBLE", [])
+    if not op and not leds:
+        return
+    rep.head("17 openings: every opening has a function; LEDs are seen")
+    motion = list(getattr(spec, "MOTION", [0]))
+    pose = spec.poses(motion[0]) if hasattr(spec, "poses") else {}
+
+    def placed_mesh(n):
+        m = meshes[n].copy(); m.apply_transform(np.asarray(pose.get(n, np.eye(4)), float)); return m
+    if op and involves(only, *op["parts"]):
+        import scipy.sparse as sp
+        import scipy.sparse.csgraph as cg
+        from scipy.spatial import cKDTree
+        pm = {n: placed_mesh(n) for n in op["parts"]}
+        M = trimesh.util.concatenate(list(pm.values()))
+        nz, nr = getattr(spec, "COARSE", COARSE), op.get("rays", 1500)
+        D = _sphere_dirs(nr)
+        step = op.get("step", 8.0)
+        lo, hi = M.bounds
+        axes = [np.arange(np.ceil((l + 2) / step) * step, h - 1, step) for l, h in zip(lo, hi)]      # multiples of step: symmetric about x = 0
+        grid = np.stack(np.meshgrid(*axes, indexing="ij"), -1).reshape(-1, 3)
+        grid = grid[~M.contains(grid)]
+        waists, thin_pts, ncav = [], [], 0
+        for P in grid:
+            O, DD = np.tile(P, (nr, 1)), D
+            loc, ri, ti = M.ray.intersects_location(O, DD, multiple_hits=False)
+            if len(ri) / nr < 0.8:
+                continue                                       # not inside a cavity
+            ncav += 1
+            esc = np.ones(nr, bool); esc[ri] = False
+            waists.append((np.tile(P, (int(esc.sum()), 1)), DD[esc]))
+            cos = np.abs(np.einsum("ij,ij->i", M.face_normals[ti], DD[ri]))
+            ok = cos >= 0.5                                    # a grazing ray cannot tell a thin wall from a thick one
+            o2 = loc[ok] + DD[ri][ok] * (nz / cos[ok] + 0.02)[:, None]
+            l2, r2, _ = M.ray.intersects_location(o2, DD[ri][ok], multiple_hits=False)
+            through = np.ones(len(o2), bool); through[r2] = False
+            if through.any():                                  # and the wall there really is a thin one (inward along the normal, as wall_thickness):
+                h, fi = loc[ok][through], ti[ok][through]      # not an edge, where the inward ray meets the next face at once
+                n_ = M.face_normals[fi]
+                l3, r3, _ = M.ray.intersects_location(h - n_ * 1e-3, -n_, multiple_hits=False)
+                tt = np.full(len(h), np.inf); tt[r3] = np.linalg.norm(l3 - (h - n_ * 1e-3)[r3], axis=1)
+                thin_pts += list(h[(tt >= 0.05) & (tt < nz)])
+        # place the escaping rays: waist = last local minimum of the distance to the mesh along the ray
+        CAP = 6.0                                     # a waist farther than this from every wall is no opening
+        sam = trimesh.sample.sample_surface_even(M, 400000, seed=1)[0]
+        kd = cKDTree(sam)
+        pts = []
+        if waists:
+            Os = np.concatenate([w[0] for w in waists]); Ds = np.concatenate([w[1] for w in waists])
+            ss = np.arange(0.0, float(np.linalg.norm(hi - lo)) + 5.0, 1.5)
+            for a in range(0, len(Os), 4000):
+                O_, D_ = Os[a:a + 4000], Ds[a:a + 4000]
+                P = O_[:, None, :] + D_[:, None, :] * ss[None, :, None]
+                d = kd.query(P.reshape(-1, 3), distance_upper_bound=CAP, workers=-1)[0].reshape(len(O_), -1)
+                d = np.minimum(d, CAP)                        # far from every wall: flat, so the last strict descent is the waist
+                dd = np.diff(d, axis=1)
+                k = np.where(dd < 0, np.arange(dd.shape[1])[None, :] + 1, 0).max(1)
+                dk = d[np.arange(len(O_)), k]
+                good = (k > 0) & (2 * dk >= nz)               # k 0: no waist; a gap narrower than the nozzle's line is a seam, not an opening
+                pts += list(P[np.arange(len(O_)), k][good])
+        isthin = np.r_[np.zeros(len(pts), bool), np.ones(len(thin_pts), bool)]
+        pts = np.array(pts + thin_pts).reshape(-1, 3)
+        known = op.get("known", [])
+        used = set()
+        free = np.ones(len(pts), bool)
+        for i, kn in enumerate(known):
+            hit = np.linalg.norm(pts - np.asarray(kn["centre"], float), axis=1) <= kn["radius"]
+            if hit.any():
+                used.add(i)
+            free &= ~hit
+        left, lthin = pts[free], isthin[free]
+        nclu = 0
+        if len(left) >= 3:
+            pr = cKDTree(left).query_pairs(3.0, output_type="ndarray")
+            g = sp.coo_matrix((np.ones(len(pr)), (pr[:, 0], pr[:, 1])), shape=(len(left),) * 2)
+            nc, lab = cg.connected_components(g, directed=False)
+            for c in range(nc):
+                q = left[lab == c]
+                nth = int(lthin[lab == c].sum())
+                if len(q) - nth < op.get("min_rays", 10) and nth < 3:
+                    continue                                   # a few rays through a slit: a hole of Ø2 seen from 30 mm gives dozens
+                nclu += 1
+                ctr = q.mean(0); ext = q.max(0) - q.min(0)
+                ap = 2 * float(np.median(M.nearest.on_surface(q[:200])[1]))       # exact distance to the walls at the waists: the aperture
+                near = min(pm, key=lambda n: np.linalg.norm(trimesh.proximity.closest_point(pm[n], ctr[None])[0][0] - ctr))
+                rep.fail(f"opening with no function: centre {ctr.round(1).tolist()}, extent {ext.round(1).tolist()} mm, aperture ~{ap:.1f} mm, {len(q)} rays ({nth} through walls under {nz:g}), "
+                         f"in {near} (a hole nobody declared: add it to OPENINGS with its function, or close it)")
+        for i, kn in enumerate(known):
+            if i not in used:
+                rep.warn(f"OPENINGS entry «{kn['name']}» {list(kn['centre'])} r {kn['radius']:g}: no ray found it open (stale entry?)")
+        if not nclu:
+            rep.ok(f"{' + '.join(pm)}: {len(grid)} grid points, {ncav} in cavities, {len(pts)} escaping rays ({len(thin_pts)} through walls under "
+                   f"{nz:g}): all inside the {len(used)} declared openings of {len(known)}")
+        else:
+            rep.info(f"{' + '.join(pm)}: {ncav} cavity points, {len(pts)} escaping rays, {int(free.sum())} outside the declared openings")
+    for e in leds:
+        names = [e["part"]] + list(e.get("before", []))
+        if any(n not in spec.PARTS for n in names) or not involves(only, *names):
+            continue
+        o, d = np.asarray(e["from"], float), np.asarray(e["dir"], float)
+        d = d / np.linalg.norm(d)
+        best = {}
+        for n in names:
+            loc, _, _ = placed_mesh(n).ray.intersects_location(o[None], d[None], multiple_hits=False)
+            if len(loc):
+                best[n] = float(np.linalg.norm(loc[0] - o))
+        if not best:
+            rep.fail(f"{e['part']}: {e['why']}: the ray from {e['from']} hits nothing")
+            continue
+        first = min(best, key=best.get)
+        if first == e["part"]:
+            rep.ok(f"{e['part']}: {e['why']}: the ray from {e['from']} along {e['dir']} hits it first ({best[first]:.1f} mm)")
+        else:
+            lp = f", {e['part']} at {best[e['part']]:.1f} mm" if e["part"] in best else ""
+            rep.fail(f"{e['part']} hidden: {e['why']}: the ray from {e['from']} along {e['dir']} hits {first} first ({best[first]:.1f} mm{lp})")
+
+
+def check_nozzle(spec, meshes, rep, only=None):
+    """NOZZLE = {"min": 0.4, "area": 5.0, ...}: material thinner than the nozzle's line is not printed (a 0.3 mm dome: the
+    slicer dropped it). Local thickness (inward ray from dense surface samples, 1 per `density` mm², default 0.25) under
+    `min`: a connected region (samples with at least 6 thin neighbours within 1.8 spacings: an edge or a line of them is
+    not a region; linked at 2.4 spacings) of more than `area` mm² is a FAIL, unless its samples are in a
+    MINIMUMS["except"] box. A sheet's two faces both read thin, so the area is half the samples'. Samples under `skip`
+    (0.05) are not counted: the inward ray meets the adjoining face at once, the sharp edge or a sliver, not a wall.
+    Parts: `parts`, else every printed part of the spec (no hardware, no bench)."""
+    nzl = getattr(spec, "NOZZLE", None)
+    if nzl is None:
+        return
+    rep.head("18 nozzle: no region thinner than the nozzle's line")
+    import scipy.sparse as sp
+    import scipy.sparse.csgraph as cg
+    from scipy.spatial import cKDTree
+    tmin, amax, skip, dens = nzl.get("min", 0.4), nzl.get("area", 5.0), nzl.get("skip", 0.05), nzl.get("density", 0.25)
+    sp_ = dens ** 0.5
+    exc = (getattr(spec, "MINIMUMS", None) or {}).get("except", [])
+    names = nzl.get("parts") or [n for n, p in spec.PARTS.items() if not p.get("hardware") and not p.get("bench")]
+    for n in names:
+        if n not in spec.PARTS or not involves(only, n):
+            continue
+        m = meshes[n]
+        pts, t = wall_thickness(m, n=int(np.clip(m.area / dens, 2000, 400000)))
+        thin = (t >= skip) & (t < tmin)
+        for e in exc:
+            if e["part"] == n:
+                b0, b1 = np.asarray(e["box"][0], float), np.asarray(e["box"][1], float)
+                thin &= ~np.all((pts >= b0) & (pts <= b1), axis=1)
+        P, tt = pts[thin], t[thin]
+        bad = 0
+        if len(P) >= 6:
+            tr = cKDTree(P)
+            nb = np.array([len(x) - 1 for x in tr.query_ball_point(P, 1.8 * sp_)])
+            keep = nb >= 6
+            Q, tq = P[keep], tt[keep]
+            if len(Q):
+                pr = cKDTree(Q).query_pairs(2.4 * sp_, output_type="ndarray")
+                g = sp.coo_matrix((np.ones(len(pr)), (pr[:, 0], pr[:, 1])), shape=(len(Q),) * 2)
+                nc, lab = cg.connected_components(g, directed=False)
+                for c in range(nc):
+                    q = Q[lab == c]
+                    area = len(q) * dens / 2
+                    if area > amax:
+                        bad += 1
+                        rep.fail(f"{n}: {area:.0f} mm² thinner than the nozzle's {tmin:g} mm (thinnest {tq[lab == c].min():.2f}) at "
+                                 f"{q.mean(0).round(1).tolist()}, extent {(q.max(0) - q.min(0)).round(1).tolist()}: the slicer drops it")
+        if not bad:
+            rep.ok(f"{n}: no region over {amax:g} mm² thinner than {tmin:g} mm")
+
+
 # ---------------------------------------------------------------- pictures
 
 def render(spec, meshes, outdir):
@@ -1875,7 +2196,10 @@ def run_checks(spec, meshes, rep, args, only):
                 ("marks", lambda r: check_marks(spec, r, only)),
                 ("minimums", lambda r: check_minimums(spec, meshes, r, only)),
                 ("features", lambda r: check_features(spec, meshes, r, only)),
-                ("closed", lambda r: check_closed(spec, meshes, r, only))]
+                ("closed", lambda r: check_closed(spec, meshes, r, only)),
+                ("seat-fit", lambda r: check_seat_fit(spec, meshes, r, only)),
+                ("openings", lambda r: check_openings(spec, meshes, r, only)),
+                ("nozzle", lambda r: check_nozzle(spec, meshes, r, only))]
     sections = [(lb, fn) for lb, fn in sections if fn is not None]
 
     def run(names):

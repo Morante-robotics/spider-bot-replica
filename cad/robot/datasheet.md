@@ -4,7 +4,79 @@ The robot as it stands: status, where each topic lives, the commands. Every numb
 the file named next to it. How it got here: [Top-down redesign, phases 1–3](../../build-log/4-looks-first.md#top-down-redesign-phase-1-size-s-10) and
 [the leg ↔ crank joint](../../build-log/4-looks-first.md#top-down-redesign-phase-3-simplify-and-the-leg-joint). What is left: [Open items](../../build-log.md#open-items).
 
-## 0. Where we stopped (2026-11-28, start here)
+## 0. Where we stopped (2026-12-15, start here; the 2026-11-28 notes follow)
+
+**2026-12-16: leg guide at P modelled (`legguide.py`, plan `legs-on-pins`, `post-in-bracket`, `leg-posts`; approved by
+Morante the same day, r00, not reviewed yet).** Base: 8 wedge supports (loft from the cup to inside the bowl wall, stopped
+`shells.CAV_IN` 0.3 short of the inner face; cached stage), cup r 5.05 (5.25 at legs 5/6, cut flat at x −49.53), z 6–13.9,
+D socket r 3.05 (flat at u −2.7, `fits.LOCATOR`) with a 90° cone seat from z 8.0 to 9.3 (the post's 0.8 cone lies on it, 0.3
+under the post's end), floor 2.0 with an Ø3.3 hole, two pads per cup at the lowest lower-land z − TURN (14.76 / 14.95 / 14.93
+/ 15.12 for legs 0/1/2/3, mirrored 4–7; legs 3/7 pads outboard u +0.5..+2.0). Posts `leg-post-0..7` (own STLs, 0.59 g each):
+D Ø5.7 (flat at u −2.5), z 8.3–28.4, cap 3 × 9.2 × 1.2 top 29.6 with 1.0 corner chamfers, Ø2.6 teardrop pilot 8 deep;
+screws `post-screw-0..7` (M3×10 ISO 7380) are hardware parts in `verify.py`. Legs: rails to 10.2 across, a slot 6.2 wide
+swept from the post axis over the 24 poses in the leg frame (pitch 2.8–19.5°; 7.2–7.9 long at the root's mid height), upper
+lands at 27.62, lower lands at 15.5 (pose 12). Body: notch boxes to z 30.5 (12 / 13.5 at legs 2/6 / 16 at legs 3/7).
+Grams: base 30.6 (was 19.0; the plan's +6.1 g is exceeded), body 126.5, posts 4.8. Build times over the 60 s rule (a bug):
+base 137 s (wedge fuse 46 s, leg gaps 45 s, load average 8), body 122 s. Not done yet: leg number on the caps, coupon g5.
+
+**2026-12-16 (later): leg guide fixed after the FAIL 48 run.** The slot was mirrored about P (`Plane(x_dir=un, z_dir=sn)` has
+y = -upn): it leaned against the pitch, the post cut the root at its top +u and bottom -u, and on legs 1/5 the cut failed
+outright (no slot, 297 mm³ of post in the root; the screw's shank tip at z 16 in the root was the «post-screw × leg-1/5 3.9 mm³»,
+not the head: head-to-leg gap 1.60 now, no counterbore needed). Fixed in `leg_cutters` (outline (a, -b), reversed). Legs 3/7: the
+upper lands 0.15 lower (`LAND_DROP`; the cap's -u corners came to 0.12 at poses 18-19). Every leg to its post ≥ 0.25 (TURN) at the
+24 poses (scratchpad m4/p3.py). Body: notch boxes start at u -7.5 (`NOTCH_U`; -6 left the rails' inboard end 0.00-0.41 from the box
+face, legs 1/5). Posts: held through their screw (`RETAIN["with"]`, new opt-in key in `tools/cad_verify.py`: the screw moves with
+the part its thread is in, its head then bears under the cup floor; coordinator decision 2026-12-16); post × base JOINTS read the D
+bore only (`where`: z SEAT_Z1 + 0.3 .. CUP_TOP + 0.5), the cone seat stays an ALLOWED_CONTACT. The 8 posts are one shape (0.594 g,
+same extents in their frames): any post fits any socket, so no number on the caps. Openings: the posts and screws close the cups'
+holes (they are in OPENINGS' parts); the cups and wedges hang under the bowl (its bottom is at z ~13.7 beside P), so a ray leaving a
+leg window downward grazes them and the check read its waist there (278 of 279 such rays crossed the window sphere first,
+scratchpad m4/op3.py): declared as «leg window k seen under the bowl» (centre P at z 4, r 11). Speed: base 137 → 31 s warm (cached
+stages: skin + adds + supports, keyed by the supports' own sources and numbers; the window/hole cut keyed by the window outlines;
+leg gaps on the base cut to each leg's swept box, 45 → 17 s); body 122 → 55 s warm; legs keyed by what they read from legguide.py
+(a notch edit no longer rebuilds them). Cold builds are still over 60 s (base 65-79 s, body 98 s when base.stl changes: the joint
+stage is keyed by base.stl's bytes). Probes (m3/g.py): g9 legs 0-2/4-6 swing foot ≥ -0.00, legs 3/7 -0.17 at 1 of 20 swing poses;
+g10 base 30.56 g (plan +6.1 g over 27.5 exceeded by 3 g, reported), cups z 6.00 .. pads 14.95; g11 bed flats at x -49.53, bore wall
+2.16 / 2.00.
+
+**2026-12-16 (spin, LAND_DROP, base speed).** The D socket lets a post spin ±10° (0.2 a side), so the 8 posts' RETAIN now has
+`"spin": [0, 0, 1]` (the post's round faces carry the leg, spin does not let it roll; a spun cap clears the lands ≥ TURN and the body
+≥ 0.9, m4/s1.py). At ±10° legs 3/7 came to 0.2096 < TURN 0.25: `legguide.LAND_DROP[3]` 0.15 → 0.20, every leg now ≥ 0.25 at ±10°
+(s1.py: legs 0.2500, body 0.25-1.5 at legs 3/7). Base sockets: cut from the bare skin before the fuse (all 8: legs 0/6 left post × base
+0.10 / 0.025 when only 1/3/5/7 were cut), not from the whole base in the last stage (that was +100 s); post × base ≥ 0.1996 at all 8
+(d4.py). Base build: warm 42 s (window outlines 6 s, leg gaps 20 s); cold ~150 s (sockets on the skin 28 s, fuse 44 s, windows
+cut 50 s: the three are cached stages, over the 60 s rule when a window or a socket number changes: open).
+
+**2026-12-15: body-on-base joint rebuilt (`joint.py`, plan `body-on-base`, approved the same day).** What failed on the printed body:
+the LED was hidden behind the skin, four holes in the body had no function, and the body rocked on the base. Causes: the
+retention check let a part count as held by a neighbour it only touched (RETAIN needed a named «by»); nothing demanded that
+fixed parts seat on flat faces; no check asked what an opening is for or whether an LED is seen; thin plastic regions below one
+nozzle line passed; and the way on/off was checked as one straight move, not as the tilt-slide-lift it is. New checks in
+`verify.py`: **RETAIN «by»** (check 4: a part is held only by the named part, within 0.3 mm / 1.0°), **SEAT 16** (fixed parts
+touch, they do not interpenetrate: 0.002 mm³ shared outside the snap boxes, limit 0.05), **OPENINGS / LED_VISIBLE 17** (every
+opening inside a declared one, 13 of 13; both big-eye LEDs hit first by a ray from the front), **NOZZLE 18** (no region over
+5 mm² thinner than 0.4 mm), and the **rotation assembly paths** (`joint.way_on_path()`: catch gap taken up, front raised about
+the back catch 6°, slid 1.4 back, lifted 20).
+
+The joint as built (every number a named parameter in `joint.py`): two Ø4 pins (`PIN_R` 2.0, 3.5 long under the shoulder, 0.6
+tip chamfer) on the body's front wall at ±27° (`PA`), radius 39.8 about C (0, −5), i.e. (±18.07, −40.46); each on a Ø8 × 2.0
+pad whose underside is the seat at z 21.5 (`ZS`). Base sockets on wall bosses (Ø8.5): bore r 2.25 (`fits.TURN` 0.25 a side),
+4.2 deep, 0.6 lead-in; the +x socket round, the −x one a slot ±0.5 in x (two located pins would over-constrain). Three flat
+seats: the two pin shoulders and a back pad on the cup top (z 25.7, ±7 in x). The two front snap hooks are unchanged
+(`shells.snap_geometry`, PRESS, coupon c11). Back hook: the tab's foot (front face y 36.5) under a rib on the cup's outer
+face (catch z 21.0, 1.5 proud, 16 wide, catch gap `TURN`). Seam lips (check 14): a skirt 1.4 thick on the body hanging
+`LOCATOR` 0.2 inside the base's inner face behind every rim seam the front window sees; rim fills at the leg-0/4 notch
+corners. Way on at crank pose 12: up 0.25, tilt 6° about the back catch (limit 8°), slide 1.4 back, lift. The LED seat, the
+small eyes closed and the roof holes without a function closed are in the same body build.
+
+Verify (`verify-result.txt`, 2026-12-15): **PASS (0 failures, 75 warnings)**. Grams (PLA 1.24 g/cm³): body 129.3, base 19.0.
+New WARN with no explanation yet: body, upright feature thinner than Ø4, 0.2 mm² section, at (−40.2, −1.0), z 24.5–26.5 (robot
+frame; z −26.5 to −24.5 in print orientation): a sliver, not traced to a feature. The legs spin about their pins (the leg-guide
+plan is in progress). Coupon **c14** (`cad/coupons/`) prints rings cut from these two parts to test the joint before the full
+body and base are printed again.
+
+### 2026-11-28 notes
+
 
 Pipeline step 10–11 (plates and pre-print review). Done on 2026-11-28 (commit `f523368` and the working tree after it):
 

@@ -1,26 +1,33 @@
 {
- "summary": "Spider-Bot S 1.0, phase 3 simplify: N20 -> pinion 14 T -> transfer 17/13 T -> idler 2 -> 4 cranks (10 T, m 1.0) via 3 idlers; drive unit split into 3 flat screwed parts (journal-cap, motor-u, transfer-cheek), no sleeves, M3 only; grams = solid volume x 1.24 (100 % infill), from the S 1.0 STLs and boxes",
+ "summary": "Spider-Bot S 1.0, phase 3 simplify: N20 -> pinion 14 T -> transfer 17/13 T -> idler 2 -> 4 cranks (10 T, m 1.0) via 3 idlers; drive unit split into 3 flat screwed parts (journal-cap, motor-u, transfer-cheek), no sleeves, M3 only; grams = solid volume x 1.24 (100 % infill), from the S 1.0 STLs and boxes; PLAN pass 2 (rv2, 2026-12-16): g9 legs 3/7 pads outboard (dip <= 0.2 in 1 of 20 accepted), g1 a measure, post screws as parts, post 1.2 wall an accepted exception on coupon g5, ACCESS key per post, notches sized for the tilted cap",
  "parts": [
   {
    "name": "base",
-   "role": "ground: bowl with 8 open-top leg windows, keel bosses, front snap ribs, back-sheet pocket (phase 2, unchanged)",
+   "role": "ground: bowl with 8 open-top leg windows, keel bosses, front snap ribs, back-sheet pocket; + 8 wedge supports (A1, Morante 2026-12-16), one under each P: one smooth wedge from the bowl's outer face (|s| <= 7 at the top, 9.4 at z 8) to the cup (r 5.05, top 13.9), fillets >= 2 into the bowl, nothing above 13.9 or below the cup floor z 6 (probe lg7 geo.py/meas.py); cup socket Ø6.1 (LOCATOR) D-shaped (one flat, matching the post's), 5.9 deep to a 90 deg cone seat at z 8, >= 0.3 under the post's end; cup Ø10.1 where the legs' path allows (g3); floor 2.0 with an M3 hole Ø3.3 (STEEL) and the button head's seat underneath; on each cup top two flat pads beside the post (down-stop, at the lowest lower-land position - TURN; at legs 3/7 moved outboard to u +0.5..+2.0, inside the cup r 5.05: one swing pose of 20 dips <= 0.2, g9); cups 5 and 6 grown to r 5.25 on the bed side (+-40 deg about -x, legs >= 2.71 away, probe lg8/bulge.py) and cut flat at x -49.53: the print's bed faces (2.9 and 1.2 x 7.9 mm), bore wall 2.00 / 2.16 (g11)",
    "why_separate": "the ground shell",
-   "grams": 17.3,
-   "print_orient": "foot down"
+   "grams": 27.5,
+   "print_orient": "on its side, -x face down (@0,-90,0, as print/robot-blue.3mf; verify.py PRINT_ORIENT today says otherwise and is corrected to on-its-side at model time): the bed plane x -49.53 on the flats of cups 5 and 6, the bowl rim edge (x -48.53) 1.0 above it on tree support as today; A1 wedges add ~0.39 g support (probe lg7 sup.py); cup floors and button-head seats are vertical walls, no support inside the sockets; plater: the bed contact is only the two ~32 mm2 cup flats (2.9 and 1.2 x 7.9 per cup) -> brim"
   },
   {
    "name": "body",
-   "role": "shell snapped on the base, eye bores, switch window (unchanged)",
+   "role": "shell snapped on the base, eye bores, switch window; leg notches over the caps of legs 0, 1, 2, 4, 5, 6 raised to a flat top at z 30.5 (today's roof 25.3-25.8, so ~4.7-5.2 up; cap top 29.6 + tilted corner 0.16 + LEG_PATH 0.5 + 0.24) over 12 across at legs 0/1/4/5 and 13.5 at legs 2/6 (Morante 2026-12-16 «~3.6 x 12», resized by probe lg9/wayon2.py with the post tilted 1.94 deg the worst way; the cap shows inside the notch, cap and lands unchanged); rear notches (legs 3/7) widened to 16 across up to z 30.5 (the 1.0 chamfer alone: leg 7 -0.20 untilted, -0.94 tilted, leg 3 -0.73 tilted, over LEG_PATH; probe lg9/wayon.py); outside otherwise unchanged",
    "why_separate": "the visible shell, lifts off for service",
    "grams": 128.1,
    "print_orient": "roof on the bed"
   },
   {
    "name": "legs",
-   "role": "8 legs from cad/legs on the crank pins (unchanged)",
+   "role": "8 legs from cad/legs on the crank pins; at P: a vertical slot 6.2 wide (Ø5.7 post + TURN a side), 7.2-7.9 long (legs 2/6 .. 3/7), end faces flared to the pitch range (2.8-19.5 deg: +1.1-1.6 mm at the root top/bottom), root widened locally to 10.2 across (rails 2.0, 11.2-11.9 long), upper lands cut to z 27.62 under the cap (cuts 0-2.8 mm, legs 0/4 most), flat lower lands at z 15.5 cut in the root's underside (mirror of the upper lands) over the cup's two pads (down-stop, probe lg5/b2)",
    "why_separate": "each leg swings on its own pin",
    "grams": 233.6,
    "print_orient": "the plater's (cad/legs)"
+  },
+  {
+   "name": "leg-posts",
+   "role": "8 printed leg-guide posts, Ø5.7 D-section (one flat, the bed face, 2.5 from the axis) full length, z 8.3-(cap underside), a narrow cap 3 along the leg x 9.2 across x 1.2 flush with the flat (u -2.5..+0.5), its 4 corners chamfered 1.0 x 45 deg on every post (clears the rear notch at legs 3/7; the notch widens only if it does not), 0.8 x 45 deg cone at the bottom, M3 pilot Ø2.6 teardrop (point up as printed) x 8 from below, walls >= 1.2 (1.2 at the flat side, under WALL_MIN 2.0: accepted exception by Morante's standing rule «fewest changes and tests while it works» (2026-12-16), conditional on coupon g5's screw in and out x5 with no crack, g12); land gap under the cap TURN + drift 0.33 + flare 0.34 = 0.92 (probe lg5/b1); cap top 29.6 (lands 27.62, Morante 2026-12-16); leg number on the cap",
+   "why_separate": "dropped through the leg's slot after the leg is on its pin: a post printed on the base would need the slot 6.6 mm longer for the slide-on and a screw from above",
+   "grams": 5.0,
+   "print_orient": "lying on a flat (layers along the post's axis), cap flush on the bed; no support"
   },
   {
    "name": "spine",
@@ -99,7 +106,12 @@
   },
   {
    "name": "m3-screws",
-   "role": "ISO 4762 M3 self-tapping into Ø2.5 pilots: 2 x M3x5 (keel), 2 x M3x10 (strap 1, holder 1); ISO 7380 button head (Ø5.7 x 1.65, 2 mm hex key): 3 x M3x10 (idler axles 1-3) and 1 x M3x16 (transfer axle, listed as transfer-pin)",
+   "role": "ISO 4762 M3 self-tapping into Ø2.5 pilots: 2 x M3x5 (keel), 2 x M3x10 (strap 1, holder 1); ISO 7380 button head (Ø5.7 x 1.65, 2 mm hex key): 3 x M3x10 (idler axles 1-3) and 1 x M3x16 (transfer axle, listed as transfer-pin); the 8 post screws are post-screws",
+   "hardware": true
+  },
+  {
+   "name": "post-screws",
+   "role": "8 x M3x10 ISO 7380 button head (Ø5.7 x 1.65, 2 mm hex key), one per leg-guide post, from below through the cup floor into the post's pilot; in verify.py 8 parts post-screw-0..7 at their real place (as drive_verify.py SCREWS), so g2's RETAIN by [base, post-screw-k] has a holder; 12 x M3x10 button heads in all with m3-screws",
    "hardware": true
   },
   {
@@ -342,30 +354,47 @@
    "held": {
     "+x": "snap bead in the groove",
     "-x": "web",
-    "+y": "pin",
-    "-y": "pin",
-    "+z": "pin, body rim",
-    "-z": "pin"
+    "+y": "pin; at P the post in the root's slot (side faces TURN 0.25), the post free to tilt 1.94 deg in its 5.9-deep LOCATOR bore (no clamp counted, Morante 2026-12-16)",
+    "-y": "pin; at P the post in the root's slot (side faces TURN 0.25)",
+    "+z": "pin; at P the post's cap over the root's two upper lands (gap TURN + 0.33 drift + 0.34 flare, cap flush with the flat, probe lg5/b1); the leg pushes up 4.8-9.1 N at P in stance (poses 4-7)",
+    "-z": "pin; at P the root's two flat lower lands (z 15.5) on the two flat pads on the cup top (pads at the lowest land - TURN): drop at P 0.25-0.93 (probe lg5/b2); legs 3/7 pads outboard at u +0.5..+2.0: 1 of 20 swing poses dips <= 0.2 (g9, accepted)"
    },
-   "in_from": "+z then -x along the pin",
-   "apart_by": "pull off along the pin"
+   "in_from": "+z then -x along the pin over the wedge support and its pads (>= 0.56 with the pads, legs 3/7 outboard, probe lg9/slide8.py, g4); then the post dropped through the slot into its socket (+z) and an M3x10 button head from -z, base on its side",
+   "apart_by": "body off, base on its side, screw out (2 mm hex key from -z), post lifted out, leg pulled off along the pin"
+  },
+  {
+   "name": "post-in-bracket",
+   "a": "leg-posts",
+   "b": "base",
+   "type": "keyed socket, screwed from below",
+   "fit": "fits.LOCATOR",
+   "held": {
+    "+x": "socket bore Ø6.1, 5.9 deep (LOCATOR 0.2): the post may tilt 1.94 deg (counted in g1, no screw preload relied on, Morante 2026-12-16); the two flats key the cap across the slot",
+    "-x": "socket bore Ø6.1, 5.9 deep (LOCATOR 0.2): the post may tilt 1.94 deg (counted in g1, no screw preload relied on, Morante 2026-12-16)",
+    "+y": "socket bore Ø6.1, 5.9 deep (LOCATOR 0.2): the post may tilt 1.94 deg (counted in g1, no screw preload relied on, Morante 2026-12-16)",
+    "-y": "socket bore Ø6.1, 5.9 deep (LOCATOR 0.2): the post may tilt 1.94 deg (counted in g1, no screw preload relied on, Morante 2026-12-16)",
+    "+z": "its post-screw (M3x10 button head) from -z through the floor, 7.5 mm of thread in the post (pull-out ~530 N vs 9.1 N lift)",
+    "-z": "90 deg cone seat at z 8 (>= 0.3 left under the post end)"
+   },
+   "in_from": "+z through the leg's slot (cap across the slot), then the screw from -z",
+   "apart_by": "screw out from -z with the 2 mm hex key, lift the post out"
   },
   {
    "name": "body-on-base",
    "a": "body",
    "b": "base",
-   "type": "snap",
-   "fit": "fits.PRESS",
+   "type": "located snap with a back hook",
+   "fit": "fits.TURN",
    "held": {
-    "+x": "rim",
-    "-x": "rim",
-    "+y": "rear tab",
-    "-y": "front snaps",
-    "+z": "front snaps",
-    "-z": "ledge"
+    "+x": "pin in the round socket at +27 deg (TURN 0.25: play 0.25)",
+    "-x": "pin in the round socket at +27 deg (TURN 0.25); the -27 deg socket is a slot +-0.5 in x",
+    "+y": "both pins in their sockets (TURN 0.25)",
+    "-y": "both pins in their sockets (TURN 0.25)",
+    "+z": "front: two snap hooks under the front ribs (PRESS, c11); back: the tab's foot hooked under a rib on the cup's outer face (catch gap TURN 0.25, overlap 0.79, 0.54 at the pins' worst play)",
+    "-z": "three flat seats: the two pin shoulders on the socket tops (z 21.5) and the back pad on the cup top (z 25.7)"
    },
-   "in_from": "+z",
-   "apart_by": "lift the front, unhook"
+   "in_from": "+z tilted: back first (the tab's hook under the cup's rib), then the front lowered about it until the two front clicks",
+   "apart_by": "pull the front straight up (the front hooks unsnap, the body turns about the back hook) to ~6 deg, slide it 1.4 mm back (+y): the hook clears the rib; lift"
   }
  ],
  "assembly": [
@@ -457,7 +486,21 @@
    "from": "+z",
    "tool": "hand",
    "already": "spine",
-   "check": "dropped through its window, slid onto its pin, bead clicks"
+   "check": "dropped through its window, slid onto its pin over the wedge support (lower lands pass over the pads), bead clicks"
+  },
+  {
+   "part": "leg-posts",
+   "from": "+z",
+   "tool": "hand",
+   "already": "legs",
+   "check": "each post (leg number on its cap) dropped through its leg's slot into the bracket socket; the flats let the cap go only across the slot; it sits on its cone"
+  },
+  {
+   "part": "post-screws",
+   "from": "-z",
+   "tool": "2 mm hex key",
+   "already": "leg-posts",
+   "check": "each post's pilot pre-tapped on the bench first (M3x10 run in and out once, post in the fingers), so the screw drives with no push; base on its side on a folded cloth, the two lower legs lying flat on the bench; thumb on the cap through the slot (the cap bears on the root's lands, <= 0.92 up; the flat keys it), 2 mm key from -z, snug; each leg slides and tilts freely by hand over a full crank turn and does not spin on its pin"
   },
   {
    "part": "cell-holder",
@@ -531,10 +574,10 @@
   },
   {
    "part": "body",
-   "from": "+z",
+   "from": "+z, tilted: back first",
    "tool": "hand",
    "already": "everything",
-   "check": "body-on mark at crank pose 12; two front clicks"
+   "check": "body-on mark at crank pose 12; LED and switch wires at x = 0, none over the seat bosses; tab's hook under the cup's rib first, then lower the front: the pins drop in, two front clicks; it does not rock; each cap shows inside its raised notch, the rear caps clear the rear notches. Off: pull the front up, slide back, lift"
   }
  ],
  "alternatives": [
@@ -601,6 +644,128 @@
    ],
    "choice": "journal-cap tongues",
    "why": "Morante's F: the holder comes out without freeing crank 4"
+  },
+  {
+   "topic": "body-on-base location (probes scratchpad j/d2.py, a2.py, path.py on the printed STLs, 2026-12-15)",
+   "options": [
+    "A: inner front skirt at LOCATOR + back wrap at LOCATOR + pins at 40-50 deg",
+    "B: two pins at +-27 deg (round + slotted socket, TURN) + three flat seats + a back hook under a rib on the cup, body put on tilted",
+    "C: B with a front guide skirt at WINDOW 0.5"
+   ],
+   "choice": "B: two pins at +-27 deg (round + slotted socket, TURN) + three flat seats + a back hook under a rib on the cup, body put on tilted",
+   "why": "A blocks only -y and its 60 mm skirt is past LOCATOR's 40 mm; B with the body as one solid: rest overlap 0.000 mm3, play +-0.25 x/y, yaw +-0.36 deg, tilt <= 0.18 deg, pins 2.25 and bosses 1.19 from every leg at 24 poses; the back hook (Morante 2026-12-15, open question 1) replaces the rear post clips (dropped with their bumps); C adds nothing the pins do not"
+  },
+  {
+   "topic": "body-on-base back hook form",
+   "options": [
+    "the tab's foot is the hook: a 1.5 mm rib on the cup's outer face (z 21.0 catch), a groove in the tab's inner face over it, the foot's lower inner edge relieved for the tilt",
+    "a separate hook finger hanging below the tab (z < 17) under a rib low on the cup",
+    "a hook on the back pad reaching over the cup top into the cavity, under a rib on the cup's inner face"
+   ],
+   "choice": "the tab's foot is the hook: a 1.5 mm rib on the cup's outer face (z 21.0 catch), a groove in the tab's inner face over it, the foot's lower inner edge relieved for the tilt",
+   "why": "no new part of the body shows (the tab already hangs there, 0.5 off the cup); the hook is the tab's wedge, 3.4+ mm thick at the catch; a finger below z 17 shows under the body and is a thin printed tongue; a hook into the cavity sits in the back-sheet pocket the legs' sweep set"
+  },
+  {
+   "topic": "leg guide at P (the legs spun on their pins, print 2026-12-15; probes lg4/m2a-m2h.py, 8 legs x 24 poses)",
+   "options": [
+    "M2: loose printed post with a narrow cap dropped through the root slot into a keyed socket of a base bracket, M3x10 from below",
+    "M: post printed on the base bracket, the leg slid on over it, cap screwed on from above (M3x10)",
+    "1a': M3x20 button head from above through a printed flanged bushing in the root slot into a base bracket pilot",
+    "1a: vertical M3 from below through a base boss, slot in the root",
+    "1b: printed post on the base, root slot slid onto it, no cap",
+    "2: full gimbal (yoke on a vertical screw, level cross pin through a thinned root)"
+   ],
+   "choice": "M2: loose printed post with a narrow cap dropped through the root slot into a keyed socket of a base bracket, M3x10 from below",
+   "why": "Morante 2026-12-15. Roll <= 2.98 deg (foot <= 3.7 mm) with one post length; headless narrow cap, no screw above the root; M3x10 already listed; slot 7.2-7.9 (M needs it 6.6 longer for the slide-on, rails over a longer span); 1a' puts a flange and a head under the body (relief at every leg, roof 0.05-0.10 at legs 3/6/7) and needs an M3x20; 1a and 1b hold no lift (the leg pushes up 4.8-9.1 N at P); 2 has no tool room between legs 1 and 2 and 24 parts"
+  },
+  {
+   "topic": "leg roll limit (g1), Morante 2026-12-16",
+   "options": [
+    "post tilting in today's 5.9-deep bore: 4.63 deg / 4.71 mm (5.18 deg at 20 N)",
+    "post clamped by the screw on its cone: 2.96 deg / 3.0 mm",
+    "10-deep bore: 3.95 deg / 4.0 mm",
+    "slot fit closer than TURN 0.25"
+   ],
+   "choice": "post tilting in today's 5.9-deep bore: 4.63 deg / 4.71 mm (5.18 deg at 20 N)",
+   "why": "Morante: the fewest changes and tests while the leg cannot flip; clamped relies on screw preload (one more test), the 10-deep bore reaches under the bowl lip, a closer slot needs coupon proof first (probe lg5/b1)"
+  },
+  {
+   "topic": "cap visibility under the body, Morante 2026-12-16",
+   "options": [
+    "a: raise the notch tops ~3.6 over ~12 at legs 0/1/2/4/5/6, cap and lands unchanged",
+    "a+b: notch +1.6 and cap top 27.6",
+    "b: cap top 25.95, body unchanged",
+    "c: shorter/chamfered cap only",
+    "d: accept a hole in the skin",
+    "e: M or 1a'"
+   ],
+   "choice": "a: raise the notch tops ~3.6 over ~12 at legs 0/1/2/4/5/6, cap and lands unchanged",
+   "why": "roll stays 4.63 deg (a+b 5.19, b 6.11); c leaves -1.6..-2.0 in the skin; d leaves a 4 x 10 hole; e has the same conflict (probe lg5/a1, b1). Legs 3/7: the 1.0 corner chamfer on every post"
+  },
+  {
+   "topic": "down-stop at P, Morante 2026-12-16",
+   "options": [
+    "a: flat lower lands over two flat pads on the cup top at the lowest land - TURN",
+    "a': a with shorter pads along the leg at legs 3/7",
+    "b: collar on the post",
+    "c: printed snap collar",
+    "pads on the round underside, no lower lands"
+   ],
+   "choice": "a: flat lower lands over two flat pads on the cup top at the lowest land - TURN; legs 3/7 with a' pads",
+   "why": "a: feet never below ground at legs 0/1/2/4/5/6 (min -0.01..+0.16), legs 3/7 need a' (a: 3 of 20 swing poses to -1.8); b does not pass the 6.2 slot; c is 8 more fiddly parts; round pads drop up to 2.8 (probe lg5/b2)"
+  },
+  {
+   "topic": "bracket form under each P (supports), Morante 2026-12-16",
+   "options": [
+    "A1: one smooth wedge from the bowl face to the cup per leg",
+    "today: plain cup on a 3-wide web",
+    "A2: continuous rim joining the 4 cups a side",
+    "B: body fins beside each exit",
+    "C: A1 + fins"
+   ],
+   "choice": "A1: one smooth wedge from the bowl face to the cup per leg",
+   "why": "A1 legs >= 0.57 at 24 poses (today 0.60), slide-on 1.12-1.39, body way-on >= 6, +6.1 g, support ~0.39 g on the side print; A2 +17.5 g for no gain; B and C collide with legs 0-2 and the base (probe lg7 meas.out)"
+  },
+  {
+   "topic": "cups 5/6 past the side print's bed plane (x -49.53 vs the rim edge -48.53)",
+   "options": [
+    "grow cups 5/6 to r 5.25 on the bed side and flatten at x -49.53",
+    "flatten at the rim plane x -48.53",
+    "move the cups and posts 1 mm inward",
+    "no change: rest on cup 6's tangent line"
+   ],
+   "choice": "grow cups 5/6 to r 5.25 on the bed side and flatten at x -49.53",
+   "why": "-48.53 is a rim edge (2 vertices), not a face; a flat there leaves 0.99 / 1.16 to the bore (< WALL_MIN 2.0); moving the posts moves P, the motion's pivot (cad/motion.py); a tangent line is a hairline first layer. The grown side is >= 2.71 from legs 5/6 at 24 poses; bore wall 2.00 / 2.16 (probe lg8/bed.py, bulge.py)"
+  },
+  {
+   "topic": "legs 3/7 foot dip in swing (g9), rv2 2026-12-16",
+   "options": [
+    "pads outboard at u +0.5..+2.0, inside the cup r 5.05: 1 of 20 swing poses dips <= 0.2",
+    "curved lower land following the drop at P",
+    "pads shorter along the leg (a')"
+   ],
+   "choice": "pads outboard at u +0.5..+2.0, inside the cup r 5.05: 1 of 20 swing poses dips <= 0.2",
+   "why": "Morante's standing rule «fewest changes and tests while it works» (2026-12-16): the outboard pads only move two pads (probe lg9/g9u.py -0.17 / -0.19); a curved land is a new surface and a new test on the coupon; shorter pads (a') still left 3 of 20 poses to -1.8"
+  },
+  {
+   "topic": "post wall at the flat side (1.2 < WALL_MIN 2.0)",
+   "options": [
+    "accept 1.2, conditional on coupon g5 (screw in/out x5, no crack)",
+    "move the flat out to 2.0 from the pilot (thicker D, wider slot)",
+    "round post, no flat (lose the key that sets the cap across the slot)"
+   ],
+   "choice": "accept 1.2, conditional on coupon g5 (screw in/out x5, no crack)",
+   "why": "Morante's standing rule «fewest changes and tests while it works» (2026-12-16); a thicker flat widens the slot and moves the roll (g1); a round post loses the cap's keying; the coupon is already printed for g5"
+  },
+  {
+   "topic": "body way on/off vs the tilted caps (probe lg9/wayon.py, wayon2.py)",
+   "options": [
+    "raised notches 12 across at 0/1/2/4/5/6, rear notches unchanged (1.0 cap chamfer)",
+    "notches sized from the tilted-cap sweep: top z 30.5, 12 at 0/1/4/5, 13.5 at 2/6, rear widened to 16 at 3/7",
+    "a larger chamfer on the caps (1.5-2.0) and the rear notches unchanged"
+   ],
+   "choice": "notches sized from the tilted-cap sweep: top z 30.5, 12 at 0/1/4/5, 13.5 at 2/6, rear widened to 16 at 3/7",
+   "why": "with the post tilted 1.94 deg the worst way the 12 notches leave -0.29 at legs 2/6 and the chamfer alone -0.73 / -0.94 at 3/7 (below LEG_PATH); sized: min +0.15 over LEG_PATH; a 2.0 chamfer cleared only untilted (lg5/a1 +0.41) and shrinks the cap's bearing over the lands"
   }
  ],
  "acceptance": [
@@ -840,9 +1005,143 @@
    "how": "verify",
    "check": "motion",
    "priority": "must"
+  },
+  {
+   "id": "j1",
+   "text": "body held by the base alone, with the body as one solid: play <= 0.3 mm in x/y (probe +-0.25), yaw (probe +-0.36 deg) and tilt <= 1 deg (probe <= 0.18) (RETAIN body by base, play 0.3 tilt 1.0)",
+   "how": "verify",
+   "check": "retention",
+   "priority": "must"
+  },
+  {
+   "id": "j2",
+   "text": "body rests on three flat seats (pin shoulders z 21.5, back pad z 25.7); rest overlap body x base outside the front hook boxes <= 0.05 mm3 (probe 0.000) (SEAT)",
+   "how": "verify",
+   "check": "seats",
+   "priority": "must"
+  },
+  {
+   "id": "j3",
+   "text": "pins + gussets, sockets, back pad, back rib, rim fills >= LEG_PATH 0.5 from every leg at the 24 poses (probe: bosses 1.19, pins 2.25, rib 4.40, back pad 5.54, rim fills 8.26); the body's tilted path on and off at crank pose 12 (tilt 6 deg about the back catch, slide 1.4 mm +y, lift) >= LEG_PATH 0.5 from every leg (the rear-leg notches widened by the on/off path at all 24 poses, decided; probe today 0.10 at leg 7's notch); the tab-foot relief kept to |x| <= 19.5 and >= 1.07 from every interior part",
+   "how": "verify",
+   "check": "assembly",
+   "priority": "must"
+  },
+  {
+   "id": "j4",
+   "text": "coupon c14 (body ring to z 36 with a 3 x 2 flange at the cut + base ring with the TURN sockets, the back rib and hook; socket bar with round/slot holes at 0.20 and 0.25): on glass, press each corner: no clack, a 0.2 feeler does not enter under any seat; both front clicks and the back hook felt; 10 on/off cycles without whitening; off by hand: two fingers under the front rim pull it up (no tool, nothing whitens), the hook released by the 1.4 mm slide back",
+   "how": "print",
+   "priority": "must"
+  },
+  {
+   "id": "j5",
+   "text": "pin pads (rooted 1.5 into the wall, 45 deg gusset to z 28.6, r 0.5 root fillet), back pad (1.0 into the tab), back hook and back rib are FEATURES boxes >= 95 % inside their part (cad_verify check 15)",
+   "how": "visual",
+   "priority": "must"
+  },
+  {
+   "id": "j6",
+   "text": "wires (LEDs, switch to the JST) run at x = 0, >= 3 mm from the seat bosses; no wire over the bosses when the body goes on",
+   "how": "visual",
+   "priority": "must"
+  },
+  {
+   "id": "j7",
+   "text": "check 17 openings and check 14 CLOSED PASS clean before printing: the mouth-seam entries removed from the spec's exceptions, no undeclared opening at the front rim (the leg-0/4 notch's front corner filled, 29-36 deg, legs >= 8.26 away); front rim 0.2 over the base (window from _PZ0 unchanged; re-run on the build)",
+   "how": "visual",
+   "priority": "must"
+  },
+  {
+   "id": "g1",
+   "text": "MEASURE (spec MEASURE + check 4): roll of each leg against its post held fixed (check 4 RETAIN by [its crank, base, its post], crank fixed, every motion step) + the post's own tilt from g2 (1.94 deg) <= 4.8 deg and <= 4.8 mm at the foot (Morante 2026-12-16; probe lg5/b1: 4.63 deg / 4.71 mm, 5.18 deg at 20 N sideways); no clamp, no deeper socket; play <= 1.0 mm",
+   "how": "measure",
+   "priority": "must",
+   "gate": "cad_verify"
+  },
+  {
+   "id": "g2",
+   "text": "RETAIN of each post by [base, its post-screw-k] (8 screws modelled as parts): play <= 0.2 mm (LOCATOR bore), tilt <= 2.0 deg (1.94 in the 5.9-deep bore, unclamped), seated on its cone with >= 0.3 under its end",
+   "how": "verify",
+   "check": "retention",
+   "priority": "must"
+  },
+  {
+   "id": "g3",
+   "text": "motion, 24 poses: every leg clears the wedge supports by >= LEG_PATH 0.5 (probe lg7: 0.57-0.71, legs 3/7 the limit) and the posts and caps by >= TURN at the slot faces and the upper and lower lands; the lower lands over the pads >= TURN at rest; support, socket and post are FEATURES boxes >= 95 % inside their part",
+   "how": "verify",
+   "check": "motion",
+   "priority": "must"
+  },
+  {
+   "id": "g4",
+   "text": "assembly: each leg slides on over its wedge support and pads >= LEG_PATH 0.5, except the lower lands over their pads (TURN) (probe lg9/slide8.py with the legs 3/7 pads outboard: min 0.56 at leg 0); each post drops in from +z >= 0.5 past every leg (probe legs 0/4 1.88-1.92); ACCESS: one tool(...) per post-screw, a 2 mm hex key + Ø5.7 head along +z from z <= -10 to the cup floor, >= 0.5 from base and legs at all 24 poses (probe rv2/key.py: base >= 17.2, legs >= 58.8); body on and off along joint.way_on_path >= LEG_PATH from every cap with the post tilted 1.94 deg the worst way (cap envelope: ~0.7 sideways, a corner up 0.16) through the raised notches (top z 30.5; 12 across at 0/1/4/5, 13.5 at 2/6) and the widened rear notches (16 at 3/7) (probe lg9/wayon2.py: min +0.15 over LEG_PATH at leg 6, 24 tilt directions x 71 path samples; today's 12 / chamfer-only notches: -0.29 at 2/6, -0.73 / -0.94 at 3/7) and from the supports (lg7 >= 6); and back out",
+   "how": "verify",
+   "check": "assembly",
+   "priority": "must"
+  },
+  {
+   "id": "g5",
+   "text": "coupon g5 (~10 g): one leg-root stub in the leg's real plating with its slot, upper and lower lands; a post with its cap; a wedge-support piece with cup, socket and pads on a real 2 mm bowl strip; the M3x10 ISO 7380. Slot variants 0.15 / 0.20 / 0.25 a side: slides and tilts through the full range by hand; side gaps by feeler <= the variant + 0.1 a side; cap gap 0.6-1.0 by feeler; roll at the stub's end scaled to the foot <= 4.8 deg; feelers in both side gaps, under the cap and under the lower lands (<= TURN + 0.1 at the lowest pose) before and after 2 kg (~20 N) sideways at the cap 1 min: change <= 0.1, no crack or creep; an upward pull of ~1 kg at P for 1 min: cap lift <= 0.1 more, no crack; screw in and out 5 times with the post loose in the socket (thumb on the cap), no stripping, no crack at the post's 1.2 flat-side wall (g12), the post not pushed out; the post seats on its cone and does not touch the floor. g5 cannot test g9 (the foot dip needs the whole leg and crank)",
+   "how": "print",
+   "priority": "must"
+  },
+  {
+   "id": "g6",
+   "text": "looks: the legs change only at the root (slot, rails, upper and lower lands), the base only under each root (8 wedge supports with pads, the bed flats on cups 5/6), the body only at the 6 raised notch tops (top z 30.5, 12 / 13.5 across, the cap seen inside) and the rear notches of legs 3/7 widened to 16; checks 14 and 17 PASS; Morante approves the render",
+   "how": "morante",
+   "priority": "must"
+  },
+  {
+   "id": "g7",
+   "text": "the slot's two bearing faces and the lower lands printable: cad/legs plates the legs at an angle where both slot faces overhang <= 45 deg (today +-110 deg: one face 70 deg) and the lower lands carry no support inside the slot; if none, coupon g5 proves the 70 deg face",
+   "how": "print",
+   "priority": "must"
+  },
+  {
+   "id": "g8",
+   "text": "baseline: the full cad_verify run re-run on the current build at model time (verify-result.txt is older than out/base.stl) before the M2 changes, so «stays PASS» compares like with like",
+   "how": "verify",
+   "check": "retention",
+   "priority": "must"
+  },
+  {
+   "id": "g9",
+   "text": "down-stop: no foot below ground in swing, 24 poses: legs 0/1/2/4/5/6 >= -0.02 (probe lg5/b2: -0.01..+0.16); legs 3/7 with the pads outboard at u +0.5..+2.0: foot >= -0.2 at the 20 swing poses, below ground in at most 1 of 20 (probe lg9/g9u.py: leg 3 -0.17 at pose 20, leg 7 -0.19 at pose 8, drop there 0.37 / 0.38), accepted by Morante's standing rule «fewest changes and tests while it works» (2026-12-16) instead of a curved land or shorter pads",
+   "how": "verify",
+   "check": "motion",
+   "priority": "must"
+  },
+  {
+   "id": "g10",
+   "text": "wedge supports A1: one smooth solid per leg from the bowl face to the cup, fillets >= 2 into the bowl, nothing above z 13.9 or below z 6, base +6.1 g over the plain cups (27.5 g)",
+   "how": "verify",
+   "check": "keep-in",
+   "priority": "must"
+  },
+  {
+   "id": "g11",
+   "text": "side print: the base's lowest x is the two cup flats at -49.53 (legs 5/6); bore wall there >= WALL_MIN 2.0 (probe 2.00 / 2.16); no support inside any socket",
+   "how": "verify",
+   "check": "print",
+   "priority": "must"
+  },
+  {
+   "id": "g12",
+   "text": "accepted exception: post wall 1.2 at the flat side, under WALL_MIN 2.0 (Morante's standing rule «fewest changes and tests while it works» (2026-12-16)), on condition that coupon g5's screw in and out x5 leaves no crack; if it cracks, the flat moves to 2.0 from the pilot (D-section 2.0 + 1.3 from the axis) and g5 is reprinted",
+   "how": "print",
+   "priority": "must"
   }
  ],
- "open_questions": [],
- "diagram": "base > keel 2 M3x5 > spine set [spine, cranks, idlers, journal-cap (slots 1-4) + axle 3, transfer, motor-u + axles 1-2, transfer-pin (from -x)] > legs > cell-holder (M3x10 into ear 2) > N20 + pinion > transfer-cheek (1 M3x10 strap) > cells > lid > body",
- "_validated": "6fac7f12b2c84036:4fe713b66597"
+ "open_questions": [
+  {
+   "options": [
+    "0.2 mm gap (LOCATOR), even all round",
+    "0 at the front centre (the rim touches there too: a fourth contact, can rock again)"
+   ],
+   "default": "0.2 mm gap (LOCATOR), even all round",
+   "q": "Seam gap at the front once the body sits on its seats (front rim raised 0.2 above the base wall top)"
+  }
+ ],
+ "diagram": "images/plan-leg-guide-es.png",
+ "_validated": "6fac7f12b2c84036:c3c1d30579ff"
 }

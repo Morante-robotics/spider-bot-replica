@@ -226,13 +226,14 @@ def switch():
 
 # 5 mm LEDs (datasheet: Ø5 dome/body, flange Ø5.8 x 1, 8.6 overall) in the big eyes' bores (shells.led_pos, flange on the floor's
 # back face LEDF behind the bore floor, dome forward in the bore); 1/4 W resistors Ø2.3 x 6.5 upright behind them (leads bendable, no volume)
-LED_D, LED_FL_D, LED_FL_H, LED_H = 5.0, 5.8, 1.0, 8.6
+LED_D, LED_FL_D, LED_FL_H, LED_H = SH.LED_D, SH.LED_FL_D, SH.LED_FL_H, SH.LED_H
 RES_D, RES_L, RES_GAP = 2.3, 6.5, 2.0
-RES_Z0 = LED_FL_D / 2 + 0.1                           # resistor's foot just above the LED flange (leads bent up, as the probe's RYO layout)
+RES_BORE_R = 8.2                                      # clear radius of the eye bore at y -49..-47.5 (section of body.stl 2026-12-15; 9.5 further back)
+RES_Z0 = RES_BORE_R - 0.5 - F.LOCATOR.side - RES_L   # resistor's top 0.5 + LOCATOR inside the bore's clear radius (it stood in the wall); leads bent up, as the probe's RYO layout
 BO = SH.BO
 def led_axis(sx):
     x, y, z = SH.led_pos(sx)
-    return x, y + SH.LEDF + F.LOCATOR.side - (LED_H - LED_FL_H), z      # dome tip: the flange's front face LOCATOR off the floor's back face
+    return x, SH.led_apex_y() - SH.LED_STICK, z      # dome tip: LED_STICK in front of the eye's apex, the flange's front face on the seat tube's back end
 def leds():
     out = []
     for sx in (1, -1):

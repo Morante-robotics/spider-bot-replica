@@ -30,6 +30,8 @@ cuando are still read):
 Optional extras (not MISSING when absent): "decisions": ["..."] under section 1; "extra": [{"title": "...",
 "items": ["..."]}] after section 2 (cleaning, what not to do); "hardware_note": ["..."] under the hardware table
 (stand-ins, what is not needed yet); "glossary": [["term", "meaning"]] at the end.
+Coupon kits (a spec with no ASSEMBLY): "test_steps": [{"title": "...", "image": "file in the kit's folder", "do": "...",
+"pass": "...", "n": "optional circle label"}] fill section 4 instead of the spec's steps, and "measure": ["..."] section 5 instead of MEASURE.
 "bench": where the model axes point on the bench (up/down/toward/away/left/right; the spec's BENCH_POSE does the same
 and wins): a bench step then reads «on the bench: down» instead of «in from the +X side». MEASURE's "when" is shown
 per measurement (when_<lang>, or notes "when", or the "when" as given); none: a MISSING line.
@@ -360,7 +362,8 @@ def main():
             return f'<img src="data:image/png;base64,{base64.b64encode(f.read()).decode()}">'
 
     from cad_verify import steps
-    seq = steps(spec)           # a step may move a tuple of parts as one body, or be done on the bench
+    own_steps = notes.get("test_steps")
+    seq = [] if own_steps else steps(spec)           # a step may move a tuple of parts as one body, or be done on the bench
     marks = getattr(spec, "MARKS", {})
     title = notes.get("title", T["title"])
     out = [f"<!doctype html><html lang={lang}><meta charset=utf-8>"
@@ -412,10 +415,17 @@ def main():
 
     out.append(f"<h2>{T['s4']}</h2>")
     f_ex, f_ms, f_step = T["files"]
-    ex = figures.exploded(spec, meshes, os.path.join(args.outdir, f_ex), lang=lang)
+    ex = None if own_steps else figures.exploded(spec, meshes, os.path.join(args.outdir, f_ex), lang=lang)
     if ex:
         out.append(f"<p>{T['exploded']}</p>" + img(ex))
-    pics = figures.step_pictures(spec, meshes, args.outdir, lang=lang, prefix=f_step)
+    for k, st in enumerate(own_steps or []):
+        out.append(f'<div class="paso"><p><span class="n">{esc(st.get("n", k + 1))}</span><b>{esc(st["title"])}</b></p>')
+        if st.get("image"):
+            out.append(img(os.path.join(args.outdir, st["image"])))
+        out.append(f"<p>{esc(st['do'])}</p>" if st.get("do") else falta(T["m_step"].format(k + 1)))
+        out.append(f'<p class="ok">✓ {esc(st["pass"])}</p>' if st.get("pass") else falta(T["m_check"].format(k + 1)))
+        out.append("</div>")
+    pics = [] if own_steps else figures.step_pictures(spec, meshes, args.outdir, lang=lang, prefix=f_step)
     for k, (st, pic) in enumerate(zip(seq, pics)):
         d = st["d"]
         # notes are keyed by the part, or for a sub-assembly by «a + b + c» (else its first part's note)
@@ -431,12 +441,15 @@ def main():
         out.append(f'<p class="ok">✓ {esc(notes["check"][n])}</p>' if notes.get("check", {}).get(n)
                    else (falta(T["m_check"].format(k + 1)) if d is not None else ""))
         out.append("</div>")
-    if not seq:
+    if not seq and not own_steps:
         out.append(falta(T["m_order"]))
 
     out.append(f"<h2>{T['s5']}</h2>")
-    ms = figures.measure_sheet(spec, meshes, os.path.join(args.outdir, f_ms), lang=lang)
-    out.append(img(ms) if ms else f"<p>{T['nothing']}</p>")
+    ms = None if notes.get("measure") else figures.measure_sheet(spec, meshes, os.path.join(args.outdir, f_ms), lang=lang)
+    if notes.get("measure"):
+        out.append("<ul>" + "".join(f"<li>{esc(x)}</li>" for x in notes["measure"]) + "</ul>")
+    else:
+        out.append(img(ms) if ms else f"<p>{T['nothing']}</p>")
     if ms:
         # when each one is taken: MEASURE's "when_<lang>", else notes["when"][what], else the "when" as given
         out.append("<table><tr>" + "".join(f"<th>{h}</th>" for h in T["th_meas"]) + "</tr>")

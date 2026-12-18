@@ -207,6 +207,10 @@ def _leg_right(i):
         pr = Plane(origin=tuple(pa), x_dir=tuple(t_), z_dir=tuple(u_)) * (Rot(0, 0, 45) * Box(sq, sq, L_ + ov, align=(Align.CENTER, Align.CENTER, Align.MIN)))
         ch = pr if ch is None else ch + pr
     leg = leg - (ch & slab(x0 - 0.6, x1 + SLIT_END))
+    import legguide as LG                             # leg guide at P (plan legs): rails, slot, upper and lower lands
+    la, lc, _ = LG.leg_cutters(i)
+    leg = fuse_all([leg] + la)
+    leg = leg.cut(*lc)
     return one(leg)          # a 12 mm3 sliver of the cut hub dropped
 def _along(sh, p0, u):
     """sh built along +z from the origin, turned onto u and moved to p0."""
@@ -216,10 +220,17 @@ def _along(sh, p0, u):
         from OCP.gp import gp_Ax1
         t.SetRotation(gp_Ax1(gp_Pnt(0, 0, 0), gp_Dir(*(v / s))), math.radians(ang)); sh = Solid(BRepBuilderAPI_Transform(sh.wrapped, t, True).Shape())
     return Pos(*p0) * sh
+def _leg_guide_key():
+    """what the legs take from legguide.py (rails, slot, lands): the functions' source and their numbers, not the whole file
+    (a notch or post edit rebuilt the 4 legs, 110 s)"""
+    import legguide as LG
+    return (srch(LG.leg_cutters, LG.slot_outline, LG.slot_span, LG.post_axis_in_leg, LG.frame, LG.local, LG._ccw, LG.xf),
+            LG.SLOT_HW, LG.RAIL_HW, LG.RAIL_END, LG.LAND_TOP, tuple(sorted(LG.LAND_DROP.items())), LG.LOW_LAND, LG.K_MID, LG.CAP_S,
+            LG.CAP_TOP, LG.POST_R, LG.PZ, LG.TURN)
 def leg(Lg):
     i = Lg % 4
     key = ("leg18", i, CONE_TILT[i], CONE_FLARE[i], tuple(CONE_AXIS[i]), SLIT_END, SLIT_CHAMFER, flare_end(i), END_PAD, snap_bead_r(i), TUBE_X1[i], BORE_R[i], END_RS[i], SNAP_WALL, SNAP_NECK_R, SNAP_BW, SNAP_SLIT, FLARE_DEG[i], CL.PINX, S, HUBCUT, TAIL, PB, JOINT_R, JOINT_BLEND_DR, JOINT_BLEND_L, stamp("cad/legs/build.py", "cad/motion.py"), FE.D23, FE.D23C,
-           FACE_CHAMFER, HUBFLANGE_L, HUBFLANGE_R, srch(_leg_right, _along))
+           FACE_CHAMFER, HUBFLANGE_L, HUBFLANGE_R, srch(_leg_right, _along), _leg_guide_key())
     sh = cached(f"leg{i}", key, lambda: _leg_right(i))
     return sh if Lg < 4 else mirror_x(sh)
 
@@ -430,8 +441,43 @@ def base():
     cuts = [prism(*W.window(Lg)) for Lg in range(8)] + [pk_cut] \
         + [cyl(x, y, DR.M3_HEAD_R + F.STEEL.side, zf - 1.0, zf + zh) for x, y, zh, _ in DR.KEEL_SCREWS] \
         + [cyl(x, y, DR.M3_HOLE_R, zf + zh - 0.5, DR.ZKEEL0 + 1.0) for x, y, zh, _ in DR.KEEL_SCREWS]
-    b = b0.fuse(*adds); tick(f"fuse {len(adds)}")
-    b = b.cut(*cuts); tick(f"cut {len(cuts)}")
+    import joint as JT                                                  # body-on-base joint: socket bosses, back rib; sockets, rear post trims
+    ja, jc = JT.base_features(sys.modules[__name__]); adds += ja; cuts += jc
+    import legguide as LG                                               # leg guide at P (plan post-in-bracket): wedge supports, cups, pads; sockets
+    # keyed by what the supports are built from (not the whole legguide.py: a leg or post edit left it cold, 46 s): the
+    # functions' source and the numbers they read, the legs' frames (pads), and the bowl
+    wsrc = (LG.wedge_add, LG.socket_cut, LG.lower_land_pads, LG.pad_top, LG.local, LG.frame, LG._plane, LG._dpoly, LG._ccw)
+    wnum = tuple((k, getattr(LG, k)) for k in ("CUP_R", "CUP_TOP", "CUP_Z0", "FLOOR_T", "SOCK_R", "SOCK_FLAT", "SOCK_Z0", "SEAT_Z1", "HOLE_R", "LEAD",
+                                               "PAD_U", "PAD_S0", "PAD_S1", "WEDGE_S_TOP", "WEDGE_S_SLOPE", "WEDGE_FIL", "BED_X", "BED_CUPS",
+                                               "LOW_LAND", "K_MID", "TURN", "POST_R", "POST_FLAT", "NPOSE"))   # only what the supports read (a NOTCH_U edit left all three base caches cold)
+    wkey = (srch(*wsrc), repr(wnum), [np.round(LG.frame(Lg)["Ts"][k], 6).tolist() for Lg in range(8) for k in (0, LG.K_MID)],
+            _file_key("cad/base/build.py"), BASE_WALL, CAV_IN, S, srch(base_cavity))
+    # the skin, its fixed adds and the 8 supports do not depend on the legs: one cached stage (the supports' fuse into the
+    # skin cost 25 s a build). The supports sit inboard of P, the windows outboard in the wall: cutting the windows after
+    # the fuse leaves the supports whole (FEATURES boxes and check 17 prove it)
+    fkey = (wkey, _file_key("cad/robot/joint.py", "cad/robot/drive.py"), srch(back_pocket, snap_geometry, base_skin, fuse_one), F.STEEL.side, KEEL_BOSS_R, 'sockets on the skin')
+    wp = os.path.join(CACHE, f"wedges_{khash(wkey)}.brep")
+    if os.path.exists(wp): wd = import_brep(wp)
+    else:
+        wd = fuse_one([LG.wedge_add(Lg) for Lg in range(8)]).cut(base_cavity()).cut(*[c for Lg in range(8) for c in LG.socket_cut(Lg)]); export_brep(wd, wp)
+    tick("8 wedge supports less the cavity, sockets cut")
+    fp = os.path.join(CACHE, f"basefixed_{khash(fkey)}.brep")
+    if os.path.exists(fp): b = import_brep(fp); tick("skin + adds + supports (cached)")
+    else:
+        # the bowl's own wall passed through the D bores of legs 1/3/5/7 at z 12.8-13.9 (post x base 0.00; m4/d2.py): the
+        # sockets are cut from the bare skin (simple, 8 s) before the fuse; the supports come already cut
+        b0s = b0.cut(*[c for Lg in range(8) for c in LG.socket_cut(Lg)]); tick("sockets cut from the skin")
+        b = b0s.fuse(*adds, wd); tick(f"fuse {len(adds)} + supports"); export_brep(b, fp)
+    # the windows reach z 12.9-13.7 (scratchpad m4/w.py), under the cups' tops and pads: each window prism less the supports,
+    # so (skin + supports) - (windows - supports) = (skin - windows) + supports, the supports whole as before the cache
+    wins = [W.window(Lg) for Lg in range(8)]
+    ckey = (fkey, [(np.round(np.asarray(CU.ccw(pl), float), 4).tolist(), np.round(np.asarray(fr), 6).tolist(), np.round(dr, 4).tolist()) for pl, fr, dr in wins],
+            srch(back_pocket), F.STEEL.side, DR.M3_HEAD_R, DR.M3_HOLE_R, DR.ZKEEL0, list(DR.KEEL_SCREWS))
+    cp = os.path.join(CACHE, f"basecut_{khash(ckey)}.brep")        # the cut on the supported skin is 26 s: keyed by the windows' outlines (the legs)
+    if os.path.exists(cp): b = import_brep(cp); tick("windows and holes cut (cached)")
+    else:
+        cuts = [c.cut(wd) for c in cuts[:8]] + cuts[8:]; tick("windows less the supports")
+        b = b.cut(*cuts); tick(f"cut {len(cuts)}"); export_brep(b, cp)
     ss = sorted(b.solids(), key=lambda x: -x.volume)
     for x in ss[1:]:
         bb = x.bounding_box(); print(f"    [base] dropped a loose piece of {x.volume:.2f} mm3 at {np.round([bb.min.X, bb.min.Y, bb.min.Z], 1).tolist()}..{np.round([bb.max.X, bb.max.Y, bb.max.Z], 1).tolist()}", flush=True)
@@ -439,10 +485,18 @@ def base():
     assert b.is_valid and len(b.solids()) == 1, f"base: valid {b.is_valid}, {len(b.solids())} solids"
     rows = CU.leg_gaps(CU.mesh_of(b, 0.02, 0.2), legs, leg_frame, PIV, A_ALL)
     for Lg, what, g, at in rows:
-        need = 0.4 if what == "poses" else 0.0
+        need = F.TURN.side - 0.01 if what == "poses" else 0.0   # the closest is the lower lands over the cup's pads: the down-stop at TURN (plan legs-on-pins); the windows' LEG_OPEN is cad_verify's
         print(f"    [base] leg {Lg} {what:8s} min gap {g:.2f} at {at}{'  FAIL' if g <= need else ''}", flush=True)
     tick("leg gaps"); print(f"    [base] volume {b.volume:.1f} mm3, {len(b.faces())} faces, valid, 1 solid", flush=True)
     return b
+def base_cavity():
+    """the bowl's inner skin (cad/base skin(wall)) in the robot frame, solid: the wedge supports are cut by it so that
+    nothing pokes into the cavity. Cached like base_skin."""
+    key = ("cavity", hashlib.sha1(open(os.path.join(ROOT, "cad", "base", "build.py"), "rb").read()).hexdigest()[:12], BASE_WALL, CAV_IN, S, srch(to_robot))
+    p = os.path.join(CACHE, f"base_cavity_{khash(key)}.brep")
+    if os.path.exists(p): return import_brep(p)
+    sh = to_robot(BA.skin((BASE_WALL - CAV_IN) / S, 1.0)); export_brep(sh, p); return sh
+CAV_IN = 0.3                             # the supports stop this far short of the bowl's inner face (inside the 0.84 wall): no coincident faces in the fuse
 def base_skin():
     """cad/base's bowl at wall BASE_WALL in the robot frame (6 s), kept as a BREP keyed by cad/base/build.py's text."""
     key = (hashlib.sha1(open(os.path.join(ROOT, "cad", "base", "build.py"), "rb").read()).hexdigest()[:12], BASE_WALL, S, srch(to_robot))
@@ -459,16 +513,33 @@ def eye_cups():
     cups = []
     for x, yb, z, n in EYES:
         c = EY.cup(**dict(EY.CUPS[n], C=(0, 0, 0))); R, L = EY.CUPS[n]["R"], EY.CUPS[n]["L"]
+        if n == "small-eye":                                    # solid (the 0.3 dome was under the nozzle's line; a hollow one is a sealed void): same outside
+            P = lambda x, y: EY.Vector(x, y, 0); a, b = R - EY.CUPS[n]["RF"], EY.CUPS[n]["H"]; RF, H = EY.CUPS[n]["RF"], b
+            outer = EY.Edge.make_ellipse(a, b, EY.Plane(origin=(RF, H, 0)), start_angle=270, end_angle=360)
+            c = EY.revolve(EY.Face(EY.Wire([EY.Edge.make_line(P(0, 0), P(RF, 0)), outer, EY.Edge.make_line(P(R, H), P(R, L)),
+                                            EY.Edge.make_line(P(R, L), P(0, L)), EY.Edge.make_line(P(0, L), P(0, 0))])), EY.Axis.Y).solids()[0]
+        if n == "eye":                                          # LED seat: tube from the dome's back, hole through the dome's centre
+            ax = lambda r, y0, y1: Pos(0, y0, 0) * Rot(-90, 0, 0) * Cylinder(r, y1 - y0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+            c = c + ax(LED_SEAT_R / S, 0.5, LED_STOP_Y / S) - ax(LED_HOLE_R / S, -1.0, LED_STOP_Y / S + 1.0)
         if n == "eye":                                          # collar to the bore wall: the cup is held by the body
             c = c + Pos(0, L - 1.0, 0) * Rot(-90, 0, 0) * (Cylinder(BO.EYE_BORE_R + 0.1, 1.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
                                                            - Cylinder(R - 0.3, 1.0, align=(Align.CENTER, Align.CENTER, Align.MIN)))
         cups.append(Pos(x, yb - L, z) * c)
     return cups
+LED_D, LED_FL_D, LED_FL_H, LED_H = 5.0, 5.8, 1.0, 8.6     # 5 mm LED (datasheet): Ø5 dome/body, flange Ø5.8 x 1, 8.6 overall
+LED_STICK = 2.5                              # the LED's dome tip sticks out this far in front of the eye's apex (Morante: «asomando por el centro»; brief 2-3 mm)
+LED_HOLE_R = LED_D / 2 + F.TURN.side         # hole through the dome's centre and the seat tube
+LED_SEAT_R = LED_HOLE_R + F.WALL_MIN         # seat tube outer radius (wall WALL_MIN)
+LED_STOP_Y = LED_H - LED_FL_H - LED_STICK - F.LOCATOR.side    # seat tube's back end, behind the apex (robot frame, mm): LOCATOR (fixed, glued) in front of the flange's front face
+LED_FLOOR_R = LED_FL_D / 2 + F.TURN.side     # hole in the bore floor: the flange goes through from inside
 LED_R = 2.5                                  # 5 mm LED (datasheet: Ø5 body, flange Ø5.8 x 1): the bore is LED_R + TURN a side, the floor's back face stops the flange
 SW_THROW = 1.5                               # SS12D00 lever travel between positions: 1.5 mm (the usual SS12D00 pitch; hardware.md gives no figure)
 SW_SLOT_Y = 12.0 * FE.K                             # lever slot length along y (through the back wall)
 SW_KEEP_REACH = 0.0                          # keeper ribs/top bar reach this far behind the switch's back face (the switch sits embedded in the wall: they end on that face, inside the skin)
 W_KEEP = F.WALL_MIN                                 # keeper wall (loaded, rules 3.2)
+def led_apex_y():
+    """the big eye's dome apex y, robot frame."""
+    return (EYES[0][1] - EY.CUPS["eye"]["L"] - ORIGIN[1]) * S
 def led_pos(sx):
     """LED sx (+-1) axis point on the big eye's bore floor, robot frame."""
     return sx * BO.EYE_DX * S, (BO.EYE_BORE_BACK - ORIGIN[1]) * S, (BO.EYE_Z - ORIGIN[2]) * S
@@ -488,7 +559,7 @@ def body_static():
     cells and switch (their bounding boxes + LOCATOR) and the strip under the holder (one cut)."""
     import power as PW
     key = (_file_key("cad/body/build.py", "cad/eyes/build.py", "cad/robot/power.py"), S, srch(body_static, pocket_keepout, body_skin, eye_cups, snap_geometry, finger_root, front_panel, led_pos, to_robot),
-           PKT, SNX, SNW, SNT, SNZ, RIBD, SNG, PANEL_T, PANEL_XW, PANEL_M, PANEL_RAY, PANEL_BASE_TOP, PANEL_GAP, LEDB0, LEDB1, LED_R, SW_THROW, SW_SLOT_Y, SW_KEEP_REACH, W_KEEP, STRIP_X, STRIP_X2, STRIP_Y0, STRIP_Y1, STRIP_Z0, STRIP_Z1, STRIP_Z2)
+           PKT, SNX, SNW, SNT, SNZ, RIBD, SNG, PANEL_T, PANEL_XW, PANEL_M, PANEL_RAY, PANEL_BASE_TOP, PANEL_GAP, LEDB0, LEDB1, LED_R, LED_FLOOR_R, LED_STOP_Y, LED_SEAT_R, LED_HOLE_R, SW_THROW, SW_SLOT_Y, SW_KEEP_REACH, W_KEEP, STRIP_X, STRIP_X2, STRIP_Y0, STRIP_Y1, STRIP_Z0, STRIP_Z1, STRIP_Z2)
     p = os.path.join(CACHE, f"body_static_{khash(key)}.brep")
     if os.path.exists(p) and os.path.exists(p + ".npz"):
         import trimesh
@@ -507,8 +578,7 @@ def body_static():
     tw, ty0, ty1, tz = BO.TAB; ty = (ty0 - ORIGIN[1]) * S; dp, hx, z0, z1 = PKT
     cuts = [Pos(0, ty - 1.0, z0 - 0.5) * Box(2 * hx + 1.0, dp + 1.0, z1 - z0 + 1.0, align=(Align.CENTER, Align.MIN, Align.MIN)), pocket_keepout()]
     for sx in (-1, 1):
-        x, y, z = led_pos(sx); cuts.append(cylA((x, y - LEDB0, z), LED_R + F.TURN.side, LEDB1 + LEDB0))
-        cuts.append(cylA(((BO.CX + sx * BO.SEYE_DX - ORIGIN[0]) * S, (BO.SEYE_BACK - ORIGIN[1]) * S - LEDB0, (BO.SEYE_Z - ORIGIN[2]) * S), BO.SEYE_BORE * S, LEDB1 + LEDB0))
+        x, y, z = led_pos(sx); cuts.append(cylA((x, y - LEDB0, z), LED_FLOOR_R, LEDB1 + LEDB0))
     cuts.append(Pos(-(lx / 2 + SW_THROW / 2 + st), y1 - 0.5, zs - lz / 2 - st) * Box(lx + SW_THROW + 2 * st, SW_SLOT_Y, lz + 2 * st, align=MIN))
     r = F.LOCATOR.side
     # switch pocket opened 2.5 forward into the cavity: the leaning back wall left a wedge in front of it (z 29.6-31.2)
@@ -530,14 +600,27 @@ def body():
     _T0[0] = time.time()
     b, bm = body_static(); tick("skin + fixed features")
     legs = {Lg: leg_mesh(Lg) for Lg in range(8)}
+    import joint as JT, trimesh
+    bpath = os.path.join(OUT, "base.stl"); assert os.path.exists(bpath), "body: build the base first (its rim, sockets and rib set the body's joint)"
+    base_m = trimesh.load(bpath)
+    jc, ja, jinfo, _ = JT.body_features(sys.modules[__name__], bm, base_m, CACHE); tick(f"joint features {jinfo}")
+    path = JT.body_path(jinfo["tabf"], th1=JT.TILT_MAX) + JT.body_path(jinfo["tabf"])          # the way off (on = reverse): to 8 deg, and 6 deg + slide 1.4 + lift
+    cpath = JT.cutter_path(jinfo["tabf"])
     lc = CU.body_cutters(bm, {Lg: leg_mesh(Lg, samples=True) for Lg in range(8)}, leg_frame, PIV,
-                         BRELD, F.NEIGHBOUR.side + 0.1, KC, CL.LIFTD, RIMR, reach=30.0); tick(f"{len(lc)} leg cutters")
+                         BRELD, BRELD + 0.15, KC, CL.LIFTD, RIMR, reach=30.0, path=cpath, path_poses=range(24), path_legs=JT.PATH_LEGS); tick(f"{len(lc)} leg cutters")
     from build123d import Plane, Polygon as BPoly, extrude
     def prism(poly, fr, dr):
         t, z, n = fr; pl = Plane(origin=tuple(n * dr[0]), x_dir=tuple(t), z_dir=tuple(n))
         return extrude(pl * BPoly(*[tuple(p) for p in CU.ccw(poly)], align=None), dr[1] - dr[0])
     for poly, fr, dr, what in lc: print(f"    [body] {what}: {len(poly.exterior.coords) - 1} sides, {dr[1] - dr[0]:.1f} deep", flush=True)
     cuts = [prism(*x[:3]) for x in lc]
+    import legguide as LG                                               # leg guide at P: notch tops raised over the posts' caps (plan body, lg9/wayon2.py)
+    cuts += [LG.notch_cut(Lg, LG.NOTCH_Z0) for Lg in range(8)]
+    jkey = (_file_key("cad/robot/out/base.stl", "cad/robot/joint.py"), srch(body_static), os.path.basename(str(getattr(b, "_cache_p", ""))), round(float(b.volume), 3))
+    jp = os.path.join(CACHE, f"body_joint_{khash(jkey)}.brep")
+    if os.path.exists(jp): b = import_brep(jp); tick("joint (cached)")
+    else:                                                               # the joint does not depend on the legs: one cached stage
+        b = b.cut(*jc); tick(f"cut {len(jc)} joint"); b = b.fuse(*ja); tick(f"fuse {len(ja)} joint features"); export_brep(b, jp)
     b = b.cut(*cuts); tick(f"cut {len(cuts)}")
     ss = sorted(b.solids(), key=lambda x: -x.volume)
     for x in ss[1:]:
@@ -545,10 +628,14 @@ def body():
     b = ss[0]
     b = one(unify(b, faces_only=True)); tick("unify")
     assert b.is_valid and len(b.solids()) == 1, f"body: valid {b.is_valid}, {len(b.solids())} solids"
-    for Lg, what, g, at in CU.body_gaps(CU.mesh_of(b, 0.05, 0.3), legs, leg_frame, KC, CL.LIFTD):
-        need = 0.2 if what == "poses" else 0.1
+    for Lg, what, g, at in CU.body_gaps(CU.mesh_of(b, 0.05, 0.3), legs, leg_frame, KC, CL.LIFTD, path=path, path_poses=[(KC, path)] + [(k, cpath) for k in range(0, 24, 2) if k != KC], path_legs=JT.PATH_LEGS):
+        need = 0.2 if what == "poses" else F.LEG_PATH.side if what == "path" else 0.1
         print(f"    [body] leg {Lg} {what:8s} min gap {g:.2f} at {at}{'  FAIL' if g < need else ''}", flush=True)
     tick("leg gaps"); print(f"    [body] volume {b.volume:.1f} mm3, {len(b.faces())} faces, valid, 1 solid", flush=True)
     return b
 
-PARTS = {"base": base, "body": body, **{f"leg-{Lg}": (lambda Lg=Lg: leg(Lg)) for Lg in range(8)}}
+def leg_post(Lg):
+    import legguide as LG
+    return LG.post_solid(Lg)
+PARTS = {"base": base, "body": body, **{f"leg-{Lg}": (lambda Lg=Lg: leg(Lg)) for Lg in range(8)},
+         **{f"leg-post-{Lg}": (lambda Lg=Lg: leg_post(Lg)) for Lg in range(8)}}

@@ -30,13 +30,38 @@ def poses(t):
 
 UP = [0, 0, 1]
 PLAY = 1.0
-RETAIN = {"body": {"spin": None, "slide": None, "play": 0.6},          # two front snap hooks under the ribs + rear tab
+RETAIN = {"body": {"spin": None, "slide": None, "play": 0.3, "tilt": 1.0, "by": ["base"]},   # held by the base only (hooks under the ribs, rim on the ledge): legs through the notches, pockets, LEDs, switch do not hold it
           **{n: {"spin": None, "slide": None, "play": PLAY} for n in LEGS}}  # snap bead in the pin's groove + window + body rim
 # option D (the leg rides with its pin point on the crank pin, groove = the bead's sweep + 2 x TURN): the legs' play is what retention measures,
 # PLAY mm along the pin (was 1.25, 1.65 on the corner legs 0, 3, 4, 7 while the leg slid 1.4-1.7 mm along it)
 ALLOWED_CONTACT = {("body", "base"): "body rim seated on the base ledge; snap hooks under the front ribs (fits.PRESS, coupon c1)"}
-JOINTS = {("body", "base"): {"fit": fits.PRESS, "why": "front snap fingers under the ribs and rear tab (plan body-front-snaps, body-rear-tab)"},
-          **{(n, "base"): {"fit": fits.LEG_OPEN, "why": "leg neck in its open-top window (plan leg-path; LEG_OPEN, 2026-11-23)"} for n in LEGS}}
+JOINTS = {("body", "base"): {"fit": fits.PRESS, "why": "plan body-on-base: two Ø4 pins in TURN 0.25 sockets (checks 4 and 16 hold their play) (+x round, -x slot), three flat seats, front snap hooks (PRESS, c11) and the back hook under the cup's rib (catch gap TURN)"},
+          **{(n, "base"): {"fit": fits.TURN, "why": "leg neck in its open-top window (plan leg-path; LEG_OPEN 0.4, held by shells.base's leg_gaps over the window) and, at P, the root's lower lands over the cup's two pads: the down-stop at TURN (plan legs-on-pins -z, g3)"} for n in LEGS}}
+# --- leg guide at P (plan legs-on-pins, post-in-bracket, leg-posts; legguide.py): 8 printed posts, 8 M3x10 button heads
+import legguide as LG
+import trimesh as _tm0
+POSTS = [f"leg-post-{k}" for k in range(8)]
+PSCREWS = [f"post-screw-{k}" for k in range(8)]
+for _k in range(8):
+    PARTS[POSTS[_k]] = {"stl": f"out/{POSTS[_k]}.stl"}
+    PARTS[PSCREWS[_k]] = {"mesh": LG.screw_mesh(_k), "hardware": True, "label": "M3×10 cabeza botón (ISO 7380)", "label_en": "M3×10 button head (ISO 7380)",
+                          "hw": {"en": [[1, "M3×10 button head screw (ISO 7380)"]], "es": [[1, "tornillo M3×10 de cabeza de botón (ISO 7380)"]]}}
+    RETAIN[LEGS[_k]] = {"spin": None, "slide": None, "play": PLAY, "tilt": 4.8, "by": [f"crank-{_k % 4 + 1}", "base", POSTS[_k]]}   # g1: crank pin + window + post in the slot, cap over the lands
+    RETAIN[POSTS[_k]] = {"spin": [0, 0, 1], "slide": None, "play": 0.25, "tilt": 2.0, "by": ["base"],   # spin: the D socket allows +-10 deg of spin (0.2 a side); the post's round faces carry the leg, so spin does not let it roll; a spun cap clears lands >= TURN and the body >= 0.9 (m4/s1.py)
+                              # g2: LOCATOR bore 5.9 deep (1.94 deg), screw from below
+                         "with": {PSCREWS[_k]: "its M3 thread in the post's Ø2.6 pilot (coordinator 2026-12-16: the thread is the post's +z holder); "
+                                               "the button head bears under the cup floor and pulls the post's cone onto the socket's cone"}}
+    RETAIN[PSCREWS[_k]] = {"spin": [0, 0, 1], "slide": [0, 0, 1], "play": 0.3}                                  # its thread in the post's pilot
+    _zb0, _zb1 = LG.SEAT_Z1 + 0.3, LG.CUP_TOP + 0.5                                 # the D bore above the cone seat (the cone is the designed contact: ALLOWED_CONTACT)
+    JOINTS[(POSTS[_k], "base")] = {"fit": fits.LOCATOR, "where": [[float(LG.PIV[_k][0]), float(LG.PIV[_k][1]), (_zb0 + _zb1) / 2], [9.0, 9.0, _zb1 - _zb0]],
+                                   "why": "plan post-in-bracket: D post Ø5.7 in its Ø6.1 D socket (round and flat faces, z SEAT_Z1 + 0.3 .. CUP_TOP); the 90 deg cone seat below is the designed contact"}
+    JOINTS[(LEGS[_k], POSTS[_k])] = {"fit": fits.TURN, "why": "plan legs-on-pins at P: the post in the root's slot (TURN a side), the cap over the upper lands"}
+    ALLOWED_CONTACT[(POSTS[_k], "base")] = "the post's 0.8 cone seated on the socket's 90 deg cone (designed seat, plan post-in-bracket)"
+    ALLOWED_CONTACT[(PSCREWS[_k], "base")] = "button head under the cup floor (its seat); shank through the Ø3.3 hole"
+    ALLOWED_CONTACT[(PSCREWS[_k], POSTS[_k])] = "self-tapping thread in the Ø2.6 pilot"
+    ALLOWED_CONTACT[(LEGS[_k], POSTS[_k])] = "the post in the leg's slot: a sliding joint, the JOINTS row asks fits.TURN"
+_POST_ASM = [(POSTS[k], [0, 0, 1], {"note": "dropped through its leg's slot into the socket (leg number on the cap, the flats key the cap across the slot)"}) for k in range(8)] \
+    + [(PSCREWS[k], [0, 0, -1], {"note": "base on its side: M3x10 button head from below through the cup floor into the post (2 mm hex key, thumb on the cap)"}) for k in range(8)]
 import cutters as CU                              # the leg path is the one the base windows are cut for (cutters.py)
 LEG_DROP = CU.LEG_DROP                            # leg path: lowered LEG_DROP beside its pin with its tube LEG_SLIDE[k] outboard along the pin's own axis
 LEG_SLIDE = CU.LEG_SLIDE                          # (u: crank pin end -> leg pivot at its crank pose), then slid inward along -u: the bead clicks in.
@@ -48,17 +73,39 @@ _LEG_ASM = [(n, [[0, 0, -LEG_DROP], [float(x) for x in -_leg_u(k) * LEG_SLIDE[k]
              {"except": {f"crank-{k % 4 + 1}": "the snap bead flexes over the pin tip (slit, fits.PRESS, coupon c1)"}, "at": ASM_POSE[k],
               "note": "lowered beside the pin, then slid inward along the pin's axis: the bead clicks into the groove"})
             for k, n in sorted(enumerate(LEGS), key=lambda kn: (ASM_POSE[kn[0]], kn[0]))]
-ASSEMBLY = [("base", None)] + _LEG_ASM + [("body", [0, 0, 1], {"at": SH.KC})]
+import joint as JT
+_HOOKS = "the front snap hooks flex over their ribs (fits.PRESS, coupon c11): the tool excepts whole parts only; the rest of body x base on this path is swept hooks-off (scratchpad j2/hookless.py, see the report)"
+ASSEMBLY = [("base", None)] + _LEG_ASM + _POST_ASM + [("body", [0, 0, 1], {"at": SH.KC, "path": JT.way_on_path(), "except": {"base": _HOOKS},
+                                                              "note": "front tipped up about the back hook, slid back 1.4, lifted (the way off; on = reverse)"})]
 BODY_TOP = 80.5                                  # body roof's top (z, body.stl bbox): the finger presses on the outside, not from inside the shell
-ACCESS = [{"at": "body", "tool": tool("finger", [0, 0, BODY_TOP], [0, 0, 1]), "why": "pressed down by hand on the roof: two front clicks"}]
-PRINT_ORIENT = {"base": np.eye(4),                                # foot down
+ACCESS = [{"at": "body", "tool": tool("finger", [0, 0, BODY_TOP], [0, 0, 1]), "why": "pressed down by hand on the roof: two front clicks"},
+          *[{"at": PSCREWS[k], "tool": tool("hex-key", [float(LG.PIV[k][0]), float(LG.PIV[k][1]), LG.CUP_Z0 - LG.BTN_H], [0, 0, -1]),
+             "why": "2 mm hex key from below (base on its side), ISO 7380 button head", "tool_en": "2 mm hex key", "tool_es": "llave Allen de 2 mm"} for k in range(8)],
+          {"at": "body", "tool": tool("finger", [0.0, -46.0, 27.0], [0, -1, 0]),
+           "why": "the way off: one hand's fingers under the front rim (y -46, z 27) pull the front up ~6 deg about the back hook, slide it 1.4 back, lift (joint.body_path)"}]
+def _post_orient(k):
+    f = LG.frame(k); M = np.eye(4); M[:3, :3] = np.array([f["sw"], [0, 0, 1.0], f["uw"]]); return M      # lying on its flat (-u down), layers along the axis
+PRINT_ORIENT = {"base": np.array([[0, 0, -1.0, 0], [0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1]]),   # on its side, -x face down (@0,-90,0, print/robot-blue.3mf; plan base)
+                **{POSTS[k]: _post_orient(k) for k in range(8)},
                 "body": np.diag([1.0, -1.0, -1.0, 1.0])}           # rim up (roof on the bed): 180 deg about x
 MARKS = {"body": "body-on mark: crank pose 12 (plan step 17)"}
-LABELS = {"es": {"base": "base", "body": "cuerpo", **{n: f"pata {k}" for k, n in enumerate(LEGS)}},
-          "en": {"base": "base", "body": "body", **{n: f"leg {k}" for k, n in enumerate(LEGS)}}}      # builder names (the manual)
+LABELS = {"es": {"base": "base", "body": "cuerpo", **{n: f"pata {k}" for k, n in enumerate(LEGS)}, **{n: f"poste guía {k}" for k, n in enumerate(POSTS)},
+                 **{n: f"tornillo del poste {k} (M3×10 cabeza de botón)" for k, n in enumerate(PSCREWS)}},
+          "en": {"base": "base", "body": "body", **{n: f"leg {k}" for k, n in enumerate(LEGS)}, **{n: f"leg-guide post {k}" for k, n in enumerate(POSTS)},
+                 **{n: f"post screw {k} (M3×10 button head)" for k, n in enumerate(PSCREWS)}}}      # builder names (the manual)
 SUBASSEMBLY, WIRING = {}, {}
 SEE_THROUGH = {"ss12d00-switch": ["body"]}          # the manual draws the body translucent where the switch hides inside it
-MEASURE = []
+def _post_measure():
+    f = LG.frame(0); P = f["P"]; z = 20.0; sw = f["sw"]
+    return [{"what": "leg-guide post Ø5.7 across the flats' side (post 0)", "point": [float(P[0]), float(P[1]), z], "normal": [float(v) for v in f["uw"]],
+             "from": [float(P[0] - LG.POST_R * sw[0]), float(P[1] - LG.POST_R * sw[1]), z], "to": [float(P[0] + LG.POST_R * sw[0]), float(P[1] + LG.POST_R * sw[1]), z],
+             "nominal": 2 * LG.POST_R, "tol": 0.1, "tool": "caliper"},
+            {"what": "socket Ø6.1 (cup 0, LOCATOR)", "point": [float(P[0]), float(P[1]), LG.CUP_TOP - 1.0], "normal": [0, 0, 1],
+             "from": [float(P[0] - LG.SOCK_R * sw[0]), float(P[1] - LG.SOCK_R * sw[1]), LG.CUP_TOP - 1.0], "to": [float(P[0] + LG.SOCK_R * sw[0]), float(P[1] + LG.SOCK_R * sw[1]), LG.CUP_TOP - 1.0],
+             "nominal": 2 * LG.SOCK_R, "tol": 0.1, "tool": "caliper"},
+            {"what": "g1: leg roll at the foot with the post held (check 4 tilt of each leg, limit 4.8 deg incl. the post's 1.94)", "point": [float(P[0]), float(P[1]), LG.PZ], "normal": [0, 0, 1],
+             "from": [float(P[0]), float(P[1]), LG.PZ], "to": [float(P[0]), float(P[1]), LG.PZ + 1.0], "nominal": 0.0, "tol": 4.8, "tool": "check 4"}]
+MEASURE = _post_measure()
 def _junction_sections():
     """The thinnest plane through each leg's tube -> neck rod -> arm junction (shells.JOINT_R, SNAP_WALL): planes normal to the
     rod from the pin tip's plane to the hub cut, and normal to x through the tube's closed end (the part's own STL frame)."""
@@ -76,7 +123,8 @@ def _junction_sections():
                     "s0": 0.0, "s1": float(SH.SNAP_WALL - 0.2), "min": 15.0, "why": "the tube's closed end wall and the rod running into it"})
     return out
 SECTION_MIN = _junction_sections()
-SECTIONS = [([0, 0, 12], [0, 0, 1]), ([0, 0, 0], [1, 0, 0])]
+SECTIONS = [([0, 0, 12], [0, 0, 1]), ([0, 0, 0], [1, 0, 0]),
+            *[([float(LG.PIV[k][0]), float(LG.PIV[k][1]), 20.0], [float(v) for v in LG.frame(k)["sw"]]) for k in (0, 3)]]   # leg guide at P: post, socket, slot, lands (legs 0 and 3)
 if IV is not None:
     PARTS.update(getattr(IV, "PARTS", {}))
     for nm in ("RETAIN", "JOINTS", "MARKS", "PRINT_ORIENT", "ALLOWED_CONTACT"):
@@ -97,7 +145,8 @@ if IV is not None:
     ASSEMBLY = ([ASSEMBLY[0]] + [s for s in ia if _st(s) <= _cut] + ASSEMBLY[1:-1]   # interior to step 9, then legs
                 + [s for s in ia if _st(s) > _cut] + ASSEMBLY[-1:])                  # holder, motor…, body last
     if any(s[0] == "ss12d00-switch" for s in ia):                                        # switch and LEDs are fitted to the body on the bench: they go on with it
-        ASSEMBLY[-1] = (("body", "ss12d00-switch", "leds"), [0, 0, 1], {"note": "body with its switch and LEDs, pressed on from above", "at": SH.KC})
+        ASSEMBLY[-1] = (("body", "ss12d00-switch", "leds"), [0, 0, 1], {"note": "body with its switch and LEDs: the back hook under the cup's rib, front tipped down, pressed on (two front clicks)", "at": SH.KC,
+                                                                     "path": JT.way_on_path(), "except": {"base": _HOOKS}})
 # the builder's text of each MARKS line for the manual (tools/workshop_kit.py): the robot's right is +x, front is -y; no axis names here
 _IDL = ("idler-1", "idler-2", "idler-3")
 MARK_TEXT = {"en": {"body": "put the body on with the cranks at pose 12",
@@ -139,7 +188,7 @@ for _k, _n in enumerate(LEGS):
 # LEG_OPEN window in JOINTS): fits.LEG_PATH, not MIN_GAP
 for _n in LEGS:
     for _m in PARTS:
-        if _m != _n and _m != "base" and not (_m.startswith("crank-") and (_n, _m) in JOINTS) and not PARTS[_m].get("hardware"):
+        if _m != _n and _m != "base" and not ((_m.startswith("crank-") or _m.startswith("leg-post-")) and (_n, _m) in JOINTS) and not PARTS[_m].get("hardware"):
             PAIR_GAP.setdefault((_n, _m), fits.LEG_PATH.side)
 # (c) check 13 reads the legs' joint region only: the end tube and its closed end (bore, snap groove/bead, slit), boxed from
 # shells.py (x: tail .. closed end, radius END_R + flare, + 1 mm); the arms, claws and foot tips are the looks' shape (printed at 0.70).
@@ -191,11 +240,49 @@ MINIMUMS = dict(MINIMUMS or {"module": 1.0, "mark": 3.0}, parts=list((MINIMUMS o
 
 # designed features fused into a part must be in its solid (cad_verify check 15): the front snap ribs (base), fingers and hooks (body), from
 # shells.snap_boxes (the same numbers the parts are built from; STL frame = robot frame)
-FEATURES = {"base": [{"name": f"snap rib {i + 1}", "box": d["rib"]} for i, d in enumerate(SH.snap_boxes())],
-            "body": [{"name": f"snap {w} {i + 1}", "box": d[w]} for i, d in enumerate(SH.snap_boxes()) for w in ("finger", "hook")]}
+import joint as JT, trimesh as _tm
+FEATURES = {"base": [{"name": f"snap rib {i + 1}", "box": d["rib"]} for i, d in enumerate(SH.snap_boxes())]
+                    + [{"name": "back rib", "box": JT.rib_box(SH)}]
+                    + [{"name": f"socket boss {'+x' if s > 0 else '-x'}", "box": JT.boss_box(s)} for s in (1, -1)]
+                    + [{"name": f"wedge support {k} {w}", "box": LG.wedge_feature_boxes(k)[w]} for k in range(8) for w in ("support", "floor")],
+            **{POSTS[k]: [{"name": f"post {k} core", "box": LG.wedge_feature_boxes(k)["post"]}] for k in range(8)},
+            "body": [{"name": f"snap {w} {i + 1}", "box": d[w]} for i, d in enumerate(SH.snap_boxes()) for w in ("finger",)]
+                    + [{"name": f"snap hook {i + 1}", "box": [[d["hook"][0][0], d["hook"][0][1] + JT.HOOK_CH + 0.05, d["hook"][0][2] + 0.1],
+                                                               [d["hook"][1][0], d["hook"][1][1] - 0.05, d["hook"][1][2] - 0.05]]}   # the unchamfered core (HOOK_CH cut at its lower front edge)
+                       for i, d in enumerate(SH.snap_boxes())]
+                    + JT.feature_boxes(SH)}
 
 # the mouth is closed at the front by the panel (shells.front_panel): rays +y over the panel's x, from the base's front-wall top to the arch top
 _PZ0 = min(b for _, b in SH.PANEL_BASE_TOP) - 2.0                # 2 mm into the base's front wall: the panel's seam to the base is checked too
 _PZ1 = SH.RIMR + SH.BO.CHIN[1] * SH.S
 CLOSED = [{"part": ["body", "base"], "dir": [0, 1, 0], "window": (-SH.PANEL_XW, SH.PANEL_XW, _PZ0, _PZ1), "max_depth": 16.0, "max_step": 2.0,   # the skin falls 14.6 mm back by |x| 25.7 (rounded front); an open mouth steps 10+ mm and misses
            "why": "Morante 2026-11-24: the mouth closed at the front"}]
+
+
+# --- added after the printed body rocked on the base (2026-12-15): the checks that would have caught it ---
+# SEAT (check 16): body and base touch (gap 0) or leave a gap, they do not interpenetrate: printed, the shared volume over curved faces is high
+# spots the body rides on (it rocked). The only designed interference is each snap hook in its rib (shells.snap_boxes, grown 0.3).
+SEAT = [{"pair": ("body", "base"), "max": 0.05,
+         "allow": [(tuple(np.asarray(d["hook"][0], float) - 0.3), tuple(np.asarray(d["hook"][1], float) + 0.3)) for d in SH.snap_boxes()]}]
+# OPENINGS (check 17): every through-opening of body + base (rays from the cavities, see cad_verify.check_openings)
+_WIN = "open-top window in the base wall with its notch in the body rim: the leg's neck and arm pass (cutters.py); sphere over the pivot and the sweep of the neck"
+OPENINGS = {"parts": ["body", "base", *POSTS, *PSCREWS], "known": [
+    *[{"name": f"leg window {k}", "centre": (float(SH.PIV[k][0]), float(SH.PIV[k][1]), 30.0), "radius": 22.0, "function": _WIN} for k in range(8)],
+    *[{"name": f"keel screw hole {i + 1}", "centre": (0.0, y, 3.0), "radius": 6.5, "function": "M3x5 keel screw through the base floor (keel-1, keel-2)"}
+      for i, y in enumerate((-4.55, 4.55))],
+    *[{"name": f"LED tip hole {'+x' if sx > 0 else '-x'}", "centre": (sx * 13.0, -55.0, 56.0), "radius": 6.0,
+       "function": "LED tip hole: the big eye's dome passes the LED's dome, glued (shells.LED_HOLE_R, seat tube LED_SEAT_R)"} for sx in (1, -1)],
+    # the cups' Ø3.3 screw holes are closed by the posts and their M3 button heads (parts below); the cups and supports hang under
+    # the bowl (its bottom is at z ~13.7 beside P): a ray leaving through leg window k downward grazes them and the check reads
+    # its waist there, outside the window sphere (probe scratchpad m4/op3.py 2026-12-16: 278 of the 279 rays waisted there
+    # crossed the window sphere first, narrowest at z 15.3, the window's bottom). After the lead-in/where edit the check read 4 more clusters,
+    # centres 11.8 / 14.7 / 13.7 / 12.3 from legs 6 / 7 / 3 / 2's P at z 4 (-45.0 16.7 7.4, -24.4 40.3 6.9, 25.4 39.7 7.3, 42.6 17.3 6.7):
+    # 175 of the 177 rays waisted there crossed a window sphere first (m4/op4.py), so the radius is 16 (was 11)
+    *[{"name": f"leg window {k} seen under the bowl", "centre": (float(SH.PIV[k][0]), float(SH.PIV[k][1]), 4.0), "radius": 16.0,
+       "function": _WIN + "; the rays leave it downward past the cup and wedge support hanging under the bowl (legguide.wedge_add)"} for k in range(8)],
+    {"name": "switch lever slot", "centre": (0.0, 53.0, 31.4), "radius": 7.0, "function": "SS12D00 lever slot through the back wall (shells.SW_SLOT_Y)"}]}
+# LED_VISIBLE (check 17): each big eye's LED seen from the front (-y) along the eye's axis (shells.led_pos, axis along y)
+LED_VISIBLE = [{"part": "leds", "before": ["body"], "from": [float(SH.led_pos(sx)[0]), -100.0, float(SH.led_pos(sx)[2])], "dir": [0, 1, 0],
+                "why": f"big-eye LED {'+x' if sx > 0 else '-x'} visible from the front"} for sx in (1, -1)]
+# NOZZLE (check 18): no connected region over 5 mm2 thinner than the 0.4 nozzle line (MINIMUMS["except"] boxes skipped)
+NOZZLE = {"min": 0.4, "area": 5.0}
