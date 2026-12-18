@@ -285,3 +285,19 @@ def test_exceptions_are_recorded_and_required(tmp_path, monkeypatch):
     assert not r.check_exceptions(spec)
     brief = r.brief_md(spec, {}, {}, r.rubric("looks"), [], {}, 0)
     assert "Left out on purpose (approved): `eye`: rim" in brief
+
+
+def test_bought_part_needs_a_live_listing_or_owned():
+    """2026-12-01: the N10 07 the design used was sold by no shop, and the drive was redesigned around the N20."""
+    p = plan2()
+    p["parts"].append({"name": "n10-motor", "role": "gear motor", "hardware": True})
+    p["assembly"].append({"part": "n10-motor", "from": "+x", "tool": "hand", "check": "seated"})
+    err, _, _ = r.check_plan(p, SPEC2)
+    assert any("n10-motor" in e and ".source" in e for e in err)
+    for ok in ("https://www.amazon.es/dp/B0CC923KT1", "owned: Arduino kit"):
+        p["parts"][-1]["source"] = ok
+        err, _, _ = r.check_plan(p, SPEC2)
+        assert not any(".source" in e for e in err), ok
+    p["parts"][-1]["source"] = "AliExpress, somewhere"
+    err, _, _ = r.check_plan(p, SPEC2)
+    assert any(".source" in e for e in err)

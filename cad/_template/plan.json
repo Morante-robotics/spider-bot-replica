@@ -25,7 +25,8 @@
   {
    "name": "screw-m3",
    "role": "holds the cap",
-   "hardware": true
+   "hardware": true,
+   "source": "https://www.amazon.es/dp/B0DZWR53CD"
   }
  ],
  "joints": [
@@ -128,5 +129,5 @@
  ],
  "open_questions": [],
  "diagram": "",
- "_validated": "dac7757d7cacd30a:406c9b254d15"
+ "_validated": "dac7757d7cacd30a:ebb9c6eaa2b8"
 }

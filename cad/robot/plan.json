@@ -102,42 +102,50 @@
   {
    "name": "n20-motor",
    "role": "N20 3 V gear motor (to buy; not measured)",
-   "hardware": true
+   "hardware": true,
+   "source": "https://www.amazon.es/dp/B0CC923KT1"
   },
   {
    "name": "m3-screws",
    "role": "ISO 4762 M3 self-tapping into Ø2.5 pilots: 2 x M3x5 (keel), 2 x M3x10 (strap 1, holder 1); ISO 7380 button head (Ø5.7 x 1.65, 2 mm hex key): 3 x M3x10 (idler axles 1-3) and 1 x M3x16 (transfer axle, listed as transfer-pin); the 8 post screws are post-screws",
-   "hardware": true
+   "hardware": true,
+   "source": "https://www.amazon.es/dp/B0DZWR53CD"
   },
   {
    "name": "post-screws",
    "role": "8 x M3x10 ISO 7380 button head (Ø5.7 x 1.65, 2 mm hex key), one per leg-guide post, from below through the cup floor into the post's pilot; in verify.py 8 parts post-screw-0..7 at their real place (as drive_verify.py SCREWS), so g2's RETAIN by [base, post-screw-k] has a holder; 12 x M3x10 button heads in all with m3-screws",
-   "hardware": true
+   "hardware": true,
+   "source": "https://www.amazon.es/dp/B0FHVGKK1C"
   },
   {
    "name": "transfer-pin",
    "role": "M3 x 16 button head (ISO 7380, Morante 2026-11-27), the transfer's axle (screw, not a dowel); head on the motor-u web's -x face, thread in the web's Ø2.5 pilot, STEEL through the boss and the transfer; entered from -x",
-   "hardware": true
+   "hardware": true,
+   "source": "https://www.amazon.es/dp/B0FHVGKK1C"
   },
   {
    "name": "ag13-cells",
    "role": "6 x AG13, springs and nickel strip",
-   "hardware": true
+   "hardware": true,
+   "source": "https://www.amazon.es/dp/B098SLL8GW"
   },
   {
    "name": "ss12d00-switch",
    "role": "slide switch",
-   "hardware": true
+   "hardware": true,
+   "source": "https://www.amazon.es/dp/B08SJ2HVQB"
   },
   {
    "name": "leds",
    "role": "2 x 5 mm LED + resistors",
-   "hardware": true
+   "hardware": true,
+   "source": "owned: Arduino Starter Kit (LEDs and resistors)"
   },
   {
    "name": "jst-xh",
    "role": "3-pin JST-XH pair",
-   "hardware": true
+   "hardware": true,
+   "source": "https://www.amazon.es/dp/B0CBWZBB63"
   }
  ],
  "joints": [
@@ -1143,5 +1151,5 @@
   }
  ],
  "diagram": "images/plan-leg-guide-es.png",
- "_validated": "6fac7f12b2c84036:c3c1d30579ff"
+ "_validated": "6fac7f12b2c84036:2f1477850d59"
 }
