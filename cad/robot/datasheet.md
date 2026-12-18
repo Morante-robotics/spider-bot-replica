@@ -4,76 +4,42 @@ The robot as it stands: status, where each topic lives, the commands. Every numb
 the file named next to it. How it got here: [Top-down redesign, phases 1–3](../../build-log/4-looks-first.md#top-down-redesign-phase-1-size-s-10) and
 [the leg ↔ crank joint](../../build-log/4-looks-first.md#top-down-redesign-phase-3-simplify-and-the-leg-joint). What is left: [Open items](../../build-log.md#open-items).
 
-## 0. Where we stopped (2026-12-15, start here; the 2026-11-28 notes follow)
+## 0. Where we stopped (2026-12-16, start here; the 2026-11-28 notes follow)
 
-**2026-12-16: leg guide at P modelled (`legguide.py`, plan `legs-on-pins`, `post-in-bracket`, `leg-posts`; approved by
-Morante the same day, r00, not reviewed yet).** Base: 8 wedge supports (loft from the cup to inside the bowl wall, stopped
-`shells.CAV_IN` 0.3 short of the inner face; cached stage), cup r 5.05 (5.25 at legs 5/6, cut flat at x −49.53), z 6–13.9,
-D socket r 3.05 (flat at u −2.7, `fits.LOCATOR`) with a 90° cone seat from z 8.0 to 9.3 (the post's 0.8 cone lies on it, 0.3
-under the post's end), floor 2.0 with an Ø3.3 hole, two pads per cup at the lowest lower-land z − TURN (14.76 / 14.95 / 14.93
-/ 15.12 for legs 0/1/2/3, mirrored 4–7; legs 3/7 pads outboard u +0.5..+2.0). Posts `leg-post-0..7` (own STLs, 0.59 g each):
-D Ø5.7 (flat at u −2.5), z 8.3–28.4, cap 3 × 9.2 × 1.2 top 29.6 with 1.0 corner chamfers, Ø2.6 teardrop pilot 8 deep;
-screws `post-screw-0..7` (M3×10 ISO 7380) are hardware parts in `verify.py`. Legs: rails to 10.2 across, a slot 6.2 wide
-swept from the post axis over the 24 poses in the leg frame (pitch 2.8–19.5°; 7.2–7.9 long at the root's mid height), upper
-lands at 27.62, lower lands at 15.5 (pose 12). Body: notch boxes to z 30.5 (12 / 13.5 at legs 2/6 / 16 at legs 3/7).
-Grams: base 30.6 (was 19.0; the plan's +6.1 g is exceeded), body 126.5, posts 4.8. Build times over the 60 s rule (a bug):
-base 137 s (wedge fuse 46 s, leg gaps 45 s, load average 8), body 122 s. Not done yet: leg number on the caps, coupon g5.
+**Decided, not planned yet (Morante, 2026-12-16): body-on-base joint A + C.** Coupon c14 came off with one finger: the
+front hooks (1.1 mm thick, 22 mm long) bend at about 0.6 N, their catch face prints in the air and comes out rounded
+(lets go at 1–2 N; c11's printed sharp), nothing clamps the pins' 0.25 a side, and the base's front rib is detached
+from the wall over a stretch. Choice: **A** front hooks 2.0 thick with the catch face at 45° (prints straight) and
+**C** two **M3×6** screws from below that clamp the body to the base (M3, not the M2×6 proposed: nothing new to buy;
+an M3 does not fit inside a 4 mm finger, so thicker fingers or two bosses of their own at the front, put to Morante
+with a picture if neither fits); the base's front rib joined to the wall along its length. Back tab (B) unchanged.
+Next: cad-designer PLAN, then one coupon plate: c15 (the joint's front) with the leg-guide coupon (g5). Still to ask
+Morante: c14 test 5, the pin without play in row 20 or row 25.
 
-**2026-12-16 (later): leg guide fixed after the FAIL 48 run.** The slot was mirrored about P (`Plane(x_dir=un, z_dir=sn)` has
-y = -upn): it leaned against the pitch, the post cut the root at its top +u and bottom -u, and on legs 1/5 the cut failed
-outright (no slot, 297 mm³ of post in the root; the screw's shank tip at z 16 in the root was the «post-screw × leg-1/5 3.9 mm³»,
-not the head: head-to-leg gap 1.60 now, no counterbore needed). Fixed in `leg_cutters` (outline (a, -b), reversed). Legs 3/7: the
-upper lands 0.15 lower (`LAND_DROP`; the cap's -u corners came to 0.12 at poses 18-19). Every leg to its post ≥ 0.25 (TURN) at the
-24 poses (scratchpad m4/p3.py). Body: notch boxes start at u -7.5 (`NOTCH_U`; -6 left the rails' inboard end 0.00-0.41 from the box
-face, legs 1/5). Posts: held through their screw (`RETAIN["with"]`, new opt-in key in `tools/cad_verify.py`: the screw moves with
-the part its thread is in, its head then bears under the cup floor; coordinator decision 2026-12-16); post × base JOINTS read the D
-bore only (`where`: z SEAT_Z1 + 0.3 .. CUP_TOP + 0.5), the cone seat stays an ALLOWED_CONTACT. The 8 posts are one shape (0.594 g,
-same extents in their frames): any post fits any socket, so no number on the caps. Openings: the posts and screws close the cups'
-holes (they are in OPENINGS' parts); the cups and wedges hang under the bowl (its bottom is at z ~13.7 beside P), so a ray leaving a
-leg window downward grazes them and the check read its waist there (278 of 279 such rays crossed the window sphere first,
-scratchpad m4/op3.py): declared as «leg window k seen under the bowl» (centre P at z 4, r 11). Speed: base 137 → 31 s warm (cached
-stages: skin + adds + supports, keyed by the supports' own sources and numbers; the window/hole cut keyed by the window outlines;
-leg gaps on the base cut to each leg's swept box, 45 → 17 s); body 122 → 55 s warm; legs keyed by what they read from legguide.py
-(a notch edit no longer rebuilds them). Cold builds are still over 60 s (base 65-79 s, body 98 s when base.stl changes: the joint
-stage is keyed by base.stl's bytes). Probes (m3/g.py): g9 legs 0-2/4-6 swing foot ≥ -0.00, legs 3/7 -0.17 at 1 of 20 swing poses;
-g10 base 30.56 g (plan +6.1 g over 27.5 exceeded by 3 g, reported), cups z 6.00 .. pads 14.95; g11 bed flats at x -49.53, bore wall
-2.16 / 2.00.
+**Body-on-base joint (`joint.py`; c14 tested 2026-12-16, to change as above).** Two Ø4 pins on the body's front wall at ±27°
+(`PA`), radius 39.8 about C (0, −5) = (±18.07, −40.46), 3.5 long (`PIN_R` 2.0, 0.6 tip chamfer), each on a Ø8 × 2.0 pad whose
+underside is the seat at z 21.5 (`ZS`). Base sockets on Ø8.5 wall bosses: bore r 2.25 (`fits.TURN`, 0.25 a side), 4.2 deep,
+0.6 lead-in; +x round, −x a slot ±0.5 in x. Three flat seats: the two pin shoulders and a back pad on the cup top (z 25.7,
+±7 in x). Front: two snap hooks (`shells.snap_geometry`, c11). Back: the tab foot (front face y 36.5) under a rib on the cup's
+outer face (catch z 21.0, 1.5 proud, 16 wide, gap `TURN`). Seam lips: a skirt 1.4 thick, `LOCATOR` 0.2 inside the base's inner
+face, behind each rim seam the front window sees. Way on (`joint.way_on_path()`, crank pose 12): up 0.25, tilt 6° about the
+back catch (limit 8°), slide 1.4 back, lift 20. LED seat made; small eyes and the roof holes without a function closed.
 
-**2026-12-16 (spin, LAND_DROP, base speed).** The D socket lets a post spin ±10° (0.2 a side), so the 8 posts' RETAIN now has
-`"spin": [0, 0, 1]` (the post's round faces carry the leg, spin does not let it roll; a spun cap clears the lands ≥ TURN and the body
-≥ 0.9, m4/s1.py). At ±10° legs 3/7 came to 0.2096 < TURN 0.25: `legguide.LAND_DROP[3]` 0.15 → 0.20, every leg now ≥ 0.25 at ±10°
-(s1.py: legs 0.2500, body 0.25-1.5 at legs 3/7). Base sockets: cut from the bare skin before the fuse (all 8: legs 0/6 left post × base
-0.10 / 0.025 when only 1/3/5/7 were cut), not from the whole base in the last stage (that was +100 s); post × base ≥ 0.1996 at all 8
-(d4.py). Base build: warm 42 s (window outlines 6 s, leg gaps 20 s); cold ~150 s (sockets on the skin 28 s, fuse 44 s, windows
-cut 50 s: the three are cached stages, over the 60 s rule when a window or a socket number changes: open).
+**Leg guide at P (`legguide.py`, plan `legs-on-pins`; r00 approved 2026-12-16, not reviewed).** Each leg slides on a printed
+post screwed from below into a cup on the base. Base: 8 wedge supports (cup to bowl wall, `shells.CAV_IN` 0.3 short of the inner
+face); cup r 5.05 (5.25 at legs 5/6, flat at x −49.53), z 6–13.9; D socket r 3.05 (flat at u −2.7, `fits.LOCATOR`) with a 90°
+cone seat z 8.0–9.3; floor 2.0, Ø3.3 hole; two pads per cup at the lowest lower land z − `TURN` (14.76 / 14.95 / 14.93 / 15.12
+for legs 0–3, mirrored 4–7). Posts `leg-post-0..7`: one shape, 0.594 g, any post in any socket; D Ø5.7 (flat at u −2.5), z
+8.3–28.4, cap 3 × 9.2 × 1.2 to z 29.6, Ø2.6 pilot 8 deep; held by `post-screw-0..7` (M3×10 ISO 7380; RETAIN `"with"`), spin ±10°
+(RETAIN `"spin"`). Legs: slot 6.2 wide swept over the 24 poses (pitch 2.8–19.5°), upper lands z 27.62 (legs 3/7 lowered by
+`LAND_DROP` 0.20), lower lands 15.5; every leg ≥ 0.25 from its post at the 24 poses and ±10° spin. Body: notches to z 30.5 from
+u −7.5 (`NOTCH_U`). Grams (PLA 1.24 g/cm³): base 30.6, body 126.5, posts 4.8.
 
-**2026-12-15: body-on-base joint rebuilt (`joint.py`, plan `body-on-base`, approved the same day).** What failed on the printed body:
-the LED was hidden behind the skin, four holes in the body had no function, and the body rocked on the base. Causes: the
-retention check let a part count as held by a neighbour it only touched (RETAIN needed a named «by»); nothing demanded that
-fixed parts seat on flat faces; no check asked what an opening is for or whether an LED is seen; thin plastic regions below one
-nozzle line passed; and the way on/off was checked as one straight move, not as the tilt-slide-lift it is. New checks in
-`verify.py`: **RETAIN «by»** (check 4: a part is held only by the named part, within 0.3 mm / 1.0°), **SEAT 16** (fixed parts
-touch, they do not interpenetrate: 0.002 mm³ shared outside the snap boxes, limit 0.05), **OPENINGS / LED_VISIBLE 17** (every
-opening inside a declared one, 13 of 13; both big-eye LEDs hit first by a ray from the front), **NOZZLE 18** (no region over
-5 mm² thinner than 0.4 mm), and the **rotation assembly paths** (`joint.way_on_path()`: catch gap taken up, front raised about
-the back catch 6°, slid 1.4 back, lifted 20).
+**Checks added with them** (`verify.py`): RETAIN `"by"` (check 4), SEAT 16, OPENINGS / LED_VISIBLE 17, NOZZLE 18 (no region over
+5 mm² under 0.4 mm), and the rotation assembly paths. Full check 2026-12-18: PASS, 0 FAIL, 85 WARN.
 
-The joint as built (every number a named parameter in `joint.py`): two Ø4 pins (`PIN_R` 2.0, 3.5 long under the shoulder, 0.6
-tip chamfer) on the body's front wall at ±27° (`PA`), radius 39.8 about C (0, −5), i.e. (±18.07, −40.46); each on a Ø8 × 2.0
-pad whose underside is the seat at z 21.5 (`ZS`). Base sockets on wall bosses (Ø8.5): bore r 2.25 (`fits.TURN` 0.25 a side),
-4.2 deep, 0.6 lead-in; the +x socket round, the −x one a slot ±0.5 in x (two located pins would over-constrain). Three flat
-seats: the two pin shoulders and a back pad on the cup top (z 25.7, ±7 in x). The two front snap hooks are unchanged
-(`shells.snap_geometry`, PRESS, coupon c11). Back hook: the tab's foot (front face y 36.5) under a rib on the cup's outer
-face (catch z 21.0, 1.5 proud, 16 wide, catch gap `TURN`). Seam lips (check 14): a skirt 1.4 thick on the body hanging
-`LOCATOR` 0.2 inside the base's inner face behind every rim seam the front window sees; rim fills at the leg-0/4 notch
-corners. Way on at crank pose 12: up 0.25, tilt 6° about the back catch (limit 8°), slide 1.4 back, lift. The LED seat, the
-small eyes closed and the roof holes without a function closed are in the same body build.
-
-Verify (`verify-result.txt`, 2026-12-15): **PASS (0 failures, 75 warnings)**. Grams (PLA 1.24 g/cm³): body 129.3, base 19.0.
-New WARN with no explanation yet: body, upright feature thinner than Ø4, 0.2 mm² section, at (−40.2, −1.0), z 24.5–26.5 (robot
-frame; z −26.5 to −24.5 in print orientation): a sliver, not traced to a feature. The legs spin about their pins (the leg-guide
-plan is in progress). Coupon **c14** (`cad/coupons/`) prints rings cut from these two parts to test the joint before the full
-body and base are printed again.
+**Open.** A + C modelled and a coupon plate (c15 + g5); design review of the leg guide; one WARN not traced: a sliver on the
+body, 0.2 mm² section at (−40.2, −1.0), z 24.5–26.5; builds over the 60 s rule when cold (base ~150 s, body 98 s; warm 42 / 55 s).
 
 ### 2026-11-28 notes
 
@@ -182,7 +148,7 @@ Run from `cad/robot/` with `../../.venv/bin/python`:
 | same with `--smoke [--only <part>]` | rest pose only | seconds (not timed) |
 | same with `--quick --jobs 1` | no wall check, retention at the first step | not timed |
 
-A build or check over 60 s is a bug (`tools/timebudget.py`, `CAD_BUDGET` default 60, commit 3794e1a; `cad/README.md` «Time budget» still says 40): the full check is over it.
+A build or check over 60 s is a bug (`tools/timebudget.py`, `CAD_BUDGET` default 60, commit 3794e1a; `cad/METHOD.md` «Time budget»): the full check is over it.
 
 ## 6. Lessons that still hold
 
@@ -197,7 +163,6 @@ A build or check over 60 s is a bug (`tools/timebudget.py`, `CAD_BUDGET` default
 - Still saying M2: comments and names in `shells.py`, `drive.py`,
   `power.py`. `hardware.md`, `drive_verify.py` and
   `power_verify.py` are M3 (`hardware.md` as edited in the working tree, not yet committed).
-- `cad/README.md` «Time budget» says 40 s; the rule and `timebudget.py` are 60 s.
 - Optimizer proposals awaiting Morante: the fork failure in `--quick`, a stale-STL guard, one motion import.
 - On coupons, not settled yet: `PRESS` lid lips (c12), `GEAR_TIP` (c3: needs the M3 screws). `DSHAFT` and `MOTOR_SEAT` measured on c10 and c2, 2026-12-10.
 

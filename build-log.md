@@ -75,6 +75,8 @@ The robot's story in five parts, then what is left to do and a glossary.
    - [Coupons batch 2 results](build-log/4-looks-first.md#coupons-batch-2-results) · 2026-12-10 · 🔄 leg snap set; batch 3 next
 5. **[Final assembly](build-log/5-final-assembly.md#final-assembly)**: the robot printed and put together, after the coupons.
    - [Robot batch 1: the train jams until it is sanded](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) · 2026-12-13 · 🔄 leg 0 and motor work after sanding; turning sense confirmed
+   - [Robot batch 1b: body and legs on the base](build-log/5-final-assembly.md#robot-batch-1b-body-and-legs-on-the-base) · 2026-12-15 · 🔄 body does not hold, legs spin; redesigned in code
+   - [Coupon c14: the body-base joint](build-log/5-final-assembly.md#coupon-c14-the-body-base-joint) · 2026-12-16 · ❌ front too weak; A + C decided
    - [Process: lessons from a physics-verified robot](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) · 2026-12-18 · ✅ checks added; turning sense confirmed, masses computed
 6. **[Open items](#open-items)**: everything still to do.
 7. **[Glossary](#glossary)**: the terms used in the entries.
@@ -93,18 +95,16 @@ printed and assembled ([Final assembly](build-log/5-final-assembly.md)); the fir
 
 | Pending | Came up in | Phase |
 |---|---|---|
-| Speed, optional: the body skin (cad/body, 17–20 s) and the body's fixed stage (cold 40 s) are cached; make them faster if they get used often (`viewer/src/export.py` is down to 5 s) | [Fast shells](build-log/4-looks-first.md#fast-shells-clearances-designed-not-computed) | 3 |
-| Print the rest: `robot-red-1` without leg 0 (body, legs 3, 4, 7) and `robot-red-2` (legs 1, 2, 5, 6), unblocked as leg 0 snapped on and turned; then design-reviewer and `rounds.py ready cad/robot --kit kits/assembly-manual/manual.html` (its m14 looks FAIL predates the coupons) | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
-| Print the chamfered gear train (chamfer done in code, check 19), then measure `FIRST_LAYER` | [Process](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) | 5 |
+| Model joint A + C (2.0 hooks with a 45° catch, two M3×6 screws from below, front rib joined to the wall), then coupon c15 with the leg-guide coupon g5 | [Coupon c14](build-log/5-final-assembly.md#coupon-c14-the-body-base-joint) | 5 |
+| c14 test 5: the pin without play, row 20 or 25 (not reported) | [Coupon c14](build-log/5-final-assembly.md#coupon-c14-the-body-base-joint) | 5 |
+| Design review of the leg guide (`legguide.py`, approved at r00, not reviewed) | [Batch 1b](build-log/5-final-assembly.md#robot-batch-1b-body-and-legs-on-the-base) | 5 |
+| Robot batch 2: base, body, 8 posts, legs 0–7 and the chamfered gear train (check 19); re-slice the plates, then measure `FIRST_LAYER` | [Batch 1b](build-log/5-final-assembly.md#robot-batch-1b-body-and-legs-on-the-base) | 5 |
 | Counterbores on the bed side came out filled with support in c5; the base's keel counterbores are open (screws bit). Pilots Ø2.8 hold for the 2 keel screws; the other screw seats are not reported | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
 | Cell lid click (option b, `power.py`): not reported on the robot; try it (c12 v3 kept, unprinted, if it fails) | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
 | One hardware order from EU shops, basket A or B: N20 3 V 100 rpm motor (the robot needs ≈ 0.09 kg·cm), springs, AG13 cells, M3 screws (ISO 7380 button heads and socket heads); measure the motor, springs and screw heads on arrival, see [`hardware.md`](hardware.md) | [Where to buy](build-log/4-looks-first.md#where-to-buy-aliexpress-dropped-eu-shops-only) | 5 |
-| Film the robot walking and compare its speed with check 21 (42.9 mm/s); re-slice the base and body when they are reprinted (their masses are estimated from older plates) |
+| Film the robot walking and compare its speed with check 21 (42.9 mm/s) | [Process](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) | 5 |
 | Coupons for the strength WARNs: legs 2, 3, 6, 7 and the body fingers bending across the layers, the cell-lid lips | [Process](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) | 5 |
-| The robot's cold rebuild takes 346 s: speed it up, for the optimizer | [Process](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) | 5 |
-| Cold leg build over 40 s under load (`CAD_BUDGET`); a cold robot build takes 109 s and the full `cad_verify` ≈ 4 min with `--jobs 1`; its default second process does not finish (retention, print) | [Batch 1 result](build-log/4-looks-first.md#batch-1-result-the-mechanism-is-not-printable-at-this-size) | 3 |
 | Body: the curved top panels and the chin grille, if Morante wants them later (a build takes 60–80 s) | [Meshes become parameters](build-log/4-looks-first.md#meshes-become-parameters) | 3 |
-| Import the parts into Onshape as STEP and assemble them with mates | [Onshape assembly](build-log/3-legs-and-drive.md#onshape-assembly) | 3 |
 | Count the hardware in the workshop (the **Have** column) | [Hardware](hardware.md) | 3 |
 | Calibrate X-Y hole and contour compensation and save the standard settings as a Bambu Studio preset | [Standard settings](print/README.md#standard-settings) | 2 |
 | Measure battery life | [Motor, battery holder…](build-log/2-carcass.md#motor-battery-holder-and-print-scale) | 4 |
@@ -159,5 +159,7 @@ Terms used in the entries, in the order they first appear, with a link to that e
 | **Spine and sections** | A part's skin described by a curve of 5 points (spine) and a few cross-sections along it; changing the spine bends the part. | [Meshes become parameters](build-log/4-looks-first.md#meshes-become-parameters) |
 | **Fidelity (p95, max)** | How far a rebuild's surface is from its reference, both ways: 95 % of points within p95, the max on the 99.9th percentile. | [Meshes become parameters](build-log/4-looks-first.md#meshes-become-parameters) |
 | **First-layer flare** | The first printed layers come out wider than the model, so faces and journals on the bed side bind until sanded or chamfered. | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) |
+| **Seat** | A flat face of one part that rests on a flat face of another, so the pair cannot rock. | [Robot batch 1b](build-log/5-final-assembly.md#robot-batch-1b-body-and-legs-on-the-base) |
+| **Leg post** | A printed post, screwed from below into the base, that a leg slides on so it cannot spin about its crank pin. | [Robot batch 1b](build-log/5-final-assembly.md#robot-batch-1b-body-and-legs-on-the-base) |
 
 [↑ Contents](#contents)

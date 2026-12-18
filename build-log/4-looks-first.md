@@ -176,18 +176,9 @@ front down to the base. The two views are at different zoom.*
 > and only leg 4 from the red one, to see that the leg snaps onto its crank pin and that the M2 screws bite in
 > their pilot holes. The rest of the red plate follows when leg 4 works.
 
-<table>
-<tr>
-<td width="33%"><img src="https://raw.githubusercontent.com/Morante-robotics/spider-bot-replica/7ed087a/print/images/robot-red.png" alt="Red plate: body and eight legs"></td>
-<td width="33%"><img src="https://raw.githubusercontent.com/Morante-robotics/spider-bot-replica/7ed087a/print/images/robot-yellow-inner.png" alt="Yellow plate: 17 inner parts"></td>
-<td width="33%"><img src="https://raw.githubusercontent.com/Morante-robotics/spider-bot-replica/2ce7627/print/images/robot-blue-base.png" alt="Blue plate: the base"></td>
-</tr>
-<tr>
-<td><em>Fig. 1a · Red: the body and legs 0 to 7 (leg 3 is the second piece of the top row).</em></td>
-<td><em>Fig. 1b · Yellow: the 17 inner parts, each labelled.</em></td>
-<td><em>Fig. 1c · Blue: the base, foot down.</em></td>
-</tr>
-</table>
+<img src="https://raw.githubusercontent.com/Morante-robotics/spider-bot-replica/7ed087a/print/images/robot-yellow-inner.png" width="440" alt="Yellow plate: 17 inner parts">
+
+*Fig. 1 · Yellow: the 17 inner parts, each labelled.*
 
 [Full entry](https://github.com/Morante-robotics/spider-bot-replica/blob/0900d34/build-log/4-looks-first.md#print-plates-by-colour) (archived text, with steps, figures and data).
 
@@ -202,24 +193,9 @@ front down to the base. The two views are at different zoom.*
 > fits for it were assumed, never printed on a test piece. The next step is open: Morante chooses how to make the
 > mechanism printable.
 
-<table>
-<tr>
-<td width="50%"><img src="images/batch1-result-1.jpg" width="440" alt="The yellow inner parts assembled on the spine, seen from above"></td>
-<td width="50%"><img src="images/batch1-result-2.jpg" width="400" alt="The inner assembly held between two fingers, the cranks with their axles, and a loose gear"></td>
-</tr>
-<tr>
-<td><em>Fig. 1a · The inner assembly on the spine. The gears are there, but they do not turn.</em></td>
-<td><em>Fig. 1b · The same from the cranks' end, with a loose gear on the mat. The parts are small next to a fingertip.</em></td>
-</tr>
-<tr>
-<td width="50%"><img src="images/batch1-result-3.jpg" width="440" alt="The blue base held between two fingers, thin and flexible"></td>
-<td width="50%"><img src="images/batch1-result-4.jpg" width="440" alt="Two yellow sleeves on a ruler, each about 3 mm"></td>
-</tr>
-<tr>
-<td><em>Fig. 1c · The blue base: a thin, flexible shell.</em></td>
-<td><em>Fig. 1d · Two sleeves on a ruler (cm), each about 3 mm. The idlers turn on these.</em></td>
-</tr>
-</table>
+<img src="images/batch1-result-1.jpg" width="440" alt="The yellow inner parts assembled on the spine, seen from above">
+
+*Fig. 1 · The inner assembly on the spine. The gears are there, but they do not turn.*
 
 [Full entry](https://github.com/Morante-robotics/spider-bot-replica/blob/0900d34/build-log/4-looks-first.md#batch-1-result-the-mechanism-is-not-printable-at-this-size) (archived text, with steps, figures and data).
 
@@ -724,9 +700,5 @@ straight on its pin, its tube cuts into the base front (red).*
   and out of date, were removed; the new ones go in `print/robot/`.
 - **Cell lid, option b** applied in `power.py`; tested in batch 3 with c12 v3.
 - **Check.** Full `cad_verify` PASS, 0 FAIL, 75 WARN (was 79): [`verify-result.txt`](../cad/robot/verify-result.txt). Viewer regenerated.
-
-#### Next
-
-The robot's plates in `print/robot/`, the base and one leg first, with no support inside the keel counterbores (Open items).
 
 [↑ Contents](../build-log.md#contents)

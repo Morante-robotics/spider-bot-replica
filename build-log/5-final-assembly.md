@@ -9,17 +9,17 @@ Each step follows the public [assembly manual](https://morante-robotics.github.i
 which is made again with every design change, and the [3D viewer](https://morante-robotics.github.io/spider-bot-replica/)
 shows the robot as it stands. The first robot plates (base, mechanism and leg 0) printed and went together, but the gear
 train only turned after its bed-side faces were sanded by hand: the first layer prints wider than the model. Leg 0 snaps
-on and the N20 motor turns the train; the turning sense is still to check before the body and legs 1–7 are printed. On 2026-12-18 the design checks were extended with strength and walking simulations ([Process](#process-lessons-from-a-physics-verified-robot)).
+on and the N20 motor turns the train. The body and legs printed next did not hold: the body rocks on the base, the LED has no opening and the legs spin about their crank pins ([batch 1b](#robot-batch-1b-body-and-legs-on-the-base)). The joint and the leg guide were redesigned and tested on coupon c14, whose front was too weak ([c14](#coupon-c14-the-body-base-joint)); the fix, thicker hooks and two M3 screws, is decided and not modelled yet. On 2026-12-18 the design checks were extended with strength and walking simulations ([Process](#process-lessons-from-a-physics-verified-robot)).
 
 ### Robot batch 1: the train jams until it is sanded
 
-**Phase 5 · Final build · 2026-12-13** · Status: 🔄 leg 0 and the motor work after sanding; turning sense confirmed later ([2026-12-18](#process-lessons-from-a-physics-verified-robot))
+**Phase 5 · Final build · 2026-12-13** · Status: ✅ leg 0 and the motor work after sanding
 
 > **In short.** Morante printed the three batch-1 plates (base, mechanism, leg 0) and assembled steps 1–18, 23, 27–32 and 36
 > of [kit 04](https://github.com/Morante-robotics/spider-bot-replica/tree/kits-archive-2026-12-13/kits/04-s1-robot-batch-1). The gear train was hard to turn and jammed often. He took it apart and
 > sanded the gear faces, the teeth, the crank journals, the spine slots and the support left in the transfer gear; after
 > that it turns by hand and the N20 motor on 3 V turns it. Leg 0 snaps on, turns and stays on. Every bed-side gear face and
-> journal needed sanding, so the first-layer flare is real; the turning sense is not checked yet.
+> journal needed sanding, so the first-layer flare is real.
 
 #### What was tried
 
@@ -59,7 +59,7 @@ https://github.com/user-attachments/assets/faed2cda-252a-4be7-82f5-22504f14cc46
 | Both keel screws bite the Ø2.8 pilots | yes |
 | Train turns by hand, motor out | smooth, after sanding; jammed before |
 | Motor turns the train | yes, 3 V |
-| Turning sense (from the right side, front to the left, the cranks turn clockwise) | not verified: leg 0 wobbles with no body to hold it. *Later note, 2026-12-18:* the [walk check](#process-lessons-from-a-physics-verified-robot) says counter-clockwise (pins going down at the front); the clockwise text here and in Next is superseded, Morante's powered test decides |
+| Turning sense | not verified then; counter-clockwise, confirmed 2026-12-18 ([Process](#process-lessons-from-a-physics-verified-robot)) |
 | Cell lid clicks and holds | not reported |
 
 Axle screws used: not recorded; not a problem.
@@ -77,75 +77,180 @@ Axle screws used: not recorded; not a problem.
   in `cad/robot/drive.py` (Open items).
 - **Next print unblocked:** `robot-red-body`, legs 1–3 and legs 4–7 waited on leg 0, which snapped on and turned.
 
+### Robot batch 1b: body and legs on the base
+
+**Phase 5 · Final build · 2026-12-15** · Status: 🔄 the body does not hold and the legs spin; joint and leg guide redesigned in code, not printed
+
+> **In short.** Morante printed the body and the legs and put them on the base. The body does not hold: the two front snap
+> fingers do not catch and it rocks. The LED has no opening behind the eyes, four holes in the body do nothing, and the legs
+> spin about their crank pins. Every one of these passed the checks, so the checks were extended and the joint and the leg
+> guide were redesigned ([4f62b80](https://github.com/Morante-robotics/spider-bot-replica/commit/4f62b80)); nothing is
+> reprinted yet.
+
+#### What Morante found
+
+1. **No opening for the LED head in the eyes** (Fig. 1c): the eyes are closed domes.
+2. **Two holes beside the eyes** go inside and do nothing (Fig. 1a, 1c).
+3. **Two pin holes from the top** with nothing in the base to screw into (Fig. 1d).
+4. **The body does not hold on the base**: the two front fingers do not catch and it rocks (Fig. 1b and the video).
+5. **The legs spin about their crank pins** (Fig. 2a, 2b): nothing guides them.
+
+<table>
+<tr><td width="50%"><img src="images/robot-batch-1b-body-on-base-1.jpg" width="400" alt="The body on the base seen from the front: the eye domes and a hole beside them"></td>
+<td width="50%"><img src="images/robot-batch-1b-body-on-base-2.jpg" width="400" alt="The body on the base seen from behind, the front edge standing off the base"></td></tr>
+<tr><td><em>Fig. 1a · Body on the base: closed eye domes and a hole beside them.</em></td>
+<td><em>Fig. 1b · Seen from behind, the body on the base.</em></td></tr>
+<tr><td width="50%"><img src="images/robot-batch-1b-body-on-base-3.jpg" width="480" alt="Front of the body: two closed eye domes with a tube beside each"></td>
+<td width="50%"><img src="images/robot-batch-1b-body-on-base-4.jpg" width="480" alt="The body seen from above: two round pin holes in its top"></td></tr>
+<tr><td><em>Fig. 1c · Front: no opening for the LED, a tube beside each eye.</em></td>
+<td><em>Fig. 1d · From above: two pin holes with nothing in the base under them.</em></td></tr>
+<tr><td width="50%"><img src="images/robot-batch-1b-legs-hanging.jpg" width="400" alt="The legs hanging under the body"></td>
+<td width="50%"><img src="images/robot-batch-1b-legs-on-mechanism.jpg" width="480" alt="The legs on the mechanism in the base, seen from above"></td></tr>
+<tr><td><em>Fig. 2a · The legs hang under the body: they turn about their crank pins.</em></td>
+<td><em>Fig. 2b · The legs on the mechanism, body off.</em></td></tr>
+</table>
+
+Video, body on the base (it rocks):
+
+_Video pending._
+<!-- Video: spider-bot-replica-robot-batch-1b-body-on-base-1.mp4 -->
+
+#### Why the checks passed it
+
+| Fault | Why it passed |
+|---|---|
+| Body rocks, fingers do not catch | A part counted as held by a neighbour it only touched; nothing asked for fixed parts to sit on flat faces; the way on and off was checked as one straight move, not the tilt, slide and lift it is |
+| LED hidden, holes with no function | No check asked what an opening is for, or whether an LED is seen |
+| Thin plastic | Regions thinner than one nozzle line (0.4 mm) passed |
+
+#### Decisions
+
+- **New checks** (`verify.py`): RETAIN «by» in check 4 (a part is held only by the named part, within 0.3 mm / 1.0°); SEAT 16
+  (fixed parts touch and do not interpenetrate: 0.002 mm³ outside the snap boxes, limit 0.05); OPENINGS / LED_VISIBLE 17
+  (every opening is inside a declared one, 13 of 13; both big-eye LEDs are hit first by a ray from the front); NOZZLE 18 (no
+  region over 5 mm² thinner than 0.4 mm); the rotation assembly paths (`joint.way_on_path()`).
+- **Body-on-base joint** (`joint.py`): two Ø4 pins on the body at ±27° into sockets on the base, three flat seats (the two pin
+  shoulders and a back pad), a back hook under a rib; the LED seat made and the useless holes closed. Numbers:
+  [datasheet §0](../cad/robot/datasheet.md).
+- **Leg guide** (`legguide.py`): 8 printed posts, one per leg, screwed from below into cups on the base, wedge supports under
+  the cups, the body's leg notches raised. Approved by Morante at round r00; full check PASS, 0 FAIL; not reviewed yet.
+- **Coupon c14** tests the joint before the body and base are printed again: [next entry](#coupon-c14-the-body-base-joint).
+
+### Coupon c14: the body-base joint
+
+**Phase 5 · Final build · 2026-12-16** · Status: ❌ the joint's front is too weak; fix decided (A + C), not modelled yet
+
+> **In short.** Coupon c14 cut the new joint from the real body and base into rings, printed in 1 h 04 (23.5 g). Morante:
+> «engancha muy suavemente y se mueve ante cualquier fuerza»; in the video the body ring comes off at the front with one
+> finger. The front hooks are too thin and their catch face prints rounded. The fix is thicker hooks with a 45° catch (A) plus
+> two M3×6 screws from below (C); it is not modelled yet. Test 5, the pin without play, was not reported.
+
+Kit [05](https://morante-robotics.github.io/spider-bot-replica/kits/05-c14-joint/kit.html) has five tests: put on tilted with
+two clicks, no rocking, three stops, off by hand ten times, and the pin in the socket bar (rows 20 and 25 = 0.20 and 0.25 mm a
+side). The pieces: a body ring, a base ring, a socket bar and a loose Ø4 pin (Fig. 1).
+
+<img src="../kits/05-c14-joint/pieces.png" alt="The four pieces of coupon c14">
+
+*Fig. 1 · The four c14 pieces: body ring (red), base ring (blue), socket bar with a loose Ø4 pin.*
+
+#### Result
+
+| Test | Result |
+|---|---|
+| 1 Put on tilted, two clicks | catches «very softly» and moves under any force |
+| 2 Seats, no rocking | not reported |
+| 3 Three stops | not reported |
+| 4 Off by hand, 10 times | in the video the body ring comes off at the front with one finger; cycles not reported |
+| 5 Pin in the socket bar (row 20 or 25) | not reported |
+
+Video:
+
+_Video pending._
+<!-- Video: spider-bot-replica-coupon-c14-joint-1.mp4 -->
+
+Causes found in the design: the front hooks are 1.1 mm thick and 22 mm long and bend at about 0.6 N; their catch face prints in
+the air and comes out rounded, so it lets go at 1–2 N (c11's printed sharp); nothing clamps the pins' 0.25 mm a side; and the
+base's front rib is detached from the wall over a stretch.
+
+#### Decisions
+
+- **A + C** (Morante, 2026-12-16): **A** front hooks 2.0 thick with the catch face at 45°, which prints straight; **C** two M3×6
+  screws from below that clamp the body to the base (M3 and not M2×6: nothing new to buy). An M3 does not fit inside a 4 mm
+  finger: thicker fingers, or two bosses of their own at the front, put to Morante with a picture if neither fits. The base's
+  front rib is joined to the wall along its length. The back tab (B) stays.
+- Details: [datasheet §0](../cad/robot/datasheet.md).
+
 #### Next
 
-Check the turning sense with the motor powered: from the right side, with the front to the left, the cranks must turn
-clockwise, so the pin goes over the top from front to back (superseded 2026-12-18: the walk check says counter-clockwise, see
-[Process](#process-lessons-from-a-physics-verified-robot)). If not, swap the motor's two wires. Try the cell lid; then print.
+A cad-designer plan for A + C, then one coupon plate: c15 (the joint's front) with the leg-guide coupon g5. The plan agent
+stopped on a usage limit before writing anything. Open items hold the rest.
 
 ### Process: lessons from a physics-verified robot
 
-**Phase 5 · Final build · 2026-12-18** · Status: ✅ checks added; turning sense confirmed on the robot; masses computed, speed still to film
+**Phase 5 · Final build · 2026-12-18** · Status: ✅ new checks pass; direction confirmed on the robot; speed still to film
 
 > **In short.** DeepMind's write-up of its pumpkin robot («[Beyond Generating CAD: Building Physics-Verified Robots with
-> Gemini and Antigravity](https://www.linkedin.com/pulse/beyond-generating-cad-building-physics-verified-robots-aaron-saunders-9zuic/)», Shlens and Saunders, LinkedIn, 2026-12-17) turned 43 of 65 human fixes into checks.
-> The same was applied here: a bought-part library, printability rules, a strength check with FEA and a MuJoCo walk check,
-> run on Linux in CI. The robot passes all (0 FAIL, 85 WARN). In simulation it walks forward at 42.7 mm/s, and the
-> simulation says the cranks turn the opposite way to what was written on 2026-12-13.
+> Gemini and Antigravity](https://www.linkedin.com/pulse/beyond-generating-cad-building-physics-verified-robots-aaron-saunders-9zuic/)», Shlens and Saunders, LinkedIn, 2026-12-17) turned 43 of 65 human fixes into automatic checks.
+> The same was done here: a library of the bought parts, a printability rule, a strength check and a walking check in a
+> physics simulator, all run on every release. The robot passes them. In simulation it walks forward at 42.9 mm/s, and
+> the simulation said the cranks turn the opposite way to what was written on 2026-12-13. Morante's powered test agreed.
 
-#### What changed
+#### What was added
 
-| Commit | What | Result on the robot |
+- **Bought parts must have a shop.** A plan that uses a part no shop sells is refused. The first motor chosen had none and
+  cost a redesign (2026-12-01).
+- **Bought parts are modelled once** (`cad/cots/`: motor, cells, switch, screws, connector, LED), with their size, the space
+  they need and where to buy them.
+- **Printability.** Gear faces and journals that touch the bed get a 0.4 mm chamfer; the old gear train fails this rule
+  (the first-layer flare Morante sanded off) and the new one passes.
+- **Strength.** Snaps, gear teeth and thin sections are checked, and a finite-element run loads the parts. It fails the
+  real past failures (the 1.2 mm motor plate, leg 3's thin plane, the leg-snap tubes) and passes their fixes. Six warnings
+  remain: legs 2, 3, 6, 7 and the body fingers bend across the layers unlike their coupons, the cell-lid lips have no
+  coupon, and two small gears are safe only below a stall. PLA is taken as 39 MPa along the layers and 19.5 across
+  (assumed until a coupon measures it).
+- **Walk.** MuJoCo drives the model with the motor's real torque-speed line and reports speed, tilt and contacts.
+- **Viewer and manual** are remade at each milestone, not at each CAD change.
+
+<details><summary>Commits and check numbers</summary>
+
+| Commit | What | Check |
 |---|---|---|
-| 0d43578 | `rounds.py validate` refuses a bought part without a shop listing (or `owned:`) | the N10 07 no shop sold cost a redesign (2026-12-01); now caught at the plan |
-| 3b1d9c9 | viewer and manual remade per milestone, not per CAD change (`tools/fresh.py gate`) | both current with this entry |
-| 6ab254f | `cad/cots/` (N20, AG13 cells, switch, M3 screws, JST-XH, LED: body, cutout, keep-out, shop listing); `cad/dfm.py`; check 19 «bed chamfer» | no solid changed; check 19 fails the old gear train (first-layer flare) and passes the 4 cranks, 3 idlers, transfer and pinion, now chamfered 0.4 mm; crank 3 was 0.19 mm from the motor mount, now 0.20 |
-| 57ee29d, 5868055 | check 20 «strength» (snap and Lewis tooth checks, sections under a hand, FEA with scikit-fem and gmsh) and `verify.yml` | 6 new WARN: legs 2, 3, 6, 7 and the body fingers bend across the layers unlike their coupons, the cell-lid lips have no coupon, the 10- and 13-tooth gears have SF 1.5 and 2.0 only at a stall |
-| 6aa818d | check 21 «walk» (MuJoCo, N20 on its torque-speed line) | see below |
+| 0d43578 | `rounds.py validate` refuses a bought part without a shop listing | plan |
+| 3b1d9c9 | viewer and manual per milestone (`tools/fresh.py gate`) | |
+| 6ab254f | `cad/cots/`, `cad/dfm.py` | 19 «bed chamfer»: crank 3 was 0.19 mm from the motor mount, now 0.20 |
+| 57ee29d, 5868055 | strength (scikit-fem, gmsh) and `verify.yml` (CI) | 20 «strength»: 6 new WARN |
+| 6aa818d | MuJoCo walk | 21 «walk» |
 
-The strength check fails on the real past failures (the 1.2 mm motor plate, leg 3's 1.9 mm² plane, the leg-snap tubes at
-0.10–0.46 interference) and passes their fixes. PLA is taken as 39 MPa along the layers and 19.5 across (×0.5, assumed
-until a coupon measures it).
+</details>
 
 #### Result
 
 | | Value |
 |---|---|
 | Full check | PASS, 0 FAIL, 85 WARN; 163 s on the Mac, 126 s on Linux (CI) |
-| Walk, forward | 42.7 mm/s; 25.8 mm per crank turn (the legs' stride is 28.4) |
+| Walk, forward | 42.9 mm/s; 25.0 mm per crank turn (the legs' stride is 28.4) |
 | Largest tilt | 1.2° |
-| Motor margin | 1.95 with a 70 % train |
+| Motor margin | 3.31 with a 70 % train |
 | Contacts | only the feet touch the table; no part-part contact over a turn at 1° |
 | Tests | 114 pass; they fail on leads swapped (it backs off), a quarter-strength motor (it stalls) and a fatter leg post (it touches the leg) |
 | Cold rebuild of the robot | 346 s |
 
-Every walk input is estimated: 466 g, friction 0.35, the motor curve. The speed is a prediction, not a measurement.
-
-#### Turning sense
-
-Forward is **counter-clockwise** seen from the robot's right side with the front to the left: the pins go down at the front.
-The 2026-12-13 rule (clockwise) came from reasoning and was never verified; it is superseded in Open items, the assembly
-manual and [the batch-1 entry](#robot-batch-1-the-train-jams-until-it-is-sanded). Morante's first powered test decides; swapping the
-motor's two wires fixes either answer.
-
-See the later note below: the powered test confirmed counter-clockwise.
-
-#### Later note, 2026-12-18
-
-- **Direction confirmed.** Powered, the robot walks forward when the cranks turn counter-clockwise seen from its right
-  side, as check 21 predicted; the clockwise of 2026-12-13 was wrong (Morante: «el manual estaba equivocado y tiene que
-  girar al revés para que el robot avance»). The Open item «Turning sense» is closed.
+- **Turning sense: counter-clockwise** seen from the robot's right side with the front to the left (the pins go down at
+  the front). The 2026-12-13 rule (clockwise) came from reasoning and was never verified. Powered, the robot walks forward
+  that way, as the walk check predicted (Morante: «el manual estaba equivocado y tiene que girar al revés para que el robot
+  avance»). Open items, the assembly manual and [the batch-1 entry](#robot-batch-1-the-train-jams-until-it-is-sanded) are
+  corrected.
 - **Masses computed, not estimated.** Printed parts: grams of walls and infill per object from the sliced plates in
   `print/robot/` (`tools/print_report.py`); bought parts from datasheets (AG13 cell 1.85 g, N20 10 g). The robot weighs
-  273 g, not 466 g (solid PLA). The base and body changed after their plates (base +66 % volume), so their mass is the
-  plate's density times today's volume; a scratch re-slice gave base 24.2 g (model 30.1) and body 68.3 g (model 70.3).
-- **Check 21 now:** 42.9 mm/s, 25.0 mm per crank turn, tilt 1.2°, motor margin 3.31 (was 1.95). Full check: 0 FAIL, 85 WARN.
-- **The model is published** for anyone to open in MuJoCo: [`sim/mujoco/`](../sim/mujoco/), remade at each milestone;
-  see [The MuJoCo model](../sim/README.md#the-mujoco-model).
+  273 g, not the 466 g first estimated. The base and body changed after their plates (base +66 % volume), so their mass is
+  the plate's density times today's volume; a scratch re-slice gave base 24.2 g (model 30.1) and body 68.3 g (model 70.3).
+- The speed is still a prediction: friction 0.35 and the motor curve are estimated.
+- **The model is published** for anyone to open in MuJoCo: a [download](https://github.com/Morante-robotics/spider-bot-replica/releases/download/mujoco-latest/spider-bot-mujoco.zip) that CI remakes with every CAD change; see
+  [The MuJoCo model](../sim/README.md#the-mujoco-model).
 
 <img src="../sim/images/walk.gif" width="480" alt="The robot walking in MuJoCo">
 
-*Fig. 1 · Check 21's walk, from the published model. It advances along its front (−Y) at 42.9 mm/s.*
+*Fig. 1 · The walk check, from the published model. It advances along its front (−Y) at 42.9 mm/s.*
 
 #### Decisions
 
