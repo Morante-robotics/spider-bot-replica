@@ -94,6 +94,9 @@ def test_drive_today():
     spec = cv.load_spec(os.path.join(ROOT, "cad", "robot", "drive_verify.py"))
     names = sorted({n for p in spec.GEARS for n in p})
     base = os.path.join(ROOT, "cad", "robot")
+    missing = [n for n in names if not os.path.exists(os.path.join(base, spec.PARTS[n]["stl"]))]
+    if missing:                    # cad/robot/out is not in git (CI): the synthetic gear tests above still run
+        pytest.skip(f"cad/robot/out not built ({', '.join(missing[:3])}…): run cad/robot/build.py first")
     meshes = {n: trimesh.load(os.path.join(base, spec.PARTS[n]["stl"]), force="mesh") for n in names}
     rep = run(spec, meshes)
     if DRIVE_CHAMFERED:
