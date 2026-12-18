@@ -1,0 +1,59 @@
+"""Gear motor N20 (GA12-N20, 3 V, 100 rpm, metal gearbox, Ø3 D-shaft).
+
+Local origin: centre of the gearbox's output face; the shaft runs along +x from it, the body along -x (x -L..0),
+W across y, H across z; the D-shaft's flat faces +z (as cad/robot/drive.py has it: «flat up»).
+"""
+from cad import fits as F
+
+ITEM = "Gear motor, N20"
+SOURCE = ("https://www.amazon.es/dp/B0CC923KT1",
+          "https://kamami.pl/en/micro-metal-gearmotors/582289-100rpm-3v-n20-miniature-gearmotor-5906623459414.html")
+
+W, H, L = 12.0, 10.0, 24.0          # body section and length with its gearbox, no shaft (hardware.md 12 x 10, <= 26; caliper 2026-12-10)
+SHAFT_R, SHAFT_FLAT = 1.5, 0.5      # Ø3 D-shaft, flat 0.5 deep: 2.5 over the flat (caliper 2026-12-10; fits.DSHAFT)
+SHAFT_D = 2 * SHAFT_R
+SHAFT_L = 10.0                      # shaft out of the gearbox face (hardware.md Ø3 x 10; caliper 2026-12-10)
+WIRE_ROOM = 6.0                     # behind the can: terminal tabs + solder + the leads' bend (assumed, not measured)
+
+SEAT_FIT = F.MOTOR_SEAT             # body in its printed U and under its strap (coupon c2)
+BORE_FIT = F.DSHAFT                 # printed D-bore pressed on the shaft (coupon c10)
+
+MEASURED_ON_ARRIVAL = False         # hardware.md: measure body, shaft and length on arrival (the CHANCS pair was, below)
+MEASURED = {"W": (12.0, "caliper 2026-12-10, measurements.csv; coupon c2: MOTOR_SEAT 0.10 a side drops in"),
+            "H": (10.0, "caliper 2026-12-10, measurements.csv; coupon c2"),
+            "L": (24.0, "caliper 2026-12-10, measurements.csv"),
+            "SHAFT_D": (3.0, "caliper 2026-12-10; coupon c10: DSHAFT +0.10 goes on with a firm press"),
+            "SHAFT_FLAT": (0.5, "caliper 2026-12-10: 2.5 over the flat; coupon c10"),
+            "SHAFT_L": (10.0, "caliper 2026-12-10")}
+
+
+def body():
+    """Box body x -L..0 and the D-shaft x 0..SHAFT_L (flat towards +z)."""
+    from build123d import Align, Box, Pos
+    b = Pos(-L / 2, 0, 0) * Box(L, W, H)
+    return b + shaft_section(SHAFT_R, SHAFT_FLAT, 0.0, SHAFT_L)
+
+
+def shaft_section(r, flat, x0, x1):
+    """A D along +x from x0 to x1: radius r, cut flat `flat` below its top (z > r - flat removed)."""
+    from build123d import Align, Box, Cylinder, Pos, Rot
+    c = Pos(x0, 0, 0) * Rot(0, 90, 0) * Cylinder(r, x1 - x0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    return c - Pos((x0 + x1) / 2, 0, r - flat + r) * Box(x1 - x0 + 2, 2 * r + 2, 2 * r)
+
+
+def cutout(fit=SEAT_FIT, length=L):
+    """The seat: the body grown fit.side on its four long faces, x -length..0 (the gearbox face stays the stop)."""
+    from build123d import Box, Pos
+    return Pos(-length / 2, 0, 0) * Box(length, W + 2 * fit.side, H + 2 * fit.side)
+
+
+def dbore(length, fit=BORE_FIT):
+    """The pinion's D-bore along +x from 0: radius SHAFT_R + fit.side, flat at (SHAFT_R + fit.side) - SHAFT_FLAT
+    (the formula of drive.pinion: r = SHAFT_R + DSHAFT.side, flat box from r - SHAFT_FLAT up)."""
+    return shaft_section(SHAFT_R + fit.side, SHAFT_FLAT, 0.0, length)
+
+
+def keepout():
+    """Room for the terminals and leads behind the can: the body's section, WIRE_ROOM long, x -L-WIRE_ROOM..-L."""
+    from build123d import Box, Pos
+    return Pos(-L - WIRE_ROOM / 2, 0, 0) * Box(WIRE_ROOM, W, H)

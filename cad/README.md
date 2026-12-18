@@ -98,6 +98,28 @@ everything that loads parts through it) fails before any check when an STL is ol
 on the moving parts (see «Time budget»). A spec may name each interface's parts in `GROUPS`, so
 `--only <group>` checks one interface instead of the whole robot.
 
+## Bought parts: `cad/cots`
+
+One module per item of [`hardware.md`](../hardware.md) ([`cots/`](cots/): `n20`, `ag13`, `ss12d00`, `m3`, `jst_xh`,
+`led5`), the one home of a bought part's sizes. Each has its dimension constants (with their source: hardware.md, the
+datasheet, a coupon), `ITEM` (its hardware.md row), `SOURCE` (that row's «Buy at» URLs, or `owned: <where>`),
+`MEASURED_ON_ARRIVAL` and `MEASURED`, and `body()` (at a local origin its docstring gives), `cutout(fit=...)` (its
+pocket or hole, with the `fits.py` fit the designs use) and `keepout()` (wires, lever travel, the hex key along a
+screw's axis). A design imports the constants (`from cad.cots import n20, m3`; `n20.W`, `m3.PILOT_R`), never types
+them; the constants need no build123d. A new bought part goes into hardware.md first, then here;
+`cots.problems()` (run by `tools/tests/test_cots.py`) fails a module with a missing field or a source not in
+hardware.md. M3 holes are ours, not bd_warehouse's: clearance Ø3.3 (`STEEL`, coupon c5), self-tap pilot Ø2.8.
+
+## DFM: `cad/dfm.py`
+
+What the P2S prints, by feature type: the phase-1 minimums (module 1.0, wall 2.0, journal Ø4 with `TURN`, M3 with
+`STEEL`, mark 3 mm assumed; the measured ones imported from `fits.py`), `SUPPORT_MAX` (0.30 of a part's volume) and
+`ORIENT_RULE`, and the bed chamfer: `dfm.bed_chamfer(part, bed_normal, size=dfm.BED_CHAMFER)` chamfers 0.4 mm every
+edge of the face printed on the bed (`dfm.bed_normal(PRINT_ORIENT[part])` gives that face's normal), against the
+first layer's flare that jammed Robot batch 1's gears and journals (build-log 5). `cad_verify.py` check 19 «bed
+chamfer» fails every `GEARS` part (or the spec's `BED_CHAMFER = {"parts": [...], "size": 0.4}`) whose bed outline
+is not inset by it.
+
 ## From a mesh
 
 A part that exists only as a mesh is converted once, by the `mesh-to-cad` agent, into a design folder like any

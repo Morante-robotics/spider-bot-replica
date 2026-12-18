@@ -15,6 +15,7 @@ for p in (ROOT, ROOT + "/cad", HERE):
     if p not in sys.path: sys.path.insert(0, p)
 from build123d import Box, Cylinder, Cone, Sphere, Pos, Rot, Align, Compound, Polygon, extrude, Plane
 from cad import common, fits as F
+from cad.cots import m3, ag13, ss12d00, jst_xh, led5
 import layout as FE
 import shells as SH
 
@@ -66,7 +67,7 @@ D = iface()
 K = SH.FE.K                                           # printed sizes set at S 0.70 grow with S
 W = CL.W                                              # wall fits.WALL_MIN (loaded, rules 3.2)
 # ---------------------------------------------------------------- cells, contacts (datasheets) and holder box (probe)
-CELL_D, CELL_H = 11.6, 5.4                            # AG13 / LR44: Ø11.6 x 5.4 (IEC LR44 datasheet)
+CELL_D, CELL_H = ag13.D, ag13.H                            # AG13 / LR44: Ø11.6 x 5.4 (IEC LR44 datasheet)
 CY, CZ = CL.PY, CL.PZ                                 # cells' centre (probe LAYOUT PY 14.4, PZ 31)
 PD = CELL_D + 2 * F.STEEL.side                        # cradle Ø: cell + STEEL a side (bought part in printed seat)
 PITCH = PD + 0.8 * K                                      # 3 stacks side by side, 0.8 rib (two lines) between cradles
@@ -94,9 +95,9 @@ PY1 = max(CY + 3, OY4 + SLW + W)                      # post cap's back end, ove
 HSYY = 0.5 * (E2y0 + E2y1)                            # holder M2 at ear 2's centre
 TABHW = CL.TABHW                                      # tab half-width 2.6 (5.2 wide)
 ZTB = E2z1; TABZ1 = ZTB + W                           # tab rests on ear 2's top (lowered, EARH2 1.0), 1.2 thick
-M3_D, M3_HEAD_D, M3_HEAD_H = 3.0, 5.5, 3.0            # ISO 4762 M3: head Ø5.5 x 3.0
-M3_L = 10.0                                           # M3 x 10 (plan): tab, ear 2 of the motor-u (thread), tip through the cap's STEEL hole
-HOLE_R = M3_D / 2 + F.STEEL.side                      # tab hole: shank + STEEL
+M3_D, M3_HEAD_D, M3_HEAD_H = m3.D, m3.SOCKET_HEAD_D, m3.SOCKET_HEAD_H            # ISO 4762 M3: head Ø5.5 x 3.0
+M3_L = m3.M3X10                                           # M3 x 10 (plan): tab, ear 2 of the motor-u (thread), tip through the cap's STEEL hole
+HOLE_R = m3.HOLE_R                      # tab hole: shank + STEEL
 CB_R, CB_D = M3_HEAD_D / 2 + F.STEEL.side, 0.8 * K        # head counterbored 0.8 into the tab: the motor's underside (z 29.79) clears the head
 BZ = TABZ1 - CB_D                                     # head bearing face (tab left 0.4 under it)
 NOTCH = F.WINDOW.side                                 # front-bottom notch round block 2 / ear 2 (fixed printed part passed by)
@@ -204,7 +205,7 @@ def holder_screw():
                      Pos(0, HSYY, BZ) * Cylinder(M3_HEAD_D / 2, M3_HEAD_H, align=(Align.CENTER, Align.CENTER, Align.MIN))])
 
 # SS12D00G3 slide switch (datasheet): body 8.6 x 3.6 x 3.5, lever 1.5 x 1.5 x 3.0 proud; pins bendable (no volume)
-SW_BODY, SW_LEVER = (8.6, 3.5, 3.6), (1.5, 3.0, 1.5)  # (x, y, z): y along the lever, out through the body's back wall
+SW_BODY, SW_LEVER = ss12d00.BODY, ss12d00.LEVER  # (x, y, z): y along the lever, out through the body's back wall
 SWZ = CL.SWZ                                          # probe SWZ 22
 SW_PROUD = 1.0                                        # lever tip stands out of the body's outer skin by this much (a thumb)
 def _skin_y(z, ob):
@@ -226,8 +227,8 @@ def switch():
 
 # 5 mm LEDs (datasheet: Ø5 dome/body, flange Ø5.8 x 1, 8.6 overall) in the big eyes' bores (shells.led_pos, flange on the floor's
 # back face LEDF behind the bore floor, dome forward in the bore); 1/4 W resistors Ø2.3 x 6.5 upright behind them (leads bendable, no volume)
-LED_D, LED_FL_D, LED_FL_H, LED_H = SH.LED_D, SH.LED_FL_D, SH.LED_FL_H, SH.LED_H
-RES_D, RES_L, RES_GAP = 2.3, 6.5, 2.0
+LED_D, LED_FL_D, LED_FL_H, LED_H = led5.D, led5.FLANGE_D, led5.FLANGE_H, led5.H
+RES_D, RES_L, RES_GAP = led5.RES_D, led5.RES_L, 2.0
 RES_BORE_R = 8.2                                      # clear radius of the eye bore at y -49..-47.5 (section of body.stl 2026-12-15; 9.5 further back)
 RES_Z0 = RES_BORE_R - 0.5 - F.LOCATOR.side - RES_L   # resistor's top 0.5 + LOCATOR inside the bore's clear radius (it stood in the wall); leads bent up, as the probe's RYO layout
 BO = SH.BO
@@ -245,7 +246,7 @@ def leds():
     return Compound(out)
 
 # JST-XH 3-pin mated pair (datasheet: housing 9.9 x 5.75, 2.5 pitch; mated height ~ 11.5 incl. plug), along x (probe JX/JY/JZ)
-JST = (9.9, 5.8, 11.5)
+JST = jst_xh.SIZE
 def jst():
     jx, jy, jz = JST
     return Pos(CL.JX - jx / 2, CL.JY - jy / 2, JZ - jz / 2) * Box(jx, jy, jz, align=MIN)

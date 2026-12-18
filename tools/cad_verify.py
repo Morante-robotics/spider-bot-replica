@@ -43,6 +43,11 @@ one is at every step of the motion, and what is allowed. The tool then runs eigh
                   nothing said so)
  15. features     every box in FEATURES (a snap rib, a finger: a designed feature fused into a part, in its STL frame) is at
                   least 95 % part material, else FAIL (a feature dropped by the fuse leaves the part valid)
+ 19. bed chamfer every BED_CHAMFER part (default: every printed part in GEARS), in its PRINT_ORIENT, has its bed
+                  face's edges chamfered `size` (0.4, cad/dfm.bed_chamfer): the section 0.05 over the bed lies
+                  >= size - 0.15 inside the section at size + 0.05 (holes too), else FAIL (Robot batch 1, build-log 5:
+                  the first-layer flare on every bed-side gear face and journal jammed the train until sanded).
+                  Runs in --smoke (checks 16-18 are described in their functions)
 
 Two classes of tolerance (Morante, 2026-11-23: «ignorar cualquier cosa por debajo de 0.4 mm dada la boquilla»):
   * fits: pairs where a part moves (over MOTION), GEARS, JOINTS, PAIR_GAP pairs, retention, seats, assembly paths:
@@ -2017,6 +2022,91 @@ def check_nozzle(spec, meshes, rep, only=None):
             rep.ok(f"{n}: no region over {amax:g} mm² thinner than {tmin:g} mm")
 
 
+BED_CHAMFER_SIZE = 0.4      # mm: cad/dfm.BED_CHAMFER (build-log 5 «Robot batch 1»: the first-layer flare jammed the train)
+BED_CHAMFER_TOL = 0.1       # mm: the coarse STL's chord (0.05) and the low section's height above the bed (0.05)
+BED_CHAMFER_Z = 0.05        # mm above the bed: the low section (the first layer's outline)
+BED_CHAMFER_SHARE = 0.02    # share of the bed outline allowed under the inset (corner and chord samples)
+
+
+def _section_poly(m, z):
+    """The mesh's section at height z as one shapely (Multi)Polygon in x, y (None if the plane misses it)."""
+    from shapely.ops import unary_union
+    sec = m.section(plane_origin=[0, 0, z], plane_normal=[0, 0, 1])
+    if sec is None:
+        return None
+    p2, _ = sec.to_2D(to_2D=np.eye(4), check=False)
+    polys = list(p2.polygons_full)
+    return unary_union(polys).buffer(0) if polys else None
+
+
+def bed_inset(m, size=BED_CHAMFER_SIZE, z_low=BED_CHAMFER_Z, holes=True, step=0.05):
+    """How far the outline just above the bed (z_low over the mesh's lowest point) sits inside the outline at
+    size + z_low (above a chamfer of `size`): samples every `step` mm along the low outline (its holes too, unless
+    holes=False), each one's distance to the upper outline, + inside it, - outside. Returns (insets, ring length)
+    or None when a section is empty. A chamfered bed edge reads size - z_low; a square one reads about 0."""
+    from shapely.geometry import Point
+    z0 = float(m.bounds[0][2])
+    lo, hi = _section_poly(m, z0 + z_low), _section_poly(m, z0 + size + z_low)
+    if lo is None or hi is None or lo.is_empty or hi.is_empty:
+        return None
+    rings = []
+    for g in getattr(lo, "geoms", [lo]):
+        rings.append(g.exterior)
+        if holes:
+            rings += list(g.interiors)
+    out, length = [], 0.0
+    bnd = hi.boundary
+    for r in rings:
+        n = max(8, int(r.length / step))
+        length += r.length
+        for k in range(n):
+            p = r.interpolate(k * r.length / n)
+            d = bnd.distance(p)
+            out.append(d if hi.covers(p) else -d)
+    return np.array(out), length
+
+
+def check_bed_chamfer(spec, meshes, rep, only=None):
+    """BED_CHAMFER = {"parts": [...], "size": 0.4, "holes": True}: every listed part, laid on the bed as PRINT_ORIENT
+    says, has the edges of its bed face chamfered `size` (cad/dfm.bed_chamfer): the section BED_CHAMFER_Z above the bed
+    must lie at least size - BED_CHAMFER_Z - BED_CHAMFER_TOL inside the section at size + BED_CHAMFER_Z, on all but
+    BED_CHAMFER_SHARE of its outline (holes included unless "holes": False). Without BED_CHAMFER in the spec, the parts
+    are every printed part in GEARS (gears and the cranks' journals: build-log 5, every bed-side gear face and journal
+    needed sanding)."""
+    bc = getattr(spec, "BED_CHAMFER", None)
+    if bc is None:
+        names = sorted({n for pair in getattr(spec, "GEARS", []) for n in pair})
+        bc = {"parts": names, "size": BED_CHAMFER_SIZE}
+        why = "default: the GEARS parts"
+    else:
+        why = "BED_CHAMFER"
+    names = [n for n in bc.get("parts", []) if n in spec.PARTS and not spec.PARTS[n].get("hardware")
+             and involves(only, n)]
+    if not names:
+        return
+    size, holes = float(bc.get("size", BED_CHAMFER_SIZE)), bc.get("holes", True)
+    need = size - BED_CHAMFER_Z - BED_CHAMFER_TOL
+    rep.head(f"19 bed chamfer: bed-side edges chamfered {size:g} mm against the first-layer flare ({why})")
+    orient = getattr(spec, "PRINT_ORIENT", {})
+    for n in names:
+        m = meshes[n].copy()
+        if n in orient:
+            m.apply_transform(orient[n])
+        res = bed_inset(m, size, holes=holes)
+        if res is None:
+            rep.fail(f"{n}: no section {BED_CHAMFER_Z} or {size + BED_CHAMFER_Z:g} mm over the bed in its print orientation")
+            continue
+        ins, length = res
+        short = float(np.mean(ins < need))
+        msg = (f"{n}: bed outline inset min {ins.min():.2f}, median {np.median(ins):.2f} mm (needs {need:.2f}), "
+               f"{short:.0%} of its {length:.0f} mm under it")
+        if short > BED_CHAMFER_SHARE:
+            rep.fail(f"{msg}: chamfer the bed face's edges {size:g} mm (cad/dfm.bed_chamfer), or the first layer's "
+                     f"flare jams it (build-log 5)")
+        else:
+            rep.ok(msg)
+
+
 # ---------------------------------------------------------------- pictures
 
 def render(spec, meshes, outdir):
@@ -2199,7 +2289,8 @@ def run_checks(spec, meshes, rep, args, only):
                 ("closed", lambda r: check_closed(spec, meshes, r, only)),
                 ("seat-fit", lambda r: check_seat_fit(spec, meshes, r, only)),
                 ("openings", lambda r: check_openings(spec, meshes, r, only)),
-                ("nozzle", lambda r: check_nozzle(spec, meshes, r, only))]
+                ("nozzle", lambda r: check_nozzle(spec, meshes, r, only)),
+                ("bed-chamfer", lambda r: check_bed_chamfer(spec, meshes, r, only))]
     sections = [(lb, fn) for lb, fn in sections if fn is not None]
 
     def run(names):

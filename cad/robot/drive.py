@@ -15,6 +15,8 @@ for p in (ROOT, ROOT + "/cad", HERE):
     if p not in sys.path: sys.path.insert(0, p)
 from build123d import Box, Cylinder, Pos, Rot, Plane, Polygon, extrude, Align, Compound, Sphere, Axis
 from cad import common, fits as F
+from cad.cots import m3, n20
+from cad import dfm
 import shells as SH                        # CL (layout.py), FE (S, P, patched pivots, A_ALL)
 FE, CL, P, A_ALL = SH.FE, SH.CL, SH.P, SH.A_ALL
 OUT = SH.OUT
@@ -50,12 +52,12 @@ PIN_TRIM, PIN_X1 = SH.PIN_TRIM, SH.PIN_X1             # pin tip (|x|), set in sh
 COLLAR = False                                      # tried 2026-11-23: STL split into bodies, legs 3/4 overlap it at pose 0
 COLLAR_R = PINR + F.TURN.side + 0.35
 COLLAR_X1 = P["XC"] - CL.TAIL - F.TURN.side - COLLAR_R * math.sin(math.radians(max(SH.FLARE_DEG)))
-IPR = 1.5                                           # M3 shank radius (idler and transfer axles, keel, holder)
-M3_HEAD_R, M3_HEAD_H = 2.75, 3.0                    # ISO 4762 M3 head Ø5.5 x 3 (hardware.md socket cap)
-M3_PILOT_R = 1.4                                    # self-tapping pilot Ø2.8 (Morante 2026-12-10). Coupon c4: no M3 went into Ø2.4-2.6; holes print
+IPR = m3.SHANK_R                                           # M3 shank radius (idler and transfer axles, keel, holder)
+M3_HEAD_R, M3_HEAD_H = m3.SOCKET_HEAD_R, m3.SOCKET_HEAD_H                    # ISO 4762 M3 head Ø5.5 x 3 (hardware.md socket cap)
+M3_PILOT_R = m3.PILOT_R                                    # self-tapping pilot Ø2.8 (Morante 2026-12-10). Coupon c4: no M3 went into Ø2.4-2.6; holes print
                                                     # ≈ 0.2 under (c5: Ø3.1 stops an M3, Ø3.3 passes; c10: Ø3.2 presses on Ø3), so Ø2.8 prints ≈ 2.6, between
                                                     # the M3 core Ø2.39 and its pitch Ø2.68 (assumed until the robot's screws go in)
-M3_HOLE_R = IPR + F.STEEL.side                      # clearance hole (STEEL)
+M3_HOLE_R = m3.HOLE_R                      # clearance hole (STEEL)
 YTOP = max(c[1] + IPR + F.STEEL.side + W for c in I)          # wall top over the idler axles
 ZSP0 = Oz - JR - F.TURN.side - W - 0.3 * FE.K                         # wall bottom
 SPF0, SPB0, KY = CL.SPF, CL.SPB, CL.KY
@@ -69,7 +71,7 @@ KEEL_SCREW_Y = (-KY + 1.8 * FE.K, KY - 1.8 * FE.K)                # 2 M3 x 5 soc
 BASE_FLOOR = FE.BASE_WALL_R                         # bowl floor 0.84 thick (base WALL x S; base.stl ray at the keel)
 KEEL_BOSS_T = F.WALL_MIN                                   # boss material over the head (bearing slab)
 KEEL_HEAD_Z = M3_HEAD_H                                   # head bearing face: head Ø5.5 x 3 flush with the foot (0 .. 3)
-KEEL_LEN = 5.0                                      # M3 x 5 from the bearing face: 2 boss + 3 into the keel pilot (was 6: left 0.85 over the pilot, < WALL_MIN)
+KEEL_LEN = m3.M3X5                                      # M3 x 5 from the bearing face: 2 boss + 3 into the keel pilot (was 6: left 0.85 over the pilot, < WALL_MIN)
 KEEL_PILOT_OVER = 0.2                               # pilot past the screw tip; keel top over it = ZK1 - (3 + 5 + 0.2) >= WALL_MIN
 KEEL_SCREWS = [(0.0, y, KEEL_HEAD_Z, KEEL_LEN) for y in KEEL_SCREW_Y]    # (x, y, z of the head's bearing face, length), shank up
 ZKEEL0 = KEEL_HEAD_Z + KEEL_BOSS_T                  # keel foot on the boss tops (3.5); boss rises from the floor top to here
@@ -80,9 +82,9 @@ XB0 = WX1 + F.GEAR_AXIAL.side                       # big gear and pinion face (
 _m = math.radians(CL.MANG); MC = (T[0] + cc(ZB, ZP) * math.cos(_m), T[1] + cc(ZB, ZP) * math.sin(_m))
 # N20 (hardware.md: generic GA12-N20 3 V metal gearbox, Ø3 D-shaft, 2.5 over the flat; 12 x 10 section, 24 long with its gearbox:
 # measured 2026-12-10, measurements.csv; plan m5): its gearbox face at MX1, shaft to the pinion's far face
-N20_W, N20_H, N20_L = 12.0, 10.0, 24.0
+N20_W, N20_H, N20_L = n20.W, n20.H, n20.L
 MX1 = XB0 - F.GEAR_AXIAL.side; MX0 = MX1 - N20_L
-SHAFT_R, SHAFT_FLAT = 1.5, 0.5                      # Ø3 D-shaft, flat 0.5 deep (fits.DSHAFT)
+SHAFT_R, SHAFT_FLAT = n20.SHAFT_R, n20.SHAFT_FLAT                      # Ø3 D-shaft, flat 0.5 deep (fits.DSHAFT)
 SHAFT_X1 = XB0 + GW
 XO = XB0 + GW + F.GEAR_AXIAL.side                   # transfer cheek inner face
 # drive unit
@@ -107,7 +109,7 @@ MESH_TOL = 0.05                                     # coarse-STL chord on a desi
 NOTCH_R = rt(ZS) + F.GEAR_TIP.side + MESH_TOL       # cap notch round the transfer's small gear (PLAN probe: 0.24 -> tip + GEAR_TIP)
 NOTCH_HY = math.sqrt(NOTCH_R ** 2 - (T[1] - CAP_Z1) ** 2)   # notch cut square through the plate: the tip circle's widest chord in it
 HUBCUT = HUB_R + F.GEAR_TIP.side + MESH_TOL         # +x rail cut round the transfer hub, open to the top
-BTN_R, BTN_H = 2.85, 1.65                           # ISO 7380 M3 button head Ø5.7 x 1.65, 2 mm hex key (Morante 2026-11-27): idler axles 1-3, transfer-pin
+BTN_R, BTN_H = m3.BUTTON_HEAD_R, m3.BUTTON_HEAD_H                           # ISO 7380 M3 button head Ø5.7 x 1.65, 2 mm hex key (Morante 2026-11-27): idler axles 1-3, transfer-pin
 # ---------------- motor-u (plan A): -x web on the wall face, ledge + boss + ear 2 on the cap, U for the N20 (open +z)
 UZ0 = MC[1] - N20_H / 2 - F.MOTOR_SEAT.side - DU_W  # U floor underside
 UZ1 = MC[1] + N20_H / 2 + F.MOTOR_SEAT.side         # U wall tops = strap underside (motor top + MOTOR_SEAT)
@@ -116,11 +118,11 @@ UY1 = MC[0] + N20_W / 2 + F.MOTOR_SEAT.side + DU_W
 UX1 = MX1                                           # U ends at the gearbox face: the pinion is GEAR_AXIAL past it
 BOSS_R = M3_HEAD_R + F.STEEL.side + 1.2             # transfer-pin boss half-size: head hole + 1.2 loaded wall
 TP_X = LUG_X0                                       # transfer-pin head on the web's -x face (the bed face: no bridge over a counterbore)
-TP_L = 16.0                                         # M3 x 16 (Morante 2026-11-26): thread 4.0 in web + boss, tip TP_X + 16 = 9.61, the cheek GEAR_AXIAL - 0.13 past it (+x stop)
+TP_L = m3.M3X16                                         # M3 x 16 (Morante 2026-11-26): thread 4.0 in web + boss, tip TP_X + 16 = 9.61, the cheek GEAR_AXIAL - 0.13 past it (+x stop)
 STRAP_Y = UY0 + DU_W - W - M3_PILOT_R              # strap screw pilot: W to the U's inner face, W to the ear's outer face
 EARM_Y0 = STRAP_Y - M3_PILOT_R - W                  # -y ear outer face (room probe: 1.81 to the body)
 STRAP_X = 0.5 * (LUG_X0 + UX1)                      # one strap screw mid-ear (two heads do not fit in the ear's 10.8 mm)
-STRAP_L = 10.0
+STRAP_L = m3.M3X10
 ZS1 = UZ1 + DU_W                                    # strap top (screw head bearing face)
 EARM_Z0 = ZS1 - STRAP_L - 0.5                       # -y ear bottom: the M3 x 10 tip 0.5 above it
 HOLDER_SCREW = {"x": 0.0, "y": BLOCK_Y[1], "ear_top_z": DZT + EAR_H[1], "pilot_r": M3_PILOT_R, "pilot_bottom_z": CAP_Z1}
@@ -252,6 +254,14 @@ def mark_cutter(i):
     return fuse([cylx(o[0] + dy, o[1] + dz, MARK_DOT_D / 2, WB1 - MARK_DEPTH, WB1 + 0.5) for dy, dz in MARK_DOTS[i + 1]])
 
 
+BED_NORMAL = (-1.0, 0.0, 0.0)    # cranks, idlers, transfer, pinion print on their -x face (drive_verify.PRINT_ORIENT: dfm.bed_normal(_X2Z))
+
+
+def bed(sh):
+    """the bed-side edges of a printed gear part, outline and bores, chamfered dfm.BED_CHAMFER against the first layer's flare"""
+    return dfm.bed_chamfer(sh, BED_NORMAL)
+
+
 def crank(i):
     """crankshaft i at crank pose 0: journal through both walls, gear (phased), webs and Ø3 pins at A_ALL[i], A_ALL[i+4]."""
     o = (Oy[i], Oz)
@@ -271,7 +281,7 @@ def crank(i):
         if COLLAR: parts.append(cylx(A[1], A[2], COLLAR_R, ca, cb))          # collar: the leg's inner stop along x (off: see report)
     c = fuse(parts)
     c = c - mark_cutter(i)                                                  # i+1 engraved dots on the +x web hub: which crank, which end
-    return c
+    return bed(c)
 
 
 def tear_hole(axis, c, r, a0, a1, up):
@@ -294,13 +304,13 @@ def tear_hole(axis, c, r, a0, a1, up):
 
 def idler(i):
     g = gear(ZI[i], -GX + IDL_T, GX - IDL_T, I[i][0], I[i][1], PH[f"idler-{i+1}"])
-    return g - cylx(I[i][0], I[i][1], IDLER_BORE, -5, 5)
+    return bed(g - cylx(I[i][0], I[i][1], IDLER_BORE, -5, 5))
 
 
 def transfer():
     g = gear(ZS, -GX + IDL_T, GX - IDL_T, T[0], T[1], PH["transfer-small"]) + cylx(T[0], T[1], HUB_R, GX - IDL_T - 0.01, XB0 + 0.01) \
         + gear(ZB, XB0, XB0 + GW, T[0], T[1], PH["transfer-big"])
-    return g - cylx(T[0], T[1], IDLER_BORE, -10, 12)
+    return bed(g - cylx(T[0], T[1], IDLER_BORE, -10, 12))
 
 
 def pinion():
@@ -308,7 +318,7 @@ def pinion():
     r = SHAFT_R + F.DSHAFT.side
     bore = cylx(MC[0], MC[1], r, XB0 - 1, XB0 + GW + 1)
     flat = box((XB0 - 1, MC[0] - r - 1, MC[1] + r - SHAFT_FLAT), (XB0 + GW + 1, MC[0] + r + 1, MC[1] + r + 1))
-    return g - (bore - flat)
+    return bed(g - (bore - flat))
 
 
 def journal_cap():
@@ -348,7 +358,7 @@ def motor_u():
     m = fuse(q)
     for k in (0, 1):
         m = m - cylx(I[k][0], I[k][1], M3_HOLE_R, LUG_X0 - 1, -WX1 + 0.01)
-    for i in (0, 1):                                                             # the lugs stay MIN_GAP off the webs' sweep (R = d + WEBR round crank i; was 0.19)
+    for i in (0, 1, 2):                                                           # the lugs stay MIN_GAP off the webs' sweep (R = d + WEBR round crank i; was 0.19; crank 3 added 2026-12-18: 0.1899 at pose 14)
         m = m - cylx(Oy[i], Oz, WEB_SWEEP[i] + 0.2, LUG_X0 - 1, -WX1 + 0.01)
     m = m - cylx(T[0], T[1], M3_PILOT_R, TP_X - 1, xb + 1)                    # transfer-pin thread through web and boss
     m = m - tear_hole("z", (HOLDER_SCREW["x"], HOLDER_SCREW["y"]), M3_PILOT_R, CAP_Z1 - 0.01, HOLDER_SCREW["ear_top_z"] + 0.01, (1, 0))

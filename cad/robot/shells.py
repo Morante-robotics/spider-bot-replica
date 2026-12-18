@@ -22,6 +22,7 @@ from OCP.gp import gp_Trsf, gp_Vec, gp_Ax2, gp_Pnt, gp_Dir
 from scipy.spatial import ConvexHull, cKDTree
 import layout as FE                    # S, K, P (motion lengths x S/0.60), PIV, A_ALL, CL, inside()
 from cad import design, fits as F
+from cad.cots import led5, ss12d00
 import timebudget as _tb
 motion = FE.motion
 BA, BO, EY, LB = design("base"), design("body"), design("eyes"), design("legs")
@@ -526,14 +527,14 @@ def eye_cups():
                                                            - Cylinder(R - 0.3, 1.0, align=(Align.CENTER, Align.CENTER, Align.MIN)))
         cups.append(Pos(x, yb - L, z) * c)
     return cups
-LED_D, LED_FL_D, LED_FL_H, LED_H = 5.0, 5.8, 1.0, 8.6     # 5 mm LED (datasheet): Ø5 dome/body, flange Ø5.8 x 1, 8.6 overall
+LED_D, LED_FL_D, LED_FL_H, LED_H = led5.D, led5.FLANGE_D, led5.FLANGE_H, led5.H     # 5 mm LED (datasheet): Ø5 dome/body, flange Ø5.8 x 1, 8.6 overall
 LED_STICK = 2.5                              # the LED's dome tip sticks out this far in front of the eye's apex (Morante: «asomando por el centro»; brief 2-3 mm)
 LED_HOLE_R = LED_D / 2 + F.TURN.side         # hole through the dome's centre and the seat tube
 LED_SEAT_R = LED_HOLE_R + F.WALL_MIN         # seat tube outer radius (wall WALL_MIN)
 LED_STOP_Y = LED_H - LED_FL_H - LED_STICK - F.LOCATOR.side    # seat tube's back end, behind the apex (robot frame, mm): LOCATOR (fixed, glued) in front of the flange's front face
 LED_FLOOR_R = LED_FL_D / 2 + F.TURN.side     # hole in the bore floor: the flange goes through from inside
-LED_R = 2.5                                  # 5 mm LED (datasheet: Ø5 body, flange Ø5.8 x 1): the bore is LED_R + TURN a side, the floor's back face stops the flange
-SW_THROW = 1.5                               # SS12D00 lever travel between positions: 1.5 mm (the usual SS12D00 pitch; hardware.md gives no figure)
+LED_R = led5.R                                  # 5 mm LED (datasheet: Ø5 body, flange Ø5.8 x 1): the bore is LED_R + TURN a side, the floor's back face stops the flange
+SW_THROW = ss12d00.THROW                               # SS12D00 lever travel between positions: 1.5 mm (the usual SS12D00 pitch; hardware.md gives no figure)
 SW_SLOT_Y = 12.0 * FE.K                             # lever slot length along y (through the back wall)
 SW_KEEP_REACH = 0.0                          # keeper ribs/top bar reach this far behind the switch's back face (the switch sits embedded in the wall: they end on that face, inside the skin)
 W_KEEP = F.WALL_MIN                                 # keeper wall (loaded, rules 3.2)

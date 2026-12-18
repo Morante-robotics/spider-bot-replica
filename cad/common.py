@@ -28,12 +28,14 @@ CLR = 0.5           # hole clearance on the diameter for a printed part turning 
 CLR_STEEL = 0.3     # the same for a steel screw or pin turning in a printed hole (test: +0.3 turns, +0.2 grips)
 
 # --- hardware (hardware.md) -------------------------------------------------------------------------------------
-PIN = 3.0           # steel pins: pivot pin (or an M3 screw) and idler pins
-SCREW = 3.0         # M3 screws: pivot pin across the fork, and the two vertical screws the fork swings on
-TAP = 2.5           # blind hole an M3 screw cuts its own thread in (not used: M3 would not go into it, 2026-11-11)
-NUT_T = 2.4         # M3 nut thickness
-NUT_AF = 5.5        # M3 nut across flats
-HEAD_D, HEAD_H = 5.5, 3.0          # M3 socket head
+from cad.cots import m3  # noqa: E402
+
+PIN = 3.0           # legacy, no part on the robot uses it: steel pins (the robot has none; M3 screws are the axles)
+SCREW = m3.D        # M3 screws: pivot pin across the fork, and the two vertical screws the fork swings on
+TAP = 2.5           # legacy, no part on the robot uses it: blind hole an M3 cuts its own thread in (m3.PILOT_D is the pilot)
+NUT_T = 2.4         # legacy, no part on the robot uses it: M3 nut thickness (the robot has no nuts)
+NUT_AF = 5.5        # legacy, no part on the robot uses it: M3 nut across flats
+HEAD_D, HEAD_H = m3.SOCKET_HEAD_D, m3.SOCKET_HEAD_H    # M3 socket head
 
 # --- index marks -------------------------------------------------------------------------------------------------
 MARK_D, MARK_DEPTH = 1.2, 0.5      # index dots: crankshaft number, on the +X (right legs') side
