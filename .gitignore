@@ -35,5 +35,7 @@ cad/*/images/fidelity-*.png
 # Whole robot: shells' STL/STEP, stage caches and the assembled reference (private) are rebuilt by build.py
 cad/robot/out/
 out/build-times.csv
+# MuJoCo model: made by tools/mjcf_export.py --publish, published by CI as the release mujoco-latest
+sim/mujoco/
 # Coupons: generated; the plates in print/coupons/ carry the meshes
 cad/coupons/out/

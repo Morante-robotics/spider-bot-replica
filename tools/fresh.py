@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Keeps the generated documentation in step with the robot: the 3D viewer (viewer/), the assembly manual
-(kits/assembly-manual/) and the MuJoCo model (sim/mujoco/).
+(kits/assembly-manual/). The MuJoCo model is made and published by CI (verify.yml), not kept in git.
 
 Each one stores, in its sources.json, the sha256 of every file it was made from. `check` hashes them again and names
 every output whose sources changed since, with the command that makes it again.
@@ -13,7 +13,11 @@ pre-commit hook (.githooks/pre-commit) and CI run `gate` with the commit's files
     python3 tools/fresh.py gate FILE ...    # exit 1 only if a FILE is a milestone file and something is stale
     python3 tools/fresh.py stamp viewer     # written by viewer/src/export.py when it finishes
     python3 tools/fresh.py stamp manual     # written by tools/workshop_kit.py --manual (English, in the repo)
-    python3 tools/fresh.py stamp mjcf       # written by tools/mjcf_export.py --publish sim/mujoco
+
+`check` also names what is printed but not told: a step kit (kits/<NN-step>/) whose last commit is over
+DOC_DAYS old and that no build-log entry (build-log/*.md) links to, and, when CAPSTONE_INBOX names the private
+Inbox folder, the files left in it over DOC_DAYS (a step is not finished until its entry exists). `gate` does not:
+a kit is committed before its print, and its entry comes after the result.
 
 Standard library only: CI runs it without installing the CAD libraries.
 """
@@ -21,7 +25,9 @@ import glob
 import hashlib
 import json
 import os
+import subprocess
 import sys
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -41,12 +47,6 @@ TARGETS = {
                 "--notes kits/assembly-manual/notes.json",
         "inputs": CAD + ["kits/assembly-manual/notes.json", "print/robot/*.3mf", "tools/workshop_kit.py",
                          "tools/figures.py"],
-    },
-    "mjcf": {
-        "stamp": "sim/mujoco/sources.json",
-        "make": "uv run python tools/mjcf_export.py cad/robot/verify.py --publish sim/mujoco",
-        "inputs": CAD + ["cad/robot/verify.py", "cad/cots/*.py", "print/robot/*.3mf", "tools/mjcf_export.py",
-                         "tools/print_report.py"],
     },
 }
 
@@ -91,7 +91,40 @@ def stale(name, root=ROOT):
     return sorted(p for p in set(old) | set(new) if old.get(p) != new.get(p))
 
 
-def check(root=ROOT):
+DOC_DAYS = 3
+
+
+def _age_days(path, root):
+    """Days since the last commit that touched path (its file time when git has none)."""
+    try:
+        out = subprocess.run(["git", "log", "-1", "--format=%ct", "--", path], cwd=root, capture_output=True,
+                             text=True, timeout=10).stdout.strip()
+        when = int(out) if out else os.path.getmtime(os.path.join(root, path))
+    except (OSError, ValueError, subprocess.SubprocessError):
+        when = os.path.getmtime(os.path.join(root, path))
+    return (time.time() - when) / 86400
+
+
+def untold(root=ROOT, inbox=None, days=DOC_DAYS):
+    """What was printed or sent but has no build-log entry yet: ["kit 05-c14-joint", "inbox x.jpg"]."""
+    entries = ""
+    for path in sorted(glob.glob(os.path.join(root, "build-log", "*.md"))):
+        if not path.endswith("STYLE.md"):
+            with open(path, encoding="utf-8") as f:
+                entries += f.read()
+    out = []
+    for kit in sorted(glob.glob(os.path.join(root, "kits", "[0-9]*"))):
+        name = os.path.basename(kit)
+        if os.path.isdir(kit) and f"kits/{name}" not in entries and _age_days(f"kits/{name}", root) > days:
+            out.append(f"kit {name}")
+    if inbox and os.path.isdir(inbox):
+        for path in sorted(glob.glob(os.path.join(inbox, "*"))):
+            if os.path.isfile(path) and (time.time() - os.path.getmtime(path)) / 86400 > days:
+                out.append(f"inbox {os.path.basename(path)}")
+    return out
+
+
+def check(root=ROOT, inbox=None):
     bad = 0
     for name, t in TARGETS.items():
         changed = stale(name, root)
@@ -100,6 +133,12 @@ def check(root=ROOT):
             print(f"STALE {name}: {', '.join(changed[:8])}{' …' if len(changed) > 8 else ''}\n  make it again: {t['make']}")
         else:
             print(f"ok    {name}")
+    todo = untold(root, inbox if inbox is not None else os.environ.get("CAPSTONE_INBOX"))
+    if todo:
+        bad += 1
+        print(f"UNTOLD {', '.join(todo)}\n  write the build-log entry (capstone-documenter, ENTRY mode)")
+    else:
+        print("ok    build log")
     return bad
 
 

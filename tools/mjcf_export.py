@@ -1,11 +1,12 @@
 """MJCF (MuJoCo) model of a crank walker from its cad_verify spec: the Spider-Bot as cad/robot/verify.py describes it.
 
     uv run python tools/mjcf_export.py cad/robot/verify.py [--out cad/robot/out/mjcf]
-    uv run python tools/mjcf_export.py cad/robot/verify.py --publish sim/mujoco     # the model in the repo
+    uv run python tools/mjcf_export.py cad/robot/verify.py --publish sim/mujoco     # the shared model, locally
 
 Writes robot.xml (and nothing else: the collision hulls are inline) and prints the masses. --publish writes the model
 that is shared (sim/mujoco/spider-bot.xml): the same physics, the real parts shown (meshes/<part>.stl) and the
-collision hulls hidden (group 3), masses.json, and stamps it for tools/fresh.py (remade per milestone). The mechanism comes from
+collision hulls hidden (group 3) and masses.json. CI (.github/workflows/verify.yml) makes it on every push to main
+that changes the CAD and publishes it as the release «mujoco-latest»; it is not kept in git. The mechanism comes from
 the spec's WALK dict (cad/robot/verify.py builds it from layout.py, drive.py and shells.leg_frame):
 
   chassis   every part that never moves (base, body, spine, motor, cells, screws ...): one body on a free joint
@@ -457,8 +458,6 @@ def main():
                                                           for n, g, src in sorted(md.masses, key=lambda r: -r[1])]},
                       f, indent=1)
             f.write("\n")
-        import fresh
-        fresh.stamp("mjcf")
 
 
 if __name__ == "__main__":

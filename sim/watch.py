@@ -1,5 +1,9 @@
 """Watch the Spider-Bot walk in MuJoCo: the published model, sim/mujoco/spider-bot.xml, with the motor on.
 
+The first run downloads the model CI published for the latest CAD (release «mujoco-latest») into sim/mujoco/; --fetch
+downloads it again. To see uncommitted CAD changes, make it locally instead:
+uv run python tools/mjcf_export.py cad/robot/verify.py --publish sim/mujoco
+
     uv run python sim/watch.py                      # MuJoCo's viewer, interactive (a window opens)
     uv run python sim/watch.py --gif sim/images/walk.gif [--seconds 6]   # a clip seen from the follow camera
 
@@ -8,8 +12,7 @@ Space pauses, Backspace restarts (then Simulation → Load key to switch the mot
 Camera → «follow» keeps the robot in view; with the free camera, double-click a part to centre on it, right-drag to
 turn, scroll to zoom. Rendering → Model elements → Group 3 shows the convex hulls the physics uses.
 
-The model is remade by tools/mjcf_export.py --publish sim/mujoco (per milestone, tools/fresh.py); the walk check that
-reads it is tools/walk.py (cad_verify check 21).
+The walk check on the same physics is tools/walk.py (cad_verify check 21).
 """
 import argparse
 import os
@@ -18,6 +21,18 @@ import mujoco
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODEL = os.path.join(HERE, "mujoco", "spider-bot.xml")
+RELEASE = ("https://github.com/Morante-robotics/spider-bot-replica/releases/download/mujoco-latest/"
+           "spider-bot-mujoco.zip")
+
+
+def fetch(dest=os.path.dirname(MODEL)):
+    """Download and unpack the model CI published (spider-bot.xml, meshes/, masses.json) into dest."""
+    import io
+    import urllib.request
+    import zipfile
+    print(f"downloading {RELEASE}")
+    with urllib.request.urlopen(RELEASE, timeout=60) as r:
+        zipfile.ZipFile(io.BytesIO(r.read())).extractall(dest)
 
 
 def clip(model, path, seconds, fps=15, size=(300, 450)):
@@ -56,7 +71,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--gif", help="write a clip here instead of opening the viewer")
     ap.add_argument("--seconds", type=float, default=6.0)
+    ap.add_argument("--fetch", action="store_true", help="download the published model again")
     a = ap.parse_args()
+    if a.fetch or not os.path.exists(MODEL):
+        fetch()
     model = mujoco.MjModel.from_xml_path(MODEL)
     if a.gif:
         clip(model, a.gif, a.seconds)

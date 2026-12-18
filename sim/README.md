@@ -90,22 +90,24 @@ uv run python tools/walk.py cad/robot/verify.py --json walk.json  # the check al
 
 ## The MuJoCo model
 
-[`mujoco/spider-bot.xml`](mujoco/spider-bot.xml) is the robot as check 21 simulates it, ready to open in MuJoCo:
-the same bodies, joints, masses, motor and collision hulls, with the real printed parts shown
-([`mujoco/meshes/`](mujoco/meshes/), one STL per part in its body's frame) and the hulls hidden in geom group 3.
-[`mujoco/masses.json`](mujoco/masses.json) lists every part's mass and where it comes from. It is made from the CAD
-by `tools/mjcf_export.py --publish sim/mujoco` and remade with the viewer and the assembly manual at each milestone
-(`tools/fresh.py`). Units SI; forward is −Y, up +Z.
+**[Download the model](https://github.com/Morante-robotics/spider-bot-replica/releases/download/mujoco-latest/spider-bot-mujoco.zip)**
+(release [`mujoco-latest`](https://github.com/Morante-robotics/spider-bot-replica/releases/tag/mujoco-latest)): the
+robot as check 21 simulates it, ready to open in MuJoCo. `spider-bot.xml` has the same bodies, joints, masses, motor
+and collision hulls, with the real printed parts shown (`meshes/`, one STL per part in its body's frame) and the
+hulls hidden in geom group 3; `masses.json` lists every part's mass and where it comes from. CI makes it from the CAD
+on every push to `main` that changes it (`tools/mjcf_export.py --publish`); it is not kept in git. Units SI; forward
+is −Y, up +Z.
 
 ```
 uv sync                                                  # once, at the repo root: installs mujoco
-uv run python sim/watch.py                               # opens MuJoCo's viewer: the robot walks at once
+uv run python sim/watch.py                               # downloads the model once, opens MuJoCo's viewer: it walks
 uv run python sim/watch.py --gif sim/images/walk.gif     # the clip above, from the camera that follows it
 ```
 
 In the viewer: Space pauses; Backspace resets (then **Simulation → Load key** turns the motor on again); **Rendering
 → Camera → follow** keeps the robot in frame; **Rendering → Group 3** shows the convex hulls that collide. Without
-this repo, any MuJoCo 3 opens it: `python -m mujoco.viewer --mjcf=sim/mujoco/spider-bot.xml`, then **Load key**.
+this repo, any MuJoCo 3 opens the unzipped model: `python -m mujoco.viewer --mjcf=spider-bot.xml`, then **Load key**.
+To see CAD changes not yet pushed: `uv run python tools/mjcf_export.py cad/robot/verify.py --publish sim/mujoco`.
 
 ## Motor sizing (archived)
 

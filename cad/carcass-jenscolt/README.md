@@ -1,6 +1,6 @@
 # Carcass base model: Spidey-Bot by jenscolt
 
-Reference meshes only (Morante, 2026-11-20): every printed part is rebuilt from parameters ([`../README.md`](../README.md) «From a mesh»), and these files are what the conversions are measured against. Unmodified files of [Spidey-Bot](https://www.thingiverse.com/thing:5196618) by **jenscolt** (Thingiverse, January 2022), a
+Reference meshes only (Morante, 2026-11-20): every printed part is rebuilt from parameters ([`../METHOD.md`](../METHOD.md#from-a-mesh)), and these files are what the conversions are measured against. Unmodified files of [Spidey-Bot](https://www.thingiverse.com/thing:5196618) by **jenscolt** (Thingiverse, January 2022), a
 static display model of the Avengers Campus Spider-Bot with room inside the body for lights. It is the robot's looks
 reference: [`../body/`](../body/), [`../base/`](../base/), [`../eyes/`](../eyes/) and [`../legs/`](../legs/) rebuild
 its parts as parameters, and [`../robot/views.py`](../robot/views.py) shows the robot next to it for the looks judge.

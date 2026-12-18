@@ -27,9 +27,17 @@ browser: turn it, look inside, step the legs, see the check's warnings where the
 The viewer and the manual are made from the CAD and the plates, and CI refuses a change that leaves them behind
 ([`tools/fresh.py`](tools/fresh.py)).
 
-**Where it stands (2026-12-13):** the fits are set by two coupon batches, and the first robot plates (base, mechanism,
-leg 0) are printed and assembled: leg 0 snaps on and the N20 motor turns the train, after sanding the first-layer
-flare. Next: the turning sense, then the body and legs 1–7 ([final assembly](build-log/5-final-assembly.md)).
+## How it works
+
+One N20 gear motor drives a small gear train that turns four crankshafts, one per pair of legs. Each leg rides on a
+crank pin at its root and slides on a post at the base's edge, so as the crank turns, the foot lifts, swings forward
+and pushes back. The legs move in two groups of four, half a turn apart, so four feet are always on the ground. Six
+AG13 button cells (3 V) power the motor and the two LED eyes through a switch.
+
+<img src="sim/images/walk.gif" width="480" alt="The whole robot walking in the MuJoCo physics simulation">
+
+*The robot walking in MuJoCo, the physics check every design passes before it is printed
+([the model](sim/README.md#the-mujoco-model)).*
 
 ## Phases
 
@@ -49,14 +57,14 @@ flare. Next: the turning sense, then the body and legs 1–7 ([final assembly](b
 | [cad/robot/](cad/robot/) | **The robot**: shells, legs, drive and power at S 1.0, with its full check and datasheet |
 | [cad/legs/](cad/legs/), [eyes/](cad/eyes/), [base/](cad/base/), [body/](cad/body/) | jenscolt's parts rebuilt as parameters (build123d), each checked against its mesh; `cad/robot` builds the printed parts from them |
 | [cad/carcass-jenscolt/](cad/carcass-jenscolt/) | jenscolt's model, unmodified (CC BY-NC-SA): the looks reference the conversions are measured against |
-| [cad/](cad/) | The rules every design follows: axes, folder layout, rounds, time budget; [`_template/`](cad/_template/) to start a new design |
+| [cad/](cad/) | The conventions every design follows and [how a design is made and checked](cad/METHOD.md); [`_template/`](cad/_template/) to start a new design |
 | [cad/motion.py](cad/motion.py), [cad/fits.py](cad/fits.py) | The approved leg motion over a crank turn, and the measured clearances every design takes its holes and gaps from |
 | [print/](print/) | Print plates: `robot/` (one per colour; pick single parts in Bambu Studio) and the printed `coupons/` batches, with the standard print settings |
 | [kits/](kits/) | The [assembly manual](kits/assembly-manual/) of the whole robot, and the [archived step kits](kits/README.md) of the coupon and test prints |
 | [viewer/](viewer/) | The whole robot in 3D: [open it in the browser](https://morante-robotics.github.io/spider-bot-replica/) |
 | [hardware.md](hardware.md) | The shopping list: motor, cells, springs, switch, connector, screws, LEDs |
 | [measurements.csv](measurements.csv) | Every caliper measurement of a printed part, the source of the fits |
-| [sim/](sim/) | The leg simulators that chose the toy leg; `cad/motion.py` takes its geometry from them |
+| [sim/](sim/) | The leg simulators that chose the toy leg, and the robot walking in MuJoCo (check 21; the model is a [download](sim/README.md#the-mujoco-model)) |
 | [tools/](tools/) | Scripts: `cad_verify.py` checks a mechanism before printing, `fresh.py` keeps the viewer and the manual current, `rounds.py` runs a design in rounds, `mesh_ref.py` measures a part against its mesh, `bambu_plate.py` lays out and slices plates, `figures.py` and `workshop_kit.py` make the assembly sheets; `tests/` keeps them honest |
 
 ## Run the code

@@ -4,12 +4,17 @@ name: verify
 # Linux runner (public repo: 4 cores, 16 GB, free) builds the whole robot from its code, runs the full cad_verify
 # (with check 20 «strength» and its FEA, and check 21 «walk», the MuJoCo walk of plan C2), the strength report alone
 # and the tests that need the built STLs, and keeps the reports as the run's artifact «verify-report». The Mac stays free; one heavy job at a time no longer binds here.
+# On main it also publishes the MuJoCo model (tools/mjcf_export.py --publish) as the release «mujoco-latest», which
+# sim/watch.py downloads: the model is not kept in git (Morante, 2026-12-18: ~10 MB per milestone).
 on:
   workflow_dispatch:          # run by hand from the Actions tab
   push:
     paths: ["cad/**", "tools/cad_verify.py", "tools/strength.py", "tools/walk.py", "tools/mjcf_export.py",
-            "tools/timebudget.py", "tools/tests/**",
+            "tools/timebudget.py", "tools/tests/**", "print/robot/**",
             "pyproject.toml", "uv.lock", ".github/workflows/verify.yml"]
+
+permissions:
+  contents: write             # the mujoco-latest release
 
 concurrency:                  # a newer push makes the older run pointless
   group: verify-${{ github.ref }}
@@ -73,6 +78,17 @@ jobs:
         if: always()
         run: |
           { echo '### verify'; echo '```'; cat report/times.txt; head -1 report/verify-result.txt 2>/dev/null; grep " walk: " report/verify-result.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish the MuJoCo model (release mujoco-latest)
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          uv run --no-sync python tools/mjcf_export.py cad/robot/verify.py --publish model
+          (cd model && zip -qr ../spider-bot-mujoco.zip .)
+          notes="The Spider-Bot as check 21 simulates it, from commit ${GITHUB_SHA::7}. Open it with: uv run python sim/watch.py"
+          gh release view mujoco-latest >/dev/null 2>&1 || gh release create mujoco-latest --title "MuJoCo model (latest CAD)" --notes "$notes" --latest=false
+          gh release edit mujoco-latest --notes "$notes"
+          gh release upload mujoco-latest spider-bot-mujoco.zip --clobber
       - uses: actions/upload-artifact@v4
         if: always()
         with:
