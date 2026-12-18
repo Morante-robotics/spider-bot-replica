@@ -286,3 +286,48 @@ LED_VISIBLE = [{"part": "leds", "before": ["body"], "from": [float(SH.led_pos(sx
                 "why": f"big-eye LED {'+x' if sx > 0 else '-x'} visible from the front"} for sx in (1, -1)]
 # NOZZLE (check 18): no connected region over 5 mm2 thinner than the 0.4 nozzle line (MINIMUMS["except"] boxes skipped)
 NOZZLE = {"min": 0.4, "area": 5.0}
+# STRENGTH (check 20, tools/strength.py): the snaps against their coupons, the gear teeth at the N20's stall, a hand on
+# every SECTION_MIN plane, and FEA of each leg's tube -> rod -> arm junction (legs 4-7 mirror 0-3)
+import strength as ST
+from cad.cots import n20 as _N20
+import drive as _D
+def _leg_hoop(i):
+    """unit direction of the leg snap's hoop stress opposite its slit (the C-ring's most bent fibre), leg frame
+    (shells._leg_right: the slit on the side away from the arm, radial rh about the cone axis c)."""
+    P_, A0, *_ = SH.motion.neutral_leg(i, SH.P, n=13)
+    u = (P_ - A0) / np.linalg.norm(P_ - A0); c = np.asarray(SH.CONE_AXIS[i], float)
+    up_ = -(u - u[0] * np.array([1.0, 0, 0])); up_ /= np.linalg.norm(up_)
+    rh = up_ - (up_ @ c) * c; rh /= np.linalg.norm(rh)
+    return np.cross(c, rh)
+def _rx(deg):
+    t = np.radians(deg); M = np.eye(4); M[1:3, 1:3] = [[np.cos(t), -np.sin(t)], [np.sin(t), np.cos(t)]]; return M
+# the legs as the plater lays them (print/README.md: legs 0-2, 4-6 @-110,0,0, legs 3, 7 @110,0,0); PRINT_ORIENT has no legs
+# (check 5 works them as their STL lies), so these live here for the layer direction only
+_LEG_ORIENT = {n: _rx(110.0 if k in (3, 7) else -110.0) for k, n in enumerate(LEGS)}
+_PO = lambda n: _LEG_ORIENT.get(n, PRINT_ORIENT.get(n))
+_BODY_UP = ST.cos_to([0, 0, 1.0], ST.print_up(_PO("body")))      # the front fingers hang along z: printed rim up, across the layers
+try:
+    import power as _PW
+    _LID = [{"name": "cell lid lips", "parts": ["cell-lid"], "kind": "cantilever", "cal": None,
+             "cos_up": ST.cos_to([0, 0, 1.0], ST.print_up(_PO("cell-lid"))),
+             "geom": {"t": _PW.LIP_T, "length": _PW.LIP_L, "deflection": _PW.BUMP - fits.LOCATOR.side},
+             "why": "lip bends over its bump (power.py EPS_SNAP); coupon c12 could not test it"}] if "cell-lid" in PARTS else []
+except ImportError:
+    _LID = []
+STRENGTH = {
+    "snaps": [*[{"name": f"leg tube on the crank pin, legs {i} and {i + 4}", "parts": [LEGS[i], LEGS[i + 4]], "kind": "c-ring", "cal": "c1",
+                 "cos_up": ST.cos_to(_leg_hoop(i), ST.print_up(_PO(LEGS[i]))),
+                 "geom": {"r_in": SH.snap_bead_r(i), "r_out": SH.END_RS[i], "interference": -fits.SNAP_PIN.side},
+                 "why": ("tilted 11-13 deg at its assembly pose it went on in Morante's hands too (c1 v2)" if i == 0 else
+                         "the plater lays this leg so its ring bends partly across the layers, unlike the coupon's" if i in (2, 3) else "")}
+                for i in range(4)],
+              {"name": "body front fingers over the base's ribs", "parts": ["body", "base"], "kind": "cantilever", "cal": "c11", "cos_up": _BODY_UP,
+               "geom": {"t": SH.SNT, "length": SH.FING_Z0 - SH.SNZ, "deflection": SH.RIBD - fits.WINDOW.side}},
+              *_LID],
+    "gears": {"torque": ST.Value(_N20.STALL_TORQUE, "assumed", _N20.TORQUE_SOURCE), "driver": "pinion", "ratio": _D.RATIO,
+              "module": _D.M, "normal_torque": ST.Value(_N20.WALK_TORQUE, "assumed", "datasheet robot «Motor»")},
+    "hand": True,
+    "orient": _LEG_ORIENT,
+    "fea": [{"part": LEGS[i], "step": f"out/{LEGS[i]}.step", "origin": SECTION_MIN[2 * i]["origin"], "axis": SECTION_MIN[2 * i]["axis"],
+             "s_load": 0.0, "s_fix": 14.0, "radius": 6.0, "why": f"tube -> rod -> arm junction (leg {i}, mirror leg {i + 4})"} for i in range(4)],
+}

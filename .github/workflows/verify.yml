@@ -1,0 +1,69 @@
+name: verify
+
+# The heavy checks, off the Mac (Morante 2026-12-18, plan C3): on every push that touches the CAD or its checks, a
+# Linux runner (public repo: 4 cores, 16 GB, free) builds the whole robot from its code, runs the full cad_verify
+# (with check 20 «strength» and its FEA), the strength report alone and the tests that need the built STLs, and keeps
+# the reports as the run's artifact «verify-report». The Mac stays free; one heavy job at a time no longer binds here.
+on:
+  workflow_dispatch:          # run by hand from the Actions tab
+  push:
+    paths: ["cad/**", "tools/cad_verify.py", "tools/strength.py", "tools/timebudget.py", "tools/tests/**",
+            "pyproject.toml", "uv.lock", ".github/workflows/verify.yml"]
+
+concurrency:                  # a newer push makes the older run pointless
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  robot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CAD_BUDGET: "0"         # the 60 s guard is for iterating on the Mac; a cold build of the base alone takes longer
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - name: Libraries OCP and gmsh load (GL, X)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libgl1 libglu1-mesa libxrender1 libxcursor1 libxft2 libxinerama1 libxi6
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked --no-default-groups --group dev
+      - name: Build the robot
+        run: |
+          mkdir -p report
+          s=$(date +%s)
+          uv run --no-sync python cad/robot/build.py 2>&1 | tee report/build-log.txt
+          echo "build $(( $(date +%s) - s )) s" >> report/times.txt
+      - name: Full cad_verify (check 20 strength and its FEA included)
+        run: |
+          s=$(date +%s)
+          set +e
+          uv run --no-sync python tools/cad_verify.py cad/robot/verify.py --out report/verify-result.txt --json report/verify-result.json
+          code=$?
+          echo "cad_verify $(( $(date +%s) - s )) s, exit $code" >> report/times.txt
+          exit $code
+      - name: Strength report alone
+        if: always()
+        run: |
+          s=$(date +%s)
+          set +e
+          uv run --no-sync python tools/strength.py cad/robot/verify.py --fea > report/strength.txt 2>&1
+          code=$?
+          echo "strength $(( $(date +%s) - s )) s, exit $code" >> report/times.txt
+          exit $code
+      - name: Tests, with the built STLs (none may skip for want of them)
+        if: always()
+        run: |
+          uv run --no-sync python -m pytest -q -rs | tee report/pytest.txt
+          test ${PIPESTATUS[0]} -eq 0
+          if grep -q "cad/robot/out" report/pytest.txt; then echo "a test skipped for missing STLs"; exit 1; fi
+      - name: Summary
+        if: always()
+        run: |
+          { echo '### verify'; echo '```'; cat report/times.txt; head -1 report/verify-result.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verify-report
+          path: report/

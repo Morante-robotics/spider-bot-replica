@@ -120,6 +120,19 @@ first layer's flare that jammed Robot batch 1's gears and journals (build-log 5)
 chamfer» fails every `GEARS` part (or the spec's `BED_CHAMFER = {"parts": [...], "size": 0.4}`) whose bed outline
 is not inset by it.
 
+## Strength: `tools/strength.py`
+
+What breaks, checked before printing (`cad_verify.py` check 20 «strength»; `tools/strength.py <spec> --fea` alone).
+Fast formulas first: each snap's bending strain against the coupon that calibrates its kind (`SNAP_CAL`: c1 for the
+leg's slit tube, c11 for the body's fingers; a kind with no coupon is held to the 2 % rule and warned), Lewis
+bending of every gear tooth at the N20's stall (`cots.n20.STALL_TORQUE`), and a hand (`strength.HAND`, 10 N at 5 mm)
+on every `SECTION_MIN` plane. Then linear FEA (scikit-fem + gmsh, P1 tetrahedra) for the junctions no formula fits,
+cut from the part's STEP (the legs' tube -> rod -> arm). Every stress is compared with PLA along its direction in
+the print (39 MPa in the layers, half across them, assumed until a coupon): `PRINT_ORIENT`, or the spec's
+`STRENGTH["orient"]` where the plater lays a part differently. FAIL under a safety factor of 1, WARN under 2. Each
+formula fails a real batch-1 failure in `tools/tests/test_strength.py`. A spec declares it in
+`STRENGTH = {"snaps", "gears", "hand", "orient", "fea"}` (cad/robot/verify.py).
+
 ## From a mesh
 
 A part that exists only as a mesh is converted once, by the `mesh-to-cad` agent, into a design folder like any

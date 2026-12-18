@@ -19,6 +19,9 @@ dependencies = [
     "pillow>=13.0",         # photos and GIFs
     "embreex>=4.4.0.post1",
     "bd-warehouse>=0.4.0",
+    "scikit-fem>=12.0.2",
+    "gmsh>=5.0.0",
+    "meshio>=5.3.5",
 ]
 
 [dependency-groups]

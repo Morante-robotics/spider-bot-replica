@@ -142,6 +142,7 @@ Spec file (all names optional except PARTS and poses):
                                               # origin: on the gear's axis at its mid-face, the part's STL frame
     MARK_GEOM = {"shaft": "out/shaft-marks.stl", "idler": None}   # the engraving's cutter (mesh or STL path), or
                                               # None: no mark feature (MARKS says why, e.g. «any tooth»)
+    STRENGTH = {"snaps": [...], "gears": {...}, "hand": True, "fea": [...]}   # check 20: see tools/strength.py check()
 
 Usage:
     python3 tools/cad_verify.py path/to/spec.py [--out check-result.txt] [--render images/check] [--quick]
@@ -154,7 +155,8 @@ GROUPS = {name: [parts]} in a spec names one interface's parts, for --only <name
 the whole robot).
 --smoke checks the rest pose only, without the motion sweep, assembly, access and print checks: seconds, after
 every small fix (always PARTIAL).
---quick skips the wall thickness and checks retention at the first motion step only: use it while iterating (PARTIAL).
+--quick skips the wall thickness and the FEA (check 20) and checks retention at the first motion step only: use
+it while iterating (PARTIAL).
 --only checks only what involves these parts (pairs with them, their retention, joints, marks): after a change to
 one part, run with --only that part, and the full check once at the end.
 Pairs whose relative position repeats (static parts, parts moving together) are computed once and reused, and the
@@ -2107,6 +2109,14 @@ def check_bed_chamfer(spec, meshes, rep, only=None):
             rep.ok(msg)
 
 
+def check_strength(spec, meshes, rep, only=None, fea=True):
+    """Check 20 (tools/strength.py): snaps against their coupons, gear teeth at the motor's stall, a hand on every
+    SECTION_MIN plane, FEA of the spec's junctions (skipped by --quick and --smoke). In the main process: gmsh does not
+    survive a fork."""
+    import strength
+    strength.check(spec, meshes, rep, only, fea=fea, spec_dir=os.path.dirname(SPEC_PATH or "."))
+
+
 # ---------------------------------------------------------------- pictures
 
 def render(spec, meshes, outdir):
@@ -2206,7 +2216,7 @@ def main():
                     help="print the full report; by default only a summary is printed (verdict, FAILs, closest gaps)")
     ap.add_argument("--json", metavar="PATH", help="also write the report as data (for tools/rounds.py)")
     ap.add_argument("--render", metavar="DIR", help="write assembly.png and section-N.png here")
-    ap.add_argument("--quick", action="store_true", help="skip wall thickness; retention at the first step only")
+    ap.add_argument("--quick", action="store_true", help="skip wall thickness and FEA; retention at the first step only")
     ap.add_argument("--smoke", action="store_true",
                     help="seconds: the rest pose only (first MOTION step, no sweep), no wall thickness, assembly, "
                          "access or print checks; the check after every small fix (always PARTIAL)")
@@ -2243,7 +2253,7 @@ def main():
         rep.lines.append("PARTIAL CHECK: smoke (rest pose only; no motion sweep, assembly, access or print checks)")
     elif args.quick:                # --quick alone: every part, but retention at the first motion step only
         rep.partial = True
-        rep.lines.append("PARTIAL CHECK: quick (no wall thickness; retention at the first motion step only)")
+        rep.lines.append("PARTIAL CHECK: quick (no wall thickness or FEA; retention at the first motion step only)")
     if only:
         rep.partial = True
         rep.lines.append(f"PARTIAL CHECK: only what involves {', '.join(sorted(only))}. Run the full check before "
@@ -2290,7 +2300,8 @@ def run_checks(spec, meshes, rep, args, only):
                 ("seat-fit", lambda r: check_seat_fit(spec, meshes, r, only)),
                 ("openings", lambda r: check_openings(spec, meshes, r, only)),
                 ("nozzle", lambda r: check_nozzle(spec, meshes, r, only)),
-                ("bed-chamfer", lambda r: check_bed_chamfer(spec, meshes, r, only))]
+                ("bed-chamfer", lambda r: check_bed_chamfer(spec, meshes, r, only)),
+                ("strength", lambda r: check_strength(spec, meshes, r, only, fea=not args.quick))]
     sections = [(lb, fn) for lb, fn in sections if fn is not None]
 
     def run(names):

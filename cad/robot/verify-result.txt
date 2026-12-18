@@ -1,4 +1,4 @@
-cad_verify: PASS (0 failures, 79 warnings)
+cad_verify: PASS (0 failures, 85 warnings)
 
 == 1 integrity (printed parts)
   WARN  base: closed solid, 24646 mm³, 27.0 × 86.5 × 99.1 mm; 1.8% of the surface is thinner than 0.8 mm (thinnest 0.02 mm, e.g. at [[-6.3, 31.0, 23.9], [-37.6, 19.4, 14.1], [-30.2, -35.8, 6.0]])
@@ -37,8 +37,8 @@ cad_verify: PASS (0 failures, 79 warnings)
 
 == 2 motion: overlaps and gaps at every step   3 gears: backlash
   ok    no undeclared overlaps over 24 steps
-        1984 pair positions computed, 4358 repeats reused
-        swept envelopes (still part × moving part): 87 pairs clear at every step in one query each, 0 closer (gaps step by step, no overlap); scanned step by step: 0 overlapping or touching, 44 close last time, 0 close at their first step; 561 never near, 10 declared contacts skipped; 83 envelope results from the cache
+        1984 pair positions computed, 4491 repeats reused
+        swept envelopes (still part × moving part): 87 pairs clear at every step in one query each, 0 closer (gaps step by step, no overlap); scanned step by step: 0 overlapping or touching, 44 close last time, 0 close at their first step; 561 never near, 10 declared contacts skipped; 87 envelope results from the cache
   WARN  n20-motor × transfer-cheek: gap 0.10 mm < 0.2 (at 0): coarse, fixed parts with no fit, within 0.4
         axle-3 × idler-3: gap 0.15 mm (closest at 21)
         transfer × transfer-pin: gap 0.15 mm (closest at 13)
@@ -728,3 +728,36 @@ cad_verify: PASS (0 failures, 79 warnings)
   ok    idler-3: bed outline inset min 0.35, median 0.35 mm (needs 0.25), 0% of its 76 mm under it
   ok    pinion: bed outline inset min 0.35, median 0.35 mm (needs 0.25), 0% of its 104 mm under it
   ok    transfer: bed outline inset min 0.35, median 0.35 mm (needs 0.25), 0% of its 97 mm under it
+
+== 20 strength: snaps against their coupons, gear teeth at the motor's stall, sections and junctions under a hand (10 N at 5 mm); PLA 39 MPa in the layers, 19.5 across (assumed x0.5); SF >= 2
+  ok    snap leg tube on the crank pin, legs 0 and 4 (leg-0, leg-4): strain 0.55%: within 0.53%, the step that went on (coupon c1 v2, 2026-12-10: 0.05 a side snapped on; 0.10 would not go on); tilted 11-13 deg at its assembly pose it went on in Morante's hands too (c1 v2)
+  ok    snap leg tube on the crank pin, legs 1 and 5 (leg-1, leg-5): strain 0.55%: within 0.53%, the step that went on (coupon c1 v2, 2026-12-10: 0.05 a side snapped on; 0.10 would not go on)
+  WARN  snap leg tube on the crank pin, legs 2 and 6 (leg-2, leg-6): strain 0.55%: between 0.41% (went on) and 0.86% (would not): untested (coupon c1 v2, 2026-12-10: 0.05 a side snapped on; 0.10 would not go on; limits x 0.76: it bends across the layers more than its coupon); the plater lays this leg so its ring bends partly across the layers, unlike the coupon's
+  WARN  snap leg tube on the crank pin, legs 3 and 7 (leg-3, leg-7): strain 0.55%: between 0.37% (went on) and 0.77% (would not): untested (coupon c1 v2, 2026-12-10: 0.05 a side snapped on; 0.10 would not go on; limits x 0.67: it bends across the layers more than its coupon); the plater lays this leg so its ring bends partly across the layers, unlike the coupon's
+  WARN  snap body front fingers over the base's ribs (body, base): strain 0.34%: over 0.21%, the most a coupon put on: untested (coupon c11 v2, 2026-12-10: rib 1.69 went on (all three did); limits x 0.50: it bends across the layers more than its coupon)
+  WARN  snap cell lid lips (cell-lid): strain 1.37% against the 2 % rule (cad-rules §3.2); it bends across the layers, where the rule was never tried: no coupon calibrates this snap, prove it on one; lip bends over its bump (power.py EPS_SNAP); coupon c12 could not test it
+        stalled motor 118 N mm (sellers' stall 0.8-1.2 kg cm (Tronic.lk, Zbotic, Kamami), top of the range; not measured): largest mesh force 22.0 N, at crank-1 (10 teeth); every tooth is checked at it
+  WARN  gear crank-1, crank-2, crank-3, crank-4, idler-1, idler-2, idler-3 (10 teeth, 4.29 wide): Lewis 25.5 MPa at the stall, allow 39 (in the layers), SF 1.53; walking (9 N mm) SF 20: only a stall comes near it, walking stays far below
+  WARN  gear transfer (13 teeth, 4.29 wide): Lewis 19.7 MPa at the stall, allow 39 (in the layers), SF 1.98; walking (9 N mm) SF 26: only a stall comes near it, walking stays far below
+  ok    gear transfer (17 teeth, 4.29 wide): Lewis 16.9 MPa at the stall, allow 39 (in the layers), SF 2.30; walking (9 N mm) SF 31
+  ok    gear pinion (14 teeth, 4.29 wide): Lewis 18.5 MPa at the stall, allow 39 (in the layers), SF 2.11; walking (9 N mm) SF 28
+  ok    section leg-0 at s 15.98 (tube -> neck rod -> arm, planes normal to the rod (rod alone 17.3)): 35.3 mm2, Z 29.5 mm3, 2.0 MPa under the hand, allow 37, SF 18.9
+  ok    section leg-0 at s 1.75 (the tube's closed end wall and the rod running into it): 64.0 mm2, Z 66.5 mm3, 0.9 MPa under the hand, allow 39, SF 42.9
+  ok    section leg-1 at s 16.16 (tube -> neck rod -> arm, planes normal to the rod (rod alone 17.3)): 35.3 mm2, Z 29.5 mm3, 2.0 MPa under the hand, allow 38, SF 19.2
+  ok    section leg-1 at s 1.75 (the tube's closed end wall and the rod running into it): 58.4 mm2, Z 59.3 mm3, 1.0 MPa under the hand, allow 39, SF 38.5
+  ok    section leg-2 at s 16.09 (tube -> neck rod -> arm, planes normal to the rod (rod alone 17.3)): 35.3 mm2, Z 29.5 mm3, 2.0 MPa under the hand, allow 39, SF 19.6
+  ok    section leg-2 at s 1.75 (the tube's closed end wall and the rod running into it): 55.5 mm2, Z 57.1 mm3, 1.1 MPa under the hand, allow 39, SF 36.9
+  ok    section leg-3 at s 16.09 (tube -> neck rod -> arm, planes normal to the rod (rod alone 17.3)): 35.3 mm2, Z 29.5 mm3, 2.0 MPa under the hand, allow 38, SF 19.3
+  ok    section leg-3 at s 1.75 (the tube's closed end wall and the rod running into it): 71.7 mm2, Z 77.7 mm3, 0.8 MPa under the hand, allow 39, SF 49.8
+  ok    section leg-4 at s 15.98 (tube -> neck rod -> arm, planes normal to the rod (rod alone 17.3)): 35.3 mm2, Z 29.5 mm3, 2.0 MPa under the hand, allow 37, SF 18.9
+  ok    section leg-4 at s 1.75 (the tube's closed end wall and the rod running into it): 64.0 mm2, Z 66.5 mm3, 0.9 MPa under the hand, allow 39, SF 42.9
+  ok    section leg-5 at s 16.16 (tube -> neck rod -> arm, planes normal to the rod (rod alone 17.3)): 35.3 mm2, Z 29.5 mm3, 2.0 MPa under the hand, allow 38, SF 19.2
+  ok    section leg-5 at s 1.75 (the tube's closed end wall and the rod running into it): 58.4 mm2, Z 59.3 mm3, 1.0 MPa under the hand, allow 39, SF 38.5
+  ok    section leg-6 at s 16.09 (tube -> neck rod -> arm, planes normal to the rod (rod alone 17.3)): 35.3 mm2, Z 29.5 mm3, 2.0 MPa under the hand, allow 39, SF 19.6
+  ok    section leg-6 at s 1.75 (the tube's closed end wall and the rod running into it): 55.5 mm2, Z 57.1 mm3, 1.1 MPa under the hand, allow 39, SF 36.9
+  ok    section leg-7 at s 16.09 (tube -> neck rod -> arm, planes normal to the rod (rod alone 17.3)): 35.3 mm2, Z 29.5 mm3, 2.0 MPa under the hand, allow 38, SF 19.3
+  ok    section leg-7 at s 1.75 (the tube's closed end wall and the rod running into it): 71.7 mm2, Z 77.7 mm3, 0.8 MPa under the hand, allow 39, SF 49.8
+  ok    FEA leg-0 (tube -> rod -> arm junction (leg 0, mirror leg 4)): 4.2 MPa max principal at s 12.8 under 10 N across the axis, allow 37 (cos 0.35 to the print's up), SF 8.7; 6075 nodes, 8 s
+  ok    FEA leg-1 (tube -> rod -> arm junction (leg 1, mirror leg 5)): 5.9 MPa max principal at s 3.7 under 10 N across the axis, allow 38 (cos 0.27 to the print's up), SF 6.4; 5849 nodes, 8 s
+  ok    FEA leg-2 (tube -> rod -> arm junction (leg 2, mirror leg 6)): 5.9 MPa max principal at s 3.9 under 10 N across the axis, allow 39 (cos 0.00 to the print's up), SF 6.6; 5986 nodes, 9 s
+  ok    FEA leg-3 (tube -> rod -> arm junction (leg 3, mirror leg 7)): 7.1 MPa max principal at s 3.3 under 10 N across the axis, allow 39 (cos 0.13 to the print's up), SF 5.4; 6071 nodes, 9 s
