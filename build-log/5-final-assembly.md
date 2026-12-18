@@ -112,8 +112,9 @@ Axle screws used: not recorded; not a problem.
 
 Video, body on the base (it rocks):
 
-_Video pending._
-<!-- Video: spider-bot-replica-robot-batch-1b-body-on-base-1.mp4 -->
+_Video 
+https://github.com/user-attachments/assets/b13e85ac-4c13-4cab-9756-4449ba1bb659
+ng._
 
 #### Why the checks passed it
 
@@ -166,7 +167,8 @@ side). The pieces: a body ring, a base ring, a socket bar and a loose Ø4 pin (F
 Video:
 
 _Video pending._
-<!-- Video: spider-bot-replica-coupon-c14-joint-1.mp4 -->
+
+https://github.com/user-attachments/assets/a8cd8d8b-1ec1-4a79-89d7-49a46324082b
 
 Causes found in the design: the front hooks are 1.1 mm thick and 22 mm long and bend at about 0.6 N; their catch face prints in
 the air and comes out rounded, so it lets go at 1–2 N (c11's printed sharp); nothing clamps the pins' 0.25 mm a side; and the
