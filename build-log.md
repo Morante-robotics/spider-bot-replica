@@ -75,6 +75,7 @@ The robot's story in five parts, then what is left to do and a glossary.
    - [Coupons batch 2 results](build-log/4-looks-first.md#coupons-batch-2-results) · 2026-12-10 · 🔄 leg snap set; batch 3 next
 5. **[Final assembly](build-log/5-final-assembly.md#final-assembly)**: the robot printed and put together, after the coupons.
    - [Robot batch 1: the train jams until it is sanded](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) · 2026-12-13 · 🔄 leg 0 and motor work after sanding; turning sense open
+   - [Process: lessons from a physics-verified robot](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) · 2026-12-18 · ✅ checks added; walk numbers estimated
 6. **[Open items](#open-items)**: everything still to do.
 7. **[Glossary](#glossary)**: the terms used in the entries.
 
@@ -94,11 +95,14 @@ printed and assembled ([Final assembly](build-log/5-final-assembly.md)); the fir
 |---|---|---|
 | Speed, optional: the body skin (cad/body, 17–20 s) and the body's fixed stage (cold 40 s) are cached; make them faster if they get used often (`viewer/src/export.py` is down to 5 s) | [Fast shells](build-log/4-looks-first.md#fast-shells-clearances-designed-not-computed) | 3 |
 | Print the rest: `robot-red-1` without leg 0 (body, legs 3, 4, 7) and `robot-red-2` (legs 1, 2, 5, 6), unblocked as leg 0 snapped on and turned; then design-reviewer and `rounds.py ready cad/robot --kit kits/assembly-manual/manual.html` (its m14 looks FAIL predates the coupons) | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
-| Turning sense: motor powered, from the right side (front to the left) the cranks must turn clockwise; if not, swap the motor's two wires | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
-| Chamfer 0.4 mm on the bed-side edges of the gears and journals in `cad/robot/drive.py` (the flare needed sanding), when the mechanism is next printed; then measure `FIRST_LAYER` | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
+| Turning sense: motor powered, from the right side (front to the left) the cranks must turn counter-clockwise (pins going down at the front, per the walk check; the clockwise of 2026-12-13 was never verified); if not, swap the motor's two wires | [Process](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) | 5 |
+| Print the chamfered gear train (chamfer done in code, check 19), then measure `FIRST_LAYER` | [Process](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) | 5 |
 | Counterbores on the bed side came out filled with support in c5; the base's keel counterbores are open (screws bit). Pilots Ø2.8 hold for the 2 keel screws; the other screw seats are not reported | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
 | Cell lid click (option b, `power.py`): not reported on the robot; try it (c12 v3 kept, unprinted, if it fails) | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
 | One hardware order from EU shops, basket A or B: N20 3 V 100 rpm motor (the robot needs ≈ 0.09 kg·cm), springs, AG13 cells, M3 screws (ISO 7380 button heads and socket heads); measure the motor, springs and screw heads on arrival, see [`hardware.md`](hardware.md) | [Where to buy](build-log/4-looks-first.md#where-to-buy-aliexpress-dropped-eu-shops-only) | 5 |
+| Calibrate the walk check (check 21): weigh the assembled robot; N20 rpm and current while walking; film it walking | [Process](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) | 5 |
+| Coupons for the strength WARNs: legs 2, 3, 6, 7 and the body fingers bending across the layers, the cell-lid lips | [Process](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) | 5 |
+| The robot's cold rebuild takes 346 s: speed it up, for the optimizer | [Process](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) | 5 |
 | Cold leg build over 40 s under load (`CAD_BUDGET`); a cold robot build takes 109 s and the full `cad_verify` ≈ 4 min with `--jobs 1`; its default second process does not finish (retention, print) | [Batch 1 result](build-log/4-looks-first.md#batch-1-result-the-mechanism-is-not-printable-at-this-size) | 3 |
 | Body: the curved top panels and the chin grille, if Morante wants them later (a build takes 60–80 s) | [Meshes become parameters](build-log/4-looks-first.md#meshes-become-parameters) | 3 |
 | Import the parts into Onshape as STEP and assemble them with mates | [Onshape assembly](build-log/3-legs-and-drive.md#onshape-assembly) | 3 |

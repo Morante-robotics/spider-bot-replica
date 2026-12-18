@@ -9,7 +9,7 @@ Each step follows the public [assembly manual](https://morante-robotics.github.i
 which is made again with every design change, and the [3D viewer](https://morante-robotics.github.io/spider-bot-replica/)
 shows the robot as it stands. The first robot plates (base, mechanism and leg 0) printed and went together, but the gear
 train only turned after its bed-side faces were sanded by hand: the first layer prints wider than the model. Leg 0 snaps
-on and the N20 motor turns the train; the turning sense is still to check before the body and legs 1–7 are printed.
+on and the N20 motor turns the train; the turning sense is still to check before the body and legs 1–7 are printed. On 2026-12-18 the design checks were extended with strength and walking simulations ([Process](#process-lessons-from-a-physics-verified-robot)).
 
 ### Robot batch 1: the train jams until it is sanded
 
@@ -59,7 +59,7 @@ https://github.com/user-attachments/assets/faed2cda-252a-4be7-82f5-22504f14cc46
 | Both keel screws bite the Ø2.8 pilots | yes |
 | Train turns by hand, motor out | smooth, after sanding; jammed before |
 | Motor turns the train | yes, 3 V |
-| Turning sense (from the right side, front to the left, the cranks turn clockwise) | not verified: leg 0 wobbles with no body to hold it |
+| Turning sense (from the right side, front to the left, the cranks turn clockwise) | not verified: leg 0 wobbles with no body to hold it. *Later note, 2026-12-18:* the [walk check](#process-lessons-from-a-physics-verified-robot) says counter-clockwise (pins going down at the front); the clockwise text here and in Next is superseded, Morante's powered test decides |
 | Cell lid clicks and holds | not reported |
 
 Axle screws used: not recorded; not a problem.
@@ -80,6 +80,58 @@ Axle screws used: not recorded; not a problem.
 #### Next
 
 Check the turning sense with the motor powered: from the right side, with the front to the left, the cranks must turn
-clockwise, so the pin goes over the top from front to back. If not, swap the motor's two wires. Try the cell lid; then print.
+clockwise, so the pin goes over the top from front to back (superseded 2026-12-18: the walk check says counter-clockwise, see
+[Process](#process-lessons-from-a-physics-verified-robot)). If not, swap the motor's two wires. Try the cell lid; then print.
+
+### Process: lessons from a physics-verified robot
+
+**Phase 5 · Final build · 2026-12-18** · Status: ✅ checks added; the robot's numbers are estimates until it is weighed and filmed
+
+> **In short.** DeepMind's write-up of its pumpkin robot («[Beyond Generating CAD: Building Physics-Verified Robots with
+> Gemini and Antigravity](https://www.linkedin.com/pulse/beyond-generating-cad-building-physics-verified-robots-aaron-saunders-9zuic/)», Shlens and Saunders, LinkedIn, 2026-12-17) turned 43 of 65 human fixes into checks.
+> The same was applied here: a bought-part library, printability rules, a strength check with FEA and a MuJoCo walk check,
+> run on Linux in CI. The robot passes all (0 FAIL, 85 WARN). In simulation it walks forward at 42.7 mm/s, and the
+> simulation says the cranks turn the opposite way to what was written on 2026-12-13.
+
+#### What changed
+
+| Commit | What | Result on the robot |
+|---|---|---|
+| 0d43578 | `rounds.py validate` refuses a bought part without a shop listing (or `owned:`) | the N10 07 no shop sold cost a redesign (2026-12-01); now caught at the plan |
+| 3b1d9c9 | viewer and manual remade per milestone, not per CAD change (`tools/fresh.py gate`) | both current with this entry |
+| 6ab254f | `cad/cots/` (N20, AG13 cells, switch, M3 screws, JST-XH, LED: body, cutout, keep-out, shop listing); `cad/dfm.py`; check 19 «bed chamfer» | no solid changed; check 19 fails the old gear train (first-layer flare) and passes the 4 cranks, 3 idlers, transfer and pinion, now chamfered 0.4 mm; crank 3 was 0.19 mm from the motor mount, now 0.20 |
+| 57ee29d, 5868055 | check 20 «strength» (snap and Lewis tooth checks, sections under a hand, FEA with scikit-fem and gmsh) and `verify.yml` | 6 new WARN: legs 2, 3, 6, 7 and the body fingers bend across the layers unlike their coupons, the cell-lid lips have no coupon, the 10- and 13-tooth gears have SF 1.5 and 2.0 only at a stall |
+| 6aa818d | check 21 «walk» (MuJoCo, N20 on its torque-speed line) | see below |
+
+The strength check fails on the real past failures (the 1.2 mm motor plate, leg 3's 1.9 mm² plane, the leg-snap tubes at
+0.10–0.46 interference) and passes their fixes. PLA is taken as 39 MPa along the layers and 19.5 across (×0.5, assumed
+until a coupon measures it).
+
+#### Result
+
+| | Value |
+|---|---|
+| Full check | PASS, 0 FAIL, 85 WARN; 163 s on the Mac, 126 s on Linux (CI) |
+| Walk, forward | 42.7 mm/s; 25.8 mm per crank turn (the legs' stride is 28.4) |
+| Largest tilt | 1.2° |
+| Motor margin | 1.95 with a 70 % train |
+| Contacts | only the feet touch the table; no part-part contact over a turn at 1° |
+| Tests | 114 pass; they fail on leads swapped (it backs off), a quarter-strength motor (it stalls) and a fatter leg post (it touches the leg) |
+| Cold rebuild of the robot | 346 s |
+
+Every walk input is estimated: 466 g, friction 0.35, the motor curve. The speed is a prediction, not a measurement.
+
+#### Turning sense
+
+Forward is **counter-clockwise** seen from the robot's right side with the front to the left: the pins go down at the front.
+The 2026-12-13 rule (clockwise) came from reasoning and was never verified; it is superseded in Open items, the assembly
+manual and [the batch-1 entry](#robot-batch-1-the-train-jams-until-it-is-sanded). Morante's first powered test decides; swapping the
+motor's two wires fixes either answer.
+
+#### Decisions
+
+- **Chamfer applied in code** (the Open item of batch 1): the mechanism has to be printed to measure `FIRST_LAYER`.
+- **Walk and strength run only in the full check and in `verify.yml`**, not in every iteration.
+- `mujoco` 3.10.0 and `coacd` 1.0.7 are pinned: newer ones have no macOS x86_64 wheel.
 
 [↑ Contents](../build-log.md#contents)

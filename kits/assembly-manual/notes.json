@@ -162,7 +162,7 @@
  },
  "first_run": [
   "Put the 6 cells in (+ face towards the nickel strip) and close the lid. Switch on.",
-  "Look at the robot from its right side with the front to your left: the cranks must turn clockwise, so each pin goes over the top from the front to the back.",
+  "Look at the robot from its right side with the front to your left: the cranks must turn counter-clockwise, so each pin goes down at the front and up at the back.",
   "If they turn the other way, switch off and swap the motor's two wires (at the motor), then switch on again.",
   "The LEDs light with the switch on. If the motor runs but a LED does not, check that LED's long leg is toward the resistor and pin 3.",
   "Do not turn the legs or cranks by hand while the motor is in. If something binds, switch off, find which part rubs, and clean it."
