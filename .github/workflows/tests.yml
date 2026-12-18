@@ -31,6 +31,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Libraries gmsh (the strength FEA) and OCP load (GL, X), as verify.yml
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libgl1 libglu1-mesa libxrender1 libxcursor1 libxft2 libxinerama1 libxi6
       - uses: astral-sh/setup-uv@v5
         with:
           python-version: "3.12"
