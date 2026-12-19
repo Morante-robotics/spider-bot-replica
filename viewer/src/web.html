@@ -120,7 +120,7 @@ details.panel:not([open]) > summary::after { content: " ▸" }
         <div class="loading" id="loading">Starting…</div>
         <div class="labels" id="labels"></div>
         <div class="tools">
-          <button id="shells" aria-pressed="true">See inside: shells off</button>
+          <button id="shells" aria-pressed="false">See inside (hide shells)</button>
           <button id="xray" aria-pressed="false">See-through shells</button>
           <button id="pins" aria-pressed="true" title="Show or hide the numbered warning markers (a picked warning keeps its own)">Warning markers</button>
           <button id="follow" aria-pressed="true" title="The camera moves with the robot">Follow robot</button>
@@ -383,7 +383,7 @@ async function main() {
   setFloor(FLOORS[0]);
 
   // ---- visibility: groups, parts, shells
-  const hidden = new Set(), groupOff = new Set(["carcasas"]);
+  const hidden = new Set(), groupOff = new Set();                    // the whole robot first; «See inside» hides the shells
   let xray = false, sel = null;
   const SHELL_OP = { body: 0.16, base: 0.3 };
   function applyVis() {
