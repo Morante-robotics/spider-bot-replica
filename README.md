@@ -1,6 +1,6 @@
 # Capstone 1 · Spider-Bot
 
-Part of [Robotics Capstones](https://github.com/Morante-robotics/robotics-capstones), my path to building robots,
+Part of my [robotics capstones](https://github.com/Morante-robotics#the-path), my path to building robots,
 one robot at a time.
 
 Replica of the Spider-Bot from Avengers Campus: 8 legs moved by a single motor, LED eyes, and it walks as soon
