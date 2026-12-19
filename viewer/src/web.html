@@ -217,7 +217,15 @@ async function main() {
   const { default: loadMujoco } = await import("./mujoco.js");
   const mujoco = await loadMujoco();
   progress("Loading the model…");
-  const get = async (u, kind) => { const r = await fetch(u); if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`); return kind === "json" ? r.json() : kind === "text" ? r.text() : new Uint8Array(await r.arrayBuffer()); };
+  const get = async (u, kind) => {                      // a server error or a dropped connection is tried 3 more times
+    for (let i = 0; ; i++) {
+      let r = null;
+      try { r = await fetch(u); } catch (e) { if (i >= 3) throw new Error(`${u}: ${e.message}`); }
+      if (r && r.ok) return kind === "json" ? r.json() : kind === "text" ? r.text() : new Uint8Array(await r.arrayBuffer());
+      if (r && (r.status < 500 || i >= 3)) throw new Error(`${u}: HTTP ${r.status}`);
+      await new Promise((res) => setTimeout(res, 500 * 2 ** i));   // 0.5, 1, 2 s
+    }
+  };
   const [meta, xml] = await Promise.all([get("viewer.json", "json"), get("spider-bot.xml", "text")]);
   const files = [...new Set([...xml.matchAll(/file="([^"]+)"/g)].map((m) => m[1]))];
   const mk = (p) => { try { mujoco.FS.mkdir(p); } catch (e) { /* exists */ } };
@@ -225,9 +233,12 @@ async function main() {
   for (const f of files) { const parts = f.split("/").slice(0, -1); let p = "/m"; for (const d of parts) { p += "/" + d; mk(p); } }
   mujoco.FS.writeFile("/m/spider-bot.xml", xml);
   let done = 0;
-  await Promise.all(files.map(async (f) => {
-    mujoco.FS.writeFile("/m/" + f, await get(f, "bin"));
-    progress(`Loading the model files… ${++done} / ${files.length}`);
+  const queue = [...files];                              // 8 at a time: GitHub Pages answers 503 to a burst of 59
+  await Promise.all(Array.from({ length: 8 }, async () => {
+    for (let f; (f = queue.shift()); ) {
+      mujoco.FS.writeFile("/m/" + f, await get(f, "bin"));
+      progress(`Loading the model files… ${++done} / ${files.length}`);
+    }
   }));
   progress("Building the model…");
   await new Promise((r) => setTimeout(r, 20));          // let the message paint
