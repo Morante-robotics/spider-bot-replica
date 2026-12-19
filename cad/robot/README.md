@@ -61,5 +61,6 @@ uv run python ../../tools/cad_verify.py verify.py --smoke
 uv run python ../../tools/cad_verify.py verify.py --out verify-result.txt --render images/verify
 ```
 
-Then, from the repo root, `viewer/src/export.py` and the manual's command ([`kits/README.md`](../../kits/README.md))
-make the [3D viewer](../../viewer/) and the manual again; `python3 tools/fresh.py check` says when they are stale; they are due with the next plate, kit or build-log entry. Rules: [the CAD rules](../README.md#a-design-folder).
+Then, from the repo root, the manual's command ([`kits/README.md`](../../kits/README.md)) makes the manual again;
+`python3 tools/fresh.py check` says when it is stale; it is due with the next plate, kit or build-log entry. The
+[3D viewer](../../viewer/) is built and published by CI on every push to `main` that changes the CAD. Rules: [the CAD rules](../README.md#a-design-folder).

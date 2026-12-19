@@ -39,3 +39,5 @@ out/build-times.csv
 sim/mujoco/
 # Coupons: generated; the plates in print/coupons/ carry the meshes
 cad/coupons/out/
+# The live-MuJoCo viewer's build (viewer/src/build.py): model, viewer.json and the downloaded MuJoCo
+viewer/dist/

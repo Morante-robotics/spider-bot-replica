@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
-"""Keeps the generated documentation in step with the robot: the 3D viewer (viewer/), the assembly manual
-(kits/assembly-manual/). The MuJoCo model is made and published by CI (verify.yml), not kept in git.
+"""Keeps the generated documentation in step with the robot: the assembly manual (kits/assembly-manual/). The MuJoCo
+model and the 3D viewer (viewer/) are made and published by CI (verify.yml, viewer.yml), not kept in git.
 
-Each one stores, in its sources.json, the sha256 of every file it was made from. `check` hashes them again and names
+The manual stores, in its sources.json, the sha256 of every file it was made from. `check` hashes them again and names
 every output whose sources changed since, with the command that makes it again.
 
-All are remade per milestone, not per CAD change (Morante, 2026-12-18): a commit that touches a print plate, a kit
-or the build log (MILESTONE) must carry them current; a CAD iteration in between may leave them stale. The
+It is remade per milestone, not per CAD change (Morante, 2026-12-18): a commit that touches a print plate, a kit
+or the build log (MILESTONE) must carry it current; a CAD iteration in between may leave it stale. The
 pre-commit hook (.githooks/pre-commit) and CI run `gate` with the commit's files.
 
     python3 tools/fresh.py check            # exit 1 and the commands to run if anything is stale
     python3 tools/fresh.py gate FILE ...    # exit 1 only if a FILE is a milestone file and something is stale
-    python3 tools/fresh.py stamp viewer     # written by viewer/src/export.py when it finishes
     python3 tools/fresh.py stamp manual     # written by tools/workshop_kit.py --manual (English, in the repo)
 
 `check` also names what is printed but not told: a step kit (kits/<NN-step>/) whose last commit is over
@@ -36,11 +35,6 @@ CAD = ["cad/robot/*.py", "cad/robot/spec.json", "cad/legs/*.py", "cad/body/*.py"
        "cad/motion.py", "cad/fits.py", "cad/common.py"]
 
 TARGETS = {
-    "viewer": {
-        "stamp": "viewer/sources.json",
-        "make": "uv run python viewer/src/export.py",
-        "inputs": CAD + ["cad/robot/verify-result.txt", "viewer/src/*"],
-    },
     "manual": {
         "stamp": "kits/assembly-manual/sources.json",
         "make": "uv run python tools/workshop_kit.py cad/robot/verify.py kits/assembly-manual --manual "
@@ -51,7 +45,7 @@ TARGETS = {
 }
 
 
-# A commit touching one of these is a milestone (a print or a result): the viewer and the manual go with it.
+# A commit touching one of these is a milestone (a print or a result): the manual goes with it.
 MILESTONE = ("print/", "kits/", "build-log/", "build-log.md")
 
 
@@ -149,7 +143,7 @@ if __name__ == "__main__":
     if cmd == ["gate"]:
         files = sys.argv[2:]
         if not is_milestone(files):
-            print("not a milestone commit (no print/, kits/ or build-log file): viewer and manual may wait")
+            print("not a milestone commit (no print/, kits/ or build-log file): the manual may wait")
             sys.exit(0)
         sys.exit(1 if check() else 0)
     if cmd == ["stamp"] and len(sys.argv) == 3 and sys.argv[2] in TARGETS:

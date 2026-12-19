@@ -1,8 +1,8 @@
 name: tests
 
-# The shared tools (tools/) must keep catching every failure that once reached a print, and the viewer and the
-# assembly manual must be current in every milestone push: one that touches a plate, a kit or the build log
-# (tools/fresh.py gate; CAD iterations in between may leave them stale, Morante 2026-12-18).
+# The shared tools (tools/) must keep catching every failure that once reached a print, and the assembly manual
+# must be current in every milestone push: one that touches a plate, a kit or the build log (tools/fresh.py gate;
+# CAD iterations in between may leave it stale, Morante 2026-12-18). The viewer is built by verify.yml.
 on:
   workflow_dispatch:          # run by hand from the Actions tab
   push:

@@ -419,6 +419,25 @@ def load(spec_path):
     return spec, CV.load_meshes(spec, spec_path)
 
 
+def write_model(md, out, visual=None):
+    """Write build()'s model into folder `out` and return the XML's path: robot.xml, or (visual given, the --publish
+    model) spider-bot.xml with the real parts in meshes/<part>.stl. The web viewer (viewer/src/build.py) publishes
+    through this too, then only changes the timestep and the motor's ctrlrange."""
+    os.makedirs(out, exist_ok=True)
+    xml = os.path.join(out, "spider-bot.xml" if visual is not None else "robot.xml")
+    if visual is not None:
+        mdir = os.path.join(out, "meshes")
+        os.makedirs(mdir, exist_ok=True)
+        for f in os.listdir(mdir):
+            if f.endswith(".stl") and f[:-4] not in visual:
+                os.remove(os.path.join(mdir, f))
+        for n, v in visual.items():
+            v.export(os.path.join(mdir, f"{n}.stl"))
+    with open(xml, "w") as f:
+        f.write(md.xml)
+    return xml
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
@@ -432,18 +451,7 @@ def main():
     spec, meshes = load(a.spec)
     visual = {} if a.publish else None
     md = build(spec, meshes, cache=os.path.join(a.out or spec_out, "hulls"), visual=visual)
-    os.makedirs(out, exist_ok=True)
-    xml = os.path.join(out, "spider-bot.xml" if a.publish else "robot.xml")
-    if a.publish:
-        mdir = os.path.join(out, "meshes")
-        os.makedirs(mdir, exist_ok=True)
-        for f in os.listdir(mdir):
-            if f.endswith(".stl") and f[:-4] not in visual:
-                os.remove(os.path.join(mdir, f))
-        for n, v in visual.items():
-            v.export(os.path.join(mdir, f"{n}.stl"))
-    with open(xml, "w") as f:
-        f.write(md.xml)
+    xml = write_model(md, out, visual)
     import mujoco
     m = mujoco.MjModel.from_xml_path(xml)
     print(f"robot.xml: {m.nbody} bodies, {m.ngeom} geoms, {m.njnt} joints, {m.neq} equalities")

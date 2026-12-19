@@ -24,7 +24,8 @@ browser: turn it, look inside, step the legs, see the check's warnings where the
    **Open items** list what is left. The [AI log](ai-log.md) records what was designed with AI help and how it was
    checked.
 
-The viewer and the manual are made from the CAD and the plates, and CI refuses a change that leaves them behind
+The viewer runs the robot's MuJoCo model live in the browser; CI builds it from the CAD on every change. The
+manual is made from the CAD and the plates, and CI refuses a change that leaves it behind
 ([`tools/fresh.py`](tools/fresh.py)).
 
 ## How it works
@@ -61,19 +62,19 @@ AG13 button cells (3 V) power the motor and the two LED eyes through a switch.
 | [cad/motion.py](cad/motion.py), [cad/fits.py](cad/fits.py) | The approved leg motion over a crank turn, and the measured clearances every design takes its holes and gaps from |
 | [print/](print/) | Print plates: `robot/` (one per colour; pick single parts in Bambu Studio) and the printed `coupons/` batches, with the standard print settings |
 | [kits/](kits/) | The [assembly manual](kits/assembly-manual/) of the whole robot, and the [archived step kits](kits/README.md) of the coupon and test prints |
-| [viewer/](viewer/) | The whole robot in 3D: [open it in the browser](https://morante-robotics.github.io/spider-bot-replica/) |
+| [viewer/](viewer/) | The whole robot in 3D, walking live in MuJoCo: [open it in the browser](https://morante-robotics.github.io/spider-bot-replica/) |
 | [hardware.md](hardware.md) | The shopping list: motor, cells, springs, switch, connector, screws, LEDs |
 | [measurements.csv](measurements.csv) | Every caliper measurement of a printed part, the source of the fits |
 | [sim/](sim/) | The leg simulators that chose the toy leg, and the robot walking in MuJoCo (check 21; the model is a [download](sim/README.md#the-mujoco-model)) |
-| [tools/](tools/) | Scripts: `cad_verify.py` checks a mechanism before printing, `fresh.py` keeps the viewer and the manual current, `rounds.py` runs a design in rounds, `mesh_ref.py` measures a part against its mesh, `bambu_plate.py` lays out and slices plates, `figures.py` and `workshop_kit.py` make the assembly sheets; `tests/` keeps them honest |
+| [tools/](tools/) | Scripts: `cad_verify.py` checks a mechanism before printing, `fresh.py` keeps the manual current, `rounds.py` runs a design in rounds, `mesh_ref.py` measures a part against its mesh, `bambu_plate.py` lays out and slices plates, `figures.py` and `workshop_kit.py` make the assembly sheets; `tests/` keeps them honest |
 
 ## Run the code
 
 Install [uv](https://docs.astral.sh/uv/), then run `uv sync` here: it sets up Python 3.12 and every library at the
 versions in `uv.lock`. Then `uv run python tools/<script>.py --help`, or `uv run python build.py` in a CAD folder.
 
-Once per clone, turn on the pre-commit check that the viewer and the manual are current in every milestone
-commit (one that touches a plate, a kit or the build log; CAD changes in between may leave them for later):
+Once per clone, turn on the pre-commit check that the manual is current in every milestone
+commit (one that touches a plate, a kit or the build log; CAD changes in between may leave it for later):
 `git config core.hooksPath .githooks`. `python3 tools/fresh.py check` names what is stale and the command that
 makes it again.
 

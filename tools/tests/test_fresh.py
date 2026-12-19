@@ -1,4 +1,4 @@
-"""fresh: the viewer and the manual are stale as soon as a file they were made from changes."""
+"""fresh: the manual is stale as soon as a file it was made from changes."""
 import os
 import sys
 
@@ -7,24 +7,24 @@ import fresh  # noqa: E402
 
 
 def test_stamp_then_change(tmp_path, monkeypatch):
-    monkeypatch.setattr(fresh, "TARGETS", {"viewer": {"stamp": "viewer/sources.json", "make": "x",
+    monkeypatch.setattr(fresh, "TARGETS", {"manual": {"stamp": "kits/sources.json", "make": "x",
                                                        "inputs": ["cad/robot/*.py"]}})
     (tmp_path / "cad" / "robot").mkdir(parents=True)
-    (tmp_path / "viewer").mkdir()
+    (tmp_path / "kits").mkdir()
     part = tmp_path / "cad" / "robot" / "shells.py"
     part.write_text("R = 1\n")
-    assert fresh.stale("viewer", str(tmp_path)) == ["(never stamped)"]
-    fresh.stamp("viewer", str(tmp_path))
-    assert fresh.stale("viewer", str(tmp_path)) == []
+    assert fresh.stale("manual", str(tmp_path)) == ["(never stamped)"]
+    fresh.stamp("manual", str(tmp_path))
+    assert fresh.stale("manual", str(tmp_path)) == []
     part.write_text("R = 2\n")
-    assert fresh.stale("viewer", str(tmp_path)) == ["cad/robot/shells.py"]
+    assert fresh.stale("manual", str(tmp_path)) == ["cad/robot/shells.py"]
     (tmp_path / "cad" / "robot" / "layout.py").write_text("")
-    assert fresh.stale("viewer", str(tmp_path)) == ["cad/robot/layout.py", "cad/robot/shells.py"]
+    assert fresh.stale("manual", str(tmp_path)) == ["cad/robot/layout.py", "cad/robot/shells.py"]
     assert fresh.check(str(tmp_path)) == 1
 
 
 def test_only_a_milestone_commit_needs_them_current():
-    """Morante, 2026-12-18: the viewer and the manual are remade per milestone (a plate, a kit, a build-log entry)."""
+    """Morante, 2026-12-18: the manual is remade per milestone (a plate, a kit, a build-log entry)."""
     assert not fresh.is_milestone(["cad/robot/shells.py", "tools/cad_verify.py"])
     assert fresh.is_milestone(["cad/robot/shells.py", "print/robot/robot-red-1.3mf"])
     assert fresh.is_milestone(["kits/05-c14-joint/kit.html"]) and not fresh.is_milestone(["kits/README.md"])

@@ -1,6 +1,6 @@
 #!/bin/sh
-# Refuses a milestone commit (a plate, a kit or the build log: tools/fresh.py MILESTONE) while the 3D viewer or the
-# assembly manual is older than the CAD, fits or plates it shows. CAD iterations in between pass.
+# Refuses a milestone commit (a plate, a kit or the build log: tools/fresh.py MILESTONE) while the assembly manual
+# is older than the CAD, fits or plates it shows (the 3D viewer is built by CI). CAD iterations in between pass.
 # Turn it on once per clone:  git config core.hooksPath .githooks
 FILES=$(git diff --cached --name-only)
 python3 tools/fresh.py gate $FILES >/dev/null 2>&1 && exit 0
