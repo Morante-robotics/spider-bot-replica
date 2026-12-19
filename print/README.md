@@ -72,8 +72,9 @@ counterbores (checked in the G-code on 2026-12-10, same part and settings).
 |---|---|---|---|---|---|
 | [`batch-1.3mf`](coupons/batch-1.3mf) | the 12 fit coupons (c1-c12, c9 re-modelled) of [`cad/coupons`](../cad/coupons/) as modelled (no rotation, arranged by the tool): c1 / c7 tubes lie horizontal, c11 / c12 flat | 1 h 12 min | 26.6 g | 0.07 g (c5 only) | [02](https://github.com/Morante-robotics/spider-bot-replica/tree/kits-archive-2026-12-13/kits/02-s1-coupons-and-plates) |
 | [`batch-2.3mf`](coupons/batch-2.3mf) | c1 leg snap (4 tubes) and c11 snap, each in its print orientation as modelled | 11 min | 3.9 g | 0 g | [03](https://github.com/Morante-robotics/spider-bot-replica/tree/kits-archive-2026-12-13/kits/03-s1-coupons-batch-2) |
+| [`coupons-c15-g5.3mf`](coupons/coupons-c15-g5.3mf) | c15 joint front (body piece, base piece) and g5 leg guide (2 cups, 2 posts, leg stub, tag), set up per object | 58 min | 18.0 g | 0.08 g | [06](../kits/06-c15-g5/kit.html) |
 
-Both are printed and their results are in the [build log](../build-log/4-looks-first.md#coupons-batch-2-results). The
+The first two are printed and their results are in the [build log](../build-log/4-looks-first.md#coupons-batch-2-results). The
 coupon geometry has moved on since (c1 v2, c12 v3), so a remake slices today's STLs, not these:
 
 ```bash

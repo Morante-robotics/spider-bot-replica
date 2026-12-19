@@ -422,6 +422,9 @@ def tick(msg):
 def fuse_one(shs):
     """one solid from overlapping solids (a single multi-argument fuse)."""
     return shs[0] if len(shs) == 1 else shs[0].fuse(*shs[1:]).clean()
+WEB_LO, WEB_HI = (-48.06, -17.35, 14.88), (-41.65, -15.17, 25.44)   # the island of bowl wall between the windows of legs 4 and 5 (x, y, z box; found 2026-12-18)
+
+
 def base():
     """the base: jenscolt's bowl (cad/base, wall BASE_WALL) in the robot frame, the designed leg windows (cutters.py: one
     few-sided prism per leg), the back-sheet pocket, the front snap ribs and the keel's two M2 bosses. One fuse, one cut;
@@ -438,19 +441,20 @@ def base():
         return extrude(pl * BPoly(*[tuple(p) for p in CU.ccw(poly)], align=None), dr[1] - dr[0])
     pk_cut, pk_add = back_pocket()
     zf = b0.bounding_box().min.Z; cyl = lambda x, y, r, z0, z1: Pos(x, y, z0) * Cylinder(r, z1 - z0, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    adds = [pk_add] + [rib for rib, _, _ in snap_geometry()] + [cyl(x, y, KEEL_BOSS_R, zf + DR.BASE_FLOOR * 0.5, DR.ZKEEL0) for x, y, _, _ in DR.KEEL_SCREWS]
+    adds = [pk_add] + [cyl(x, y, KEEL_BOSS_R, zf + DR.BASE_FLOOR * 0.5, DR.ZKEEL0) for x, y, _, _ in DR.KEEL_SCREWS]
     cuts = [prism(*W.window(Lg)) for Lg in range(8)] + [pk_cut] \
         + [cyl(x, y, DR.M3_HEAD_R + F.STEEL.side, zf - 1.0, zf + zh) for x, y, zh, _ in DR.KEEL_SCREWS] \
         + [cyl(x, y, DR.M3_HOLE_R, zf + zh - 0.5, DR.ZKEEL0 + 1.0) for x, y, zh, _ in DR.KEEL_SCREWS]
-    import joint as JT                                                  # body-on-base joint: socket bosses, back rib; sockets, rear post trims
+    web = Pos(*[(a + b_) / 2 for a, b_ in zip(WEB_LO, WEB_HI)]) * Box(*[b_ - a + 0.2 for a, b_ in zip(WEB_LO, WEB_HI)])   # the web between windows 4 and 5, cut free on both sides: cut as designed, not dropped (10.78 mm3)
+    import joint as JT                                                  # body-on-base joint: socket bosses, back rib, front ribs and screw bosses (joint.front_base); sockets, rear post trims, counterbores
     ja, jc = JT.base_features(sys.modules[__name__]); adds += ja; cuts += jc
     import legguide as LG                                               # leg guide at P (plan post-in-bracket): wedge supports, cups, pads; sockets
     # keyed by what the supports are built from (not the whole legguide.py: a leg or post edit left it cold, 46 s): the
     # functions' source and the numbers they read, the legs' frames (pads), and the bowl
-    wsrc = (LG.wedge_add, LG.socket_cut, LG.lower_land_pads, LG.pad_top, LG.local, LG.frame, LG._plane, LG._dpoly, LG._ccw)
+    wsrc = (LG.wedge_add, LG.socket_cut, LG.lower_land_pads, LG.pad_top, LG.local, LG.frame, LG._plane, LG._dpoly, LG._ccw, LG._roofed, LG.roof_angle)
     wnum = tuple((k, getattr(LG, k)) for k in ("CUP_R", "CUP_TOP", "CUP_Z0", "FLOOR_T", "SOCK_R", "SOCK_FLAT", "SOCK_Z0", "SEAT_Z1", "HOLE_R", "LEAD",
                                                "PAD_U", "PAD_S0", "PAD_S1", "WEDGE_S_TOP", "WEDGE_S_SLOPE", "WEDGE_FIL", "BED_X", "BED_CUPS",
-                                               "LOW_LAND", "K_MID", "TURN", "POST_R", "POST_FLAT", "NPOSE"))   # only what the supports read (a NOTCH_U edit left all three base caches cold)
+                                               "LOW_LAND", "K_MID", "TURN", "POST_R", "POST_FLAT", "NPOSE", "ROOF_UP", "ROOF_LIFT", "ROOF_LOBE"))   # only what the supports read (a NOTCH_U edit left all three base caches cold)
     wkey = (srch(*wsrc), repr(wnum), [np.round(LG.frame(Lg)["Ts"][k], 6).tolist() for Lg in range(8) for k in (0, LG.K_MID)],
             _file_key("cad/base/build.py"), BASE_WALL, CAV_IN, S, srch(base_cavity))
     # the skin, its fixed adds and the 8 supports do not depend on the legs: one cached stage (the supports' fuse into the
@@ -473,11 +477,11 @@ def base():
     # so (skin + supports) - (windows - supports) = (skin - windows) + supports, the supports whole as before the cache
     wins = [W.window(Lg) for Lg in range(8)]
     ckey = (fkey, [(np.round(np.asarray(CU.ccw(pl), float), 4).tolist(), np.round(np.asarray(fr), 6).tolist(), np.round(dr, 4).tolist()) for pl, fr, dr in wins],
-            srch(back_pocket), F.STEEL.side, DR.M3_HEAD_R, DR.M3_HOLE_R, DR.ZKEEL0, list(DR.KEEL_SCREWS))
+            srch(back_pocket), WEB_LO, WEB_HI, F.STEEL.side, DR.M3_HEAD_R, DR.M3_HOLE_R, DR.ZKEEL0, list(DR.KEEL_SCREWS))
     cp = os.path.join(CACHE, f"basecut_{khash(ckey)}.brep")        # the cut on the supported skin is 26 s: keyed by the windows' outlines (the legs)
     if os.path.exists(cp): b = import_brep(cp); tick("windows and holes cut (cached)")
     else:
-        cuts = [c.cut(wd) for c in cuts[:8]] + cuts[8:]; tick("windows less the supports")
+        cuts = [c.cut(wd) for c in cuts[:8]] + [web.cut(wd)] + cuts[8:]; tick("windows less the supports")
         b = b.cut(*cuts); tick(f"cut {len(cuts)}"); export_brep(b, cp)
     ss = sorted(b.solids(), key=lambda x: -x.volume)
     for x in ss[1:]:

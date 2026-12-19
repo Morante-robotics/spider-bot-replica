@@ -30,6 +30,7 @@ BUTTON_HEAD_D, BUTTON_HEAD_H = 5.7, 1.65          # ISO 7380-1 (hardware.md head
 BUTTON_HEAD_R = BUTTON_HEAD_D / 2                 # 2.85: drive.BTN_R
 BUTTON_KEY = 2.0                                  # hex key (hardware.md)
 M3X5, M3X10, M3X16 = 5.0, 10.0, 16.0              # the lengths bought (hardware.md): drive.KEEL_LEN, STRAP_L / power.M3_L, TP_L
+M3X6 = 6.0                                        # ISO 7380 button head (Morante has it, 2026-12-18): the body-on-base front screws (joint.SCREW_L)
 
 HOLE_FIT = F.STEEL                                # screw shank in a printed hole (coupon c5)
 DENSITY = 7.85e-3                   # g/mm³, steel (usual value): a screw's mass is its modelled volume x DENSITY

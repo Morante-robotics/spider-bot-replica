@@ -95,17 +95,14 @@ printed and assembled ([Final assembly](build-log/5-final-assembly.md)); the fir
 
 | Pending | Came up in | Phase |
 |---|---|---|
-| Model joint A + C (2.0 hooks with a 45° catch, two M3×6 screws from below, front rib joined to the wall), then coupon c15 with the leg-guide coupon g5 | [Coupon c14](build-log/5-final-assembly.md#coupon-c14-the-body-base-joint) | 5 |
-| c14 test 5: the pin without play, row 20 or 25 (not reported) | [Coupon c14](build-log/5-final-assembly.md#coupon-c14-the-body-base-joint) | 5 |
-| Design review of the leg guide (`legguide.py`, approved at r00, not reviewed) | [Batch 1b](build-log/5-final-assembly.md#robot-batch-1b-body-and-legs-on-the-base) | 5 |
+| Print the coupon plate c15 + g5 (joint A + C modelled, full check PASS 0 FAIL; [kit 06](kits/06-c15-g5/kit.html), 18.0 g, 58 min) and report the tests and the hardware measurements | [Coupon c14](build-log/5-final-assembly.md#coupon-c14-the-body-base-joint) | 5 |
+| Leg guide: design review done 2026-12-18 (CHANGES fixed in code); proved by coupon g5, [kit 06](kits/06-c15-g5/kit.html) | [Batch 1b](build-log/5-final-assembly.md#robot-batch-1b-body-and-legs-on-the-base) | 5 |
 | Robot batch 2: base, body, 8 posts, legs 0–7 and the chamfered gear train (check 19); re-slice the plates, then measure `FIRST_LAYER` | [Batch 1b](build-log/5-final-assembly.md#robot-batch-1b-body-and-legs-on-the-base) | 5 |
 | Counterbores on the bed side came out filled with support in c5; the base's keel counterbores are open (screws bit). Pilots Ø2.8 hold for the 2 keel screws; the other screw seats are not reported | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
 | Cell lid click (option b, `power.py`): not reported on the robot; try it (c12 v3 kept, unprinted, if it fails) | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
-| One hardware order from EU shops, basket A or B: N20 3 V 100 rpm motor (the robot needs ≈ 0.09 kg·cm), springs, AG13 cells, M3 screws (ISO 7380 button heads and socket heads); measure the motor, springs and screw heads on arrival, see [`hardware.md`](hardware.md) | [Where to buy](build-log/4-looks-first.md#where-to-buy-aliexpress-dropped-eu-shops-only) | 5 |
 | Film the robot walking and compare its speed with check 21 (42.9 mm/s) | [Process](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) | 5 |
 | Coupons for the strength WARNs: legs 2, 3, 6, 7 and the body fingers bending across the layers, the cell-lid lips | [Process](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) | 5 |
 | Body: the curved top panels and the chin grille, if Morante wants them later (a build takes 60–80 s) | [Meshes become parameters](build-log/4-looks-first.md#meshes-become-parameters) | 3 |
-| Count the hardware in the workshop (the **Have** column) | [Hardware](hardware.md) | 3 |
 | Calibrate X-Y hole and contour compensation and save the standard settings as a Bambu Studio preset | [Standard settings](print/README.md#standard-settings) | 2 |
 | Measure battery life | [Motor, battery holder…](build-log/2-carcass.md#motor-battery-holder-and-print-scale) | 4 |
 

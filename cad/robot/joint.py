@@ -14,6 +14,7 @@ from cad import fits as F
 C = np.array([0.0, -5.0])                         # the bowl's axis (x, y): the probe's polar centre
 LOC, WIN, TURN, LEGP = F.LOCATOR.side, F.WINDOW.side, F.TURN.side, F.LEG_PATH.side
 MIN = (Align.CENTER, Align.CENTER, Align.MIN)
+LO = (Align.MIN, Align.MIN, Align.MIN)
 # ---- front pins (body) and sockets (base): d2.py
 PA = 27.0                    # pin angle +-PA: the base wall is full height there and the leg band >= 5.5 mm (probe p5)
 PIN_RC = 39.8                # pin axis radius about C: (-18.07, -40.46) / (18.07, -40.46)
@@ -24,7 +25,7 @@ PAD_R = PIN_R + 2.0          # pad disk round the pin (2.0 wall)
 PAD_H = 2.0                  # pad thickness
 ROOT = 1.5                   # pad's root block grown into the body wall past its inner face
 FIL = 0.5                    # 45 deg root fillet stand-in at the pin's root
-HOLE_R = PIN_R + TURN        # socket bore (fits.TURN 0.25: play 0.25)
+HOLE_R = PIN_R + F.PIN_SOCKET.side   # socket bore r 2.20 (fits.PIN_SOCKET 0.20, coupon c14 test 5 row 20, Morante 2026-12-18; was TURN 0.25)
 SLOT = 0.5                   # the -x socket is a slot +-SLOT in x (two located pins would over-constrain)
 SOCK = 4.2                   # socket depth below ZS
 LEAD = 0.6                   # 45 deg lead-in at the socket mouth (rules 3.1: 0.5-1)
@@ -69,6 +70,24 @@ SCREW_XM = 0.75              # x margin each side of the head
 # ---- the way on / off at crank pose KC (tilt about the back catch, slide, lift): j3
 TILT, TILT_MAX, SLIDE, CATCH_LIFT = 6.0, 8.0, 1.4, TURN
 TAB_Y = 36.5                 # the tab's front face y (body_features reads it off the body as tabf and asserts it): the tilt's pivot
+# ---- front of the joint, A + C (plan body-on-base, re-plan 2026-12-18; probes scratchpad j15/p5.py): the fingers grown to 2.0
+# backward, a 45 deg catch on hook and rib, the ribs rooted to the wall's real inner face; a foot under each finger screwed
+# from below (M3x6 ISO 7380) through a boss on the base. Finger x span, rib z, wall yw: shells.snap_boxes (unchanged numbers)
+FING_T = 2.0                 # finger thickness (y), grown +y from its front face yf (was SNT 1.14): beam root z 35 (FING_Z0)
+HOOK_OVER = 0.50             # hook front past the rib's tip (y): the overlap the finger flexes over (strain 0.33 %, ~4.9 N, j15/p5.py)
+CATCH_GAP = 0.20             # hook's 45 deg catch face this far (z) under the rib's when clamped (hook top <= 13.56 at the rib tip)
+HOOK_Z0 = 12.65              # hook's flat underside: its tip HOOK_MIN + 0.01 thick under the 45 deg catch (13.06 at y -42.86)
+HOOK_MIN = 0.4               # hook's thinnest section (two 0.2 layers): where the bowl wall rises under it the hook stops short
+RELIEF_Y = 0.3               # boss relief reaches this far back of the finger's front face (the hook's back corner at yf + 0.05: gap 0.25 >= fits 0.2)
+HOOK_FLOOR = F.LOCATOR.side  # hook underside over the base below it (boss relief or the bowl wall): a fixed part, LOCATOR
+FOOT_D = 5.2                 # foot depth (y) from the finger's front face: yf .. yf + 5.2 (0.61 from the spine, j15/p5.py)
+FOOT_Z0, FOOT_Z1 = 13.0, 18.6     # foot bottom (0.1 over its boss: the screw closes it) and flat top (the finger's junction)
+FOOT_FLAT = 4.06             # flat top from the finger's front face back to yf + 4.06 (y -38.0), then 45 deg down to the foot's back face (prints roof-on-bed: no support)
+PILOT_L = 4.5                # Ø2.8 pilot depth from the foot's bottom (end z 17.5, 1.1 under the top); M3x6: 3.9 of thread
+BOSS_FR = 4.2                # front boss r (Ø8.4 = counterbore 6.0 + 2 x 1.2)
+BOSS_FZ0, BOSS_FZ1 = 9.0, 12.9    # boss bottom (heads 1.24 under the skin at most, Morante 2026-12-18 «(a)») and flat top
+CB_Z1 = 10.9                 # counterbore roof: the head's face (head 9.25 .. 10.9); 2.0 of base clamped between head and boss top
+SCREW_L = 6.0                # M3x6 ISO 7380 (cad/cots/m3.M3X6)
 
 
 def u(a):
@@ -186,10 +205,102 @@ def base_features(SH):
                 q = pc + [dx, 0.0]; hole += [cyl(q, HOLE_R, ZS - SOCK, ZS + 1.0), cone(q, HOLE_R, HOLE_R + LEAD, ZS - LEAD, ZS + 0.01)]
             hole += [Pos(float(pc[0]), float(pc[1]), ZS - SOCK) * Box(2 * SLOT, 2 * HOLE_R, SOCK + 1.0, align=MIN)]
         cuts += hole
+    fa, fc = front_base(SH); adds += fa; cuts += fc
     cup = cup_circle(SH)
     adds.append(ring_profile(cup, [(-0.6, ZC), (RP, ZC), (RP, ZC + RH), (-0.6, ZC + RH + RP + 0.6)], HX))
     for (a0, a1) in POST[:2]: cuts.append(sector(a0, a1, POST[2], POST[3], POST[4], POST[5]))
     return adds, cuts
+
+
+def teardrop(xy, r, z0, z1):
+    """a vertical bore of radius r with a 45 deg roof toward +x (the base prints on its side, -x down: +x is up)."""
+    q = r / math.sqrt(2.0)
+    roof = Pos(float(xy[0]), float(xy[1]), z0) * extrude(Polygon((0.0, 0.0), (q, q), (r * math.sqrt(2.0), 0.0), (q, -q), align=None), z1 - z0)
+    return cyl(xy, r, z0, z1) + roof
+
+
+def front_xy(SH):
+    """[(sx, (x, y) of the front screw's axis, snap_boxes entry)]: the axis is the foot's centre (finger x, yf + FOOT_D / 2)."""
+    out = []
+    for d in SH.snap_boxes():
+        (x0, yf, _), (x1, _, _) = d["finger"]; sx = 1 if x0 > 0 else -1
+        out.append((sx, np.array([(x0 + x1) / 2, yf + FOOT_D / 2]), d))
+    return out
+
+
+def rib_tip(d):
+    """the front rib's tip y: the wall face yw + RIBD (shells.snap_boxes)."""
+    import shells as _s
+    return d["yw"] + _s.RIBD
+
+
+def front_rib(SH, skin_m, d, n=9):
+    """the front rib (base) at one finger: section (y, z) with its catch face at 45 deg (z rises toward the tip, matched to the
+    hook's), its tip flat 0.1 and the 45 deg ramp RIB_CH on top (shells.rib_profile), rooted 0.8 into the bowl wall's real inner
+    face at every x: rays on the bare skin at n x-slices (the 45 deg underside line and the top face), convex hull of each
+    pair of slices. The wall is 2.0: the root stays inside it."""
+    (xa, xb), z0 = d["rib_x"], d["rib_z0"]; yt = rib_tip(d); zt = z0 + SH.RIB_H; dn = np.array([0.0, -1.0, -1.0]) / math.sqrt(2.0)
+    secs = []
+    for x in np.linspace(xa, xb, n):
+        h = skin_m.ray.intersects_location([[x, yt, z0]], [dn])[0]
+        e = h[np.argmin(np.linalg.norm(h - [x, yt, z0], axis=1))] + 0.8 * dn
+        h2 = skin_m.ray.intersects_location([[x, yt, zt]], [[0, -1.0, 0]])[0]; ytop = float(h2[:, 1].max()) - 0.8
+        secs.append([[x, yt, z0], [x, yt, z0 + SH.RIB_H - SH.RIB_CH], [x, yt - SH.RIB_CH, zt], [x, ytop, zt], [x, e[1], e[2]]])
+    return [hull_solid(secs[i] + secs[i + 1]) for i in range(n - 1)]
+
+
+def front_base(SH):
+    """(adds, cuts) of the front on the base: the two rooted 45 deg ribs, the two screw bosses (relieved under the hook);
+    each boss's counterbore from below and its Ø3.3 hole, both teardrop-roofed to +x."""
+    import cutters as CU
+    from cad.cots import m3
+    skin_m = CU.mesh_of(SH.base_skin(), 0.02, 0.2); adds, cuts = [], []
+    for sx, xy, d in front_xy(SH):
+        adds += front_rib(SH, skin_m, d)
+        (x0, yf, _), (x1, _, _) = d["finger"]
+        relief = Pos((x0 + x1) / 2, yf + RELIEF_Y, HOOK_Z0 - HOOK_FLOOR) * Box(x1 - x0 + 0.4, 3.0, 2.0, align=(Align.CENTER, Align.MAX, Align.MIN))
+        adds.append(cyl(xy, BOSS_FR, BOSS_FZ0, BOSS_FZ1) - relief)
+        cuts += [teardrop(xy, m3.BUTTON_HEAD_R + F.STEEL.side, BOSS_FZ0 - 4.0, CB_Z1), teardrop(xy, m3.HOLE_R, CB_Z1 - 0.01, BOSS_FZ1 + 0.5)]
+    return adds, cuts
+
+
+def front_body(SH, base_m):
+    """(cuts, adds, boxes) of the front on the body: the old 0.8 hook and the finger below FOOT_Z0 cut; the finger grown to
+    FING_T (+y) from the foot to the root block (FING_Z1); the foot with its pilot; the 45 deg hook, its underside HOOK_FLOOR
+    over the base below it (rays down on the built base: the boss relief, or the bowl wall where it rises at the finger's
+    outer end, where the hook stops short at HOOK_MIN), 9 x-slices hulled pairwise."""
+    from cad.cots import m3
+    cuts, adds, boxes = [], [], []
+    for sx, xy, d in front_xy(SH):
+        (x0, yf, zs), (x1, yb, _) = d["finger"]; yt = rib_tip(d); zr = d["rib_z0"]
+        cuts += [Pos(x0 - 0.05, yf - 2.5, FOOT_Z0 - 1.5) * Box(x1 - x0 + 0.1, 2.5 + FING_T + 0.1, 1.5, align=LO),
+                 Pos(x0 - 0.05, yf - 2.5, FOOT_Z0 - 0.01) * Box(x1 - x0 + 0.1, 2.5 - 0.003, 0.8, align=LO)]
+        strip = Pos(x0, yb - 0.01, FOOT_Z0) * Box(x1 - x0, yf + FING_T - yb + 0.01, SH.FING_Z1 - FOOT_Z0, align=LO)
+        pl = Plane(origin=(x0, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0))
+        yfl = yf + FOOT_FLAT
+        foot = extrude(pl * Polygon((yf, FOOT_Z0), (yf + FOOT_D, FOOT_Z0), (yf + FOOT_D, FOOT_Z1 - (yf + FOOT_D - yfl)), (yfl, FOOT_Z1), (yf, FOOT_Z1),
+                                    align=None), amount=x1 - x0, dir=(1, 0, 0))
+        pilot = cyl(xy, m3.PILOT_R, FOOT_Z0 - 0.5, FOOT_Z0 + PILOT_L)
+        adds.append((strip + foot) - pilot)
+        top = lambda y: zr + (y - yt) - CATCH_GAP
+        secs = []
+        for x in np.linspace(x0 + 0.01, x1 - 0.01, 9):
+            def floor(ya, yb_):
+                o = [[x, y, top(y) + 0.1] for y in np.linspace(ya, yb_, 5)]     # from just over the hook's top: under the rib's catch face (CATCH_GAP over it)
+                h = base_m.ray.intersects_location(o, [[0, 0, -1.0]] * len(o), multiple_hits=False)[0]
+                return float(h[:, 2].max()) if len(h) else -1e9
+            yb2 = yf + 0.05; ya = yt - HOOK_OVER        # its back 0.05 into the finger: inside the boss relief (to yf + RELIEF_Y), clear of the boss top
+            for _ in range(12):
+                zb = max(HOOK_Z0, floor(ya, yf) + HOOK_FLOOR)
+                if top(ya) - zb >= HOOK_MIN - 1e-6 or ya > yf - 0.05: break
+                ya += 0.05
+            if top(ya) - zb < HOOK_MIN - 1e-6: continue
+            secs.append([[x, yb2, zb], [x, ya, zb], [x, ya, top(ya)], [x, yb2, top(yb2)]])
+        adds += [hull_solid(secs[i] + secs[i + 1]) for i in range(len(secs) - 1)]
+        full = [s_[0][0] for s_ in secs if abs(s_[1][1] - (yt - HOOK_OVER)) < 1e-6]
+        boxes.append({"sx": sx, "hook_full_x": (round(min(full), 2), round(max(full), 2)) if full else None, "slices": len(secs),
+                      "front_y": [round(float(s_[1][1]), 2) for s_ in secs], "under_z": [round(float(s_[1][2]), 2) for s_ in secs]})
+    return cuts, adds, boxes
 
 
 def rib_box(SH):
@@ -215,12 +326,8 @@ def body_features(SH, bm, base_m, cache):
     cut.append(ring_profile(cup, [(-1.0, ZC - TURN), (RP + WIN, ZC - TURN), (RP + WIN, ZC + RH + RP + WIN), (-1.0, ZC + RH + RP + WIN + 1.5)], HX + WIN))
     cut.append(ring_profile(cup, [(-1.0, ZC - TURN - 1.3), (WIN, ZC - TURN - 1.3), (WIN, ZC - TURN - 1.2), (WIN + 1.2, ZC - TURN - 4.2),
                                   (-1.0, ZC - TURN - 4.2)], RELIEF_X))
-    # front hooks: lower outer edge chamfer
-    for d in SH.snap_boxes():
-        (x0, y0, z0), (x1, _, _) = d["hook"]
-        pl = Plane(origin=(x0 - 0.1, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0))
-        cut.append(extrude(pl * Polygon((y0 - 1.0, z0 - 1.0), (y0 + HOOK_CH, z0 - 1.0), (y0 + HOOK_CH, z0), (y0, z0 + HOOK_CH), (y0 - 1.0, z0 + HOOK_CH),
-                                        align=None), amount=x1 - x0 + 0.2, dir=(1, 0, 0)))
+    # front: grown fingers, feet with their pilots, 45 deg hooks (A + C)
+    fc, fa, fb = front_body(SH, base_m); cut += fc; add += fa; info["front hooks"] = fb
     # pins: pad on the wall, gusset, pin, root fillet
     for s in (1, -1):
         a = s * PA; pc = at(a, PIN_RC); nm = "+x" if s > 0 else "-x"

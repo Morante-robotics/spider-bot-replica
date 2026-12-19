@@ -4,17 +4,21 @@ The robot as it stands: status, where each topic lives, the commands. Every numb
 the file named next to it. How it got here: [Top-down redesign, phases 1–3](../../build-log/4-looks-first.md#top-down-redesign-phase-1-size-s-10) and
 [the leg ↔ crank joint](../../build-log/4-looks-first.md#top-down-redesign-phase-3-simplify-and-the-leg-joint). What is left: [Open items](../../build-log.md#open-items).
 
-## 0. Where we stopped (2026-12-16, start here; the 2026-11-28 notes follow)
+## 0. Where we stopped (2026-12-18, start here; the 2026-11-28 notes follow)
 
-**Decided, not planned yet (Morante, 2026-12-16): body-on-base joint A + C.** Coupon c14 came off with one finger: the
-front hooks (1.1 mm thick, 22 mm long) bend at about 0.6 N, their catch face prints in the air and comes out rounded
-(lets go at 1–2 N; c11's printed sharp), nothing clamps the pins' 0.25 a side, and the base's front rib is detached
-from the wall over a stretch. Choice: **A** front hooks 2.0 thick with the catch face at 45° (prints straight) and
-**C** two **M3×6** screws from below that clamp the body to the base (M3, not the M2×6 proposed: nothing new to buy;
-an M3 does not fit inside a 4 mm finger, so thicker fingers or two bosses of their own at the front, put to Morante
-with a picture if neither fits); the base's front rib joined to the wall along its length. Back tab (B) unchanged.
-Next: cad-designer PLAN, then one coupon plate: c15 (the joint's front) with the leg-guide coupon (g5). Still to ask
-Morante: c14 test 5, the pin without play in row 20 or row 25.
+**Decided, not planned yet (Morante, 2026-12-18): hardware, he has all of it already** («Tengo todo ya»): the Open items
+row «one hardware order from EU shops» is stale; the motor, springs and screw heads are measured now, not on arrival.
+Follows: the documenter updates Open items and `hardware.md` **Have**; the c15 + g5 kit asks for the measurements.
+
+**Modelled 2026-12-18 (plan.json, PLAN gate passed; `joint.py`; full check PASS, 0 FAIL, 93 WARN): body-on-base joint A + C** (Morante, 2026-12-16; c14 came off with
+one finger). **A** front hooks 2.0 thick (grown backward), catch face at 45° on hook and rib, overlap cut to 0.50 over the
+rib (0.33 % strain, ≈ 4.9 N per hook; the screws carry the load); the base's front ribs rooted to the wall at every x.
+**C** two **M3×6** ISO 7380 from below into a foot under each finger (7.14 × 5.2, z 12.9–18.6, flat top to y −38.0 then
+45°), Ø2.8 pilot at (±8.57, −39.46), 3.9 thread; base boss Ø8.4 z 9.0–12.9 with a Ø6.0 counterbore (teardrop roof to +x);
+feet 0.1 over their bosses (the screw closes it); datum stays the pins + back pad. Back tab (B) unchanged. Morante
+2026-12-18: the heads stand up to 1.24 below the skin («(a) Que asomen 1.2 mm», `images/plan-joint-heads-es.png`); the pin
+sockets r PIN_R + 0.20 (c14 test 5, «Fila 20»); go-ahead to model and print c15 + g5 («Sí, sigue»). Coupon plate:
+c15 (the joint's front, 7 tests) with g5 (the leg guide). Plan text: `design-plan.md`; diagram `images/plan-joint-front-es.png`.
 
 **Body-on-base joint (`joint.py`; c14 tested 2026-12-16, to change as above).** Two Ø4 pins on the body's front wall at ±27°
 (`PA`), radius 39.8 about C (0, −5) = (±18.07, −40.46), 3.5 long (`PIN_R` 2.0, 0.6 tip chamfer), each on a Ø8 × 2.0 pad whose
@@ -38,8 +42,12 @@ u −7.5 (`NOTCH_U`). Grams (PLA 1.24 g/cm³): base 30.6, body 126.5, posts 4.8.
 **Checks added with them** (`verify.py`): RETAIN `"by"` (check 4), SEAT 16, OPENINGS / LED_VISIBLE 17, NOZZLE 18 (no region over
 5 mm² under 0.4 mm), and the rotation assembly paths. Full check 2026-12-18: PASS, 0 FAIL, 85 WARN.
 
-**Open.** A + C modelled and a coupon plate (c15 + g5); design review of the leg guide; one WARN not traced: a sliver on the
-body, 0.2 mm² section at (−40.2, −1.0), z 24.5–26.5; builds over the 60 s rule when cold (base ~150 s, body 98 s; warm 42 / 55 s).
+**Leg guide after its review (2026-12-18, CHANGES, fixed in code):** post pilot Ø2.8 (`m3.PILOT_R`; was Ø2.6, c4) 9.0 deep, teardrop cut flat at u 1.7 (wall ≥ 1.10 above the cone); sockets of legs 0–3 get a 45° roof toward print-up +x (`ROOF_UP`); SECTION_MIN planes on the posts and leg rails; cup grown 0.75 toward the roof on legs 0–3 (`ROOF_LOBE`, wall 2.00); an island of bowl wall between leg windows 4 and 5 cut away (`WEB_LO`/`WEB_HI`). Body-pin sockets r PIN_R + 0.20 (`fits.PIN_SOCKET`, c14 test 5). Hook WARNs until c15: strain 0.33 % vs c11 derated 0.21 %, finger sections SF 1.4 across the layers. Cold builds over 60 s (base 162 s, body 89 s): run with `CAD_BUDGET=300` until fixed.
+
+**Step state (2026-12-18, uncommitted, waiting for Morante's go-ahead to commit):** coupons `c15-front`, `g5-guide`, `g5-stub` built (`cad/coupons`, check 0 FAIL); plate `print/coupons/coupons-c15-g5.3mf` 18.0 g, 58 min, support 0.08 g (stub and left cup without support, c15 base piece threshold 20°); pre-print review APPROVE (risk: the bridges over the stub's slot and the left cup's socket roof may sag a little; the tests show it); kit 06 (`kits/06-c15-g5`, Spanish copy in Montaje) sent with «imprime». `rounds.py ready`: only m14 FAILs (the reference views, a code behaviour the blind judge cannot see; unverified since r00, holds in `views.py`). Next: Morante prints and tests, then the ENTRY.
+
+**Open.** Coupon plate c15 + g5 printed and tested; m14 as a code check; one WARN not traced: a sliver on the
+body, 0.2 mm² section at (−40.2, −1.0), z 24.5–26.5; builds over the 60 s rule when cold (base 162 s, body 89 s); verify-result lists leg-3 × crank-4 «ok» at fit 0.18 against 0.25, to trace.
 
 ### 2026-11-28 notes
 

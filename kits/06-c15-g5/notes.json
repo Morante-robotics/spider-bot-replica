@@ -1,0 +1,59 @@
+{
+ "title": "Coupons c15 + g5: joint front and leg guide",
+ "tests": "c14 came off with one finger, so the joint front was redesigned: front hooks 2.0 thick with a 45° catch, ribs rooted to the wall, and two M3×6 screws from below into a foot under each finger (c15, 7 tests). The leg guide (a post screwed into a cup on the base, with the leg sliding on it) was never printed (g5, 8 tests). Both are cut from the robot's real parts and print on one plate. Besides the tests, one step measures the motor, a spring and a screw head with the caliper.",
+ "works_if": "c15: two clicks, no feeler under the 4 front seats, screws in and out 10 of 10 with no crack, no lift under 2 kg, off by hand only when unscrewed, no gap along the ribs, seam shifts 0.1 or less. g5: post seats on its cone, screws 5 of 5 with no crack, the leg stub cannot spin (roll 0.084 × distance or less), slides free, cap gap 0.6 to 1.0, no give under 2 kg.",
+ "decisions": ["Front screw heads stand up 1.2 mm under the front of the base (Morante, 2026-12-18).", "Pin sockets are 0.20 mm a side (c14 test 5, row 20)."],
+ "print": [{"plate": "print/coupons/coupons-c15-g5.3mf", "what_for": "c15 body piece, c15 base piece, 2 cups, 2 posts, leg stub, number tag. PLA, 0.2 mm layers. Already set up: open it and print. Support 0.08 g (none under the stub or the left cup); brim 5 mm on the c15 base piece.", "grams": 18.0, "hours": "58 min", "image": "plate.png"}],
+ "not_yet": ["The new body and base and robot batch 2: wait for these results."],
+ "extra": [
+  {"title": "Look before testing", "items": [
+   "The bridge over the leg-stub slot and the roof of the left cup's socket print with no support: they may sag a little. Look at both and note it.",
+   "The c15 base piece is tall on a small foot: watch the first layer, and stop the print if it lifts.",
+   "Pieces come loose. Snap off any thread of support with pliers; do not glue anything."]}],
+ "tools": ["2 mm hex key (or screwdriver)", "0.1 mm feeler gauge (or a sheet of paper)", "0.2 mm feeler gauge", "caliper", "a 2 kg weight", "a sheet of glass (or any flat, hard surface)", "pliers", "phone for photos and video"],
+ "hardware_note": ["Everything else you already have (hardware.md)."],
+ "test_steps": [
+  {"n": "·", "title": "Look at the pieces", "image": "pieces.png", "do": "Top row is c15: the body piece (red, the front of the body with its 2 pins, 2 fingers and 2 feet) and the base piece (blue, the front of the base with its 2 sockets, 2 ribs and 2 bosses). Bottom row is g5: the right cup (leg 1) and the left cup (leg 5), two posts, the leg stub and a tag with the number 5.", "pass": "All 8 pieces are free and clean; note any sag on the slot bridge or the left cup roof."},
+  {"n": "c15-1", "title": "c15 test 1 · Put the body piece on the base piece", "image": "c1.png", "do": "Rest the two fingers on the two ribs and press down with your thumbs. Listen and feel for the clicks.", "pass": "2 of 2 clicks (one per finger), nothing cracks or whitens. Write: clicks __ of 2. Optional: force at the click with a spring scale, __ N."},
+  {"n": "c15-2", "title": "c15 test 2 · Seats: does it rock?", "image": "c2.png", "do": "Screw the two M3×6 screws from below. Stand the pair on the glass. Press each of the 4 points (1 and 4 the pin shoulders, 2 and 3 the feet) and try the 0.1 feeler under each. Unscrewed there is no reading: the piece rocks on its two shoulders, that is expected.", "pass": "The 0.1 feeler enters under 0 of 4 points and nothing clacks. Write: feeler enters at point __ (none = 0)."},
+  {"n": "c15-3", "title": "c15 test 3 · Screws in and out, 5 times", "image": "c3.png", "do": "With the 2 mm key, screw each screw in and out 5 times. Then look along the layer lines of the Ø2.8 hole in each foot.", "pass": "10 of 10 without stripping and no crack along the foot's hole. Write: ok __ of 10, crack yes/no (which foot)."},
+  {"n": "c15-4", "title": "c15 test 4 · 2 kg at the front rim", "image": "c4.png", "do": "Screwed, hang or press 2 kg (20 N) up on the front rim. Try the 0.2 feeler at the seam.", "pass": "The front rim lifts less than 0.2: the feeler does not enter. Write: enters yes/no."},
+  {"n": "c15-5", "title": "c15 test 5 · Off by hand", "image": "c5.png", "do": "Unscrewed, lift the body piece off with two fingers, 10 times. Then screw it and try to pull it off by hand.", "pass": "10 of 10 come off, nothing whitens; screwed, it does not come off. Write: __ of 10, whitening where."},
+  {"n": "c15-6", "title": "c15 test 6 · Rib against wall", "image": "c6.png", "do": "Slide the 0.2 feeler along each rib, 8.1 mm, where it meets the wall.", "pass": "The feeler enters nowhere. Write: enters at rib left/right/none."},
+  {"n": "c15-7", "title": "c15 test 7 · Pushes at the rim", "image": "c7.png", "do": "Screwed, push about 10 N at the rim in +x, -x, +y, -y (a firm push with one finger), and try the 0.1 feeler at the seam after each.", "pass": "The seam shifts 0.1 or less in all four. Write: direction where the feeler enters (none = ok)."},
+  {"n": "g5-1+8", "title": "g5 tests 1 and 8 · Post on its cone, both cups", "image": "g1.png", "do": "Drop a post into each cup by hand (right and left). Look inside the socket for support scars, then try the 0.2 feeler under the post's cone.", "pass": "The post sits on its cone in both cups, no scars, the feeler enters in neither. Write: right ok/not, left ok/not."},
+  {"n": "g5-2", "title": "g5 test 2 · Post screw in and out, 5 times", "image": "g2.png", "do": "Post loose, thumb on its cap, screw an M3×10 from below, in and out, 5 times, in the right post and the left post. Look along the layer lines of the Ø2.8 hole, and at the thin flat-side wall of the left cup.", "pass": "5 of 5 without stripping, no crack. Write: ok __ of 5 (right), __ of 5 (left), crack where."},
+  {"n": "g5-3+6", "title": "g5 tests 3 and 6 · The stub cannot spin", "image": "g3.png", "do": "Put the leg stub on a post (screwed in the cup). Hold the cup and turn the stub about the post by hand: it should stop quickly. Then measure the play at the stub's end with the feeler and the distance from the post axis with the caliper.", "pass": "Stops within ±10°, and roll is 0.084 × distance or less (2.5 mm at 30 mm). Write: angle __°, roll __ mm at __ mm."},
+  {"n": "g5-4", "title": "g5 test 4 · The stub slides", "image": "g4.png", "do": "Slide the stub up and down the post and tilt it through its range.", "pass": "Slides freely with no binding or scraping. Write: free / sticks at __."},
+  {"n": "g5-5", "title": "g5 test 5 · Gap under the cap", "image": "g5.png", "do": "Stub resting on the lower land, measure the gap under the post's cap with feelers.", "pass": "Between 0.6 and 1.0 mm. Write: __ mm."},
+  {"n": "g5-7", "title": "g5 test 7 · 2 kg on the cap, 1 minute", "image": "g7.png", "do": "Press 2 kg (20 N) on the post cap through the leg stub for 1 minute.", "pass": "No crack and no give (cap lift 0.1 or less). Write: crack yes/no, lift __ mm."},
+  {"n": "M", "title": "Measure the motor, a spring and a screw head", "image": "measure.png", "do": "Not a coupon: three parts you already have. Caliper, in mm, one decimal or two. Motor: A (width), B (height) and C (length) of the body without the shaft, D shaft Ø, E across the shaft's flat, F shaft length. Spring: G base Ø, H tip Ø, I free height, J pressed flat. Screw head (ISO 7380 M3): K Ø, L height.", "pass": "All 12 values written in section 5."}
+ ],
+ "measure": [
+  "Motor N20: A width __, B height __, C body length __, D shaft Ø __, E across the D flat __, F shaft length __ (design: 12 × 10, shaft Ø3 D, 10 long).",
+  "Conical spring: G base Ø __, H tip Ø __, I free height __, J pressed flat __ (design: Ø7 to Ø4, flat 2.0).",
+  "ISO 7380 M3 head: K Ø __, L height __ (design: Ø5.7 × 1.65).",
+  "c15: clicks __ of 2; feeler under a seat (which); screws ok __ of 10 and cracks; lift under 2 kg; off by hand __ of 10; feeler at a rib; seam shift per direction.",
+  "g5: both cups seat; screws __ of 5 each; angle and roll; slides; cap gap __ mm; load crack or give."
+ ],
+ "record": [
+  "Video from the side at table height: c15 test 1, the body piece going on (the clicks should be audible).",
+  "Close photo of the slot bridge and the left cup's socket roof before testing (any sag).",
+  "Photo of the c15 pieces screwed together from the front, to see the seam.",
+  "Photo of any crack along a pilot, or of any feeler that enters.",
+  "Photo of the stub on a post with the feeler at its end (g5 test 3).",
+  "Photo of the caliper on the motor, the spring and the screw head."
+ ],
+ "glossary": [
+  ["coupon", "A small piece cut from the real part to test one fit before printing the whole robot."],
+  ["finger / hook", "The flexible tongue on the body that snaps behind a rib on the base; the hook is its tip."],
+  ["rib", "The ledge on the base wall the hook catches under."],
+  ["foot / boss", "The foot is the block under each finger where the screw bites; the boss is the base block it sits on."],
+  ["pilot", "The Ø2.8 blind hole the M3 screw cuts its own thread in."],
+  ["cup / post / stub", "On the robot the leg rides on a post that screws into a cup on the base; the stub is a piece of the leg."],
+  ["cone seat", "The conical bottom of the cup the post sits on."],
+  ["feeler gauge", "A thin metal blade of known thickness (0.1 or 0.2 mm) to check whether there is a gap."],
+  ["roll", "How far the end of the leg stub moves sideways when you twist it about the post."],
+  ["support", "Scaffolding the printer adds under overhangs; it is snapped off before use."]
+ ]
+}

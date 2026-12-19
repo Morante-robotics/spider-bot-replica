@@ -45,6 +45,9 @@ WINDOW = Fit("printed part in a printed window, slot or opening (tongue, lid, ca
 LOCATOR = Fit("short printed skirt or lip that centres a small part on another (≤ 40 mm long)", 0.2, "measured",
               "test cap v2.1 skirts, 2026-11-12: went on and the train turned. Not valid for long or large parts: "
               "use WINDOW there")
+PIN_SOCKET = Fit("printed Ø4 locating pin in its printed socket (located, not turning: the body's pins in the base)", 0.2,
+                 "measured", "coupon c14 test 5, 2026-12-18: the Ø4 pin goes into the socket bar without play in row 20 "
+                 "(0.20 a side; TURN 0.25 had play), Morante; measurements.csv")
 GEAR_AXIAL = Fit("spinning gear face to a stationary printed face, at the worst position of every loose part", 0.8,
                  "measured", "test cap v2.1, 2026-11-12 (0.25 mm jammed the train, v2 cap)")
 LEG_PATH = Fit("moving leg to anything it sweeps past", 0.5, "measured",

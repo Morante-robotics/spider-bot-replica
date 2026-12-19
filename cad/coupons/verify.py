@@ -15,10 +15,13 @@ from cad import design  # noqa: E402
 B = design(os.path.basename(HERE))
 
 NAMES = list(B.PARTS)
+if os.environ.get("COUPON_PARTS"):      # e.g. COUPON_PARTS=c15-front,g5-guide: check only the coupons just rebuilt (the others' STLs are older than fits.py and stay as printed)
+    NAMES = [n for n in NAMES if n in os.environ["COUPON_PARTS"].split(",")]
 # loose pieces per coupon (a pin plate + 3 tubes, a stand-in + 3 U's, one gear pair + the plate...): bodies is that count, on purpose
 BODIES = {"c1-leg-snap": 5, "c2-motor-seat": 4, "c3-gear-tip": 3, "c4-pilots": 2, "c5-seats": 2, "c6-marks": 3,
           "c7-leg-turn": 4, "c8-neighbour": 6, "c9-leg-window": 2, "c10-dshaft": 3, "c11-snap": 2, "c12-cell-lid": 4,
-          "c14-joint": 4}   # c14: body ring, base ring, socket bar, test pin
+          "c14-joint": 4,   # c14: body ring, base ring, socket bar, test pin
+          "c15-front": 2, "g5-guide": 6, "g5-stub": 1}   # c15: body piece, base piece; g5: right cup, left cup, 2 posts, leg stub, number tag
 PARTS = {n: {"stl": f"out/{n}.stl", "bench": True, "bodies": BODIES[n]} for n in NAMES}
 PARTS[NAMES[0]]["fixed"] = True
 MOTION = [0]
@@ -40,7 +43,9 @@ LABELS = {"es": {"c1-leg-snap": "cupón enganche pierna", "c2-motor-seat": "cup�
                  "c5-seats": "cupón asientos de cabeza", "c6-marks": "cupón números grabados",
                  "c7-leg-turn": "cupón giro pierna-pin", "c8-neighbour": "cupón vecinos",
                  "c9-leg-window": "cupón ventana de pierna", "c10-dshaft": "cupón eje en D", "c11-snap": "cupón enganche cuerpo-base",
-                 "c12-cell-lid": "cupón tapa de pilas", "c14-joint": "cupón unión cuerpo-base"}}
+                 "c12-cell-lid": "cupón tapa de pilas", "c14-joint": "cupón unión cuerpo-base",
+                 "c15-front": "cupón unión delantera (ganchos y tornillos)", "g5-guide": "cupón guía de pata (poste, copa, ranura)",
+                 "g5-stub": "trozo de pata con ranura (solo)"}}
 MEASURE = []
 
 
@@ -151,5 +156,5 @@ if __name__ == "__main__":
             continue
         ok = g is None or g >= F.NEIGHBOUR.side
         bad += not ok
-        print(f"{'PASS' if ok else 'FAIL'} {n}: {k} pieces, min gap {g:.3f} mm (need >= {F.NEIGHBOUR.side})")
+        print(f"{'PASS' if ok else 'FAIL'} {n}: {k} pieces, min gap {"-" if g is None else format(g, ".3f")} mm (need >= {F.NEIGHBOUR.side})")
     sys.exit(1 if bad else 0)

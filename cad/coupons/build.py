@@ -564,10 +564,166 @@ def c14_joint():
     return compound(b, a, bar, pin)
 
 
+# ---------------------------------------------------------------- c15: the joint's front (A + C, re-plan 2026-12-18)
+# The front of the body (two 2.0 fingers with 45 deg hooks, feet, Ø2.8 pilots, the two pins) and of the base (two rooted ribs, two
+# bosses with Ø6.0 counterbore + Ø3.3 hole, the two pin sockets at r PIN_R + PIN_SOCKET) cut from the real body and base STEPs as
+# a slab x +-C15_X, y C15_Y0..C15_Y1. Body piece: cut flat at C15_ZTOP above the fingers' root block, printed roof-down as the body (rim up),
+# the flat cut on the bed, a flange 2 high on the cut. Base piece: cut flat at C15_ZB under the bosses, printed on its side -x down as the
+# base (the slab's -x end is a flat on the bed), a flange 2 high on the cut kept clear of the counterbores. Two M3x6 ISO 7380 (bought).
+C15_X = 26.0                                           # slab half-width in x: both pins (18.07 + pad 4.0) and both bosses (8.57 + 4.2)
+C15_Y0, C15_Y1 = -60.0, -30.5                          # slab in y: past the outermost front wall .. well behind the fingers' feet
+C15_ZB0 = 12.6                                         # body piece bottom (the hooks' underside 12.65)
+C15_ZTOP = SH.FING_Z1 + 2.5                            # body cut: 2.5 over the fingers' root block (the flange sits there, 2 high)
+C15_ZB = 8.0                                           # base cut: 1.0 under the boss bottom (BOSS_FZ0 9.0)
+C15_ZBTOP = 27.2                                       # base piece top: over the wall's top (26.65)
+C15_FLANGE_W = 8.0                                     # flange band, from the wall's footprint toward +y (inward)
+C15_INSET = 0.5                                        # flange kept this far inside the slab's cut faces
+C15_SPIKE = (21.4, 26.5, -41.0, -35.5, 20.0, 24.0)   # x (|x|), y, z of a detached 0.6 mm2 fin hanging under the body wall beside each pin pad: clipped (no tested feature)
+C15_GAP = 6.0                                          # clear space between pieces on the plate
+C15_AVOID_R = 3.4                                      # flange kept this far from each screw axis (counterbore r 3.15 + the key's room)
+
+
+def _shift_band(fp, w, step=0.5):
+    from shapely.affinity import translate
+    d, parts = 0.0, []
+    while d <= w + 1e-9:
+        parts.append(translate(fp, 0.0, d)); d += step
+    return unary_union(parts)
+
+
+def _extrude_region(reg, z0, h):
+    """shapely (multi)polygon -> solids extruded from z0 up by h."""
+    out = []
+    for g in (reg.geoms if hasattr(reg, "geoms") else [reg]):
+        if g.area < 1.0: continue
+        outer = Wire.make_polygon([Vector(x, y, z0) for x, y in list(g.exterior.coords)[:-1]], close=True)
+        inner = [Wire.make_polygon([Vector(x, y, z0) for x, y in list(i.coords)[:-1]], close=True) for i in g.interiors]
+        out.append(_extrude(Face(outer, inner), amount=h, dir=(0, 0, 1)))
+    return out
+
+
+def _flange_region(fp, avoid=None):
+    from shapely.geometry import box as sbox
+    reg = _shift_band(fp.buffer(0.3, join_style=1), C15_FLANGE_W).buffer(0.2, join_style=1).buffer(-0.2, join_style=1)   # grown 0.3 round the wall: its face crosses the flange's side (c14: tangent faces broke the mesher)
+    reg = reg.intersection(sbox(-C15_X + C15_INSET, C15_Y0, C15_X - C15_INSET, C15_Y1 - C15_INSET)).simplify(0.1)   # off the slab's cut faces (coincident faces broke the mesher)
+    if avoid is not None: reg = reg.difference(avoid)
+    return reg.buffer(-0.15, join_style=1).buffer(0.15, join_style=1)
+
+
+def _label_spot(reg, need=3.0):
+    from shapely.ops import polylabel
+    g = max(reg.geoms if hasattr(reg, "geoms") else [reg], key=lambda p: p.area)
+    p = polylabel(g, 0.05)
+    r = g.exterior.distance(p)
+    if r < need: raise RuntimeError(f"label spot only {r:.2f} mm from the flange edge (need {need})")
+    return float(p.x), float(p.y)
+
+
+def c15_front():
+    body, base = _robot_step("body"), _robot_step("base")
+    bp = body & box(-C15_X, C15_Y0, C15_ZB0, C15_X, C15_Y1, C15_ZTOP)
+    xa, xb, ya, yb, za, zb = C15_SPIKE
+    for sx in (1, -1): bp = bp - box(min(sx * xa, sx * xb), ya, za, max(sx * xa, sx * xb), yb, zb)
+    fpb = unary_union([_footprint(bp, C15_ZTOP - 0.1), _footprint(bp, C15_ZTOP - FLANGE_H + 0.1)])
+    rb = _flange_region(fpb)
+    for s in _extrude_region(rb, C15_ZTOP - FLANGE_H, FLANGE_H): bp = bp + s
+    lx, ly = _label_spot(rb)
+    bp = Rot(180, 0, 0) * bp
+    bp = Pos(0, 0, -bp.bounding_box().min.Z) * bp
+    bp = bp - bottom_digits("15", lx, -ly)
+    ap = base & box(-C15_X, C15_Y0, C15_ZB, C15_X, C15_Y1, C15_ZBTOP)
+    fpa = unary_union([_footprint(ap, C15_ZB + 0.02), _footprint(ap, C15_ZB + FLANGE_H - 0.1)])
+    xys = [xy for _, xy, _ in JT.front_xy(SH)]
+    from shapely.geometry import Point
+    avoid = unary_union([Point(float(x), float(y)).buffer(C15_AVOID_R) for x, y in xys])
+    ra = _flange_region(fpa, avoid)
+    for s in _extrude_region(ra, C15_ZB, FLANGE_H): ap = ap + s
+    lx, ly = _label_spot(ra, 2.8)
+    ap = ap - digits("15", lx, ly, C15_ZB + FLANGE_H)
+    ap = Rot(0, -90, 0) * ap                                # on its side, -x face down (robot's PRINT_ORIENT for the base)
+    ap = Pos(0, 0, -ap.bounding_box().min.Z) * ap
+    bb = bp.bounding_box(); ab = ap.bounding_box()
+    ap = Pos(bb.max.X - ab.min.X + C15_GAP, bb.min.Y - ab.min.Y, 0) * ap
+    bp.tessellate(*common.STL_TOL[False]); ap.tessellate(*common.STL_TOL[False])    # each meshed alone first (c14: in one pass a hairline gap came out)
+    return compound(bp, ap)
+
+
+# ---------------------------------------------------------------- g5: the leg guide (post, cup socket, leg slot)
+import legguide as LG  # noqa: E402
+G5_LEG = 1                                             # right leg (roofed socket) whose post, slot and cup are cut; its mirror 5 is the left cup
+G5_LEFT = G5_LEG + 4
+G5_CUP_HW = 11.0                                       # cup piece half-width in y about the post axis (the wedge is 9.4 across at its root + fillet)
+G5_CUP_IN, G5_CUP_OUT = 17.5, 7.0                      # cup piece's x extent: inboard past the wedge (16 + fillet), outboard past the cup (r 5.05)
+G5_SPIKE = (-4.5, 2.0, -10.5, -7.0, 13.95, 17.1)       # box about the post axis (dx, dy, z): a thin blade 8 mm to the side of the cup, above its top 13.9, clipped (no tested feature)
+G5_CUP_Z1 = 17.0                                       # cup piece top (the cup's top 13.9 + 3)
+G5_STUB_U, G5_STUB_S, G5_STUB_Z = 9.0, 7.0, (12.0, 32.0)   # leg stub: u +-, s +-, z range about the post axis (lands 15.5 / 27.62, root rails 10.2 across)
+G5_PLINTH_NZ = 0.7                                     # faces whose normal points down more than this (z < -0.7, steeper than 45 deg) get a plinth to the bed
+G5_PLINTH_CROSS = 0.05                                 # mm3: a prism crossing the stub by more than this is the slot's ceiling, not carried down
+G5_LEG_ROT = -110.0                                    # the plater lays legs 0-2, 4-6 @ -110,0,0 (robot/verify.py _LEG_ORIENT)
+TAG_W, TAG_D = 12.0, 8.0
+
+
+def _g5_cup(L, left):
+    f = LG.frame(L); px, py = float(f["P"][0]), float(f["P"][1])
+    x0, x1 = (LG.BED_X - 0.05, px + G5_CUP_IN) if left else (px - G5_CUP_IN, px + G5_CUP_OUT)
+    c = _robot_step("base") & box(x0, py - G5_CUP_HW, 0.0, x1, py + G5_CUP_HW, G5_CUP_Z1)
+    dx0, dx1, dy0, dy1, dz0, dz1 = G5_SPIKE
+    c = c - box(px + dx0, py + dy0, dz0, px + dx1, py + dy1, dz1)
+    c = Rot(0, -90, 0) * c                                 # on its side, -x down
+    return Pos(0, 0, -c.bounding_box().min.Z) * c
+
+
+def _g5_post(L):
+    pl = LG._plane(L)
+    p = pl.location.inverse() * LG.post_solid(L)             # the leg's local frame: u along x, s along y, z up
+    lay = Plane(origin=(0, 0, 0), x_dir=(0, 0, 1), z_dir=(0, 1, 0))     # local (u, s, z) -> print (z, x, y): the flat (u -2.5) on the bed, cap flush
+    p = lay * p
+    return Pos(0, 0, -p.bounding_box().min.Z) * p
+
+
+def _g5_stub(L):
+    leg = import_step(os.path.join(ROBOT, "out", f"leg-{L}.step"))
+    f = LG.frame(L); P = f["P"]
+    loc = LG._plane(L).location
+    s = leg & (loc * box(-G5_STUB_U, -G5_STUB_S, G5_STUB_Z[0], G5_STUB_U, G5_STUB_S, G5_STUB_Z[1]))
+    s = Rot(G5_LEG_ROT, 0, 0) * s
+    s = Pos(0, 0, -s.bounding_box().min.Z) * s
+    # plinth: every face that faces down steeper than 45 deg (outer skin under the lower rail, rail ends) is carried to the bed by a vertical prism
+    # of its own outline. A prism that would cross the stub (the slot's ceiling: its prism runs through the slot and the lower rail) is skipped: the
+    # slot stays empty and its ceiling bridges the leg's own span.
+    prisms = []
+    for f in s.faces():
+        try: n = f.normal_at()
+        except Exception: continue
+        if n.Z >= -G5_PLINTH_NZ: continue
+        top = f.bounding_box().max.Z
+        pr = _extrude(f, amount=top + 0.5, dir=(0, 0, -1)) & box(-500, -500, 0.0, 500, 500, top + 1.0)
+        if (pr & s).volume > G5_PLINTH_CROSS: continue
+        prisms.append(pr)
+    for pr in prisms: s = s + pr
+    return s
+
+
+def g5_guide():
+    pieces = [_g5_cup(G5_LEG, False), _g5_cup(G5_LEFT, True), _g5_post(G5_LEG), _g5_post(G5_LEFT), _g5_stub(G5_LEG)]
+    tag = box(0, 0, 0, TAG_W, TAG_D, PLATE_T) - digits("5", TAG_W / 2, TAG_D / 2, PLATE_T)
+    pieces.append(tag)
+    out, x = [], 0.0
+    for p in pieces:                                       # a row along x, each from y 0, z on the bed
+        bb = p.bounding_box()
+        out.append(Pos(x - bb.min.X, -bb.min.Y, 0) * p); x += bb.max.X - bb.min.X + C15_GAP
+    return compound(*out)
+
+
+def g5_stub():
+    return _g5_stub(G5_LEG)
+
+
 PARTS = {"c1-leg-snap": c1_leg_snap, "c2-motor-seat": c2_motor_seat, "c3-gear-tip": c3_gear_tip, "c4-pilots": c4_pilots,
          "c5-seats": c5_seats, "c6-marks": c6_marks, "c7-leg-turn": c7_leg_turn, "c8-neighbour": c8_neighbour,
          "c9-leg-window": c9_leg_window, "c10-dshaft": c10_dshaft,
-         "c11-snap": c11_snap, "c12-cell-lid": c12_cell_lid, "c14-joint": c14_joint}
+         "c11-snap": c11_snap, "c12-cell-lid": c12_cell_lid, "c14-joint": c14_joint,
+         "c15-front": c15_front, "g5-guide": g5_guide, "g5-stub": g5_stub}
 
 
 def main():

@@ -1,18 +1,18 @@
 {
- "summary": "Spider-Bot S 1.0, phase 3 simplify: N20 -> pinion 14 T -> transfer 17/13 T -> idler 2 -> 4 cranks (10 T, m 1.0) via 3 idlers; drive unit split into 3 flat screwed parts (journal-cap, motor-u, transfer-cheek), no sleeves, M3 only; grams = solid volume x 1.24 (100 % infill), from the S 1.0 STLs and boxes; PLAN pass 2 (rv2, 2026-12-16): g9 legs 3/7 pads outboard (dip <= 0.2 in 1 of 20 accepted), g1 a measure, post screws as parts, post 1.2 wall an accepted exception on coupon g5, ACCESS key per post, notches sized for the tilted cap",
+ "summary": "Spider-Bot S 1.0, phase 3 simplify: N20 -> pinion 14 T -> transfer 17/13 T -> idler 2 -> 4 cranks (10 T, m 1.0) via 3 idlers; drive unit split into 3 flat screwed parts (journal-cap, motor-u, transfer-cheek), no sleeves, M3 only; grams = solid volume x 1.24 (100 % infill), from the S 1.0 STLs and boxes; PLAN pass 2 (rv2, 2026-12-16): g9 legs 3/7 pads outboard (dip <= 0.2 in 1 of 20 accepted), g1 a measure, post screws as parts, post 1.2 wall an accepted exception on coupon g5, ACCESS key per post, notches sized for the tilted cap; RE-PLAN 2026-12-18 (A + C, Morante 2026-12-16): body-on-base front hooks 2.0 thick with a 45 deg catch, front ribs rooted to the wall, two M3x6 button heads from -z into finger feet; coupon c15 + g5 on one plate; leg-guide review edits (pilot 2.8, post wall >= 1.0)",
  "parts": [
   {
    "name": "base",
-   "role": "ground: bowl with 8 open-top leg windows, keel bosses, front snap ribs, back-sheet pocket; + 8 wedge supports (A1, Morante 2026-12-16), one under each P: one smooth wedge from the bowl's outer face (|s| <= 7 at the top, 9.4 at z 8) to the cup (r 5.05, top 13.9), fillets >= 2 into the bowl, nothing above 13.9 or below the cup floor z 6 (probe lg7 geo.py/meas.py); cup socket Ø6.1 (LOCATOR) D-shaped (one flat, matching the post's), 5.9 deep to a 90 deg cone seat at z 8, >= 0.3 under the post's end; cup Ø10.1 where the legs' path allows (g3); floor 2.0 with an M3 hole Ø3.3 (STEEL) and the button head's seat underneath; on each cup top two flat pads beside the post (down-stop, at the lowest lower-land position - TURN; at legs 3/7 moved outboard to u +0.5..+2.0, inside the cup r 5.05: one swing pose of 20 dips <= 0.2, g9); cups 5 and 6 grown to r 5.25 on the bed side (+-40 deg about -x, legs >= 2.71 away, probe lg8/bulge.py) and cut flat at x -49.53: the print's bed faces (2.9 and 1.2 x 7.9 mm), bore wall 2.00 / 2.16 (g11)",
+   "role": "ground: bowl with 8 open-top leg windows, keel bosses, front snap ribs, back-sheet pocket; + 8 wedge supports (A1, Morante 2026-12-16), one under each P: one smooth wedge from the bowl's outer face (|s| <= 7 at the top, 9.4 at z 8) to the cup (r 5.05, top 13.9), fillets >= 2 into the bowl, nothing above 13.9 or below the cup floor z 6 (probe lg7 geo.py/meas.py); cup socket Ø6.1 (LOCATOR) D-shaped (one flat, matching the post's), 5.9 deep to a 90 deg cone seat at z 8, >= 0.3 under the post's end; cup Ø10.1 where the legs' path allows (g3); floor 2.0 with an M3 hole Ø3.3 (STEEL) and the button head's seat underneath; on each cup top two flat pads beside the post (down-stop, at the lowest lower-land position - TURN; at legs 3/7 moved outboard to u +0.5..+2.0, inside the cup r 5.05: one swing pose of 20 dips <= 0.2, g9); cups 5 and 6 grown to r 5.25 on the bed side (+-40 deg about -x, legs >= 2.71 away, probe lg8/bulge.py) and cut flat at x -49.53: the print's bed faces (2.9 and 1.2 x 7.9 mm), bore wall 2.00 / 2.16 (g11); front ribs (x +-4.5..12.64, z 13.76-14.76) rooted forward to the wall's inner face at every x (it lies at y -45.94 at x 4.5 .. -43.76 at x 12.5 at z 15.7: the rib's 0.6 root left it loose at x 4.5-9.5, c14), catch face matched at 45 deg; under each finger foot a boss Ø8.4 (counterbore Ø6.0 = head 5.7 + 2 x STEEL, + 2 x 1.2), z 9.0-12.9, flat top z 12.9, Ø3.3 hole (STEEL) 2.0 long, the button head's counterbore from below z 9.0-10.9, its roof teardropped to +x as printed (no support in it, c5 lesson); boss >= 0.87 from the spine and >= 2.50 from the crank-1 sweep (probe scratchpad j15/p5.py on the built STLs, 2026-12-18); heads show up to 1.24 below the skin at the boss's back (open question: option (a), default)",
    "why_separate": "the ground shell",
-   "grams": 27.5,
+   "grams": 27.8,
    "print_orient": "on its side, -x face down (@0,-90,0, as print/robot-blue.3mf; verify.py PRINT_ORIENT today says otherwise and is corrected to on-its-side at model time): the bed plane x -49.53 on the flats of cups 5 and 6, the bowl rim edge (x -48.53) 1.0 above it on tree support as today; A1 wedges add ~0.39 g support (probe lg7 sup.py); cup floors and button-head seats are vertical walls, no support inside the sockets; plater: the bed contact is only the two ~32 mm2 cup flats (2.9 and 1.2 x 7.9 per cup) -> brim"
   },
   {
    "name": "body",
-   "role": "shell snapped on the base, eye bores, switch window; leg notches over the caps of legs 0, 1, 2, 4, 5, 6 raised to a flat top at z 30.5 (today's roof 25.3-25.8, so ~4.7-5.2 up; cap top 29.6 + tilted corner 0.16 + LEG_PATH 0.5 + 0.24) over 12 across at legs 0/1/4/5 and 13.5 at legs 2/6 (Morante 2026-12-16 «~3.6 x 12», resized by probe lg9/wayon2.py with the post tilted 1.94 deg the worst way; the cap shows inside the notch, cap and lands unchanged); rear notches (legs 3/7) widened to 16 across up to z 30.5 (the 1.0 chamfer alone: leg 7 -0.20 untilted, -0.94 tilted, leg 3 -0.73 tilted, over LEG_PATH; probe lg9/wayon.py); outside otherwise unchanged",
+   "role": "shell snapped on the base, eye bores, switch window; leg notches over the caps of legs 0, 1, 2, 4, 5, 6 raised to a flat top at z 30.5 (today's roof 25.3-25.8, so ~4.7-5.2 up; cap top 29.6 + tilted corner 0.16 + LEG_PATH 0.5 + 0.24) over 12 across at legs 0/1/4/5 and 13.5 at legs 2/6 (Morante 2026-12-16 «~3.6 x 12», resized by probe lg9/wayon2.py with the post tilted 1.94 deg the worst way; the cap shows inside the notch, cap and lands unchanged); rear notches (legs 3/7) widened to 16 across up to z 30.5 (the 1.0 chamfer alone: leg 7 -0.20 untilted, -0.94 tilted, leg 3 -0.73 tilted, over LEG_PATH; probe lg9/wayon.py); outside otherwise unchanged; front snap fingers (x +-8.57, 7.14 wide) 2.0 thick (was 1.14, grown +y: y -42.06..-40.06), hook 0.79 deep (front y -42.85: 0.50 over the rib's tip; the screws carry the load), its catch face at 45 deg and >= 0.2 under the rib's when clamped (hook top z <= 13.56); a foot at each finger's lower end, 7.14 x 5.2 (y -42.06..-36.86), bottom z 13.0 (0.1 over its pad, closed by the screw as preload), top flat z 18.6 to y -38.0 then 45 deg down behind (no support, prints roof-on-bed), M3 pilot Ø2.8 (cots.m3.PILOT_D) 4.5 deep from below (end z 17.5, 1.1 under the top), axis (+-8.57, -39.46), pilot wall 1.2 (j12); feet >= 0.61 from the spine and >= 2.79 from the crank-1 sweep, at rest and on the way off (probe scratchpad j15/p5.py on the built STLs, 2026-12-18)",
    "why_separate": "the visible shell, lifts off for service",
-   "grams": 128.1,
+   "grams": 128.7,
    "print_orient": "roof on the bed"
   },
   {
@@ -24,7 +24,7 @@
   },
   {
    "name": "leg-posts",
-   "role": "8 printed leg-guide posts, Ø5.7 D-section (one flat, the bed face, 2.5 from the axis) full length, z 8.3-(cap underside), a narrow cap 3 along the leg x 9.2 across x 1.2 flush with the flat (u -2.5..+0.5), its 4 corners chamfered 1.0 x 45 deg on every post (clears the rear notch at legs 3/7; the notch widens only if it does not), 0.8 x 45 deg cone at the bottom, M3 pilot Ø2.6 teardrop (point up as printed) x 8 from below, walls >= 1.2 (1.2 at the flat side, under WALL_MIN 2.0: accepted exception by Morante's standing rule «fewest changes and tests while it works» (2026-12-16), conditional on coupon g5's screw in and out x5 with no crack, g12); land gap under the cap TURN + drift 0.33 + flare 0.34 = 0.92 (probe lg5/b1); cap top 29.6 (lands 27.62, Morante 2026-12-16); leg number on the cap",
+   "role": "8 printed leg-guide posts, Ø5.7 D-section (one flat, the bed face, 2.5 from the axis) full length, z 8.3-(cap underside), a narrow cap 3 along the leg x 9.2 across x 1.2 flush with the flat (u -2.5..+0.5), its 4 corners chamfered 1.0 x 45 deg on every post (clears the rear notch at legs 3/7; the notch widens only if it does not), 0.8 x 45 deg cone at the bottom, M3 pilot Ø2.8 (cots.m3.PILOT_D) teardrop (point up as printed) x 8 from below, walls >= 1.0 (1.01 at the teardrop tip by the flat side, probe 2026-12-18; under WALL_MIN 2.0: accepted exception by Morante's standing rule «fewest changes and tests while it works» (2026-12-16), conditional on coupon g5's screw in and out x5 with no crack, g12); land gap under the cap TURN + drift 0.33 + flare 0.34 = 0.92 (probe lg5/b1); cap top 29.6 (lands 27.62, Morante 2026-12-16); no leg number: any post fits any socket, the D sets its turn",
    "why_separate": "dropped through the leg's slot after the leg is on its pin: a post printed on the base would need the slot 6.6 mm longer for the slide-on and a screw from above",
    "grams": 5.0,
    "print_orient": "lying on a flat (layers along the post's axis), cap flush on the bed; no support"
@@ -114,6 +114,12 @@
   {
    "name": "post-screws",
    "role": "8 x M3x10 ISO 7380 button head (Ø5.7 x 1.65, 2 mm hex key), one per leg-guide post, from below through the cup floor into the post's pilot; in verify.py 8 parts post-screw-0..7 at their real place (as drive_verify.py SCREWS), so g2's RETAIN by [base, post-screw-k] has a holder; 12 x M3x10 button heads in all with m3-screws",
+   "hardware": true,
+   "source": "https://www.amazon.es/dp/B0FHVGKK1C"
+  },
+  {
+   "name": "front-screws",
+   "role": "2 x M3x6 ISO 7380 button head (Ø5.7 x 1.65, 2 mm hex), from -z through the base's front bosses (Ø3.3, 2.0 clamped) into the body's finger feet (Ø2.8 pilot, 3.9 of thread); driven with a 2 mm hex screwdriver; in verify.py 2 parts front-screw-0/1 at (+-8.57, -39.46), head face z 10.9",
    "hardware": true,
    "source": "https://www.amazon.es/dp/B0FHVGKK1C"
   },
@@ -391,18 +397,18 @@
    "name": "body-on-base",
    "a": "body",
    "b": "base",
-   "type": "located snap with a back hook",
+   "type": "located snap with a back hook, clamped at the front by two M3x6 screws from below",
    "fit": "fits.TURN",
    "held": {
     "+x": "pin in the round socket at +27 deg (TURN 0.25: play 0.25)",
     "-x": "pin in the round socket at +27 deg (TURN 0.25); the -27 deg socket is a slot +-0.5 in x",
     "+y": "both pins in their sockets (TURN 0.25)",
     "-y": "both pins in their sockets (TURN 0.25)",
-    "+z": "front: two snap hooks under the front ribs (PRESS, c11); back: the tab's foot hooked under a rib on the cup's outer face (catch gap TURN 0.25, overlap 0.79, 0.54 at the pins' worst play)",
-    "-z": "three flat seats: the two pin shoulders on the socket tops (z 21.5) and the back pad on the cup top (z 25.7)"
+    "+z": "front: two M3x6 from -z through the base bosses into the finger feet (3.9 of thread in a Ø2.8 pilot, ~260 N each scaled from the post screw's 530 N at 7.5): they carry the load; the two hooks, 2.0 thick, 45 deg catch, 0.50 over the ribs, only click and locate (beam root z 35 to the foot z 18.6 plus the rigid foot lever 4.89: k 5.25 N/mm, strain 0.33 % across the layers, ~4.9 N per hook against the body's 1.3 N turned over, probe scratchpad j15/p5.py on the built STLs, 2026-12-18); back: the tab's foot hooked under a rib on the cup's outer face (catch gap TURN 0.25, overlap 0.79, 0.54 at the pins' worst play)",
+    "-z": "the datum: three flat seats, the two pin shoulders on the socket tops (z 21.5) and the back pad on the cup top (z 25.7); the finger feet stand 0.1 over their bosses (z 13.0 / 12.9) and the screws close it as preload"
    },
-   "in_from": "+z tilted: back first (the tab's hook under the cup's rib), then the front lowered about it until the two front clicks",
-   "apart_by": "pull the front straight up (the front hooks unsnap, the body turns about the back hook) to ~6 deg, slide it 1.4 mm back (+y): the hook clears the rib; lift"
+   "in_from": "+z tilted: back first (the tab's hook under the cup's rib), then the front lowered about it until the two front clicks; then the two front screws from -z (base on its back on a cloth, 2 mm key)",
+   "apart_by": "both front screws out from -z first (2 mm key); then pull the front straight up (the 45 deg hooks let go, the body turns about the back hook) to ~6 deg, slide it 1.4 mm back (+y): the hook clears the rib; lift"
   }
  ],
  "assembly": [
@@ -501,7 +507,7 @@
    "from": "+z",
    "tool": "hand",
    "already": "legs",
-   "check": "each post (leg number on its cap) dropped through its leg's slot into the bracket socket; the flats let the cap go only across the slot; it sits on its cone"
+   "check": "each post (any post, any socket) dropped through its leg's slot into the bracket socket; the flats let the cap go only across the slot; it sits on its cone"
   },
   {
    "part": "post-screws",
@@ -585,7 +591,14 @@
    "from": "+z, tilted: back first",
    "tool": "hand",
    "already": "everything",
-   "check": "body-on mark at crank pose 12; LED and switch wires at x = 0, none over the seat bosses; tab's hook under the cup's rib first, then lower the front: the pins drop in, two front clicks; it does not rock; each cap shows inside its raised notch, the rear caps clear the rear notches. Off: pull the front up, slide back, lift"
+   "check": "body-on mark at crank pose 12; LED and switch wires at x = 0, none over the seat bosses; tab's hook under the cup's rib first, then lower the front: the pins drop in, two front clicks; it does not rock; each cap shows inside its raised notch, the rear caps clear the rear notches. Off: front screws out first, then pull the front up, slide back, lift"
+  },
+  {
+   "part": "front-screws",
+   "from": "-z",
+   "tool": "2 mm hex key",
+   "already": "body",
+   "check": "robot on its back on a folded cloth, legs up; each M3x6 through the base's front pad into its finger foot, snug (the head flat in its counterbore, no gap under the foot); the front no longer lifts or rocks"
   }
  ],
  "alternatives": [
@@ -756,14 +769,14 @@
    "why": "Morante's standing rule «fewest changes and tests while it works» (2026-12-16): the outboard pads only move two pads (probe lg9/g9u.py -0.17 / -0.19); a curved land is a new surface and a new test on the coupon; shorter pads (a') still left 3 of 20 poses to -1.8"
   },
   {
-   "topic": "post wall at the flat side (1.2 < WALL_MIN 2.0)",
+   "topic": "post wall at the flat side (>= 1.0 at the teardrop tip < WALL_MIN 2.0)",
    "options": [
-    "accept 1.2, conditional on coupon g5 (screw in/out x5, no crack)",
+    "accept >= 1.0, conditional on coupon g5 (screw in/out x5, no crack)",
     "move the flat out to 2.0 from the pilot (thicker D, wider slot)",
     "round post, no flat (lose the key that sets the cap across the slot)"
    ],
-   "choice": "accept 1.2, conditional on coupon g5 (screw in/out x5, no crack)",
-   "why": "Morante's standing rule «fewest changes and tests while it works» (2026-12-16); a thicker flat widens the slot and moves the roll (g1); a round post loses the cap's keying; the coupon is already printed for g5"
+   "choice": "accept >= 1.0, conditional on coupon g5 (screw in/out x5, no crack)",
+   "why": "Morante's standing rule «fewest changes and tests while it works» (2026-12-16); a thicker flat widens the slot and moves the roll (g1); a round post loses the cap's keying"
   },
   {
    "topic": "body way on/off vs the tilted caps (probe lg9/wayon.py, wayon2.py)",
@@ -774,6 +787,26 @@
    ],
    "choice": "notches sized from the tilted-cap sweep: top z 30.5, 12 at 0/1/4/5, 13.5 at 2/6, rear widened to 16 at 3/7",
    "why": "with the post tilted 1.94 deg the worst way the 12 notches leave -0.29 at legs 2/6 and the chamfer alone -0.73 / -0.94 at 3/7 (below LEG_PATH); sized: min +0.15 over LEG_PATH; a 2.0 chamfer cleared only untilted (lg5/a1 +0.41) and shrinks the cap's bearing over the lands"
+  },
+  {
+   "topic": "body-on-base front clamp (C, Morante 2026-12-16; probe scratchpad j15/p3.py, p4.py on the built STLs, 2026-12-18, p2.py)",
+   "options": [
+    "C1: a foot at each finger's lower end with the M3 pilot, screw from -z through a base pad",
+    "C2a: two bosses of their own between the fingers (|x| < 5), columns from the body's deck z 37.5 to the floor",
+    "C2b: two bosses of their own outboard of the fingers (|x| 12.4-17.6)"
+   ],
+   "choice": "C1: a foot at each finger's lower end with the M3 pilot, screw from -z through a base pad",
+   "why": "C1: the foot's space is free of every part (spine 0.61, crank-1 sweep 2.79, on the way off 0.61; its boss 0.87 / 2.50), 3.9 of thread, the key's column free (legs |x| >= 14.45 below z 12); C2a: 10 mm between the fingers holds one Ø5.2 boss, not two, it is 27 mm long and sits in the x = 0 wire lane, the spine's nose at y -36.6; C2b: hits the pin pads (x >= 14.07) and legs 0/4"
+  },
+  {
+   "topic": "front hook catch (A)",
+   "options": [
+    "hook 2.0 with a 45 deg catch, rib catch matched at 45 deg",
+    "hook 2.0 with a 45 deg catch on today's square rib",
+    "hook 2.0 with a square catch (prints in the air, came out rounded in c14)"
+   ],
+   "choice": "hook 2.0 with a 45 deg catch, rib catch matched at 45 deg",
+   "why": "the screws hold; the hooks only click and locate, so a releasable 45 deg catch with 0.50 over the rib is right (~4.9 N each, strain 0.33 %, probe scratchpad j15/p5.py on the built STLs, 2026-12-18); matched faces bear on a face, not on the rib's edge; the base prints on its side so its 45 deg face needs no support"
   }
  ],
  "acceptance": [
@@ -1023,7 +1056,7 @@
   },
   {
    "id": "j2",
-   "text": "body rests on three flat seats (pin shoulders z 21.5, back pad z 25.7); rest overlap body x base outside the front hook boxes <= 0.05 mm3 (probe 0.000) (SEAT)",
+   "text": "body rests on three flat seats (pin shoulders z 21.5, back pad z 25.7) (the datum); the two finger feet 0.1 over their bosses until the screws close it; rest overlap body x base outside the front hook boxes <= 0.05 mm3 (probe 0.000) (SEAT)",
    "how": "verify",
    "check": "seats",
    "priority": "must"
@@ -1033,12 +1066,6 @@
    "text": "pins + gussets, sockets, back pad, back rib, rim fills >= LEG_PATH 0.5 from every leg at the 24 poses (probe: bosses 1.19, pins 2.25, rib 4.40, back pad 5.54, rim fills 8.26); the body's tilted path on and off at crank pose 12 (tilt 6 deg about the back catch, slide 1.4 mm +y, lift) >= LEG_PATH 0.5 from every leg (the rear-leg notches widened by the on/off path at all 24 poses, decided; probe today 0.10 at leg 7's notch); the tab-foot relief kept to |x| <= 19.5 and >= 1.07 from every interior part",
    "how": "verify",
    "check": "assembly",
-   "priority": "must"
-  },
-  {
-   "id": "j4",
-   "text": "coupon c14 (body ring to z 36 with a 3 x 2 flange at the cut + base ring with the TURN sockets, the back rib and hook; socket bar with round/slot holes at 0.20 and 0.25): on glass, press each corner: no clack, a 0.2 feeler does not enter under any seat; both front clicks and the back hook felt; 10 on/off cycles without whitening; off by hand: two fingers under the front rim pull it up (no tool, nothing whitens), the hook released by the 1.4 mm slide back",
-   "how": "print",
    "priority": "must"
   },
   {
@@ -1089,7 +1116,7 @@
   },
   {
    "id": "g5",
-   "text": "coupon g5 (~10 g): one leg-root stub in the leg's real plating with its slot, upper and lower lands; a post with its cap; a wedge-support piece with cup, socket and pads on a real 2 mm bowl strip; the M3x10 ISO 7380. Slot variants 0.15 / 0.20 / 0.25 a side: slides and tilts through the full range by hand; side gaps by feeler <= the variant + 0.1 a side; cap gap 0.6-1.0 by feeler; roll at the stub's end scaled to the foot <= 4.8 deg; feelers in both side gaps, under the cap and under the lower lands (<= TURN + 0.1 at the lowest pose) before and after 2 kg (~20 N) sideways at the cap 1 min: change <= 0.1, no crack or creep; an upward pull of ~1 kg at P for 1 min: cap lift <= 0.1 more, no crack; screw in and out 5 times with the post loose in the socket (thumb on the cap), no stripping, no crack at the post's 1.2 flat-side wall (g12), the post not pushed out; the post seats on its cone and does not touch the floor. g5 cannot test g9 (the foot dip needs the whole leg and crank)",
+   "text": "coupon g5 (~10 g, on the c15 plate): one cup piece printed in the base's real orientation (on its side) with one right and one left socket, a wedge-support piece on a real 2 mm bowl strip, one leg-root stub in the leg's real plating with its slot (its 70 deg slot face), upper and lower lands, a post with its cap, the M3x10 ISO 7380; pilot Ø2.8 only. Slot variants 0.15 / 0.20 / 0.25 a side. Pass: the post drops into each socket by hand and sits on its cone, no support scars in the socket, a 0.2 feeler does not enter under the cone; screw in and out 5 times with the post loose (thumb on the cap): 5 of 5 without stripping, no crack along the pilot on either side's layer lines, no crack at the >= 1.0 flat-side wall (g12), post not pushed out; the stub turned about the post by hand stops within +-10 deg (it cannot spin); the stub slides and tilts through the full range by hand, side gaps by feeler <= the variant + 0.1 a side; cap gap 0.6-1.0 by feeler; roll by feeler: sideways play at the stub's end <= 0.084 x its distance from the post axis (tan 4.8 deg; 2.5 mm at 30 mm); gaps change <= 0.1 after 2 kg (~20 N) sideways at the cap 1 min and cap lift <= 0.1 more after ~1 kg up at P 1 min, no crack or creep. g5 cannot test g9 (the foot dip needs the whole leg and crank)",
    "how": "print",
    "priority": "must"
   },
@@ -1135,9 +1162,48 @@
   },
   {
    "id": "g12",
-   "text": "accepted exception: post wall 1.2 at the flat side, under WALL_MIN 2.0 (Morante's standing rule «fewest changes and tests while it works» (2026-12-16)), on condition that coupon g5's screw in and out x5 leaves no crack; if it cracks, the flat moves to 2.0 from the pilot (D-section 2.0 + 1.3 from the axis) and g5 is reprinted",
+   "text": "accepted exception: post wall >= 1.0 at the flat side (1.01 at the teardrop tip), under WALL_MIN 2.0 (Morante's standing rule «fewest changes and tests while it works» (2026-12-16)), on condition that coupon g5's screw in and out x5 leaves no crack; if it cracks, the flat moves to 2.0 from the pilot (D-section 2.0 + 1.3 from the axis) and g5 is reprinted",
    "how": "print",
    "priority": "must"
+  },
+  {
+   "id": "c15",
+   "how": "print",
+   "priority": "must",
+   "text": "coupon c15 (the joint's front cut from the real body and base as c14's rings, ~10 g, one plate with g5; body piece printed roof-down as the body, rim up; base piece as the base, on its side -x down; socket r as the robot's, no variant): both pins, 2.0 fingers, 45 deg hooks, feet; both sockets, rooted ribs, bosses, counterbores; 2 x M3x6 ISO 7380. Pass: (1) put on, 2 of 2 clicks felt; (2) on glass, before screwing a 0.2 feeler enters under 0 of the 3 datum seats (2 shoulders, back pad); after screwing, under 0 of 4 at the front (2 shoulders, 2 feet) and no clack pressing the 4 corners; (3) both screws in and out 5 times with a 2 mm hex screwdriver: 10 of 10 without stripping, no crack at the feet's 1.2 pilot walls (j12); (4) screwed, ~2 kg (20 N) up at the front rim lifts it < 0.2 (feeler); (5) unscrewed, off by hand (two fingers, no tool) 10 of 10, nothing whitens; screwed, it does not come off by hand; (6) a 0.2 feeler enters nowhere between rib and wall along the ribs' 8.1; (7) screwed, ~10 N at the front rim in +x, -x, +y, -y: the seam shifts <= 0.1 (feeler). c15's fingers become a SNAP_CAL entry (cantilever across layers): the force at the click (spring scale) and no whitening set it"
+  },
+  {
+   "id": "j8",
+   "how": "verify",
+   "check": "access",
+   "priority": "must",
+   "text": "ACCESS: tool(screwdriver) Ø6 x 100 (a 2 mm hex screwdriver) along each front screw's axis from -z at (+-8.57, -39.46), clear of every part at all 24 crank poses (the body goes on at any pose); probe at the STL pose: >= 70 mm free below the heads (legs 0/4 reach |x| 14.45 only above z 9.25), probe scratchpad j15/p5.py on the built STLs, 2026-12-18"
+  },
+  {
+   "id": "j9",
+   "how": "verify",
+   "check": "retention",
+   "priority": "must",
+   "text": "RETAIN body by [base, front-screw-0, front-screw-1] (j1's play limits), each front screw RETAIN with the base and body; ASSEMBLY: the front screws after the body, the body's way off only after they are out"
+  },
+  {
+   "id": "j10",
+   "how": "verify",
+   "check": "print",
+   "priority": "must",
+   "text": "support: none in the pilots (open up as the body prints roof-on-bed), none on the feet's 45 deg tops or the 45 deg hook catches; the base's counterbores and Ø3.3 holes teardrop-roofed to +x as printed (none in them); strength check 20 against the calibrated SNAP_CAL entry from c15 (cantilever across layers; until c15 it WARNs: 0.33 % against c11's derated 0.21 %, as the 1.14 finger's 0.34 % does today)"
+  },
+  {
+   "id": "j11",
+   "how": "visual",
+   "priority": "must",
+   "text": "walls: boss Ø8.4 >= 1.2 round the Ø6.0 counterbore; base 2.0 between head and boss top; the front ribs rooted into the wall's real inner face at every x (section every 1 mm: no gap); SECTION_MIN planes (added at the model step): finger root z 35 (2.0 x 7.14), foot-finger junction z 18.6 (2.0 x 7.14), rib root at the wall face (8.1 x 1.0)"
+  },
+  {
+   "id": "j12",
+   "how": "print",
+   "priority": "must",
+   "text": "accepted exception: the feet's pilot wall 1.2 under WALL_MIN 2.0 (the foot stays 5.2 deep: 0.61 from the spine), on condition that c15 (3) leaves no crack after 5 in-and-out cycles per screw; if it cracks, the foot grows to 6.8 deep and its spine gap is probed again"
   }
  ],
  "open_questions": [
@@ -1148,8 +1214,24 @@
    ],
    "default": "0.2 mm gap (LOCATOR), even all round",
    "q": "Seam gap at the front once the body sits on its seats (front rim raised 0.2 above the base wall top)"
+  },
+  {
+   "q": "Front screw heads under the bowl (render images/plan-joint-heads-es.png)",
+   "options": [
+    "(a) as planned: the heads show up to 1.24 mm below the skin, in a Ø8.4 ring",
+    "(b) counterbore 1.3 deeper, the boss 1.3 taller inside: heads flush with the skin"
+   ],
+   "default": "(a) as planned: the heads show up to 1.24 mm below the skin, in a Ø8.4 ring"
+  },
+  {
+   "q": "Pin socket radius in the base (c14 test 5, asked of Morante now)",
+   "options": [
+    "socket r per c14 test 5: 0.25 a side (fits.TURN, today)",
+    "socket r per c14 test 5: 0.20 a side"
+   ],
+   "default": "socket r per c14 test 5: 0.25 a side (fits.TURN, today)"
   }
  ],
- "diagram": "images/plan-leg-guide-es.png",
- "_validated": "6fac7f12b2c84036:2f1477850d59"
+ "diagram": "images/plan-joint-front-es.png",
+ "_validated": "6fac7f12b2c84036:84a90d3d83d6"
 }

@@ -34,8 +34,10 @@ CAP_S = 4.6                            # cap half-width (9.2 across)
 CAP_T = 1.2                            # cap thickness
 CAP_TOP = 29.6                         # cap top z (Morante 2026-12-16; lands LAND_TOP)
 CAP_CH = 1.0                           # the cap's 4 vertical corners chamfered 1.0 x 45 deg (clears the rear notches, lg9/wayon.py)
-PILOT_R = 1.3                          # M3 self-tapping pilot Ø2.6 (plan), teardrop point up as printed
-PILOT_L = 8.0                          # pilot depth from the post's end
+from cad.cots import m3 as _m3
+PILOT_R = _m3.PILOT_R                  # M3 self-tapping pilot Ø2.8 (cad/cots/m3.py; coupon c4: no M3 into Ø2.4-2.6), teardrop point up as printed
+PILOT_L = 9.0                          # pilot depth from the post's end: the M3x10 tip (z CUP_Z0 + 10 = 16.0) ends 0.3 short of the pilot's end (z 17.3)
+PILOT_TIP = 1.7                        # the pilot teardrop's flat top at u (full point 1.98: 0.87 of wall to the post's round side; 1.15 now)
 SCREW_L = 10.0                         # M3x10 ISO 7380 button head
 BTN_R, BTN_H = 2.85, 1.65              # ISO 7380 M3 head Ø5.7 x 1.65
 # ---- cup and socket in the base (plan base, post-in-bracket)
@@ -49,10 +51,14 @@ SOCK_Z0 = CUP_Z0 + FLOOR_T             # 8.0: socket floor, 5.9 below the cup to
 SEAT_Z1 = POST_Z0 + POST_R - (POST_R - POST_CH) + (SOCK_R - POST_R)   # z where the socket cone meets the bore: the post's 0.8 cone lies on it
 HOLE_R = 1.5 + STEEL                   # M3 clearance through the floor Ø3.3 (fits.STEEL)
 LEAD = 0.5                             # 45 deg lead-in at the socket mouth (rules 3.1)
+ROOF_UP = {L: L < 4 for L in range(8)}   # (the roof points at world +x, the print's up: ROOF_ANG)
+# base prints on its side, +u up for the right legs: those sockets get a 45 deg roof on +u (the left legs' D flat roofs theirs: 2.84 bridge)
+ROOF_LIFT = 0.6                        # the roof's flat top this far past the bore's round (45 deg sides from the bore's tangent points; flat bridge 2*(r*sqrt2 - r - lift))
 PAD_U = {L: ((0.5, 2.0) if L % 4 == 3 else (CAP_U0, CAP_U1)) for L in range(8)}   # pads along u: legs 3/7 outboard (lg9/g9u.py, g9)
 PAD_S0, PAD_S1 = 3.35, 4.6             # pads across: beside the slot (TURN + 0.25 off the post) to the cup's chord (lg5/b2)
 WEDGE_S_TOP, WEDGE_S_SLOPE = 7.0, 0.4  # wedge half-width at the bowl: 7 at the cup top, +0.4 per mm down (9.4 at z 8; lg7 geo.py)
 WEDGE_FIL = 2.0                        # fillet >= 2 into the bowl (g10): the loft's bowl end widened by this
+ROOF_LOBE = 0.75                       # cup round shifted this far toward the roof: wall >= WALL_MIN past the roof's flat top (2.15) and its corners (2.07; 0.6 left 1.92)
 BED_X = -49.53                         # side print: the bed plane (cups 5/6 cut flat here, lg8/bed.py)
 BED_CUPS = {5: 5.25, 6: 5.25}          # cups 5/6 grown to r 5.25 on the bed side (+-40 deg about -x, lg8/bulge.py)
 # ---- legs (plan legs)
@@ -163,6 +169,24 @@ def _dpoly(r, flat, n=48):
     return _ccw(Point(0, 0).buffer(r, n // 4).intersection(box(-flat, -r - 1, r + 1, r + 1)))
 
 
+def roof_angle(L):
+    """angle (rad) in the leg's (u, s) plane of the base's print up (world +x): the roof's peak points there, not along u (legs tilt up to 10 deg)."""
+    f = frame(L); return math.atan2(float(f["sw"][0]), float(f["uw"][0]))
+
+
+def _roofed(r, flat, lift=None, ang=0.0, n=48):
+    """the D bore section with a 45 deg roof toward the direction `ang` (rad, from +u): the circle's tangent points at +-45 deg
+    from it joined by 45 deg sides to a flat top `lift` past r (lift None: the full point r*sqrt2, as the pilot's teardrop).
+    Printed with that direction up, nothing hangs over 45 deg."""
+    from shapely.geometry import Point, Polygon as SP, box
+    from shapely import affinity
+    k = r / math.sqrt(2); t = r * math.sqrt(2) if lift is None else r + lift
+    w = r * math.sqrt(2) - t
+    roof = SP([(k, -k), (t, -w), (t, w), (k, k)]) if lift is not None else SP([(k, -k), (t, 0), (k, k)])
+    roof = affinity.rotate(roof, ang, origin=(0, 0), use_radians=True)
+    return _ccw(Point(0, 0).buffer(r, n // 4).union(roof).intersection(box(-flat, -r - 1, r + 2, r + 1)))
+
+
 def post_solid(L):
     """leg-post L in the robot frame (at its place): D-section column, cap, bottom cone, teardrop pilot."""
     from build123d import Polygon, extrude, Box, Pos, Align, Cylinder, Cone, Rot, Plane, Location
@@ -175,10 +199,8 @@ def post_solid(L):
     cap = extrude(Plane.XY.offset(zc0) * Polygon((u0 + c, -s), (u1 - c, -s), (u1, -s + c), (u1, s - c), (u1 - c, s), (u0 + c, s), (u0, s - c), (u0, -s + c), align=None), CAP_T)
     post = col.fuse(cone, cap)
     # teardrop pilot: printed lying on the flat (u = -POST_FLAT down), the point toward +u
-    from shapely.geometry import Point, Polygon as SP
-    tip = PILOT_R * math.sqrt(2)
-    td = Point(0, 0).buffer(PILOT_R, 12).union(SP([(PILOT_R / math.sqrt(2), -PILOT_R / math.sqrt(2)), (tip, 0), (PILOT_R / math.sqrt(2), PILOT_R / math.sqrt(2))]))
-    pil = extrude(Plane.XY.offset(POST_Z0 - 0.1) * Polygon(*_ccw(td), align=None), PILOT_L + 0.1)
+    td = _roofed(PILOT_R, 99.0, PILOT_TIP - PILOT_R)         # the teardrop's point cut flat at u PILOT_TIP (a 0.56 bridge): the post wall there stays >= 1.0
+    pil = extrude(Plane.XY.offset(POST_Z0 - 0.1) * Polygon(*td, align=None), PILOT_L + 0.1)
     post = post.cut(pil)
     return pl.location * post
 
@@ -209,7 +231,11 @@ def wedge_add(L):
     if pt > CUP_TOP + 0.05:
         for sg in (1, -1):
             pads.append(Pos((u0 + u1) / 2, sg * (PAD_S0 + PAD_S1) / 2, CUP_TOP - 0.2) * Box(u1 - u0, PAD_S1 - PAD_S0, pt - CUP_TOP + 0.2, align=(Align.CENTER, Align.CENTER, Align.MIN)))
-    sh = cup.fuse(w, *pads)
+    lobes = []
+    if ROOF_UP[L]:   # the roof's peak (r + ROOF_LIFT toward the print's up) keeps WALL_MIN of cup round it: a second round shifted that way
+        a = roof_angle(L)
+        lobes.append(Pos(ROOF_LOBE * math.cos(a), ROOF_LOBE * math.sin(a), CUP_Z0) * Cylinder(r, CUP_TOP - CUP_Z0, align=(Align.CENTER, Align.CENTER, Align.MIN)))
+    sh = cup.fuse(w, *pads, *lobes)
     if L in BED_CUPS:   # cut flat at the bed plane (world x)
         sh = pl.location.inverse() * ((pl.location * sh) - Pos(BED_X - 20, 0, 0) * Box(40, 400, 400))
     return pl.location * sh
@@ -220,14 +246,19 @@ def socket_cut(L):
     from build123d import Polygon, extrude, Plane, Cone, Cylinder, Pos, Align, Box
     pl = _plane(L)
     zs1 = SEAT_Z1
-    bore = extrude(Plane.XY.offset(zs1) * Polygon(*_dpoly(SOCK_R, SOCK_FLAT), align=None), CUP_TOP + 3.0 - zs1)
+    roof = ROOF_UP[L]
+    dsec = _roofed(SOCK_R, SOCK_FLAT, ROOF_LIFT, roof_angle(L)) if roof else _dpoly(SOCK_R, SOCK_FLAT)
+    bore = extrude(Plane.XY.offset(zs1) * Polygon(*dsec, align=None), CUP_TOP + 3.0 - zs1)
     # lead-in: the D bore tapered 45 deg (a D loft, not a cone clipped by a box: the clipped cone's coarse STL put one chord
     # across the flat side, 0.0-0.1 from the post's flat at z 13.5-13.8; probe m4/d4.py 2026-12-16)
     lead = extrude(Plane.XY.offset(CUP_TOP - LEAD) * Polygon(*_dpoly(SOCK_R, SOCK_FLAT), align=None), LEAD + 0.3, taper=-45)
     rc0 = SOCK_R - (zs1 - SOCK_Z0)              # the 90 deg cone: r rises 1:1 from the floor to the bore
     cone = Pos(0, 0, SOCK_Z0) * Cone(max(rc0, HOLE_R + 0.01), SOCK_R, zs1 - SOCK_Z0 + 0.01, align=(Align.CENTER, Align.CENTER, Align.MIN))
     cone = cone & extrude(Plane.XY.offset(SOCK_Z0 - 0.1) * Polygon((-SOCK_FLAT, -9), (9, -9), (9, 9), (-SOCK_FLAT, 9), align=None), 3)
-    hole = Pos(0, 0, CUP_Z0 - 1) * Cylinder(HOLE_R, FLOOR_T + 2.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    if roof:   # the floor's Ø3.3 hole as a teardrop, point on +u
+        hole = extrude(Plane.XY.offset(CUP_Z0 - 1) * Polygon(*_roofed(HOLE_R, 9.0, None, roof_angle(L)), align=None), FLOOR_T + 2.0)
+    else:
+        hole = Pos(0, 0, CUP_Z0 - 1) * Cylinder(HOLE_R, FLOOR_T + 2.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
     return [pl.location * x for x in (bore, lead, cone, hole)]
 
 
