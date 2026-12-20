@@ -2,19 +2,20 @@
 motion.legs does (shells.leg_frame), and the interior's parts merged from interior_verify.py when it exists
 (PARTS, poses_interior, RETAIN, JOINTS, MARKS, ASSEMBLY, ACCESS, PRINT_ORIENT, LABELS, MEASURE).
 
-    ../../.venv/bin/python ../../tools/cad_verify.py verify.py --smoke
+    uv run rh verify cad/robot/verify.py --smoke
 """
 import os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-for p in (ROOT + "/tools", ROOT, HERE):
+for p in (ROOT, HERE):
     if p not in sys.path: sys.path.insert(0, p)
 from cad import fits
-from cad_verify import rod, tool  # noqa: F401
+from robotics_harness.cad.verify import rod, tool  # noqa: F401
 import shells as SH
 try:
     import interior_verify as IV
-except ImportError:
+except ModuleNotFoundError as e:
+    if e.name != "interior_verify": raise
     IV = None
 LEGS = [f"leg-{k}" for k in range(8)]
 MOTION = list(range(24))                       # crank poses k (15 deg each), motion.POSES
@@ -44,8 +45,8 @@ POSTS = [f"leg-post-{k}" for k in range(8)]
 PSCREWS = [f"post-screw-{k}" for k in range(8)]
 for _k in range(8):
     PARTS[POSTS[_k]] = {"stl": f"out/{POSTS[_k]}.stl"}
-    PARTS[PSCREWS[_k]] = {"mesh": LG.screw_mesh(_k), "hardware": True, "label": "M3×10 cabeza botón (ISO 7380)", "label_en": "M3×10 button head (ISO 7380)",
-                          "hw": {"en": [[1, "M3×10 button head screw (ISO 7380)"]], "es": [[1, "tornillo M3×10 de cabeza de botón (ISO 7380)"]]}}
+    PARTS[PSCREWS[_k]] = {"mesh": LG.screw_mesh(_k), "hardware": True, "label": "M3×10 button head (ISO 7380)",
+                          "hw": {"en": [[1, "M3×10 button head screw (ISO 7380)"]]}}
     RETAIN[LEGS[_k]] = {"spin": None, "slide": None, "play": PLAY, "tilt": 4.8, "by": [f"crank-{_k % 4 + 1}", "base", POSTS[_k]]}   # g1: crank pin + window + post in the slot, cap over the lands
     RETAIN[POSTS[_k]] = {"spin": [0, 0, 1], "slide": None, "play": 0.25, "tilt": 2.0, "by": ["base"],   # spin: the D socket allows +-10 deg of spin (0.2 a side); the post's round faces carry the leg, so spin does not let it roll; a spun cap clears lands >= TURN and the body >= 0.9 (m4/s1.py)
                               # g2: LOCATOR bore 5.9 deep (1.94 deg), screw from below
@@ -81,7 +82,7 @@ ASSEMBLY = [("base", None)] + _LEG_ASM + _POST_ASM + [("body", [0, 0, 1], {"at":
 BODY_TOP = 80.5                                  # body roof's top (z, body.stl bbox): the finger presses on the outside, not from inside the shell
 ACCESS = [{"at": "body", "tool": tool("finger", [0, 0, BODY_TOP], [0, 0, 1]), "why": "pressed down by hand on the roof: two front clicks"},
           *[{"at": PSCREWS[k], "tool": tool("hex-key", [float(LG.PIV[k][0]), float(LG.PIV[k][1]), LG.CUP_Z0 - LG.BTN_H], [0, 0, -1]),
-             "why": "2 mm hex key from below (base on its side), ISO 7380 button head", "tool_en": "2 mm hex key", "tool_es": "llave Allen de 2 mm"} for k in range(8)],
+             "why": "2 mm hex key from below (base on its side), ISO 7380 button head", "tool_en": "2 mm hex key"} for k in range(8)],
           {"at": "body", "tool": tool("finger", [0.0, -46.0, 27.0], [0, -1, 0]),
            "why": "the way off: one hand's fingers under the front rim (y -46, z 27) pull the front up ~6 deg about the back hook, slide it 1.4 back, lift (joint.body_path)"}]
 # --- body-on-base front, A + C (plan body-on-base re-plan 2026-12-18, j8/j9): two M3x6 ISO 7380 from below through the base's
@@ -96,8 +97,8 @@ def _fscrew_mesh(n):
     hd = trimesh.creation.cylinder(radius=_m3c.BUTTON_HEAD_R, height=_m3c.BUTTON_HEAD_H, sections=32); hd.apply_translation([x, y, JT.CB_Z1 - _m3c.BUTTON_HEAD_H / 2])
     return trimesh.util.concatenate([sh, hd])
 for _n in FSCREWS:
-    PARTS[_n] = {"mesh": _fscrew_mesh(_n), "hardware": True, "label": "M3×6 cabeza botón (ISO 7380)", "label_en": "M3×6 button head (ISO 7380)",
-                 "hw": {"en": [[1, "M3×6 button head screw (ISO 7380)"]], "es": [[1, "tornillo M3×6 de cabeza de botón (ISO 7380)"]]}}
+    PARTS[_n] = {"mesh": _fscrew_mesh(_n), "hardware": True, "label": "M3×6 button head (ISO 7380)",
+                 "hw": {"en": [[1, "M3×6 button head screw (ISO 7380)"]]}}
     RETAIN[_n] = {"spin": [0, 0, 1], "slide": [0, 0, 1], "play": 0.3}          # its thread in the foot's Ø2.8 pilot (3.9 of thread)
     JOINTS[(_n, "base")] = {"fit": fits.STEEL, "where": [[_FXY[_n][0], _FXY[_n][1], (JT.CB_Z1 + JT.BOSS_FZ1) / 2 + 0.05], [4.0, 4.0, JT.BOSS_FZ1 - JT.CB_Z1 - 0.3]],   # the shank in the Ø3.3 hole (the head on the roof is ALLOWED_CONTACT)
                             "why": "plan body-on-base +z: M3 shank in the boss's Ø3.3 hole (STEEL), head in the Ø6.0 counterbore (head 5.7 + 2 x STEEL)"}
@@ -106,17 +107,14 @@ for _n in FSCREWS:
 RETAIN["body"]["by"] = ["base", *FSCREWS]                                    # j9: the base (pins, seats, back hook, front hooks) and the two front screws
 ACCESS += [{"at": n, "tool": tool("hex-key", [_FXY[n][0], _FXY[n][1], _HEAD_Z], [0, 0, -1]),
             "why": "2 mm hex key or hex screwdriver from below along the screw's axis (robot on its back; Ø4 envelope as the post screws, a Ø6 shaft cleared the legs by 9.51 at all 24 crank poses), ISO 7380 button head; clear of the legs at all 24 crank poses (probe in the report)",
-            "tool_en": "2 mm hex screwdriver", "tool_es": "destornillador Allen de 2 mm"} for n in FSCREWS]
+            "tool_en": "2 mm hex screwdriver"} for n in FSCREWS]
 def _post_orient(k):
     f = LG.frame(k); M = np.eye(4); M[:3, :3] = np.array([f["sw"], [0, 0, 1.0], f["uw"]]); return M      # lying on its flat (-u down), layers along the axis
 PRINT_ORIENT = {"base": np.array([[0, 0, -1.0, 0], [0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1]]),   # on its side, -x face down (@0,-90,0, print/robot-blue.3mf; plan base)
                 **{POSTS[k]: _post_orient(k) for k in range(8)},
                 "body": np.diag([1.0, -1.0, -1.0, 1.0])}           # rim up (roof on the bed): 180 deg about x
 MARKS = {"body": "body-on mark: crank pose 12 (plan step 17)"}
-LABELS = {"es": {"base": "base", "body": "cuerpo", **{n: f"pata {k}" for k, n in enumerate(LEGS)}, **{n: f"poste guía {k}" for k, n in enumerate(POSTS)},
-                 **{n: f"tornillo del poste {k} (M3×10 cabeza de botón)" for k, n in enumerate(PSCREWS)},
-                 **{n: f"tornillo delantero {k} (M3×6 cabeza de botón)" for k, n in enumerate(FSCREWS)}},
-          "en": {"base": "base", "body": "body", **{n: f"leg {k}" for k, n in enumerate(LEGS)}, **{n: f"leg-guide post {k}" for k, n in enumerate(POSTS)},
+LABELS = {"en": {"base": "base", "body": "body", **{n: f"leg {k}" for k, n in enumerate(LEGS)}, **{n: f"leg-guide post {k}" for k, n in enumerate(POSTS)},
                  **{n: f"post screw {k} (M3×10 button head)" for k, n in enumerate(PSCREWS)},
                  **{n: f"front screw {k} (M3×6 button head)" for k, n in enumerate(FSCREWS)}}}      # builder names (the manual)
 SUBASSEMBLY, WIRING = {}, {}
@@ -202,7 +200,7 @@ if IV is not None:
                                                                      "path": JT.way_on_path(), "except": {"base": _HOOKS}})
 ASSEMBLY += [(n, [0, 0, -1], {"note": "robot on its back on a folded cloth, legs up: M3x6 button head from below through the base's front boss into the finger's foot, snug (2 mm hex screwdriver); out first to take the body off"})
              for n in FSCREWS]          # j9: after the body (the interior merge above keeps the body as its last step)
-# the builder's text of each MARKS line for the manual (tools/workshop_kit.py): the robot's right is +x, front is -y; no axis names here
+# the builder's text of each MARKS line for the manual (rh kit --manual): the robot's right is +x, front is -y; no axis names here
 _IDL = ("idler-1", "idler-2", "idler-3")
 MARK_TEXT = {"en": {"body": "put the body on with the cranks at pose 12",
                     **{f"crank-{i}": f"{i} dot{'s' if i > 1 else ''} on the hub on the robot's right side: it is crank {i}. Its gear is printed at the crank's phase, so set the crank at pose 0" for i in range(1, 5)},
@@ -212,17 +210,8 @@ MARK_TEXT = {"en": {"body": "put the body on with the cranks at pose 12",
                     "motor-u": "it goes on one way: its lugs over idler holes 1 and 2 on the left wall, the U over the cap",
                     "transfer-cheek": "it goes on one way: the cheek on the right side of the big gear, the strap over the motor holder",
                     "cell-lid": "keyed: the back lips over the back wall and the key in the back notch (it goes on one way)",
-                    "ag13-cells": "the + face toward the nickel strip (the back); a + is engraved on the holder's back wall"},
-             "es": {"body": "pon el cuerpo con los cigüeñales en la posición 12",
-                    **{f"crank-{i}": f"{i} punto{'s' if i > 1 else ''} en el cubo, en el lado derecho del robot: es el cigüeñal {i}. Su engranaje está impreso con la fase del cigüeñal, así que ponlo en la posición 0" for i in range(1, 5)},
-                    **{n: "cualquier diente: las fases de los cigüeñales ya están impresas en sus engranajes, así que el loco engrana al caer en la posición 0" for n in _IDL},
-                    "transfer": "cualquier diente (engrana con el loco 2 y con el piñón al entrar)", "pinion": "cualquier diente",
-                    "journal-cap": "entra de una sola manera: la oreja 3 en el lado izquierdo del robot, sobre el agujero del loco 3, y las 8 lengüetas en las 4 ranuras",
-                    "motor-u": "entra de una sola manera: sus orejas sobre los agujeros de los locos 1 y 2 en la pared izquierda, y la U sobre la tapa",
-                    "transfer-cheek": "entra de una sola manera: la mejilla en el lado derecho del engranaje grande, y la brida sobre el soporte del motor",
-                    "cell-lid": "con llave: los labios traseros sobre la pared de atrás y la llave en la muesca trasera (entra de una sola manera)",
-                    "ag13-cells": "la cara + hacia la tira de níquel (atrás); hay un + grabado en la pared trasera del portapilas"}}
-SUBASSEMBLY[("body", "ss12d00-switch", "leds")] = {"en": "body with its switch and LEDs", "es": "cuerpo con su interruptor y sus LED"}
+                    "ag13-cells": "the + face toward the nickel strip (the back); a + is engraved on the holder's back wall"}}
+SUBASSEMBLY[("body", "ss12d00-switch", "leds")] = {"en": "body with its switch and LEDs"}
 # the filament each printed part is made of (print/README.md: blue base; yellow mechanism, cell holder and lid; red body and legs)
 PRINT_COLOUR = {n: ("blue" if n == "base" else "red" if n == "body" or n in LEGS else "yellow")
                 for n, p in PARTS.items() if not p.get("hardware")}
@@ -240,11 +229,11 @@ for _k, _n in enumerate(LEGS):
     JOINTS[(_n, _c)] = {"fit": _ACCEPTED.get((_c, _n), fits.TURN), "why": "leg pin in its bore and mouth on the web: a turning joint (fits.TURN)"}
     ALLOWED_CONTACT[(_n, _c)] = "turning joint: the JOINTS row asks its fit (fits.TURN), not MIN_GAP"
 # (b) a leg to every part it sweeps past (other legs, body, the interior; its own crank is the joint above, the base the
-# LEG_OPEN window in JOINTS): fits.LEG_PATH, not MIN_GAP
+# LEG_OPEN window in JOINTS): fits.MOVING_PATH, not MIN_GAP
 for _n in LEGS:
     for _m in PARTS:
         if _m != _n and _m != "base" and not ((_m.startswith("crank-") or _m.startswith("leg-post-")) and (_n, _m) in JOINTS) and not PARTS[_m].get("hardware"):
-            PAIR_GAP.setdefault((_n, _m), fits.LEG_PATH.side)
+            PAIR_GAP.setdefault((_n, _m), fits.MOVING_PATH.side)
 # (c) check 13 reads the legs' joint region only: the end tube and its closed end (bore, snap groove/bead, slit), boxed from
 # shells.py (x: tail .. closed end, radius END_R + flare, + 1 mm); the arms, claws and foot tips are the looks' shape (printed at 0.70).
 # Everything else of the leg is an except box (the complement of the tube box, in the leg's STL frame). The wall is fits.WALL_MIN.
@@ -347,9 +336,9 @@ LED_VISIBLE = [{"part": "leds", "before": ["body"], "from": [float(SH.led_pos(sx
                 "why": f"big-eye LED {'+x' if sx > 0 else '-x'} visible from the front"} for sx in (1, -1)]
 # NOZZLE (check 18): no connected region over 5 mm2 thinner than the 0.4 nozzle line (MINIMUMS["except"] boxes skipped)
 NOZZLE = {"min": 0.4, "area": 5.0}
-# STRENGTH (check 20, tools/strength.py): the snaps against their coupons, the gear teeth at the N20's stall, a hand on
+# STRENGTH (check 20, rh strength): the snaps against their coupons, the gear teeth at the N20's stall, a hand on
 # every SECTION_MIN plane, and FEA of each leg's tube -> rod -> arm junction (legs 4-7 mirror 0-3)
-import strength as ST
+from robotics_harness.cad import strength as ST
 from cad.cots import n20 as _N20
 import drive as _D
 def _leg_hoop(i):
@@ -373,7 +362,8 @@ try:
              "cos_up": ST.cos_to([0, 0, 1.0], ST.print_up(_PO("cell-lid"))),
              "geom": {"t": _PW.LIP_T, "length": _PW.LIP_L, "deflection": _PW.BUMP - fits.LOCATOR.side},
              "why": "lip bends over its bump (power.py EPS_SNAP); coupon c12 could not test it"}] if "cell-lid" in PARTS else []
-except ImportError:
+except ModuleNotFoundError as e:
+    if e.name != "power": raise
     _LID = []
 # the finger is a beam from its root (z 35) to the foot's top (z 18.6) and the foot a rigid lever to the catch (z 13.71): the hook's
 # HOOK_OVER at the catch gives the beam strain eps = d (L + a) (t/2) / D, D = L^3/3 + a L^2 + a^2 L (scratchpad j15/p5.py: 0.33 %);
@@ -401,7 +391,7 @@ STRENGTH = {
 }
 
 
-# ---- check 21 «walk» (tools/walk.py, MuJoCo; the model is tools/mjcf_export.py): the mechanism and the estimates
+# ---- check 21 «walk» (rh walk, MuJoCo; the model is rh mjcf's): the mechanism and the estimates
 import drive as _DR
 from cad.cots import ag13 as _ag13, jst_xh as _jst, led5 as _led5, m3 as _m3, n20 as _n20, ss12d00 as _ss
 _STEEL = (_m3.DENSITY, "estimated: modelled volume x steel 7.85 g/cm³ (cad/cots/m3.py)")
@@ -426,11 +416,14 @@ WALK = {
                 "holder-screw": _STEEL, "n20-shaft": _STEEL, "cell-springs": _STEEL,
                 "nickel-strip": (8.9e-3, "estimated: modelled volume x nickel 8.9 g/cm³")},
     "sliced": ["print/robot/robot-red-1.3mf", "print/robot/robot-red-2.3mf", "print/robot/robot-yellow.3mf",
-               "print/robot/robot-blue.3mf"],      # printed parts weigh what the slicer lays down (mjcf_export.sliced)
+               "print/robot/robot-blue.3mf"],      # printed parts weigh what the slicer lays down (rh mjcf: mjcf.sliced)
     "extra_mass": {"wires": (2.0, "estimated: ~30 cm of thin leads and solder, not weighed")},
     "extra_at": [0.0, 0.0, 30.0],          # the leads lie round the cell holder (robot frame, mm)
-    "friction": 0.35,                      # mjcf_export.MU_TABLE: PLA on a table, estimated
+    "friction": 0.35,                      # mjcf.MU_TABLE: PLA on a table, estimated
     "train_efficiency": 0.7,               # printed spur train, 4 meshes to the far crank (estimated 0.9 a mesh); not modelled in the sim
     "seconds": 4.0, "settle": 0.4,         # simulated time; the motor starts after `settle` s on the floor
     "scale": SH.FE.S,                      # robot scale vs jenscolt (sim/toy_leg_3d.py works at 1.2)
+    # the walk's yardstick: sim/toy_leg_3d.py measure() on its CAD geometry (toy_leg_3d_rows_cad.json[0]), 2 x stride x
+    # S / 1.2, 16.08 mm a crank turn at S 1.0 (2026-12-20, as check 21 reported it before). Compute again if the leg changes.
+    "reference_stride": 16.08,
 }

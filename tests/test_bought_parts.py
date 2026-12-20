@@ -1,18 +1,18 @@
-"""cad/cots: every bought part has its fields, a source in hardware.md, and builds."""
+"""Spider-Bot's bought parts (cad/cots): which there are, that a missing source fails, the numbers the designs use and
+that every body, cutout and keep-out builds. tests/test_cots.py (the template's) checks their fields and sources."""
 import os
 import sys
 from types import SimpleNamespace
 
 import pytest
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 sys.path.insert(0, ROOT)
 from cad import cots, fits  # noqa: E402
 
 
-def test_every_module_complete_and_sourced():
+def test_the_six_bought_parts():
     assert set(cots.ALL) == {"n20", "ag13", "ss12d00", "m3", "jst_xh", "led5"}
-    assert cots.problems() == []
     for name, m in cots.ALL.items():
         assert m.MEASURED_ON_ARRIVAL is False, name
 

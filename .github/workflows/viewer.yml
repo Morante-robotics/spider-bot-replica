@@ -1,12 +1,11 @@
 name: viewer
 
-# Publishes the viewer (at the site's root) and kits/ (under /kits/) on GitHub Pages, so the robot and the workshop
-# kits open in the browser without a download: https://morante-robotics.github.io/spider-bot-replica/
-# The viewer is not in git: verify.yml builds it on main from the CAD (viewer/src/build.py, the robot's MuJoCo model
-# running live in the browser) and uploads it as viewer-dist.zip to the release «mujoco-latest»; this workflow
-# deploys that zip. It runs when verify succeeds on main, when kits/ change, and by hand.
+# GitHub Pages: the robot's live viewer at the site's root (the one verify.yml published in the release
+# «mujoco-latest», when the robot has a WALK block) and the workshop kits under /kits/. Without a viewer the root sends
+# to the kits. Turn Pages on once: Settings → Pages → Source «GitHub Actions». Runs when verify succeeds on main, when
+# kits/ change, and by hand.
 on:
-  workflow_dispatch:          # run by hand from the Actions tab
+  workflow_dispatch:
   workflow_run:
     workflows: [verify]
     types: [completed]
@@ -25,21 +24,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Two jobs: deploy reads the artifact only after build has finished, and "Re-run failed jobs" re-runs deploy alone,
-  # so a re-run never uploads a second "github-pages" artifact (deploy-pages refuses a run with two).
+  # Two jobs: «Re-run failed jobs» re-runs deploy alone, so a re-run never uploads a second github-pages artifact.
   build:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Site = the viewer CI built (release mujoco-latest) at the root, kits/ under /kits/
+      - name: Site = the viewer (if published) at the root, kits/ under /kits/
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download mujoco-latest --pattern viewer-dist.zip --dir . \
-            || { echo "::error::no viewer-dist.zip in the release mujoco-latest: run the verify workflow on main first"; exit 1; }
-          mkdir _site && unzip -q viewer-dist.zip -d _site && cp -r kits _site/kits
+          mkdir _site
+          if gh release download mujoco-latest --pattern viewer-dist.zip --dir . 2>/dev/null; then
+            unzip -q viewer-dist.zip -d _site
+          else
+            echo '<!doctype html><meta http-equiv="refresh" content="0; url=kits/">' > _site/index.html
+          fi
+          cp -r kits _site/kits
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

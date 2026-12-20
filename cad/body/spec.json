@@ -18,7 +18,7 @@
     66.05
    ],
    "unit": "mm",
-   "source": "tools/mesh_ref.py info cad/carcass-jenscolt/spideybot_body.stl"
+   "source": "rh mesh info cad/carcass-jenscolt/spideybot_body.stl"
   },
   "fidelity": {
    "value": [
@@ -26,7 +26,7 @@
     0.06
    ],
    "unit": "fraction of each part's largest extent (p95, max), floors 1.0 / 2.0 mm",
-   "source": "tools/mesh_ref.py limits() (Morante, 2026-11-21: «mucho más laxas»; was 1 % / 2 % and own limits per part)"
+   "source": "rh mesh limits() (Morante, 2026-11-21: «mucho más laxas»; was 1 % / 2 % and own limits per part)"
   }
  },
  "references": [
@@ -43,7 +43,7 @@
   {
    "name": "source",
    "kind": "command",
-   "cmd": "{root}/.venv/bin/python tools/mesh_ref.py source {ws}/build.py",
+   "cmd": "{root}/.venv/bin/python -m robotics_harness.cad.mesh_ref source {ws}/build.py",
    "fail_regex": "^FAIL"
   },
   {
@@ -58,12 +58,12 @@
    "kind": "command",
    "fail_regex": "^FAIL",
    "timeout": 600,
-   "cmd": "{root}/.venv/bin/python tools/mesh_ref.py compare {ws}/out/body.stl cad/carcass-jenscolt/spideybot_body.stl --view above --png {ws}/images/fidelity-body.png --json {ws}/out/fidelity-body.json",
+   "cmd": "{root}/.venv/bin/python -m robotics_harness.cad.mesh_ref compare {ws}/out/body.stl cad/carcass-jenscolt/spideybot_body.stl --view above --png {ws}/images/fidelity-body.png --json {ws}/out/fidelity-body.json",
    "note": "visible from above only (Morante, 2026-11-20: his inside is not kept; the reference's eye block, bosses and frame are hidden inside); default limits since 2026-11-21 (the own limits of 2026-11-20 were tighter)"
   }
  ],
  "views": {
-  "cmd": "{root}/.venv/bin/python tools/mesh_ref.py views {out} --ref cad/carcass-jenscolt/spideybot_body.stl --parts {ws}/out/body.stl",
+  "cmd": "{root}/.venv/bin/python -m robotics_harness.cad.mesh_ref views {out} --ref cad/carcass-jenscolt/spideybot_body.stl --parts {ws}/out/body.stl",
   "images": [
    "{out}"
   ],

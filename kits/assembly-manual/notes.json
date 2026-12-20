@@ -160,6 +160,7 @@
   "ss12d00-switch": "The lever stands out of the back and slides without sticking.",
   "body": "The body sits on the base rim, the two front clicks are felt, the legs still turn freely and the body does not rock."
  },
+ "wiring": "wiring.png",
  "first_run": [
   "Put the 6 cells in (+ face towards the nickel strip) and close the lid. Switch on.",
   "Look at the robot from its right side with the front to your left: the cranks must turn counter-clockwise, so each pin goes down at the front and up at the back.",
@@ -174,7 +175,12 @@
   "keel": "The bosses on the base where the spine is screwed from below.",
   "transfer": "The double gear between the pinion and the idlers.",
   "web": "The flat arm between a crank's journal and its pin.",
-  "ear": "A small tab on the motor holder that holds the cell holder."
+  "ear": "A small tab on the motor holder that holds the cell holder.",
+  "crank": "A shaft with an offset pin; a leg rides on the pin, so turning the crank moves the leg in a circle.",
+  "double gear": "Two gears of different sizes on one axle (the «transfer»): the small one meshes the idler, the big one the motor's pinion.",
+  "journal": "The smooth part of a shaft that turns inside a bearing seat (here a slot in the spine).",
+  "AG13 (LR44)": "A 1.5 V button cell, 11.6 mm wide.",
+  "series / parallel": "Cells in series add their voltage (2 × 1.5 V = 3 V); stacks in parallel add capacity at the same voltage."
  },
  "hardware_extra": [
   "hook-up wire, thin"

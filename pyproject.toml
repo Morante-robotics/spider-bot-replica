@@ -1,38 +1,21 @@
 [project]
 name = "spider-bot-replica"
 version = "0.1.0"
-description = "Spider-Bot replica: CAD models in code, checks, figures and print plates"
+description = "Spider-Bot replica: CAD in code, checks, figures and print plates"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = "MIT"
+# Extras: fea (strength check 20: FEA of junctions), sim (MuJoCo: the walk gate, check 21), all = both.
+# A project with no FEA or simulation can pin plain `robotics-harness @ …`: a lighter install.
 dependencies = [
-    "build123d>=0.13",      # parametric CAD (STEP and STL out)
-    "trimesh>=5.2",         # meshes: sections, rays, stable poses
-    "manifold3d>=3.5",      # fast booleans and gaps for tools/cad_verify.py
-    "rtree>=1.4",           # trimesh's spatial index
-    "numpy>=2.5",
-    "scipy>=1.18",
-    "shapely>=2.2",
-    "networkx>=3.7",
-    "lxml>=6.1",
-    "matplotlib>=3.11",     # every figure (tools/figures.py)
-    "pillow>=13.0",         # photos and GIFs
-    "embreex>=4.4.0.post1",
-    "bd-warehouse>=0.4.0",
-    "scikit-fem>=12.0.2",
-    "gmsh>=5.0.0",
-    "meshio>=5.3.5",
-    "mujoco==3.10.0",
-    "coacd==1.0.7",
+    "robotics-harness[all] @ git+https://github.com/Morante-robotics/robotics-harness@v0.4.0",
 ]
 
 [dependency-groups]
 dev = ["pytest>=8"]
-office = ["openpyxl>=3.1", "python-docx>=1.2"]   # private Plan (.docx) and Seguimiento (.xlsx), outside the repo
 
 [tool.uv]
 package = false
-default-groups = ["dev", "office"]
 
 [tool.pytest.ini_options]
-testpaths = ["tools/tests"]
+testpaths = ["tests"]

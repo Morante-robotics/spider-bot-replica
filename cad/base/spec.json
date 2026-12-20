@@ -18,7 +18,7 @@
     35.0
    ],
    "unit": "mm",
-   "source": "tools/mesh_ref.py info cad/carcass-jenscolt/spideybot_base_bowl.stl"
+   "source": "rh mesh info cad/carcass-jenscolt/spideybot_base_bowl.stl"
   },
   "fidelity": {
    "value": [
@@ -26,7 +26,7 @@
     0.06
    ],
    "unit": "fraction of each part's largest extent (p95, max), floors 1.0 / 2.0 mm",
-   "source": "tools/mesh_ref.py limits() (Morante, 2026-11-21: «mucho más laxas»; was 1 % / 2 % and own limits per part)"
+   "source": "rh mesh limits() (Morante, 2026-11-21: «mucho más laxas»; was 1 % / 2 % and own limits per part)"
   }
  },
  "references": [
@@ -43,7 +43,7 @@
   {
    "name": "source",
    "kind": "command",
-   "cmd": "{root}/.venv/bin/python tools/mesh_ref.py source {ws}/build.py",
+   "cmd": "{root}/.venv/bin/python -m robotics_harness.cad.mesh_ref source {ws}/build.py",
    "fail_regex": "^FAIL"
   },
   {
@@ -58,12 +58,12 @@
    "kind": "command",
    "fail_regex": "^FAIL",
    "timeout": 600,
-   "cmd": "{root}/.venv/bin/python tools/mesh_ref.py compare {ws}/out/base.stl cad/carcass-jenscolt/spideybot_base_bowl.stl --view below --png {ws}/images/fidelity-base.png --json {ws}/out/fidelity-base.json",
+   "cmd": "{root}/.venv/bin/python -m robotics_harness.cad.mesh_ref compare {ws}/out/base.stl cad/carcass-jenscolt/spideybot_base_bowl.stl --view below --png {ws}/images/fidelity-base.png --json {ws}/out/fidelity-base.json",
    "note": "visible from below and the sides only: the body covers the base's top; the bowl's inside is ours (N2)"
   }
  ],
  "views": {
-  "cmd": "{root}/.venv/bin/python tools/mesh_ref.py views {out} --ref cad/carcass-jenscolt/spideybot_base_bowl.stl --parts {ws}/out/base.stl",
+  "cmd": "{root}/.venv/bin/python -m robotics_harness.cad.mesh_ref views {out} --ref cad/carcass-jenscolt/spideybot_base_bowl.stl --parts {ws}/out/base.stl",
   "images": [
    "{out}"
   ],

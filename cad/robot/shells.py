@@ -12,7 +12,7 @@ import os, sys, math, hashlib, pickle, time
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-for p in (ROOT, ROOT + "/cad", HERE, ROOT + "/tools"):
+for p in (ROOT, ROOT + "/cad", HERE):
     if p not in sys.path: sys.path.insert(0, p)
 from build123d import (Torus, Shape, Box, Cylinder, Sphere, Pos, Rot, Solid, Shell, Face, Wire, Compound, Vector, Align,
                        export_step, export_stl, import_brep, export_brep, extrude, Plane, Polygon)
@@ -23,7 +23,7 @@ from scipy.spatial import ConvexHull, cKDTree
 import layout as FE                    # S, K, P (motion lengths x S/0.60), PIV, A_ALL, CL, inside()
 from cad import design, fits as F
 from cad.cots import led5, ss12d00
-import timebudget as _tb
+from robotics_harness.core import timebudget as _tb
 motion = FE.motion
 BA, BO, EY, LB = design("base"), design("body"), design("eyes"), design("legs")
 S, P, PIV, A_ALL, ORIGIN = FE.S, FE.P, FE.PIV, FE.A_ALL, motion.ORIGIN
@@ -32,10 +32,10 @@ OUT = os.path.join(HERE, "out"); CACHE = os.path.join(OUT, ".cache"); os.makedir
 
 # ---- numbers (sources in the comments; nothing typed that fits.py or layout.py holds)
 BASE_WALL = FE.BASE_WALL_R              # mm robot: the base wall (BA.WALL x S, 0.84); no pads: the open-top windows carry no load
-RN, WR = CL.RN, CL.WR                   # window: neck within RN of the pivot, dilated WR (LEG_PATH + sampling)
+RN, WR = CL.RN, CL.WR                   # window: neck within RN of the pivot, dilated WR (MOVING_PATH + sampling)
 STRIP_X, STRIP_X2, STRIP_Y0, STRIP_Y1, STRIP_Z0, STRIP_Z1, STRIP_Z2 = (FE.K * v for v in (20.05, 19.25, 6.4, 12.8, 19.0, 23.65, 23.9))   # body strip under the cell holder, cut away
 def wr_of(Lg): return WR
-BRELD = F.LEG_PATH.side + 0.15   # body rim notch / eye-block pocket: the body inner face is pushed back to this from the legs' 24-pose sweep: LEG_PATH + 0.15 for the sample spacing and the coarse mesh (0.6 left 0.00-0.06 at legs 0/4; 0.75 and 0.85 gave an empty cutter outline)
+BRELD = F.MOVING_PATH.side + 0.15   # body rim notch / eye-block pocket: the body inner face is pushed back to this from the legs' 24-pose sweep: MOVING_PATH + 0.15 for the sample spacing and the coarse mesh (0.6 left 0.00-0.06 at legs 0/4; 0.75 and 0.85 gave an empty cutter outline)
 PKT = FE.PKT                            # back-sheet pocket (depth, |x|, z0, z1): spec back_sheet_pocket, derived from the legs' sweep at S 1.0
 SNX, SNW, SNT, SNZ, RIBD, SNG = CL.SNX, CL.SNW, CL.SNT, CL.SNZ, CL.RIBD, CL.SNG
 PINR = CL.PINR                          # printed crank pin r (Ø3)
@@ -512,7 +512,7 @@ def base_skin():
 # ---- body
 EYES = [(BO.CX - BO.EYE_DX, -50.0, BO.EYE_Z, "eye"), (BO.CX + BO.EYE_DX, -50.0, BO.EYE_Z, "eye"),     # x, back y, z
         (BO.CX - BO.SEYE_DX, -44.0, BO.SEYE_Z, "small-eye"), (BO.CX + BO.SEYE_DX, -44.0, BO.SEYE_Z, "small-eye")]
-# back y -50 / -44: the archived tools/assemble_jenscolt.py (flat face back, dome forward). jenscolt's front sensor (a dome
+# back y -50 / -44: the archived assemble_jenscolt.py, in git history (flat face back, dome forward). jenscolt's front sensor (a dome
 # on a stem in the mouth) is not placed: it held a sensor in his toy, here it did nothing (Morante, 2026-11-24)
 def eye_cups():
     cups = []
@@ -634,7 +634,7 @@ def body():
     b = one(unify(b, faces_only=True)); tick("unify")
     assert b.is_valid and len(b.solids()) == 1, f"body: valid {b.is_valid}, {len(b.solids())} solids"
     for Lg, what, g, at in CU.body_gaps(CU.mesh_of(b, 0.05, 0.3), legs, leg_frame, KC, CL.LIFTD, path=path, path_poses=[(KC, path)] + [(k, cpath) for k in range(0, 24, 2) if k != KC], path_legs=JT.PATH_LEGS):
-        need = 0.2 if what == "poses" else F.LEG_PATH.side if what == "path" else 0.1
+        need = 0.2 if what == "poses" else F.MOVING_PATH.side if what == "path" else 0.1
         print(f"    [body] leg {Lg} {what:8s} min gap {g:.2f} at {at}{'  FAIL' if g < need else ''}", flush=True)
     tick("leg gaps"); print(f"    [body] volume {b.volume:.1f} mm3, {len(b.faces())} faces, valid, 1 solid", flush=True)
     return b

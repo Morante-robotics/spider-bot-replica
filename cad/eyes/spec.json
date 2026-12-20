@@ -17,7 +17,7 @@
     17.65
    ],
    "unit": "mm",
-   "source": "tools/mesh_ref.py info cad/carcass-jenscolt/spideybot_eye.stl"
+   "source": "rh mesh info cad/carcass-jenscolt/spideybot_eye.stl"
   },
   "small-eye_extent": {
    "value": [
@@ -26,7 +26,7 @@
     7.36
    ],
    "unit": "mm",
-   "source": "tools/mesh_ref.py info cad/carcass-jenscolt/spideybot_small_eye.stl"
+   "source": "rh mesh info cad/carcass-jenscolt/spideybot_small_eye.stl"
   },
   "sensor_extent": {
    "value": [
@@ -35,7 +35,7 @@
     7.6
    ],
    "unit": "mm",
-   "source": "tools/mesh_ref.py info cad/carcass-jenscolt/spideybot_sensor.stl"
+   "source": "rh mesh info cad/carcass-jenscolt/spideybot_sensor.stl"
   },
   "fidelity": {
    "value": [
@@ -43,7 +43,7 @@
     0.06
    ],
    "unit": "fraction of each part's largest extent (p95, max), floors 1.0 / 2.0 mm",
-   "source": "tools/mesh_ref.py limits() (Morante, 2026-11-21: «mucho más laxas»; was 1 % / 2 % and own limits per part)"
+   "source": "rh mesh limits() (Morante, 2026-11-21: «mucho más laxas»; was 1 % / 2 % and own limits per part)"
   }
  },
  "references": [
@@ -60,7 +60,7 @@
   {
    "name": "source",
    "kind": "command",
-   "cmd": "{root}/.venv/bin/python tools/mesh_ref.py source {ws}/build.py",
+   "cmd": "{root}/.venv/bin/python -m robotics_harness.cad.mesh_ref source {ws}/build.py",
    "fail_regex": "^FAIL"
   },
   {
@@ -75,25 +75,25 @@
    "kind": "command",
    "fail_regex": "^FAIL",
    "timeout": 600,
-   "cmd": "{root}/.venv/bin/python tools/mesh_ref.py compare {ws}/out/eye.stl cad/carcass-jenscolt/spideybot_eye.stl --png {ws}/images/fidelity-eye.png --json {ws}/out/fidelity-eye.json"
+   "cmd": "{root}/.venv/bin/python -m robotics_harness.cad.mesh_ref compare {ws}/out/eye.stl cad/carcass-jenscolt/spideybot_eye.stl --png {ws}/images/fidelity-eye.png --json {ws}/out/fidelity-eye.json"
   },
   {
    "name": "fidelity-small-eye",
    "kind": "command",
    "fail_regex": "^FAIL",
    "timeout": 600,
-   "cmd": "{root}/.venv/bin/python tools/mesh_ref.py compare {ws}/out/small-eye.stl cad/carcass-jenscolt/spideybot_small_eye.stl --png {ws}/images/fidelity-small-eye.png --json {ws}/out/fidelity-small-eye.json"
+   "cmd": "{root}/.venv/bin/python -m robotics_harness.cad.mesh_ref compare {ws}/out/small-eye.stl cad/carcass-jenscolt/spideybot_small_eye.stl --png {ws}/images/fidelity-small-eye.png --json {ws}/out/fidelity-small-eye.json"
   },
   {
    "name": "fidelity-sensor",
    "kind": "command",
    "fail_regex": "^FAIL",
    "timeout": 600,
-   "cmd": "{root}/.venv/bin/python tools/mesh_ref.py compare {ws}/out/sensor.stl cad/carcass-jenscolt/spideybot_sensor.stl --png {ws}/images/fidelity-sensor.png --json {ws}/out/fidelity-sensor.json"
+   "cmd": "{root}/.venv/bin/python -m robotics_harness.cad.mesh_ref compare {ws}/out/sensor.stl cad/carcass-jenscolt/spideybot_sensor.stl --png {ws}/images/fidelity-sensor.png --json {ws}/out/fidelity-sensor.json"
   }
  ],
  "views": {
-  "cmd": "{root}/.venv/bin/python tools/mesh_ref.py views {out} --ref cad/carcass-jenscolt/spideybot_eye.stl cad/carcass-jenscolt/spideybot_small_eye.stl cad/carcass-jenscolt/spideybot_sensor.stl --parts {ws}/out/eye.stl {ws}/out/small-eye.stl {ws}/out/sensor.stl",
+  "cmd": "{root}/.venv/bin/python -m robotics_harness.cad.mesh_ref views {out} --ref cad/carcass-jenscolt/spideybot_eye.stl cad/carcass-jenscolt/spideybot_small_eye.stl cad/carcass-jenscolt/spideybot_sensor.stl --parts {ws}/out/eye.stl {ws}/out/small-eye.stl {ws}/out/sensor.stl",
   "images": [
    "{out}"
   ],

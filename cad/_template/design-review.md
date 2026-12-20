@@ -7,7 +7,7 @@ Each answer with the number or the picture that shows it, not «yes».
 | Fits: every face pair against `fits.py`, at the worst position | |
 | Strength: smallest section of every feature that takes force | |
 | Held: what stops each part in each direction (`RETAIN`) | |
-| Assembly: the steps as Morante's hands do them; how it comes apart | |
+| Assembly: the steps as the owner's hands do them; how it comes apart | |
 | Seats: every part fully home (section at full depth) | |
 | Print: orientation, overhang, where support goes, can pliers reach it, why each cavity exists | |
 | Marks: which, where, visible in which step | |

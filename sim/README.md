@@ -56,10 +56,10 @@ cranks stay inside the base read the 120 % carcass mesh and are archived at
 
 ## Walking in MuJoCo (check 21)
 
-[`../tools/mjcf_export.py`](../tools/mjcf_export.py) turns today's robot (the STLs of `cad/robot/out` and the mechanism
-in `cad/robot/verify.py` `WALK`) into a MuJoCo model; [`../tools/walk.py`](../tools/walk.py) lets it walk 4 s on a
-table and reports what the 24-pose sweep of `cad_verify` cannot see. It is `cad_verify`'s check 21 (full check only;
-GitHub Actions runs it on every push, `verify.yml`).
+`rh mjcf` turns today's robot (the STLs of `cad/robot/out` and the mechanism in `cad/robot/verify.py` `WALK`) into a
+MuJoCo model; `rh walk` lets it walk 4 s on a table and reports what the 24-pose sweep of `rh verify` cannot see. It is
+check 21 of `rh verify` (full check only; GitHub Actions runs it on every push, `verify.yml`). How the model is made:
+the harness's [simulation method](https://github.com/Morante-robotics/robotics-harness/blob/main/docs/method/simulation.md).
 
 - **Model.** Every part that never moves is one body on a free joint. The 4 cranks, 3 idlers, the transfer and the
   pinion are hinges tied by the real tooth counts (`drive.RATIO`). Each leg hangs on a gimbal at its pivot (yaw, and
@@ -67,47 +67,48 @@ GitHub Actions runs it on every push, `verify.yml`).
   `shells.leg_frame`, matched to 0.001 mm at the 24 poses by the tests. The N20 drives the pinion with its
   torque–speed line (stall 1.2 kg cm, 100 rpm free). Collision: each part's convex hull, or a CoACD decomposition where
   one hull is too coarse (cached in `cad/robot/out/mjcf/hulls`, ~3 min the first time on the Mac).
-- **What it answers.** Forward speed and stride per crank turn, against the legs' own quasi-static stride (the formula
-  of `toy_leg_3d.py`) and against `toy_leg_3d.py`'s CAD geometry scaled to the robot; whether it tips over; the
-  motor's torque margin at the worst moment; parts touching the table besides the feet; parts touching each other at
-  any degree of the crank turn (convex hulls first, then confirmed on the real meshes).
+- **What it answers.** Forward speed and stride per crank turn, against the legs' own quasi-static stride and against
+  `WALK["reference_stride"]`: 16.1 mm a turn, `toy_leg_3d.py`'s CAD geometry scaled to the robot; whether it tips
+  over; the motor's torque margin at the worst moment; parts touching the table besides the feet; parts touching each
+  other at any degree of the crank turn (convex hulls first, then confirmed on the real meshes).
 - **Computed, not measured.** The robot's mass (273 g): each printed part weighs what the slicer lays down for it
-  (walls and infill, no support) in the plates of [`../print/robot/`](../print/robot/), as `tools/print_report.py`
-  reads them; a part changed since its plate carries that plate's density over today's volume, and says so. The
-  bought parts weigh what their makers' datasheets say (`cad/cots/`: the N20 10 g, an LR44 cell 1.85 g). The
-  foot–table friction (0.35, PLA on wood) and the printed train's efficiency (70 %) are literature values; the N20's
-  line is its sellers' (stall 1.2 kg cm, 100 rpm free).
+  (walls and infill, no support) in the plates of [`../print/robot/`](../print/robot/), as `rh print-report` reads
+  them; a part changed since its plate carries that plate's density over today's volume, and says so. The bought parts
+  weigh what their makers' datasheets say (`cad/cots/`: the N20 10 g, an LR44 cell 1.85 g). The foot–table friction
+  (0.35, PLA on wood) and the printed train's efficiency (70 %) are literature values; the N20's line is its sellers'
+  (stall 1.2 kg cm, 100 rpm free).
 - **Direction.** The robot walks forward when the cranks turn counter-clockwise seen from its right side (the pins go
   down at the front): the opposite of `motion.py`'s pose order. The real robot does (motor powered, 2026-12-18). If
   it backs off, swap the N20's two leads.
 
 ```
-uv run python tools/mjcf_export.py cad/robot/verify.py            # writes cad/robot/out/mjcf/robot.xml, prints the masses
-uv run python tools/walk.py cad/robot/verify.py --json walk.json  # the check alone (~45 s); --reverse: leads swapped
+uv run rh mjcf cad/robot/verify.py                     # writes cad/robot/out/mjcf/robot.xml, prints the masses
+uv run rh walk cad/robot/verify.py --json walk.json    # the check alone (~45 s); --reverse: leads swapped
 ```
 
 ![The Spider-Bot walking in MuJoCo](images/walk.gif)
 
-## The MuJoCo model
+## The MuJoCo model and the viewer
 
-**[Download the model](https://github.com/Morante-robotics/spider-bot-replica/releases/download/mujoco-latest/spider-bot-mujoco.zip)**
-(release [`mujoco-latest`](https://github.com/Morante-robotics/spider-bot-replica/releases/tag/mujoco-latest)): the
-robot as check 21 simulates it, ready to open in MuJoCo. `spider-bot.xml` has the same bodies, joints, masses, motor
-and collision hulls, with the real printed parts shown (`meshes/`, one STL per part in its body's frame) and the
-hulls hidden in geom group 3; `masses.json` lists every part's mass and where it comes from. CI makes it from the CAD
-on every push to `main` that changes it (`tools/mjcf_export.py --publish`); it is not kept in git. Units SI; forward
-is −Y, up +Z.
+**[Open it in the browser](https://morante-robotics.github.io/spider-bot-replica/)**: the robot as check 21 simulates
+it, walking live (`rh viewer`). Push it, slow it down, put it on another floor, stop it at any crank pose, show each
+group of parts or the inside.
+
+**[Download the model](https://github.com/Morante-robotics/spider-bot-replica/releases/download/mujoco-latest/mujoco-model.zip)**
+(release [`mujoco-latest`](https://github.com/Morante-robotics/spider-bot-replica/releases/tag/mujoco-latest)): ready to
+open in MuJoCo. `robot.xml` has the same bodies, joints, masses, motor and collision hulls, with the real printed parts
+shown (`meshes/`, one STL per part in its body's frame) and the hulls hidden in geom group 3; `masses.json` lists every
+part's mass and where it comes from. CI makes both from the CAD on every push to `main` (`verify.yml`); they are not
+kept in git. Units SI; forward is −Y, up +Z.
 
 ```
-uv sync                                                  # once, at the repo root: installs mujoco
-uv run python sim/watch.py                               # downloads the model once, opens MuJoCo's viewer: it walks
-uv run python sim/watch.py --gif sim/images/walk.gif     # the clip above, from the camera that follows it
+uv run rh mjcf cad/robot/verify.py --publish sim/mujoco          # the model of CAD changes not yet pushed
+uv run python -m mujoco.viewer --mjcf=sim/mujoco/robot.xml       # MuJoCo's own viewer; then Simulation → Load key
+uv run rh viewer cad/robot/verify.py --model sim/mujoco          # the browser viewer, in cad/robot/out/viewer
 ```
 
-In the viewer: Space pauses; Backspace resets (then **Simulation → Load key** turns the motor on again); **Rendering
-→ Camera → follow** keeps the robot in frame; **Rendering → Group 3** shows the convex hulls that collide. Without
-this repo, any MuJoCo 3 opens the unzipped model: `python -m mujoco.viewer --mjcf=spider-bot.xml`, then **Load key**.
-To see CAD changes not yet pushed: `uv run python tools/mjcf_export.py cad/robot/verify.py --publish sim/mujoco`.
+In MuJoCo's viewer: Space pauses; Backspace resets (then **Simulation → Load key** turns the motor on again);
+**Rendering → Camera → follow** keeps the robot in frame; **Rendering → Group 3** shows the convex hulls that collide.
 
 ## Motor sizing (archived)
 

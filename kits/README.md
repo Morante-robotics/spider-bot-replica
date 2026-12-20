@@ -9,11 +9,11 @@ and how to know it is right, when to solder, the wiring and the first run.
 
 `notes.json` holds the text, written by hand; the page and its pictures are made from the CAD by:
 
-    uv run python tools/workshop_kit.py cad/robot/verify.py kits/assembly-manual --manual --notes kits/assembly-manual/notes.json
+    uv run rh kit cad/robot/verify.py kits/assembly-manual --manual --notes kits/assembly-manual/notes.json
 
 It prints `complete`, or the number of MISSING lines the notes still have to fill, and records what it was made from
 in `sources.json`: a change to the CAD, the fits, the plates or the notes makes it stale until it is made again
-(`python3 tools/fresh.py check`; CI and the pre-commit hook refuse a stale one in a milestone commit: a plate, a kit
+(`uv run rh fresh check`; CI and the pre-commit hook refuse a stale one in a milestone commit: a plate, a kit
 or the build log). `--embed --name <file>.html` writes a one-file
 copy to send to a phone.
 
@@ -29,7 +29,7 @@ One page per print-and-assemble step, used before the manual existed; each is ke
 | [04-s1-robot-batch-1](https://github.com/Morante-robotics/spider-bot-replica/tree/kits-archive-2026-12-13/kits/04-s1-robot-batch-1) | Robot batch 1 at S 1.0: base, mechanism, leg 0 | `kits-archive-2026-12-13` |
 
 A new step kit (a coupon or a test the manual does not cover) goes in `kits/<NN-step>/`:
-`uv run python tools/workshop_kit.py cad/robot/verify.py kits/<NN-step> --notes kits/<NN-step>/notes.json`.
+`uv run rh kit cad/robot/verify.py kits/<NN-step> --notes kits/<NN-step>/notes.json`.
 
 | Kit | Step |
 |---|---|

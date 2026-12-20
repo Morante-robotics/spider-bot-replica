@@ -2,7 +2,7 @@
 front tab screwed into the motor-u's ear 2), its snap lid, and the bought parts as hardware
 from their datasheets: 6 x AG13, 3 conical springs + nickel strip, SS12D00 switch, two 5 mm LEDs + resistors, JST-XH.
 
-    ../../.venv/bin/python power.py [--part cell-holder] [--fine]
+    uv run python power.py [--part cell-holder] [--fine]
 
 Every layout number is the plan's probe (layout.py, read by shells.CL), every clearance cad/fits.py.
 The drive interface (crank 4 slot, spine wall tops under the post, drive block / ear 2) is derived from the same probe
@@ -14,7 +14,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 for p in (ROOT, ROOT + "/cad", HERE):
     if p not in sys.path: sys.path.insert(0, p)
 from build123d import Box, Cylinder, Cone, Sphere, Pos, Rot, Align, Compound, Polygon, extrude, Plane
-from cad import common, fits as F
+from cad import fits as F
+from robotics_harness.cad import build as B
 from cad.cots import m3, ag13, ss12d00, jst_xh, led5
 import layout as FE
 import shells as SH
@@ -30,8 +31,8 @@ def iface():
     try:
         import drive
         if hasattr(drive, "POWER_IFACE"): return dict(drive.POWER_IFACE)
-    except ImportError:
-        pass
+    except ModuleNotFoundError as e:
+        if e.name != "drive": raise
     M, ZT, ZS, W, GW = 0.6, 12, 15, CL.W, CL.GW         # m 0.6, 12 T cranks/idlers, 15 T transfer small
     rp = lambda z: M * z / 2; rt = lambda z: M * z / 2 + M
     cc = lambda a, b: rp(a) + rp(b) + F.GEAR_BACKLASH / 2
@@ -258,11 +259,11 @@ HARDWARE = {"ag13-cells": cells, "cell-springs": springs, "nickel-strip": strip,
 def write_all(names=None, fine=False):
     for n in names or list(PARTS) + list(HARDWARE):
         sh = (PARTS.get(n) or HARDWARE[n])()
-        common.export(n, sh, OUT, fine=fine)
+        B.export(n, sh, OUT, fine=fine)
         print(f"    {n}: {len(sh.solids())} solid(s), valid {sh.is_valid}, {sh.volume:.0f} mm3"
               + (f", {sh.volume * 1.24e-3:.1f} g PLA" if n in PARTS else ""), flush=True)
 
 if __name__ == "__main__":
-    a = common.part_args(__doc__, {**PARTS, **HARDWARE})
+    a = B.part_args(__doc__, {**PARTS, **HARDWARE})
     write_all(a.part, a.fine)
     print(f"snap lip strain {EPS_SNAP * 100:.2f} %, post foot z {ZHP:.2f}, tab z {ZTB:.2f}, M3 y {HSYY:.2f}, notch to y {max(E2y1, B2y1) + NOTCH:.2f}")

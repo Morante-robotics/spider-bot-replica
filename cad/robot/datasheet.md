@@ -104,7 +104,7 @@ crank gear falls under 9 T. Printable minimums, measured on prints (`fits.py`, `
 | screw | M3 in Ø3.3 holes, `STEEL` 0.15 a side | `fits.STEEL` |
 | mark | engraved number, 3 mm | `MINIMUMS["mark"]` |
 
-Other fits: `LEG_PATH` 0.5 (moving leg to anything), `LEG_OPEN` 0.4, `WINDOW` 0.5, `GEAR_AXIAL` 0.8; `PRESS` (snap, c11 v2 2026-12-10) is `measured`; `SNAP_PIN` (leg bead over the crank pin, interference 0.05 a side, c1 v2 tube 4) is `measured`; `GEAR_TIP` is still `assumed` (never on a coupon).
+Other fits: `MOVING_PATH` 0.5 (moving leg to anything), `LEG_OPEN` 0.4, `WINDOW` 0.5, `GEAR_AXIAL` 0.8; `PRESS` (snap, c11 v2 2026-12-10) is `measured`; `SNAP_PIN` (leg bead over the crank pin, interference 0.05 a side, c1 v2 tube 4) is `measured`; `GEAR_TIP` is still `assumed` (never on a coupon).
 
 ## 2. Parts
 
@@ -142,24 +142,24 @@ falling (k 23, 22, …; the cranks turn −15° a pose, `crank_angle`), so the m
 
 ## 5. Check
 
-Last full `cad_verify` (`verify-result.txt`, 2026-11-28, `--jobs 1`): **PASS, 0 FAIL, 88 WARN** (listed there).
-Run from `cad/robot/` with `../../.venv/bin/python`:
+Last full `rh verify` (`verify-result.txt`, 2026-11-28, `--jobs 1`): **PASS, 0 FAIL, 88 WARN** (listed there).
+Run from `cad/robot/` with `uv run` (`build.py` with `python`):
 
 | Command | What | Time last recorded |
 |---|---|---|
 | `build.py` | every part into `out/` (watchdog `CAD_BUDGET`) | 41–47 s cold (2026-11-26, before D) |
-| `../../tools/cad_verify.py verify.py --out verify-result.txt --render images/verify` | full; add `--jobs 1` (the second process does not finish) | ≈ 4 min with `--jobs 1` (2026-11-28) |
+| `rh verify verify.py --out verify-result.txt --render images/verify` | full; add `--jobs 1` (the second process does not finish) | ≈ 4 min with `--jobs 1` (2026-11-28) |
 | same with `--smoke [--only <part>]` | rest pose only | seconds (not timed) |
 | same with `--quick --jobs 1` | no wall check, retention at the first step | not timed |
 
-A build or check over 60 s is a bug (`tools/timebudget.py`, `CAD_BUDGET` default 60, commit 3794e1a; `cad/METHOD.md` «Time budget»): the full check is over it.
+A build or check over 60 s is a bug (`robotics_harness.core.timebudget`, `CAD_BUDGET` default 60, commit 3794e1a): the full check is over it.
 
 ## 6. Lessons that still hold
 
 - Rebuild `out/` (`build.py`) after switching branches and before any check: stale STLs gave false FAILs.
 - One motion module: import `SH.motion` / `FE.motion`, never `cad.motion` (a second copy that the old fit check had not scaled).
 - Read a feature's comment before deleting it (the `END_REL` recess brought back the FAIL it was made for).
-- Each check asks its pair's own fit (leg ↔ crank `TURN`, leg ↔ other `LEG_PATH`, base `LEG_OPEN`), not a blanket 0.2.
+- Each check asks its pair's own fit (leg ↔ crank `TURN`, leg ↔ other `MOVING_PATH`, base `LEG_OPEN`), not a blanket 0.2.
 
 ## 7. Open
 

@@ -10,6 +10,6 @@ build123d code instead of meshes. Both parts lie on spines, so N1 bends them ont
 - `datasheet.md`: numbers, fidelity, simplifications.
 
 ```bash
-../../.venv/bin/python build.py [--sweep] [--edit] [--part leg-arm] [--fine]
-uv run python tools/rounds.py check cad/legs      # from the repo root: build + fidelity gates
+uv run python build.py [--sweep] [--edit] [--part leg-arm] [--fine]
+uv run rh rounds check cad/legs      # from the repo root: build + fidelity gates
 ```

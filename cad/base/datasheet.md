@@ -48,7 +48,7 @@ Every number is a named parameter; --sweep rebuilds S 0.65, wall 0.8x/1.2x, sect
 ## Commands
 
 ```bash
-../../.venv/bin/python build.py --sweep
-(cd ../.. && uv run python tools/rounds.py check cad/base)
-(cd ../.. && uv run python tools/rounds.py validate cad/base)
+uv run python build.py --sweep
+uv run rh rounds check cad/base
+uv run rh rounds validate cad/base
 ```

@@ -20,7 +20,7 @@ for p in (ROOT, HERE):
 from cad import fits as F
 import layout as FE
 
-TURN, LOC, STEEL, LP, WM = F.TURN.side, F.LOCATOR.side, F.STEEL.side, F.LEG_PATH.side, F.WALL_MIN
+TURN, LOC, STEEL, LP, WM = F.TURN.side, F.LOCATOR.side, F.STEEL.side, F.MOVING_PATH.side, F.WALL_MIN
 PIV, A_ALL = FE.PIV, FE.A_ALL
 PZ = float(PIV[0][2])                  # the pivot's height (all 8 legs)
 NPOSE = 24

@@ -3,8 +3,8 @@
 
 Part: base  a hollow bowl, open on top. Frame = jenscolt's (mm, Z up, forward = -Y, mirror plane x = CX).
 
-    ../../.venv/bin/python build.py            # out/base.stl + .step
-    ../../.venv/bin/python build.py --sweep    # S 0.65, wall 0.8x/1.2x, section scale 0.8x/1.2x: each one valid solid
+    uv run python build.py            # out/base.stl + .step
+    uv run python build.py --sweep    # S 0.65, wall 0.8x/1.2x, section scale 0.8x/1.2x: each one valid solid
 
 Structure (r01):
   skin   the bowl below the ledge: plan sections are superellipses (exponent N_FOOT .. N_TOP) whose half-widths follow two

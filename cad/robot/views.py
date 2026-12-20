@@ -1,23 +1,24 @@
 """Views for the judge (spec.json views): the robot and jenscolt's assembled meshes in the same four views and framing
-(tools/mesh_ref.py views). jenscolt's meshes are read here only, never by build.py or a gate.
+(rh mesh views). jenscolt's meshes are read here only, never by build.py or a gate.
 
-    ../../.venv/bin/python views.py <out.png>        # the robot, framed on the reference
-    ../../.venv/bin/python views.py --reference      # images/reference.png and out/reference.stl
-Reference: jenscolt's meshes assembled by the archived tools/assemble_jenscolt.py (read from the git tag, not restored:
+    uv run python views.py <out.png>        # the robot, framed on the reference
+    uv run python views.py --reference      # images/reference.png and out/reference.stl
+Reference: jenscolt's meshes assembled by the archived assemble_jenscolt.py, in git history (read from the git tag, not restored:
 8 legs, eyes, small eyes, sensor), moved to the robot frame ((v - ORIGIN) x S).
 """
 import os, sys, glob
 import numpy as np, trimesh
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-for p in (ROOT + "/tools", ROOT, ROOT + "/cad"):
+for p in (ROOT, ROOT + "/cad"):
     if p not in sys.path: sys.path.insert(0, p)
-import json, motion, mesh_ref
+import json, motion
+from robotics_harness.cad import mesh_ref
 S = float(json.load(open(os.path.join(HERE, "spec.json")))["dims"]["S_start"]["value"])
 REF = os.path.join(ROOT, "cad", "carcass-jenscolt")
 OUT = os.path.join(HERE, "out")
 
 def _archive():
-    """the archived tools/assemble_jenscolt.py (git tag pre-redesign-2026-11-17), read from git, not restored."""
+    """the archived assemble_jenscolt.py, in git history (git tag pre-redesign-2026-11-17), read from git, not restored."""
     import subprocess
     src = subprocess.run(["git", "show", "pre-redesign-2026-11-17:tools/assemble_jenscolt.py"], cwd=ROOT,
                          capture_output=True, text=True, check=True).stdout

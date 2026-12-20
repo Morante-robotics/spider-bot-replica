@@ -7,7 +7,7 @@ import numpy as np
 import trimesh
 from shapely.geometry import Point, box as box2
 from cad import fits
-from cad_verify import rod, tool
+from robotics_harness.cad.verify import rod, tool
 import drive as D
 
 CRANKS = [f"crank-{i+1}" for i in range(4)]; IDLERS = [f"idler-{i+1}" for i in range(3)]
@@ -44,19 +44,15 @@ SCREWS = {"axle-1": (10, [XH, *D.I[0]], [1, 0, 0]), "axle-2": (10, [XH, *D.I[1]]
           "strap-screw": (10, [D.STRAP_X, D.STRAP_Y, D.ZS1], [0, 0, -1]),
           **{f"keel-{k+1}": (L, [x, y, zh], [0, 0, 1]) for k, (x, y, zh, L) in enumerate(D.KEEL_SCREWS)}}
 PARTS = {**{n: {"stl": f"out/{n}.stl"} for n in PRINTED},
-         "n20-motor": {"mesh": motor(), "hardware": True, "label": "motor N20 3 V (caja metálica)",
-                       "label_en": "N20 motor 3 V (metal gearbox)",
-                       "hw": {"en": [[1, "N20 gear motor, 3 V, 100 rpm, metal gearbox, Ø3 D-shaft"]], "es": [[1, "motor reductor N20, 3 V, 100 rpm, caja metálica, eje en D de Ø3"]]}},
-         "n20-shaft": {"mesh": shaft(), "hardware": True, "fixed": True, "label": "eje del motor N20 (D Ø3)",
-                       "label_en": "N20 motor shaft (D Ø3)",
-                       "hw": {"en": [], "es": []}}}   # part of the bought motor; turns with the pinion (poses), so fixed here
+         "n20-motor": {"mesh": motor(), "hardware": True, "label": "N20 motor 3 V (metal gearbox)",
+                       "hw": {"en": [[1, "N20 gear motor, 3 V, 100 rpm, metal gearbox, Ø3 D-shaft"]]}},
+         "n20-shaft": {"mesh": shaft(), "hardware": True, "fixed": True, "label": "N20 motor shaft (D Ø3)",
+                       "hw": {"en": []}}}   # part of the bought motor; turns with the pinion (poses), so fixed here
 BUTTON = ("axle-1", "axle-2", "axle-3", "transfer-pin")      # ISO 7380 button heads, 2 mm hex key
 for n, (L, p, a) in SCREWS.items():
     b = n in BUTTON
-    PARTS[n] = {"mesh": m3(L, p, a, b), "hardware": True, "label": f"M3×{L:g} cabeza botón (ISO 7380)" if b else f"M3×{L:g} Allen",
-                "label_en": f"M3×{L:g} button head (ISO 7380)" if b else f"M3×{L:g} socket head",
-                "hw": {"en": [[1, f"M3×{L:g} button head screw (ISO 7380)" if b else f"M3×{L:g} socket head screw (ISO 4762)"]],
-                       "es": [[1, f"tornillo M3×{L:g} de cabeza de botón (ISO 7380)" if b else f"tornillo M3×{L:g} de cabeza cilíndrica con hueco hexagonal (ISO 4762)"]]}}
+    PARTS[n] = {"mesh": m3(L, p, a, b), "hardware": True, "label": f"M3×{L:g} button head (ISO 7380)" if b else f"M3×{L:g} socket head",
+                "hw": {"en": [[1, f"M3×{L:g} button head screw (ISO 7380)" if b else f"M3×{L:g} socket head screw (ISO 4762)"]]}}
 
 
 def _rx(a, c):
@@ -134,10 +130,10 @@ _A = [
 ]
 ASSEMBLY = _A
 _key = lambda n: np.asarray(SCREWS[n][1]) - np.asarray(SCREWS[n][2]) * (D.BTN_H if n in BUTTON else D.M3_HEAD_H)
-ACCESS = [*[{"at": n, "tool": tool("hex-key", _key(n), [-1, 0, 0]), "why": "2 mm hex key from -x (ISO 7380 button head)", "tool_en": "2 mm hex key", "tool_es": "llave Allen de 2 mm"}
+ACCESS = [*[{"at": n, "tool": tool("hex-key", _key(n), [-1, 0, 0]), "why": "2 mm hex key from -x (ISO 7380 button head)", "tool_en": "2 mm hex key"}
             for n in ("axle-1", "axle-2", "axle-3", "transfer-pin")],
-          {"at": "strap-screw", "tool": tool("hex-key", _key("strap-screw"), [0, 0, 1]), "why": "2.5 mm hex key from above", "tool_en": "2.5 mm hex key", "tool_es": "llave Allen de 2,5 mm"},
-          *[{"at": f"keel-{k+1}", "tool": tool("hex-key", [0, y, zh - D.M3_HEAD_H], [0, 0, -1]), "why": "2.5 mm hex key from below, base on its flank", "tool_en": "2.5 mm hex key", "tool_es": "llave Allen de 2,5 mm"}
+          {"at": "strap-screw", "tool": tool("hex-key", _key("strap-screw"), [0, 0, 1]), "why": "2.5 mm hex key from above", "tool_en": "2.5 mm hex key"},
+          *[{"at": f"keel-{k+1}", "tool": tool("hex-key", [0, y, zh - D.M3_HEAD_H], [0, 0, -1]), "why": "2.5 mm hex key from below, base on its flank", "tool_en": "2.5 mm hex key"}
             for k, (_x, y, zh, _L) in enumerate(D.KEEL_SCREWS)],
           {"at": "journal-cap", "tool": tool("finger", [0, D.Oy[3], D.CAP_Z1], [0, 0, 1], d=10.0), "why": "pressed down by hand on the plate"},
           {"at": "motor-u", "tool": tool("finger", [D.LUG_X0 + 1, D.I[1][0], D.UZ1], [0, 0, 1], d=6.0), "why": "pressed down by hand on the U's -x end"},
@@ -171,22 +167,16 @@ def _mark(i):                                       # crank i's engraved dots as
         p = os.path.join(d, "mark.stl"); export_stl(cut, p, tolerance=0.01, angular_tolerance=0.2)
         return trimesh.load(p, force="mesh")
 MARK_GEOM = {**{c: _mark(i) for i, c in enumerate(CRANKS)}, **{n: None for n in IDLERS + ["transfer", "pinion"]}}
-LABELS = {"es": {"spine": "columna", **{c: f"cigüeñal {i+1}" for i, c in enumerate(CRANKS)},
-                 **{n: f"engranaje loco {i+1}" for i, n in enumerate(IDLERS)}, "transfer": "engranaje doble", "journal-cap": "tapa de los ejes", "motor-u": "soporte del motor",
-                 "transfer-cheek": "mejilla y brida del motor",
-                 "pinion": "piñón", "n20-motor": "motor N20", "n20-shaft": "eje del motor N20", **{f"axle-{k+1}": f"eje del loco {k+1} (tornillo M3×10 de cabeza de botón)" for k in range(3)},
-                 "transfer-pin": "eje del engranaje doble (tornillo M3×16 de cabeza de botón)", "strap-screw": "tornillo de la brida (M3×10 de cabeza cilíndrica)",
-                 **{f"keel-{k+1}": f"tornillo de la quilla {k+1} (M3×{SCREWS[f'keel-{k+1}'][0]:g} de cabeza cilíndrica)" for k in range(2)}},
-          "en": {"spine": "spine", **{c: f"crank {i+1}" for i, c in enumerate(CRANKS)},          # builder names (tools/figures.py, the manual)
+LABELS = {"en": {"spine": "spine", **{c: f"crank {i+1}" for i, c in enumerate(CRANKS)},          # builder names (rh figures, the manual)
                  **{n: f"idler {i+1}" for i, n in enumerate(IDLERS)}, "transfer": "double gear", "journal-cap": "journal cap",
                  "motor-u": "motor holder", "transfer-cheek": "motor cheek and strap", "pinion": "pinion", "n20-motor": "N20 motor", "n20-shaft": "N20 motor shaft",
                  **{f"axle-{k+1}": f"idler axle {k+1} (M3×10 button head)" for k in range(3)},
                  "transfer-pin": "transfer pin (M3×16 button head)", "strap-screw": "strap screw (M3×10 socket head)",
                  **{f"keel-{k+1}": f"keel screw {k+1} (M3×{SCREWS[f'keel-{k+1}'][0]:g} socket head)" for k in range(2)}}}
 # a step that moves several parts as one body: its name in the manual's titles; "colour": drawn as one part in that colour
-# (the filament it is mostly made of); "how_en" replaces the approach in the title (tools/figures.py SUBASSEMBLY)
-SUBASSEMBLY = {tuple(SET): {"en": "spine assembly (steps 2–15)", "es": "conjunto de la columna (pasos 2–15)", "colour": "yellow", "how_en": "lower it into the base", "how_es": "bájalo sobre la base"},
-               ("n20-motor", "n20-shaft", "pinion"): {"en": "N20 motor with pinion", "es": "motor N20 con piñón"}}
+# (the filament it is mostly made of); "how_en" replaces the approach in the title (rh figures SUBASSEMBLY)
+SUBASSEMBLY = {tuple(SET): {"en": "spine assembly (steps 2–15)", "colour": "yellow", "how_en": "lower it into the base"},
+               ("n20-motor", "n20-shaft", "pinion"): {"en": "N20 motor with pinion"}}
 _A = D.A_ALL[0, 0]
 MEASURE = [{"what": "crank pin Ø3", "point": [8.0, float(_A[1]), float(_A[2])], "normal": [1, 0, 0],
             "from": [8.0, float(_A[1]) - D.PINR, float(_A[2])], "to": [8.0, float(_A[1]) + D.PINR, float(_A[2])], "nominal": 2 * D.PINR, "tol": 0.1, "tool": "caliper"},

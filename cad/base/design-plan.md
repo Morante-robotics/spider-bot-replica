@@ -1,6 +1,6 @@
 # base · plan
 
-Generated from `plan.json` by `tools/rounds.py validate`: edit the JSON, never this page.
+Generated from `plan.json` by `rh rounds validate`: edit the JSON, never this page.
 
 **jenscolt's base as one parametric bowl: skin, wall, rim and the front leg windows; his inside is left out (N2 puts our mechanism there).**
 
@@ -33,4 +33,4 @@ Level N1 · purpose: jenscolt's base as parameters: only the outer bowl, its rim
 | m1 | bowl skin and wall thickness separate parameters | visual |  | must |
 | m2 | the rim notches (leg windows) as named features, one parameter set mirrored left/right | visual |  | must |
 | n1 | not: build.py reads a mesh: the reference meshes are read only by the gates and the designer's probes | visual |  | must |
-| p1 | the default fidelity gate passes, the sweep's variants are valid solids, and the judge scores ≥ 0.70 against the mesh | morante |  | must |
+| p1 | the default fidelity gate passes, the sweep's variants are valid solids, and the judge scores ≥ 0.70 against the mesh | owner |  | must |

@@ -1,4 +1,4 @@
-"""Check 21 «walk» (tools/walk.py, tools/mjcf_export.py): the MuJoCo robot moves as the sweep says, its motor is the
+"""Check 21 «walk» (rh walk, rh mjcf) on the Spider-Bot: the MuJoCo robot moves as the sweep says, its motor is the
 N20's line, and the check fails on what would stop the real robot: the motor wired the wrong way round (it backs off),
 a motor too weak for the walk (it stalls), and two parts that touch while it walks.
 
@@ -13,13 +13,13 @@ import numpy as np
 import pytest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-sys.path.insert(0, os.path.join(HERE, ".."))
+ROOT = os.path.abspath(os.path.join(HERE, ".."))
 sys.path.insert(0, ROOT)
 mujoco = pytest.importorskip("mujoco")
-import cad_verify as CV  # noqa: E402
-import mjcf_export as MX  # noqa: E402
-import walk as W  # noqa: E402
+from robotics_harness.cad import verify as CV  # noqa: E402
+from robotics_harness.fab import print_report as PR  # noqa: E402
+from robotics_harness.sim import mjcf as MX  # noqa: E402
+from robotics_harness.sim import walk as W  # noqa: E402
 
 SPEC_PATH = os.path.join(ROOT, "cad", "robot", "verify.py")
 OUT = os.path.join(ROOT, "cad", "robot", "out")
@@ -51,6 +51,7 @@ def bare(spec):
 def test_legs_and_gears_move_as_the_sweep(spec, bare):
     """At each of the 24 crank poses every leg and gear sits where cad_verify's sweep puts it (shells.leg_frame,
     drive_verify.poses_interior), and the pins are on their legs."""
+    sys.path.insert(0, os.path.join(ROOT, "cad", "robot"))
     import drive
     md, m = bare
     d = mujoco.MjData(m)
@@ -133,7 +134,6 @@ def test_printed_parts_weigh_what_the_slicer_lays_down(spec):
     """2026-12-18 (Morante: «tienes todos los datos»): solid PLA made the robot 466 g; the sliced plates give each
     part its walls and infill. Bambu numbers unnamed G-code labels in object order: the red plate's first object is
     the body, 71.3 g, not the 129 g of its solid volume."""
-    import print_report as PR
     body = PR.object_masses(os.path.join(ROOT, "print", "robot", "robot-red-1.3mf"))
     assert {o["name"] for o in body} == {"body-0.stl", "leg-0-1.stl", "leg-4-2.stl", "leg-3-3.stl", "leg-7-4.stl"}
     b = next(o for o in body if o["name"] == "body-0.stl")

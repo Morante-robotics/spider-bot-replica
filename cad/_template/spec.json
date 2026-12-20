@@ -6,15 +6,32 @@
  "must_have": [],
  "must_not": [],
  "dims": {
-  "block_w": {"value": 10.0, "unit": "mm", "source": "build.py EXAMPLE_W"}
+  "block_w": {
+   "value": 10.0,
+   "unit": "mm",
+   "source": "build.py EXAMPLE_W"
+  }
  },
  "references": [],
- "src": ["build.py", "verify.py"],
+ "src": [
+  "build.py",
+  "verify.py"
+ ],
  "gates": [
-  {"name": "cad_verify", "kind": "cad_verify", "spec": "verify.py", "args": ["--smoke"]}
+  {
+   "name": "cad_verify",
+   "kind": "cad_verify",
+   "spec": "verify.py",
+   "args": [
+    "--smoke"
+   ]
+  }
  ],
  "views": {},
- "judge": {"enabled": false, "rubric": "looks"},
+ "judge": {
+  "enabled": false,
+  "rubric": "looks"
+ },
  "refine_rounds": 0,
- "asked": "Morante, 2026-11-19"
+ "asked": "<owner>, <date>"
 }

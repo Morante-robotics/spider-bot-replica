@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """jenscolt's eye domes as parameters: the large eye, the small eye and the front sensor.
 
-    ../../.venv/bin/python build.py            # the three parts into out/ (coarse STL + STEP), reference frames
-    ../../.venv/bin/python build.py --sweep    # also S 0.65, wall 0.8x / 1.2x, size 0.8x / 1.2x: each a valid solid
-    ../../.venv/bin/python build.py --fine     # fine STL
+    uv run python build.py            # the three parts into out/ (coarse STL + STEP), reference frames
+    uv run python build.py --sweep    # also S 0.65, wall 0.8x / 1.2x, size 0.8x / 1.2x: each a valid solid
+    uv run python build.py --fine     # fine STL
 
 One cup, revolved about its own axis (+Y, apex at the lowest Y, open end at the highest Y): a flat apex of radius
 RF, an elliptic dome of depth H rising to the outer radius R, then a straight wall to the length L, a wall of

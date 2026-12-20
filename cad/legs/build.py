@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """jenscolt's left leg rebuilt as parametric build123d code (pilot): leg-blade (L_leg1) and leg-arm (L_leg2).
 
-    ../../.venv/bin/python build.py            # both parts into out/ (coarse STL + STEP), in jenscolt's frame
-    ../../.venv/bin/python build.py --sweep    # also S 0.65, blade thickness and arm section scale 0.8x / 1.2x
-    ../../.venv/bin/python build.py --edit     # only the edit test: out/edit-*.stl, images/edit-demo.png
-    ../../.venv/bin/python build.py --fine     # fine STL
+    uv run python build.py            # both parts into out/ (coarse STL + STEP), in jenscolt's frame
+    uv run python build.py --sweep    # also S 0.65, blade thickness and arm section scale 0.8x / 1.2x
+    uv run python build.py --edit     # only the edit test: out/edit-*.stl, images/edit-demo.png
+    uv run python build.py --fine     # fine STL
 
 The shape comes only from the parameters below; their values were measured on jenscolt's meshes with
-`tools/mesh_ref.py sections` and plane sections / ray height maps in a scratch probe (never read here).
+`rh mesh sections` and plane sections / ray height maps in a scratch probe (never read here).
 
 Blade: a skin lofted along a spine (a cubic spline through 5 points) from 6 control sections (asymmetric
 superellipses, a cubic spline through each number along the spine) with rounded ends: 50 numbers. The arm's socket,
@@ -36,7 +36,7 @@ from scipy.interpolate import CubicSpline  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
-STL_TOL = {True: (0.02, 0.15), False: (0.05, 0.3)}       # same as cad/common.py (linear mm, angular rad)
+from robotics_harness.cad.build import STL_TOL  # noqa: E402   (linear mm, angular rad)
 
 # ============================================================================================================
 # BLADE (jenscolt spideybot_L_leg1.stl). Local frame: x across the blade, y its thickness (flat face at -y,

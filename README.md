@@ -10,7 +10,7 @@ a static display model, rebuilt as parametric CAD at full size (S 1.0) with the 
 **Hardware:** no microcontroller. One N20 gear motor turns four crankshafts that move the eight legs, six button
 cells (AG13) power it, and two 5 mm LEDs light the eyes. Full list: [`hardware.md`](hardware.md).
 
-<a href="https://morante-robotics.github.io/spider-bot-replica/"><img src="viewer/turntable.gif" width="480" alt="The whole robot as it stands today, turning while the legs walk through the 24 crank poses"></a>
+<a href="https://morante-robotics.github.io/spider-bot-replica/"><img src="build-log/images/turntable.gif" width="480" alt="The whole robot as it stands today, turning while the legs walk through the 24 crank poses"></a>
 
 *The robot as it stands today. **[Open it in 3D](https://morante-robotics.github.io/spider-bot-replica/)** in the
 browser: turn it, look inside, step the legs, see the check's warnings where they happen.*
@@ -24,9 +24,8 @@ browser: turn it, look inside, step the legs, see the check's warnings where the
    **Open items** list what is left. The [AI log](ai-log.md) records what was designed with AI help and how it was
    checked.
 
-The viewer runs the robot's MuJoCo model live in the browser; CI builds it from the CAD on every change. The
-manual is made from the CAD and the plates, and CI refuses a change that leaves it behind
-([`tools/fresh.py`](tools/fresh.py)).
+The viewer runs the robot's MuJoCo model live in the browser; CI builds it from the CAD on every push to `main`. The
+manual is made from the CAD and the plates, and CI refuses a change that leaves it behind (`rh fresh`).
 
 ## How it works
 
@@ -58,25 +57,26 @@ AG13 button cells (3 V) power the motor and the two LED eyes through a switch.
 | [cad/robot/](cad/robot/) | **The robot**: shells, legs, drive and power at S 1.0, with its full check and datasheet |
 | [cad/legs/](cad/legs/), [eyes/](cad/eyes/), [base/](cad/base/), [body/](cad/body/) | jenscolt's parts rebuilt as parameters (build123d), each checked against its mesh; `cad/robot` builds the printed parts from them |
 | [cad/carcass-jenscolt/](cad/carcass-jenscolt/) | jenscolt's model, unmodified (CC BY-NC-SA): the looks reference the conversions are measured against |
-| [cad/](cad/) | The conventions every design follows and [how a design is made and checked](cad/METHOD.md); [`_template/`](cad/_template/) to start a new design |
+| [cad/](cad/) | The conventions every design follows ([how a design is made and checked](https://github.com/Morante-robotics/robotics-harness/tree/main/docs/method)); [`_template/`](cad/_template/) to start a new design |
 | [cad/motion.py](cad/motion.py), [cad/fits.py](cad/fits.py) | The approved leg motion over a crank turn, and the measured clearances every design takes its holes and gaps from |
 | [print/](print/) | Print plates: `robot/` (one per colour; pick single parts in Bambu Studio) and the printed `coupons/` batches, with the standard print settings |
 | [kits/](kits/) | The [assembly manual](kits/assembly-manual/) of the whole robot, and the [archived step kits](kits/README.md) of the coupon and test prints |
-| [viewer/](viewer/) | The whole robot in 3D, walking live in MuJoCo: [open it in the browser](https://morante-robotics.github.io/spider-bot-replica/) |
 | [hardware.md](hardware.md) | The shopping list: motor, cells, springs, switch, connector, screws, LEDs |
 | [measurements.csv](measurements.csv) | Every caliper measurement of a printed part, the source of the fits |
 | [sim/](sim/) | The leg simulators that chose the toy leg, and the robot walking in MuJoCo (check 21; the model is a [download](sim/README.md#the-mujoco-model)) |
-| [tools/](tools/) | Scripts: `cad_verify.py` checks a mechanism before printing, `fresh.py` keeps the manual current, `rounds.py` runs a design in rounds, `mesh_ref.py` measures a part against its mesh, `bambu_plate.py` lays out and slices plates, `figures.py` and `workshop_kit.py` make the assembly sheets; `tests/` keeps them honest |
+| [tests/](tests/) | The project's own tests: bought parts, the robot's strength, bed chamfers and walk as they stand today |
 
 ## Run the code
 
-Install [uv](https://docs.astral.sh/uv/), then run `uv sync` here: it sets up Python 3.12 and every library at the
-versions in `uv.lock`. Then `uv run python tools/<script>.py --help`, or `uv run python build.py` in a CAD folder.
+Made with [robotics-harness](https://github.com/Morante-robotics/robotics-harness): its `rh` tools check a mechanism
+before printing (`rh verify`), run a design in rounds (`rh rounds`), lay out plates (`rh plate`), make the assembly
+manual (`rh kit`) and the viewer (`rh viewer`). Install [uv](https://docs.astral.sh/uv/), then run `uv sync` here: it
+sets up Python 3.12, the harness at the version `pyproject.toml` pins, and every library at the versions in `uv.lock`.
+Then `uv run rh --help`, or `uv run python build.py` in a CAD folder.
 
-Once per clone, turn on the pre-commit check that the manual is current in every milestone
-commit (one that touches a plate, a kit or the build log; CAD changes in between may leave it for later):
-`git config core.hooksPath .githooks`. `python3 tools/fresh.py check` names what is stale and the command that
-makes it again.
+Once per clone, turn on the pre-commit check that the manual is current in every milestone commit (one that touches a
+plate, a kit or the build log; CAD changes in between may leave it for later): `git config core.hooksPath .githooks`.
+`uv run rh fresh check` names what is stale and the command that makes it again.
 
 ## License
 

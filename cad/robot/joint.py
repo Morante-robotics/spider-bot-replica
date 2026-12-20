@@ -12,7 +12,7 @@ from scipy.spatial import ConvexHull
 from cad import fits as F
 
 C = np.array([0.0, -5.0])                         # the bowl's axis (x, y): the probe's polar centre
-LOC, WIN, TURN, LEGP = F.LOCATOR.side, F.WINDOW.side, F.TURN.side, F.LEG_PATH.side
+LOC, WIN, TURN, LEGP = F.LOCATOR.side, F.WINDOW.side, F.TURN.side, F.MOVING_PATH.side
 MIN = (Align.CENTER, Align.CENTER, Align.MIN)
 LO = (Align.MIN, Align.MIN, Align.MIN)
 # ---- front pins (body) and sockets (base): d2.py

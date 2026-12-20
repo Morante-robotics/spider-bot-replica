@@ -21,28 +21,28 @@ bottom, and to repeat any step. Write for that reader, not as a lab notebook.
    anchors.
 5. `## Open items` (at the end): the **only** list of what is left on the build: `| Pending | Came up in | Phase |`,
    the second column a link to the entry. Add a row when an entry leaves something open; remove the row (never
-   strike it out) when it is done, and say in the closing entry what it closed. Study, purchases and «Hecho cuando»
-   stay in the private Seguimiento, not here.
+   strike it out) when it is done, and say in the closing entry what it closed. Study, purchases and «done when»
+   stay in the private tracking sheet, not here.
 6. `## Glossary` (last): `| Term | Meaning | First in |`, terms in the order they first appear, each linking to that
    entry. Add a term the first time an entry needs it. No pictures here: a reader meets the glossary before the
    parts exist, so a picture of later parts confuses; terms are illustrated in the entries themselves.
 
 Place every figure where the reader is in the story: never show a part or result before the entry that makes it.
 
-**Split (since 2026-11-13):** each topic lives in its own file `build-log/<n>-<topic>.md` (a `# <Robot> · <Topic>`
+**Split:** each topic lives in its own file `build-log/<n>-<topic>.md` (a `# <Robot> · <Topic>`
 title, a line linking back to the index, then the `## <Topic>` section with its entries); `build-log.md` keeps the
 intro, Contents (linking into the files), Open items and Glossary. A new topic is a new numbered file and a new item
 in Contents. Links between files are relative (`3-legs-and-drive.md#anchor`, `../build-log.md#open-items`), and
 paths to images and CAD from a topic file start with `../`. Check that no link breaks before committing.
-Spider-Bot's topics: `1-workshop`, `2-carcass`, `3-legs-and-drive` (the first design, archived), `4-looks-first` (the
-design and its coupons), `5-final-assembly` (since 2026-12-13: every print and assembly of the robot itself).
+A typical set: `1-workshop` (printer, calibration plate), one file per design, then `N-final-assembly` (every print
+and assembly of the robot itself).
 
 **Keeping it small.** A topic file holds **one design**; a new design starts a new topic file. When a design or an
 entry is superseded, its entries collapse to the heading, the status line, the «In short» box, at most one figure and
 a `Full entry` link to the same anchor at an archive tag or commit SHA (a `blob/<tag-or-sha>/build-log/…` link, with
 the anchor checked to exist there). The full text stays in git; nothing is lost. Aim for at most ~60 KB per topic
 file, because agents read the latest one whole. Facts that other work needs (numbers, paths, accepted gaps) go to the
-design's `datasheet.md` (e.g. `cad/robot/datasheet.md`), not into Open items, whose rows are one short line each.
+design's `datasheet.md`, not into Open items, whose rows are one short line each.
 
 ## READMEs
 
@@ -51,11 +51,8 @@ never hold status, results, dates or history, which change: link to the build lo
 instead, and to generated files (e.g. `check-result.txt`) for numbers. Then a README only changes when its folder's
 files or their use change.
 
-- Root README: one row per capstone; its Status (Planned / In progress / Done) changes only when a capstone starts or
-  ends.
-- Capstone README: what the robot is, a goal picture, a link to the build log («Follow the build»), what each phase
-  covers (no status column), and one line per folder. `tools/` is one line: each script explains itself in its
-  docstring.
+- Project README: what the robot is, a goal picture, a link to the build log («Follow the build»), what each phase
+  covers (no status column), and one line per folder. Tools are the harness's (`rh --help`): no folder here.
 - No local paths (`/Users/…`) in any tracked file, including generated outputs: strip them before committing.
 
 ## Naming
@@ -89,7 +86,7 @@ files or their use change.
 
 Only the parts that apply. Headings `####` so they do not clutter the contents of GitHub's outline.
 
-- **Plain words first.** Explain a variable or mode the first time (`r`, `H`, `XC`, «slides at crank»…) or leave it
+- **Plain words first.** Explain a variable or mode the first time (`r`, `H`, a mode name…) or leave it
   in the reproduce block. No internal jargon in the summary.
 - **Tables:** at most ~5 columns in the text. Wider tables, raw search ranges, parameter dumps and command lines go
   into `<details><summary>…</summary>` (blank line after `<summary>` so Markdown renders inside).
@@ -100,7 +97,7 @@ Only the parts that apply. Headings `####` so they do not clutter the contents o
 - **When a later entry reverses a decision,** set the old entry's status to ↩️ and add one line under its decision
   linking to the new one. When an entry closes an open item, remove its row from Open items and say so in the entry. When an entry stops
   being the one in progress, drop its Next section (its items stay in Open items).
-- English.
+- In the language of harness.toml `[owner] docs_language`.
 
 ## Figures
 
@@ -138,12 +135,12 @@ photo. A diagram is drawn to explain one thing, with labels and arrows; a plain 
 | A failure | The part as designed beside what happened, with the problem circled and a one-line label. |
 
 How:
-- Make them with `tools/figures.py`, the house style: `draw()` renders meshes with correct depth and outlines,
+- Make them with `rh figures` (the harness's `core/figures.py`), the house style: `draw()` renders meshes with correct depth and outlines,
   `assembly_steps()`, `exploded()` and `measure_sheet()` make the standard figures from a design's `cad_verify`
-  spec (`python tools/figures.py <spec> <dir> [--lang es]`), `callout()`, `side_labels()` and `move_arrow()` add
+  spec (`uv run rh figures <spec> <dir>`), `callout()`, `side_labels()` and `move_arrow()` add
   labels and arrows. Never matplotlib's 3D axes (`Poly3DCollection`): they sort whole parts, so a part behind another
-  is drawn on top (the gear train test figure, 2026-11-12). A schematic can be a hand-drawn SVG.
-- The script goes next to the CAD code (or `tools/`), so the figure can be made again when the design changes.
+  is drawn on top. A schematic can be a hand-drawn SVG.
+- The script goes next to the CAD code, so the figure can be made again when the design changes.
 - One idea per diagram. Large readable labels (≥ 10 pt at the width it shows), plain names (the part names used in
   the text), consistent colours for the same part across the figures of an entry, white background.
 - Look at every diagram before using it (Read the PNG): nothing overlaps, every label points at the right thing.

@@ -54,8 +54,8 @@ STEP ≈ 10 MB (the knurl teeth), build ≈ 57 s (target 15 s: the knurl and the
 ## Commands (from this folder)
 
 ```bash
-../../.venv/bin/python build.py            # out/body.stl + .step
-../../.venv/bin/python build.py --bare     # skin and wall only
-../../.venv/bin/python build.py --sweep    # S 0.65, wall and section scale 0.8x / 1.2x
-(cd ../.. && uv run python tools/rounds.py check cad/body)
+uv run python build.py            # out/body.stl + .step
+uv run python build.py --bare     # skin and wall only
+uv run python build.py --sweep    # S 0.65, wall and section scale 0.8x / 1.2x
+uv run rh rounds check cad/body
 ```

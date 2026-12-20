@@ -3,13 +3,12 @@
 They are `bench` parts (a jig used on the bench, not in the machine): only integrity (closed solid, walls, bed) and the
 print check apply. No motion, joints or retention exist between coupons; the fits they prove are in README.md's table.
 
-    ../../.venv/bin/python ../../tools/cad_verify.py verify.py --smoke
+    uv run rh verify cad/coupons/verify.py --smoke
 """
 import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
 sys.path.insert(0, os.path.join(HERE, "..", ".."))
 from cad import design  # noqa: E402
 B = design(os.path.basename(HERE))
@@ -38,19 +37,19 @@ MARKS = {}
 ACCESS = []
 PRINT_ORIENT = {}
 SECTIONS = []
-LABELS = {"es": {"c1-leg-snap": "cupón enganche pierna", "c2-motor-seat": "cupón asiento motor",
-                 "c3-gear-tip": "cupón punta de engranaje", "c4-pilots": "cupón pilotos M3",
-                 "c5-seats": "cupón asientos de cabeza", "c6-marks": "cupón números grabados",
-                 "c7-leg-turn": "cupón giro pierna-pin", "c8-neighbour": "cupón vecinos",
-                 "c9-leg-window": "cupón ventana de pierna", "c10-dshaft": "cupón eje en D", "c11-snap": "cupón enganche cuerpo-base",
-                 "c12-cell-lid": "cupón tapa de pilas", "c14-joint": "cupón unión cuerpo-base",
-                 "c15-front": "cupón unión delantera (ganchos y tornillos)", "g5-guide": "cupón guía de pata (poste, copa, ranura)",
-                 "g5-stub": "trozo de pata con ranura (solo)"}}
+LABELS = {"en": {"c1-leg-snap": "leg snap coupon", "c2-motor-seat": "motor seat coupon",
+                 "c3-gear-tip": "gear tip coupon", "c4-pilots": "M3 pilot coupon",
+                 "c5-seats": "head seat coupon", "c6-marks": "engraved numbers coupon",
+                 "c7-leg-turn": "leg-on-pin turning coupon", "c8-neighbour": "neighbour gap coupon",
+                 "c9-leg-window": "leg window coupon", "c10-dshaft": "D-shaft coupon", "c11-snap": "body-on-base snap coupon",
+                 "c12-cell-lid": "cell lid coupon", "c14-joint": "body-on-base joint coupon",
+                 "c15-front": "front joint coupon (hooks and screws)", "g5-guide": "leg guide coupon (post, cup, slot)",
+                 "g5-stub": "leg stub with its slot (alone)"}}
 MEASURE = []
 
 
 # ---- separate pieces of one coupon must not touch or come within NEIGHBOUR of each other in print layout (c11 batch 1 lesson:
-# the finger piece's grip overlapped the wall piece's footprint and they printed fused). Standalone:  ../../.venv/bin/python verify.py
+# the finger piece's grip overlapped the wall piece's footprint and they printed fused). Standalone:  uv run python verify.py
 # Exempt by design: coupons whose pieces are a pair placed at a tested gap (c8: gaps 0.05-0.15;).
 PAIR_BY_DESIGN = {"c8-neighbour"}
 C14_REST_TOL = 0.05    # mm3: the coupon's rings may overlap each other at rest by no more than the robot's own body x base does

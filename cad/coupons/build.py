@@ -11,13 +11,13 @@ engraved (or edge notches where a face is too thin), flat, no support. Print tab
   c6-marks        engraved numbers 1-4 at the real size, 3 depths (drive.MARK_DEPTH)
   c7-leg-turn     leg end tube turning on the crank pin (fits.TURN), 3 bores
   c8-neighbour    two parts side by side, 3 gaps (fits.NEIGHBOUR)
-  c9-leg-window   leg neck in an open-top window, 3 widths (fits.LEG_OPEN / LEG_PATH)
+  c9-leg-window   leg neck in an open-top window, 3 widths (fits.LEG_OPEN / MOVING_PATH)
   c10-dshaft      pinion D-bore on the motor's D-shaft (fits.DSHAFT), 3 bores
   c11-snap        body <-> base front snap: finger + hook on the base's rib (fits.PRESS), 3 rib depths
   c12-cell-lid    cell lid lip bump in the holder's groove (power.py, fits.PRESS), 3 bump heights
 
 Frame: each part in its print position, z = 0 is the bed.
-    ../../.venv/bin/python build.py [--part c1-leg-snap] [--fine]
+    uv run python build.py [--part c1-leg-snap] [--fine]
 """
 import os
 import sys
@@ -28,10 +28,10 @@ from build123d import Box, Cylinder, Pos, Rot, Plane, Polygon, extrude, Align, C
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROBOT = os.path.join(HERE, "..", "robot")
 sys.path.insert(0, os.path.join(HERE, "..", ".."))
-sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
 sys.path.insert(0, ROBOT)
-import timebudget  # noqa: E402
-from cad import common, fits as F  # noqa: E402
+from robotics_harness.cad import build as B  # noqa: E402
+from robotics_harness.core import timebudget  # noqa: E402
+from cad import fits as F  # noqa: E402
 import shells as SH  # noqa: E402   (the robot's numbers: read, never copied)
 import drive as D  # noqa: E402
 
@@ -288,7 +288,7 @@ def c8_neighbour():
 
 
 # ---------------------------------------------------------------- c9: open-top window
-WIN_STEPS = [F.LEG_PATH.side - 0.10, F.LEG_PATH.side, F.LEG_PATH.side + 0.10]   # the robot's value (0.5) in the middle: a «0.5 rubs» result has a step above it
+WIN_STEPS = [F.MOVING_PATH.side - 0.10, F.MOVING_PATH.side, F.MOVING_PATH.side + 0.10]   # the robot's value (0.5) in the middle: a «0.5 rubs» result has a step above it
 BAR_W = 2 * W                                                          # stand-in for the leg's neck: a 4 mm strip
 
 
@@ -560,7 +560,7 @@ def c14_joint():
     pin = Pos(0, 0, 0) * (cylz(0, 0, JT.PIN_R, 0, TPIN_L - JT.PIN_CH) + Pos(0, 0, TPIN_L - JT.PIN_CH) * Cone(JT.PIN_R, JT.PIN_R - JT.PIN_CH, JT.PIN_CH, align=(Align.CENTER, Align.CENTER, Align.MIN)))
     bb2 = bar.bounding_box()
     pin = Pos(bb2.min.X + JT.PIN_R, bb2.max.Y + C14_GAP + JT.PIN_R, 0) * pin
-    a.tessellate(*common.STL_TOL[False])    # the base meshed alone first: meshed in one pass with the others its STL came out with a hairline gap
+    a.tessellate(*B.STL_TOL[False])    # the base meshed alone first: meshed in one pass with the others its STL came out with a hairline gap
     return compound(b, a, bar, pin)
 
 
@@ -644,7 +644,7 @@ def c15_front():
     ap = Pos(0, 0, -ap.bounding_box().min.Z) * ap
     bb = bp.bounding_box(); ab = ap.bounding_box()
     ap = Pos(bb.max.X - ab.min.X + C15_GAP, bb.min.Y - ab.min.Y, 0) * ap
-    bp.tessellate(*common.STL_TOL[False]); ap.tessellate(*common.STL_TOL[False])    # each meshed alone first (c14: in one pass a hairline gap came out)
+    bp.tessellate(*B.STL_TOL[False]); ap.tessellate(*B.STL_TOL[False])    # each meshed alone first (c14: in one pass a hairline gap came out)
     return compound(bp, ap)
 
 
@@ -727,11 +727,11 @@ PARTS = {"c1-leg-snap": c1_leg_snap, "c2-motor-seat": c2_motor_seat, "c3-gear-ti
 
 
 def main():
-    args = common.part_args(__doc__, PARTS)
+    args = B.part_args(__doc__, PARTS)
     for name in args.part or PARTS:
         timebudget.reset(name)
         with timebudget.stage(name):
-            common.export(name, PARTS[name](), OUT, fine=args.fine)
+            B.export(name, PARTS[name](), OUT, fine=args.fine)
 
 
 if __name__ == "__main__":

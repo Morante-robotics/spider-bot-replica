@@ -11,22 +11,23 @@ Each module gives:
   * cutout(..., fit=...): the printed pocket or hole it goes into, with the cad/fits.py fit today's code uses;
   * keepout(...): the room it needs besides its body (wires and leads, lever travel, a hex key along the screw axis).
 
-Constants are plain numbers, importable without build123d (a check that never builds does not pay its import);
-body/cutout/keepout import build123d when called. A design imports the constants instead of typing them:
+Constants are plain numbers, importable without build123d; body/cutout/keepout import build123d when called. A design
+imports the constants instead of typing them:
 
-    from cad.cots import n20, m3
-    U_W = n20.W + 2 * fits.MOTOR_SEAT.side + 2 * WALL
+    from cad.cots import m3
+    hole = m3.HOLE_D
 
-`problems()` lists every module that lacks a field or whose SOURCE is not in hardware.md; tools/tests/test_cots.py
-runs it.
+`problems()` lists every module that lacks a field or whose SOURCE is not in hardware.md; tests/test_cots.py runs it.
+A new bought part goes into hardware.md first, then a module here (every .py in this folder is one).
 """
+import importlib
 import os
+import pkgutil
 import re
 
-from . import ag13, jst_xh, led5, m3, n20, ss12d00
-
-ALL = {"n20": n20, "ag13": ag13, "ss12d00": ss12d00, "m3": m3, "jst_xh": jst_xh, "led5": led5}
-HARDWARE_MD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "hardware.md")
+HERE = os.path.dirname(os.path.abspath(__file__))
+ALL = {m.name: importlib.import_module(f"{__name__}.{m.name}") for m in pkgutil.iter_modules([HERE])}
+HARDWARE_MD = os.path.join(HERE, "..", "..", "hardware.md")
 REQUIRED = ("ITEM", "SOURCE", "MEASURED_ON_ARRIVAL", "MEASURED", "body", "cutout", "keepout")
 
 

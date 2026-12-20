@@ -14,4 +14,4 @@ Hardware: none.
 
 ## Rebuild and check
 
-`../../.venv/bin/python build.py --sweep`, then `uv run python tools/rounds.py check cad/base` from the repo root. See [the CAD rules](../README.md#from-a-mesh).
+`uv run python build.py --sweep`, then `uv run rh rounds check cad/base` from the repo root. See [the CAD rules](../README.md#from-a-mesh).

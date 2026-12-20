@@ -1,7 +1,7 @@
 """Measured fits for the Spider-Bot's printed parts: the one place where clearances live.
 
 Every `build.py` takes its clearances from here instead of typing a number, and every `verify_*.py` spec declares
-its joints with these fits (`JOINTS` in `tools/cad_verify.py`), so the verifier fails any joint that is tighter than
+its joints with these fits (`JOINTS`), so `rh verify` fails any joint that is tighter than
 what was measured on a real print. Base v1 (2026-11-13) failed because its cap had 0.3 mm a side typed by hand,
 below the measured 0.5: that cannot happen again if the number comes from here.
 
@@ -12,7 +12,6 @@ When a print gives a new value, change it here, say where it was measured, and r
 
 All values for Bambu PLA Basic, 0.4 mm nozzle, 0.20 mm layers, on the P2S, with the default X-Y compensation (0).
 
-    import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))   # from cad/<design>/
     from cad import fits
     bore = fits.bore(4.0, fits.TURN)          # Ø4 journal → Ø4.5 hole
     window = leg_w + 2 * fits.WINDOW.side     # 0.5 mm a side
@@ -50,14 +49,14 @@ PIN_SOCKET = Fit("printed Ø4 locating pin in its printed socket (located, not t
                  "(0.20 a side; TURN 0.25 had play), Morante; measurements.csv")
 GEAR_AXIAL = Fit("spinning gear face to a stationary printed face, at the worst position of every loose part", 0.8,
                  "measured", "test cap v2.1, 2026-11-12 (0.25 mm jammed the train, v2 cap)")
-LEG_PATH = Fit("moving leg to anything it sweeps past", 0.5, "measured",
+MOVING_PATH = Fit("moving part (a leg) to anything it sweeps past", 0.5, "measured",
                "coupon c9, 2026-12-04: 0.40/0.50/0.60 a side all clear a 4.0 strip, no rubbing. The WINDOW: test leg v2 swung in its fork with 0.5 a side (2026-11-11). Was 0.8, base v1's "
                "LEG_CLR, never printed; lowered with Morante, 2026-11-21 («relaja las condiciones»). Coupon in the "
                "robot's batch")
 LEG_OPEN = Fit("moving leg neck in an open-top window: the leg is located by its pin, the window only clears it, "
                "a rub is sanded", 0.4, "measured",
                "coupon c9, 2026-12-04: 0.40/0.50/0.60 a side all clear a 4.0 strip, no rubbing. Morante, 2026-11-23: «Se laxo con tolerancias muy pequeñas en sitios no críticos»; leg-3 cleared the "
-               "base's neck window by 0.41 a side against LEG_PATH 0.5. Coupon in the robot's batch")
+               "base's neck window by 0.41 a side against MOVING_PATH 0.5. Coupon in the robot's batch")
 NEIGHBOUR = Fit("two fixed printed parts side by side, with no joint between them (only must not touch once "
                 "printed)", 0.15, "measured",
                 "coupon c8, 2026-12-05: 0.05 and 0.10 welded, 0.15 separated (was 0.1, Morante, 2026-11-21, "
@@ -97,6 +96,24 @@ MODULE_MIN = 1.0
 GEAR_BACKLASH = 0.20
 # first layers come out wider (elephant's foot): add this to a fit that sits on the bed, or chamfer the edge 0.4 mm
 FIRST_LAYER = 0.2      # assumed (agent rule), not measured
+
+# Snap calibrations (rh strength, check 20): a coupon that put a snap on at one step and failed at the next.
+from robotics_harness.cad.strength import SnapCal  # noqa: E402
+# Coupon c1 v2 (2026-12-10, measurements.csv): the leg's end tube on the real crank pin r 2.143 (Ø4.29), bore 2.416
+# (shells.BORE_R[0]), wall WALL_MIN 2.0, slit up, tube lying along print x: hoop stress opposite the slit in the layer
+# plane. Interference 0.05 a side went on, held and turned; 0.10 / 0.15 / 0.20 would not go on (batch 1: 0.29 / 0.34 /
+# 0.46 neither).
+C1_PIN_R, C1_BORE_R, C1_WALL = 2.1429, 2.4162, 2.0
+SNAP_CAL = {
+    "c1": SnapCal("c-ring", {"r_in": C1_PIN_R - 0.05, "r_out": C1_BORE_R + C1_WALL, "interference": 0.05},
+                  {"r_in": C1_PIN_R - 0.10, "r_out": C1_BORE_R + C1_WALL, "interference": 0.10}, 0.0,
+                  "coupon c1 v2, 2026-12-10: 0.05 a side snapped on; 0.10 would not go on"),
+    # Coupon c11 v2 (2026-12-10): the body's front finger (shells.SNT 1.143 thick, hook at SNZ, root at FING_Z0: 22.14
+    # free) over the base's rib; the hook's tip sits WINDOW 0.5 off the wall, so it deflects rib depth - 0.5. Ribs 1.29,
+    # 1.49, 1.69 all went on (1.29 pops off: retention, not strain). Printed flat: bending stress in the layer plane.
+    "c11": SnapCal("cantilever", {"t": 1.1429, "length": 22.143, "deflection": 1.6857 - 0.5}, None, 0.0,
+                   "coupon c11 v2, 2026-12-10: rib 1.69 went on (all three did)"),
+}
 
 ALL = {name: value for name, value in globals().items() if isinstance(value, Fit)}
 
