@@ -113,6 +113,11 @@ SNAP_CAL = {
     # 1.49, 1.69 all went on (1.29 pops off: retention, not strain). Printed flat: bending stress in the layer plane.
     "c11": SnapCal("cantilever", {"t": 1.1429, "length": 22.143, "deflection": 1.6857 - 0.5}, None, 0.0,
                    "coupon c11 v2, 2026-12-10: rib 1.69 went on (all three did)"),
+    # Coupon c15 (2026-12-20): the real body's front finger (joint.py FING_T 2.0 x 7.14, root z 35 to the foot's top z 18.6, hook
+    # HOOK_OVER 0.50 over the rib: 0.33 % strain) on the real base's rib, printed roof-down like the body (the finger bends across
+    # the layers). Two clicks, 2 kg at the rim, 10 N on the seam in four directions, off only when unscrewed. Beam 16.4 free.
+    "c15": SnapCal("cantilever", {"t": 2.0, "length": 16.4, "deflection": 0.3003}, None, 1.0,
+                   "coupon c15, 2026-12-20: the real finger (2.0 x 7.14, 0.33 %) went on twice, held 2 kg and 10 N, came off only unscrewed"),
 }
 
 ALL = {name: value for name, value in globals().items() if isinstance(value, Fit)}

@@ -6,6 +6,17 @@ the file named next to it. How it got here: [Top-down redesign, phases 1–3](..
 
 ## 0. Where we stopped (2026-12-18, start here; the 2026-11-28 notes follow)
 
+**Decided, not planned yet (Morante, 2026-12-20, robot batch 2).** (1) Base printed tilted 50° (`@0,50,0`), all four
+plates in one go: «50°, todo de una vez» (offered: base first and re-test g5 on it; on its side like the coupons, 38 %
+support; 55°). Follows: the base's cups, pin sockets and rib catches print with layers c15/g5 did not test; watch the
+blue plate's first layers (edge contact, held by the tree support). (2) «Todas las placas se preparan con todas las
+piezas. Después me dices lo que tengo que seleccionar para imprimir. Reutilizaré lo que ya tenga. Pero las placas tienen
+que ser únicas por color, o las mínimas posibles»: full plates, one per colour (red two: the bed is too small); the
+manual names the objects to select.
+(3) Looks of batch 2, on round r01's views next to jenscolt and r00 (judge 0.65; the base's leg-post cups stand 4 mm out
+of the bowl under the mouth, a flat strip in the front view) and the MuJoCo viewer: «Tal cual» (offered: round the bowl
+over the cups first, not evaluated). Follows: p1 accepted by Morante; print batch 2 as plated.
+
 **Modelled 2026-12-18 (plan.json, PLAN gate passed; `joint.py`; full check PASS, 0 FAIL, 93 WARN): body-on-base joint A + C** (Morante, 2026-12-16; c14 came off with
 one finger). **A** front hooks 2.0 thick (grown backward), catch face at 45° on hook and rib, overlap cut to 0.50 over the
 rib (0.33 % strain, ≈ 4.9 N per hook; the screws carry the load); the base's front ribs rooted to the wall at every x.
@@ -42,7 +53,12 @@ u −7.5 (`NOTCH_U`). Grams (PLA 1.24 g/cm³): base 30.6, body 126.5, posts 4.8.
 
 **Step state (2026-12-20: c15 + g5 printed and passed all 15 tests, [entry](../../build-log/5-final-assembly.md#coupons-c15-and-g5-the-joint-front-and-the-leg-guide)):** coupons `c15-front`, `g5-guide`, `g5-stub` built (`cad/coupons`, check 0 FAIL); plate `print/coupons/coupons-c15-g5.3mf` 18.0 g, 58 min, support 0.08 g (stub and left cup without support, c15 base piece threshold 20°); pre-print review APPROVE (risk: the bridges over the stub's slot and the left cup's socket roof may sag a little; the tests show it); kit 06 (`kits/06-c15-g5`, Spanish copy in Montaje) sent with «imprime». `rounds.py ready`: only m14 FAILs (the reference views, a code behaviour the blind judge cannot see; unverified since r00, holds in `views.py`). Next: the new body and base, robot batch 2.
 
-**Open.** m14 as a code check; one WARN not traced: a sliver on the
+**Open.** Harness lessons (for step-close): (i) `rh rounds ready` took r00 (2026-11-23, a design that no longer
+exists: before joint A + C and the leg guide) as the best round over r01 (the printed design, 0.65 vs 0.66, judge
+noise) and said «run best», which would have restored November's source; rounds should be tied to the design they
+scored (r00 moved to the private `archivo/rounds-robot-r00-2026-11-23`). (ii) `--owner-looks` turns every «visual» must
+into the owner's word, also ones that are not looks (screw lengths, wire paths, walls). (iii) the coordinator asked for
+p1 with no pictures and a stale judge score: p1 always comes with the current round's views and the walk viewer. (v) r01's score leaves j2 (check 16 seat: 0.002 mm³ ≤ 0.05) and g10 (keep-in) «pending» though the full check carries them, and marks j5, j6, j7, j11, m14 «failed» that the files verify (check 15 features 99-100 %, wire slots at x 0 vs bosses at ±8.57 r 4.2, checks 14/17 ok, Ø8.4 = 6.0 + 2 × 1.2, rib-root sections SF 147, views.py --reference); checked by hand 2026-12-20. s4 «at most 2 screw lengths» is superseded by Morante's decisions (M3×6 front screws 2026-12-18, M3×16 transfer axle). (iv) `verify.py` hard-codes the print orientations (`PRINT_ORIENT`, `_LEG_ORIENT`), so the batch-2 re-slice (2026-12-20: base @0,50,0, legs ∓130) left checks 6/19/20/21 on the old ones until synced by hand; the check should read them from the `"sliced"` plates, or fail when they differ. m14 as a code check; one WARN not traced: a sliver on the
 body, 0.2 mm² section at (−40.2, −1.0), z 24.5–26.5; builds over the 60 s rule when cold (base 162 s, body 89 s); verify-result lists leg-3 × crank-4 «ok» at fit 0.18 against 0.25, to trace.
 
 ### 2026-11-28 notes

@@ -1,39 +1,43 @@
 {
  "title": "Spider-Bot Replica: assembly manual",
- "what": "A 3D-printed walking spider robot, 225 mm across the legs: a red body and eight red legs, a blue base, and a yellow gear mechanism inside. One N20 motor turns four cranks through a gear train; each leg snaps onto a crank pin and walks as the cranks turn. Six AG13 button cells (3 V) feed two LED eyes and the motor through a slide switch. No nuts, no steel pins: every screw is M3 and cuts its own thread in the plastic. Status: the base, the mechanism (steps 1-18, 27-32, 36) and leg 0 have been built and run. Legs 1 to 7, the body and the electronics (steps 19-22, 24-26, 33-35, 37-40) are designed and checked in CAD but not built yet, so those steps are untested: if one does not fit, please report it. The robot's looks are based on «Spidey-Bot» by jenscolt (https://www.thingiverse.com/thing:5196618), licensed CC BY-NC-SA. This manual and the parts derived from that design are also licensed CC BY-NC-SA 4.0: share and adapt them with credit and under the same licence, not for commercial use.",
+ "what": "A 3D-printed walking spider robot, 225 mm across the legs: a red body and eight red legs, a blue base, and a yellow gear mechanism inside. One N20 motor turns four cranks through a gear train; each leg snaps onto a crank pin and walks as the cranks turn. Six AG13 button cells (3 V) feed two LED eyes and the motor through a slide switch. No nuts, no steel pins: every screw is M3 and cuts its own thread in the plastic. Status: batch 1 built the base, the mechanism and leg 0. Batch 2 (this manual) prints a changed base, body, legs, cranks, idlers, double gear and pinion, and eight new leg-guide posts held by screws from below; the body now also takes two front screws from below. The reused batch-1 parts are listed under Print notes. Legs 1 to 7, the posts, the body and the electronics (steps 19-26, 27-42, 49-58) are designed and checked in CAD but not built yet, so those steps are untested: if one does not fit, please report it. The robot's looks are based on «Spidey-Bot» by jenscolt (https://www.thingiverse.com/thing:5196618), licensed CC BY-NC-SA. This manual and the parts derived from that design are also licensed CC BY-NC-SA 4.0: share and adapt them with credit and under the same licence, not for commercial use.",
  "print": [
   {
    "plate": "robot-blue.3mf",
-   "what_for": "Blue: the base, printed on its flank. Support 5.1 g (28 %): remove it from the finger slots and the back pocket.",
-   "grams": 23.2,
-   "hours": "1 h 03"
+   "what_for": "Blue: the base, tilted 50° on the bed (new, changed). Support 3.7 g (15 %). Watch layers 1-30 (it stands on an edge). Clear the support from the post sockets 0-3 by hand (see Clean the parts).",
+   "grams": 28.6,
+   "hours": "1 h 27"
   },
   {
    "plate": "robot-yellow.3mf",
-   "what_for": "Yellow: the mechanism (spine, cranks 1-4, idlers 1-3, double gear, pinion, journal cap, motor holder, motor cheek and strap) and the cell holder and lid. Support 3.3 g (14 %).",
-   "grams": 27.5,
-   "hours": "1 h 37"
+   "what_for": "Yellow, batch 2: print only cranks 1-4, idlers 1-3, double gear (transfer), pinion and the 8 leg-guide posts (new or changed). The spine, motor holder, motor cheek, journal cap, cell holder and cell lid are unchanged from batch 1: reuse them, do not print them again. Support 3.2 g (11 %).",
+   "grams": 31.2,
+   "hours": "1 h 46"
   },
   {
    "plate": "robot-red-1.3mf",
-   "what_for": "Red: the body (roof on the bed) and legs 0, 3, 4 and 7, on their side. The legs touch the bed by a thin edge: watch the first layers. Support 12.4 g (10 %).",
-   "grams": 135.2,
-   "hours": "6 h 20"
+   "what_for": "Red: the body (roof on the bed) and legs 0, 3, 4 and 7, on their side; all changed. The legs touch the bed by a thin edge: watch the first layers. Support 15.4 g (13 %).",
+   "grams": 136.3,
+   "hours": "6 h 30"
   },
   {
    "plate": "robot-red-2.3mf",
-   "what_for": "Red: legs 1, 2, 5 and 6, on their side; brim 5 mm set. Support 12.7 g (25 %).",
-   "grams": 64.1,
-   "hours": "3 h 41"
+   "what_for": "Red: legs 1, 2, 5 and 6, on their side; brim 5 mm set; all changed. Support 7.9 g (15 %).",
+   "grams": 61.4,
+   "hours": "3 h 14"
   }
  ],
  "extra": [
   {
    "title": "Print notes",
    "items": [
-    "All four plates: Bambu Lab P2S, 0.4 mm nozzle, Textured PEI plate, Bambu PLA Basic, 0.20 mm Standard, tree supports on the build plate only. Total 250 g of PLA, 12 h 41. Any printer and PLA of the same quality should do, but the fits are tuned to these settings.",
-    "Every part is its own object: to print only some, select them in Bambu Studio and slice that selection. Print the base, the yellow plate and leg 0 first (about 3 h 30, 65 g) and build steps 1-18 and 23 before you print the rest: they test the tightest fits, and leg 0 is the hardest leg to push on.",
-    "Colours are only a suggestion: red body and legs, blue base, yellow mechanism."
+    "All four plates: Bambu Lab P2S, 0.4 mm nozzle, Textured PEI plate, Bambu PLA Basic, 0.20 mm Standard, tree supports on the build plate only. Whole plates: 257 g of PLA, 12 h 56. Any printer and PLA of the same quality should do, but the fits are tuned to these settings.",
+    "Print the blue plate first and watch its layers 1-30: the tilted base touches the bed only along an edge of about 15 mm, no brim is laid and the tree support holds it. If it lets go, stop: you lose 1 h 27, not 13 h.",
+    "Every part is its own object: to print only some, select them in Bambu Studio and slice that selection.",
+    "Batch 2 prints these (new or changed): body, base, legs 0-7, cranks 1-4, idlers 1-3, double gear (transfer), pinion, leg-guide posts 0-7. Reuse from batch 1 (geometry unchanged, do not print): spine, cell holder, cell lid, motor holder (U), motor cheek (transfer cheek), journal cap. On the yellow plate, select only the changed objects; the red and blue plates are printed whole.",
+    "The first layer prints wider than the model. The gear faces on the bed side are now chamfered 0.4 mm, so no sanding is expected. If a gear or journal still binds, note which one and which face: that measures the first-layer flare (FIRST_LAYER) for the next revision. Also measure, with a caliper, the width of the first layer on the base and a leg against the model, and report it.",
+    "Colours are only a suggestion: red body and legs, blue base, yellow mechanism.",
+    "Plates carry all parts of a colour; select and print only what you do not already have."
    ]
   },
   {
@@ -45,36 +49,40 @@
     "Cranks: the support under each crank pin (the pin's underside). Pull it off with a cutter and pliers. Hold a crank by its web, never by the pin.",
     "Test-fit every moving part: it must turn freely before it goes in.",
     "Hold each leg by its arm, never by the end tube: levering on the arm bends it.",
-    "If an M3×5 keel screw binds, ream its pilot hole by hand with a 3 mm drill bit (do not use a longer screw: the wall over the pilot gets too thin)."
+    "If an M3×5 keel screw binds, ream its pilot hole by hand with a 3 mm drill bit (do not use a longer screw: the wall over the pilot gets too thin).",
+    "Leg-guide posts: they print lying on their flat with no support; check each drops through its leg's slot and sits in its socket.",
+    "Gears, idlers and journals: test-fit each; if any binds on its bed-side face, note where (do not sand without noting it).",
+    "Base, alone, before any leg goes on: clear the support filament from the leg-post sockets of cups 0-3 (a few mm each) with a pick or a toothpick, by hand. Never drill and never go to the bottom: a drill takes off the socket's flat (the post could spin) and cuts the 90° cone seat that sets the cap gap. Then dry-fit each post: it goes in one way only and sits on its cone. Do this before the legs go on, because their slots then sit over the sockets. Then push each seated post sideways by hand, firmly, at its cap: the cup must not crack or tilt (the base prints tilted 50°, so its cups have layers no coupon tested; a crack or a tilt means the base is reprinted at another angle: stop and send a photo)."
    ]
   },
   {
    "title": "Soldering: what and when",
    "items": [
     "Each lead below is soldered before the step that closes it in. Use thin hook-up wire; leave leads long (about 150 mm) so they reach the JST connector.",
-    "Before step 29/30: solder one lead to each of the N20 motor's two terminals. The other ends wait for the JST connector (before step 37). The motor leads are the only ones that can be swapped later if the cranks turn the wrong way.",
-    "Before step 33: solder a lead to the nickel strip. It leaves through the back wire slot in the holder's wall: this is the + side.",
-    "Before step 34: prepare the springs' lead for the − side (the three springs' bases are joined into one bus; it leaves through the front wire slot). This is the only joining method not worked out yet.",
-    "Before step 37: solder the leads to the JST-XH connector. Pin 1 = battery + (nickel strip lead), pin 2 = battery − (springs lead), pin 3 = switched +. The slide switch goes between pin 1 and pin 3; every LED (in series with its resistor) and the motor go between pin 3 and pin 2. See the wiring diagram in Section 5.",
-    "Before step 38: solder each LED to its resistor (100-220 Ω): resistor to the LED's long leg (+), and a lead to the LED's short leg (−). Mark which end is which on the wire.",
-    "Before step 39: solder a lead to each of the two switch pins that the lever connects (find them with the multimeter). One goes to JST pin 1, the other to pin 3.",
+    "Before step 45: solder one lead to each of the N20 motor's two terminals. The other ends wait for the JST connector (before step 53). The motor leads are the only ones that can be swapped later if the cranks turn the wrong way.",
+    "Before step 49: solder a lead to the nickel strip. It leaves through the back wire slot in the holder's wall: this is the + side.",
+    "Before step 50: prepare the springs' lead for the − side (the three springs' bases are joined into one bus; it leaves through the front wire slot). This is the only joining method not worked out yet.",
+    "Before step 53: solder the leads to the JST-XH connector. Pin 1 = battery + (nickel strip lead), pin 2 = battery − (springs lead), pin 3 = switched +. The slide switch goes between pin 1 and pin 3; every LED (in series with its resistor) and the motor go between pin 3 and pin 2. See the wiring diagram in Section 5.",
+    "Before step 54: solder each LED to its resistor (100-220 Ω): resistor to the LED's long leg (+), and a lead to the LED's short leg (−). Mark which end is which on the wire.",
+    "Before step 55: solder a lead to each of the two switch pins that the lever connects (find them with the multimeter). One goes to JST pin 1, the other to pin 3.",
     "A drop of glue holds the JST connector, the LEDs and the switch in place."
    ]
   }
  ],
  "tools": [
   "2.5 mm hex key (socket head screws)",
-  "2 mm hex key (button head screws)",
+  "2 mm hex key (button head screws, also the post screws and the 2 front screws; a 2 mm hex screwdriver reaches the front screws best)",
   "tweezers or a toothpick",
   "craft knife or cutter, and pliers",
   "soldering iron and solder, wire stripper",
   "multimeter (polarity and continuity)",
   "a drop of glue (for the JST, LEDs and switch)",
-  "3 mm drill bit (only if a keel screw binds)"
+  "a pick or a toothpick (to clear the leg-post sockets of the base; never a drill)"
  ],
  "hardware_note": [
-  "Do not swap the screws for longer ones: the 5 mm keel screw is the longest that leaves enough wall over its pilot. Button heads must be ISO 7380 (head 1.65 tall), not socket heads (3.0 tall).",
-  "The two LEDs and their resistors, and the hook-up wire, come from any Arduino starter kit."
+  "Do not swap the screws for longer ones: the 5 mm keel screw is the longest that leaves enough wall over its pilot. Button heads must be ISO 7380 (head 1.65 tall), not socket heads (3.0 tall). The 8 post screws (M3×10) and the 2 front screws (M3×6) are ISO 7380 button heads too.",
+  "The two LEDs and their resistors, and the hook-up wire, come from any Arduino starter kit.",
+  "The 11 M3×10 button heads are 8 post screws plus 3 idler axles (idlers 1, 2 and 3). The transfer pin is the one M3×16."
  ],
  "steps": {
   "base": "Put the blue base on the table, feet down. Check that the finger slots and the back pocket are clear of support.",
@@ -94,8 +102,8 @@
   "transfer-pin": "From the left side, push the M3×16 button head screw through the web hole, the boss and the double gear. 2 mm hex key. The double gear must still turn freely.",
   "spine": "Pick up the whole spine with its cranks, idlers, cap, double gear and motor holder. Lower the spine assembly into the base about 1 mm forward of its place, so crank 4 clears the base's rear lip, then slide it 1 mm back onto the keel bosses.",
   "keel-1": "Stand the base on its flank, holding the spine so it does not slide. From below, put an M3×5 socket head screw into the keel counterbore and its pilot hole. Use the 2.5 mm hex key and stop when the head sits in the counterbore.",
-  "keel-2": "Same for the second keel screw. Now turn crank 1: all four cranks must turn together, smoothly, then bring them back to pose 0 (pins level). Turning the train by hand is fine until the motor goes in (step 30), never after.",
-  "leg-2": "Cranks stay at pose 0. Leg 2 goes on crank 3's pin on the right side. Hold the leg by its arm, drop it through its window in the base beside the pin, then slide its end tube along the pin until the bead clicks into the groove. The leg is straight to the pin here: light force. Slide it 6.6 mm along the pin, as the arrow in the picture shows.",
+  "keel-2": "Same for the second keel screw. Now turn crank 1: all four cranks must turn together, smoothly, then bring them back to pose 0 (pins level). Turning the train by hand is fine until the motor goes in (step 46), never after.",
+  "leg-2": "Snap this leg on first: legs 2 and 6 pass their snap with the least margin, so they tell you early if the fit is too tight. Cranks stay at pose 0. Leg 2 goes on crank 3's pin on the right side. Hold the leg by its arm, drop it through its window in the base beside the pin, then slide its end tube along the pin until the bead clicks into the groove. The leg is straight to the pin here: light force. Slide it 6.6 mm along the pin, as the arrow in the picture shows.",
   "leg-4": "Cranks still at pose 0. Leg 4 goes on crank 1's pin on the left side. The tube is tilted about 12.9° to the pin here, so push along the pin and expect a firm push. Same method as leg 2. If a bead sticks, file it a little. Slide it 6.6 mm along the pin, as the arrow in the picture shows.",
   "leg-5": "Cranks still at pose 0. Leg 5 goes on crank 2's pin on the left side. The tube is straight to the pin: light force. Slide it 10 mm along the pin, not 6.6: it starts 10 mm out because the drive unit's lug is in the way.",
   "leg-7": "Cranks still at pose 0. Leg 7 goes on crank 4's pin on the left side. Straight to the pin: light force. Slide it 6.6 mm along the pin, as the arrow in the picture shows.",
@@ -116,7 +124,25 @@
   "jst-xh": "Solder the leads to both halves of the JST-XH connector (see Soldering, pin 1/2/3). Glue one half standing on the cell lid; its mate hangs from its wires. Plug them together.",
   "leds": "With the body upside down: push each LED, dome first, into the eye bore from the inside (it goes in from below, then 12 mm forward). The LED's short leg (−) goes to pin 2 and the resistor on the long leg (+) to pin 3. A drop of glue holds each one.",
   "ss12d00-switch": "Push the slide switch into its pocket in the body from the front, with the lever out of the back, against the keeper. A drop of glue holds it. Check with a multimeter that the lever connects and disconnects pin 1 and pin 3.",
-  "body": "Keep the cranks at pose 12. Lower the body, with its switch and LEDs fitted, onto the base from above, and press on the roof with a finger: two clicks at the front, and the rear tab seats. Plug the JST pair together before you close it."
+  "body": "Keep the cranks at pose 12. Lower the body, with its switch and LEDs fitted, onto the base from above, and press on the roof with a finger: two clicks at the front, and the rear tab seats. Plug the JST pair together before you close it.",
+  "leg-post-0": "With the base upright and leg 0 on its crank, drop post 0 through the slot in leg 0 into its socket in the base. The leg number is on the post's cap; the two flats key the cap across the slot. It drops to its cone seat with no force: if it stops, the socket still has support in it: take the post out, clear it with a pick (see Clean the parts) and never force it.",
+  "post-screw-0": "Stand the base on its side. From below, push an M3×10 button head screw through the cup floor into post 0 and snug it with the 2 mm hex key, a thumb on the post's cap. Stop when the head sits on the cup floor; do not overtighten.",
+  "leg-post-1": "With the base upright and leg 1 on its crank, drop post 1 through the slot in leg 1 into its socket in the base. The leg number is on the post's cap; the two flats key the cap across the slot. It drops to its cone seat with no force: if it stops, the socket still has support in it: take the post out, clear it with a pick (see Clean the parts) and never force it.",
+  "post-screw-1": "Stand the base on its side. From below, push an M3×10 button head screw through the cup floor into post 1 and snug it with the 2 mm hex key, a thumb on the post's cap. Stop when the head sits on the cup floor; do not overtighten.",
+  "leg-post-2": "With the base upright and leg 2 on its crank, drop post 2 through the slot in leg 2 into its socket in the base. The leg number is on the post's cap; the two flats key the cap across the slot. It drops to its cone seat with no force: if it stops, the socket still has support in it: take the post out, clear it with a pick (see Clean the parts) and never force it.",
+  "post-screw-2": "Stand the base on its side. From below, push an M3×10 button head screw through the cup floor into post 2 and snug it with the 2 mm hex key, a thumb on the post's cap. Stop when the head sits on the cup floor; do not overtighten.",
+  "leg-post-3": "With the base upright and leg 3 on its crank, drop post 3 through the slot in leg 3 into its socket in the base. The leg number is on the post's cap; the two flats key the cap across the slot. It drops to its cone seat with no force: if it stops, the socket still has support in it: take the post out, clear it with a pick (see Clean the parts) and never force it.",
+  "post-screw-3": "Stand the base on its side. From below, push an M3×10 button head screw through the cup floor into post 3 and snug it with the 2 mm hex key, a thumb on the post's cap. Stop when the head sits on the cup floor; do not overtighten.",
+  "leg-post-4": "With the base upright and leg 4 on its crank, drop post 4 through the slot in leg 4 into its socket in the base. The leg number is on the post's cap; the two flats key the cap across the slot. It drops to its cone seat with no force: if it stops, the socket still has support in it: take the post out, clear it with a pick (see Clean the parts) and never force it.",
+  "post-screw-4": "Stand the base on its side. From below, push an M3×10 button head screw through the cup floor into post 4 and snug it with the 2 mm hex key, a thumb on the post's cap. Stop when the head sits on the cup floor; do not overtighten.",
+  "leg-post-5": "With the base upright and leg 5 on its crank, drop post 5 through the slot in leg 5 into its socket in the base. The leg number is on the post's cap; the two flats key the cap across the slot. It drops to its cone seat with no force: if it stops, the socket still has support in it: take the post out, clear it with a pick (see Clean the parts) and never force it.",
+  "post-screw-5": "Stand the base on its side. From below, push an M3×10 button head screw through the cup floor into post 5 and snug it with the 2 mm hex key, a thumb on the post's cap. Stop when the head sits on the cup floor; do not overtighten.",
+  "leg-post-6": "With the base upright and leg 6 on its crank, drop post 6 through the slot in leg 6 into its socket in the base. The leg number is on the post's cap; the two flats key the cap across the slot. It drops to its cone seat with no force: if it stops, the socket still has support in it: take the post out, clear it with a pick (see Clean the parts) and never force it.",
+  "post-screw-6": "Stand the base on its side. From below, push an M3×10 button head screw through the cup floor into post 6 and snug it with the 2 mm hex key, a thumb on the post's cap. Stop when the head sits on the cup floor; do not overtighten.",
+  "leg-post-7": "With the base upright and leg 7 on its crank, drop post 7 through the slot in leg 7 into its socket in the base. The leg number is on the post's cap; the two flats key the cap across the slot. It drops to its cone seat with no force: if it stops, the socket still has support in it: take the post out, clear it with a pick (see Clean the parts) and never force it.",
+  "post-screw-7": "Stand the base on its side. From below, push an M3×10 button head screw through the cup floor into post 7 and snug it with the 2 mm hex key, a thumb on the post's cap. Stop when the head sits on the cup floor; do not overtighten.",
+  "front-screw-0": "Robot on its back on a folded cloth, legs up. From below, push an M3×6 button head screw through the base's front boss into the body's foot and snug it (2 mm hex screwdriver). To take the body off, take these two screws out first.",
+  "front-screw-1": "Robot on its back on a folded cloth, legs up. From below, push an M3×6 button head screw through the base's front boss into the body's foot and snug it (2 mm hex screwdriver). To take the body off, take these two screws out first."
  },
  "check": {
   "base": "Sits flat; the finger slots and the back pocket are clean.",
@@ -158,13 +184,31 @@
   "jst-xh": "The two halves plug together one way; the pin order is 1 = +, 2 = −, 3 = switched.",
   "leds": "Each LED's dome shows in its eye.",
   "ss12d00-switch": "The lever stands out of the back and slides without sticking.",
-  "body": "The body sits on the base rim, the two front clicks are felt, the legs still turn freely and the body does not rock."
+  "body": "The body sits on the base rim, the two front clicks are felt, the legs still turn freely and the body does not rock. Feeler test: a 0.1 mm feeler must not enter under the body's seats on the base (the seats print stair-stepped at 50°); note any gap.",
+  "leg-post-0": "The cap sits flat on the leg's slot and the leg slides freely along the post (it was printed at a new angle: if it sticks, note which leg).",
+  "post-screw-0": "The post is held down and does not wobble; the leg still turns freely with its crank.",
+  "leg-post-1": "The cap sits flat on the leg's slot and the leg slides freely along the post (it was printed at a new angle: if it sticks, note which leg).",
+  "post-screw-1": "The post is held down and does not wobble; the leg still turns freely with its crank.",
+  "leg-post-2": "The cap sits flat on the leg's slot and the leg slides freely along the post (it was printed at a new angle: if it sticks, note which leg).",
+  "post-screw-2": "The post is held down and does not wobble; the leg still turns freely with its crank.",
+  "leg-post-3": "The cap sits flat on the leg's slot and the leg slides freely along the post (it was printed at a new angle: if it sticks, note which leg).",
+  "post-screw-3": "The post is held down and does not wobble; the leg still turns freely with its crank.",
+  "leg-post-4": "The cap sits flat on the leg's slot and the leg slides freely along the post (it was printed at a new angle: if it sticks, note which leg).",
+  "post-screw-4": "The post is held down and does not wobble; the leg still turns freely with its crank.",
+  "leg-post-5": "The cap sits flat on the leg's slot and the leg slides freely along the post (it was printed at a new angle: if it sticks, note which leg).",
+  "post-screw-5": "The post is held down and does not wobble; the leg still turns freely with its crank.",
+  "leg-post-6": "The cap sits flat on the leg's slot and the leg slides freely along the post (it was printed at a new angle: if it sticks, note which leg).",
+  "post-screw-6": "The post is held down and does not wobble; the leg still turns freely with its crank.",
+  "leg-post-7": "The cap sits flat on the leg's slot and the leg slides freely along the post (it was printed at a new angle: if it sticks, note which leg).",
+  "post-screw-7": "The post is held down and does not wobble; the leg still turns freely with its crank.",
+  "front-screw-0": "The head sits on its counterbore and the body does not lift at the front.",
+  "front-screw-1": "The head sits on its counterbore and the body does not lift at the front."
  },
  "wiring": "wiring.png",
  "first_run": [
-  "Put the 6 cells in (+ face towards the nickel strip) and close the lid. Switch on.",
-  "Look at the robot from its right side with the front to your left: the cranks must turn counter-clockwise, so each pin goes down at the front and up at the back.",
-  "If they turn the other way, switch off and swap the motor's two wires (at the motor), then switch on again.",
+  "Stage 1, unpowered (before the motor goes in, steps 1-43): turn crank 1 by hand one whole turn. All four cranks and all eight legs must move smoothly through the full turn, no leg touching its post, the window or the base. Stop if anything binds or clicks: find the part that rubs (gears first: note which bed-side face) and clean it before going on. After the motor is in (step 46) never turn the train by hand again: it feels like a jam through the gearbox.",
+  "Stage 2, first power, legs in the air: put the robot on its back or on a cup so the legs hang free. Put the 6 cells in (+ face towards the nickel strip), close the lid, switch on for a few seconds. Look from the right side with the front to your left: the cranks must turn counter-clockwise, so each pin goes down at the front and up at the back. Stop if the motor stalls, a leg catches its post or the window, or something smells hot: switch off and find what rubs. If the cranks turn the other way, switch off and swap the motor's two wires at the motor.",
+  "Stage 3, first walk (film it from the side and from above): put the robot on a flat table, switch on and let it walk about 50 cm. Stop if it stops, a leg comes off or the body lifts at the front: switch off and look at the front screws and the posts.",
   "The LEDs light with the switch on. If the motor runs but a LED does not, check that LED's long leg is toward the resistor and pin 3.",
   "Do not turn the legs or cranks by hand while the motor is in. If something binds, switch off, find which part rubs, and clean it."
  ],

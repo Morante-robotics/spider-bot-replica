@@ -110,7 +110,8 @@ ACCESS += [{"at": n, "tool": tool("hex-key", [_FXY[n][0], _FXY[n][1], _HEAD_Z], 
             "tool_en": "2 mm hex screwdriver"} for n in FSCREWS]
 def _post_orient(k):
     f = LG.frame(k); M = np.eye(4); M[:3, :3] = np.array([f["sw"], [0, 0, 1.0], f["uw"]]); return M      # lying on its flat (-u down), layers along the axis
-PRINT_ORIENT = {"base": np.array([[0, 0, -1.0, 0], [0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1]]),   # on its side, -x face down (@0,-90,0, print/robot-blue.3mf; plan base)
+_c50, _s50 = np.cos(np.radians(50.0)), np.sin(np.radians(50.0))
+PRINT_ORIENT = {"base": np.array([[_c50, 0, _s50, 0], [0, 1, 0, 0], [-_s50, 0, _c50, 0], [0, 0, 0, 1]]),   # tilted 50 deg about y (@0,50,0, print/robot-blue.3mf, 2026-12-20; rh plate: rx, then ry, then rz)
                 **{POSTS[k]: _post_orient(k) for k in range(8)},
                 "body": np.diag([1.0, -1.0, -1.0, 1.0])}           # rim up (roof on the bed): 180 deg about x
 MARKS = {"body": "body-on mark: crank pose 12 (plan step 17)"}
@@ -166,11 +167,20 @@ SECTION_MIN += _guide_sections()
 for _sx, _xy, _d in JT.front_xy(SH):        # j11: the front finger's root, its junction with the foot, the rib's root at the wall face
     _nm = "+x" if _sx > 0 else "-x"; _yc = _d["finger"][0][1] + JT.FING_T / 2
     SECTION_MIN += [{"part": "body", "origin": [float(_xy[0]), _yc, 0.0], "axis": [0.0, 0.0, 1.0], "s0": SH.FING_Z0 - 1.0, "s1": SH.FING_Z0, "min": 14.0,
-                     "why": f"front finger {_nm} at its root (z 35): 2.0 x 7.14"},
+                     "why": f"front finger {_nm} at its root (z 35): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)"},
                     {"part": "body", "origin": [float(_xy[0]), _yc, 0.0], "axis": [0.0, 0.0, 1.0], "s0": JT.FOOT_Z1, "s1": JT.FOOT_Z1 + 1.0, "min": 14.0,
-                     "why": f"front finger {_nm} where it meets its foot (z 18.6): 2.0 x 7.14"},
+                     "why": f"front finger {_nm} where it meets its foot (z 18.6): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)"},
                     {"part": "base", "origin": [float(_xy[0]), float(_d["yw"]), 14.2], "axis": [0.0, 1.0, 0.0], "s0": -0.25, "s1": 0.25, "min": 8.0,
                      "why": f"front rib {_nm} at the wall's face (8.1 x 1.0, rooted at every x)"}]
+# base at 50 deg (PRINT_ORIENT["base"], layers tilted 50 deg to z): the posts of the keel and the front screws on the same hand load, each plane at
+# the free part of the boss, where it rises from the floor / the wall (above, the polygon is the boss alone; below it merges with the base and the
+# plane would measure the whole base). The leg-guide cups and wedges are NOT here: cup, wedge and wall form one polygon at every plane (areas 200-400 mm2
+# over the whole bowl), so check 20 cannot isolate them; g5's 2 kg test on its cup pieces (printed on their side, other layers) is their only evidence.
+SECTION_MIN += [{"part": "base", "origin": [0.0, 0.0, 0.0], "axis": [0.0, 0.0, 1.0], "s0": 3.0, "s1": 4.5, "min": 8.0,
+                 "why": "the two keel screw bosses (x 0, y +-4.57; merged pair) between the floor's fillets and the keel block, printed at 50 deg"}]
+for _sx, _xy, _d in JT.front_xy(SH):
+    SECTION_MIN += [{"part": "base", "origin": [float(_xy[0]), float(_xy[1]), 0.0], "axis": [0.0, 0.0, 1.0], "s0": 12.1, "s1": 12.8, "min": 8.0,
+                     "why": f"front screw boss {'+x' if _sx > 0 else '-x'} (Ø8.4) above the wall, printed at 50 deg"}]
 # post under a hand estimate (cad-fixer 2026-12-18; legguide post sections z 13.9: area 18.3 mm2, Z 15.2 mm3): 20 N sideways at the lands (lever ~14.6 to
 # the mouth: 292 N mm) + 9.1 N pull from the screw: 19.7 MPa; Bambu PLA allow 39 MPa in-plane (SF 2.0), 19.5 across layers (SF 1.0): the plater lays the post on its flat
 POST_LOAD = {"side_N": 20.0, "up_N": 9.1, "lever_mm": 14.6, "sigma_MPa": 19.7, "sf_in_plane": 2.0, "sf_across_layers": 1.0}
@@ -351,9 +361,9 @@ def _leg_hoop(i):
     return np.cross(c, rh)
 def _rx(deg):
     t = np.radians(deg); M = np.eye(4); M[1:3, 1:3] = [[np.cos(t), -np.sin(t)], [np.sin(t), np.cos(t)]]; return M
-# the legs as the plater lays them (print/README.md: legs 0-2, 4-6 @-110,0,0, legs 3, 7 @110,0,0); PRINT_ORIENT has no legs
+# the legs as the plater lays them (print/README.md: all eight @-130,0,0, 2026-12-20: legs 3, 7 at +130 bent their snap ring across the layers, x0.54); PRINT_ORIENT has no legs
 # (check 5 works them as their STL lies), so these live here for the layer direction only
-_LEG_ORIENT = {n: _rx(110.0 if k in (3, 7) else -110.0) for k, n in enumerate(LEGS)}
+_LEG_ORIENT = {n: _rx(-130.0) for k, n in enumerate(LEGS)}
 _PO = lambda n: _LEG_ORIENT.get(n, PRINT_ORIENT.get(n))
 _BODY_UP = ST.cos_to([0, 0, 1.0], ST.print_up(_PO("body")))      # the front fingers hang along z: printed rim up, across the layers
 try:
@@ -376,11 +386,11 @@ STRENGTH = {
                  "cos_up": ST.cos_to(_leg_hoop(i), ST.print_up(_PO(LEGS[i]))),
                  "geom": {"r_in": SH.snap_bead_r(i), "r_out": SH.END_RS[i], "interference": -fits.SNAP_PIN.side},
                  "why": ("tilted 11-13 deg at its assembly pose it went on in Morante's hands too (c1 v2)" if i == 0 else
-                         "the plater lays this leg so its ring bends partly across the layers, unlike the coupon's" if i in (2, 3) else "")}
+                         "the plater lays this leg so its ring bends partly across the layers, unlike the coupon's" if i == 2 else "")}
                 for i in range(4)],
-              {"name": "body front fingers over the base's ribs", "parts": ["body", "base"], "kind": "cantilever", "cal": "c11", "cos_up": _BODY_UP,
+              {"name": "body front fingers over the base's ribs", "parts": ["body", "base"], "kind": "cantilever", "cal": "c15", "cos_up": _BODY_UP,
                "geom": {"t": JT.FING_T, "length": SH.FING_Z0 - JT.FOOT_Z1, "deflection": _FING_DEFL},
-               "why": "c15 calibrates it (cantilever across layers); until then it WARNs against c11 derated (plan j10)"},
+               "why": "coupon c15 (the real finger, 2.0 x 7.14, 0.33 %, printed roof-down like the body: it bends across the layers) went on twice, held 2 kg and 10 N (fits.SNAP_CAL)"},
               *_LID],
     "gears": {"torque": ST.Value(_N20.STALL_TORQUE, "assumed", _N20.TORQUE_SOURCE), "driver": "pinion", "ratio": _D.RATIO,
               "module": _D.M, "normal_torque": ST.Value(_N20.WALK_TORQUE, "assumed", "datasheet robot «Motor»")},

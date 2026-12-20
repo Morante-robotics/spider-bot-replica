@@ -16,50 +16,65 @@ select them in Bambu Studio and slice that selection.
 
 ## Robot plates
 
-Sliced 2026-12-13 from `cad/robot/out/*.stl`, standard settings, as many parts of one colour on a plate as the bed
-takes. Orientations chosen by slicing the candidates and keeping the least support (support in % of the part's own
-grams). The base, the yellow plate and leg 0 were printed on 2026-12-13 from the same parts
-([robot batch 1](../build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded)); the split plates
-used then are in the [history](https://github.com/Morante-robotics/spider-bot-replica/tree/0900d34/print/robot).
+Sliced 2026-12-20 (robot batch 2) from `cad/robot/out/*.stl`, standard settings, as many parts of one colour on a plate
+as the bed takes. Orientations chosen by slicing the candidates and keeping the least support (support in % of the
+part's own grams). The 2026-12-13 plates (batch 1) are in the
+[history](https://github.com/Morante-robotics/spider-bot-replica/tree/0900d34/print/robot).
 
 | Plate | Parts (orientation `@rx,ry,rz`) | Time | PLA | Support |
 |---|---|---|---|---|
-| [`robot-red-1.3mf`](robot/robot-red-1.3mf) | body, roof on the bed (`@180,0,0`); legs 0, 4 (`@-110,0,0`) and 3, 7 (`@110,0,0`), tilted on their side; brim 5 mm set | 6 h 20 min | 135.2 g | 12.4 g (10 %): body 9 %, legs 11 % |
-| [`robot-red-2.3mf`](robot/robot-red-2.3mf) | legs 1, 2, 5, 6 (`@-110,0,0`); brim 5 mm set | 3 h 41 min | 64.1 g | 12.7 g (25 %): each leg 24–26 % |
-| [`robot-yellow.3mf`](robot/robot-yellow.3mf) | spine (as modelled), cranks 1-4 (`@-90,0,0`), idlers 1-3, transfer, pinion (`@0,90,0`), motor U (`@0,-90,0`), transfer cheek (`@0,90,0`), journal cap, cell lid (`@180,0,0`), cell holder (as modelled, counterbore up) | 1 h 37 min | 27.5 g | 3.3 g (14 %): holder 22 %, spine 17 %, transfer 29 %, cranks 27-33 %, the rest 0 |
-| [`robot-blue.3mf`](robot/robot-blue.3mf) | base on its side (`@0,-90,0`) | 1 h 03 min | 23.2 g | 5.1 g (28 %) |
+| [`robot-red-1.3mf`](robot/robot-red-1.3mf) | body, roof on the bed (`@180,0,0`); legs 0, 4, 3, 7 (`@-130,0,0`), tilted on their side; brim 5 mm set | 6 h 30 min | 136.3 g | 15.4 g (13 %): body 10 %, legs 0, 4 11-12 %, legs 3, 7 20 % |
+| [`robot-red-2.3mf`](robot/robot-red-2.3mf) | legs 1, 2, 5, 6 (`@-130,0,0`); brim 5 mm set | 3 h 14 min | 61.4 g | 7.9 g (15 %): each leg 14-16 % |
+| [`robot-yellow.3mf`](robot/robot-yellow.3mf) | spine (as modelled), cranks 1-4 (`@-90,0,0`), idlers 1-3, transfer, pinion (`@0,90,0`), motor U (`@0,-90,0`), transfer cheek (`@0,90,0`), journal cap, cell lid (`@180,0,0`), cell holder (as modelled), **8 leg posts** lying on their flat | 1 h 46 min | 31.2 g | 3.2 g (11 %): holder 22 %, spine 17 %, transfer 25 %, cranks 26-31 %, posts and the rest 0 |
+| [`robot-blue.3mf`](robot/robot-blue.3mf) | base tilted 50° about Y (`@0,50,0`); brim 5 mm set | 1 h 27 min | 28.6 g | 3.7 g (15 %) |
 
-Total: 12 h 41 min, 250 g (34 g support). The red parts need about 74 000 mm² of bed and the P2S has 65 000, so red
-is two plates; their parts are placed by hand (`:x,y`), as the arranger alone fits only four.
+Total: 12 h 56 min, 257 g (30 g support). The red parts need more than the P2S's 65 000 mm² of bed, so red is two
+plates; their parts are placed by hand (`:x,y`).
 
-**Brim on the leg plates.** Reason: a tilted leg touches the bed over about 30 mm² with 65 mm of height. The brim is
-set (`brim_type=outer_only`, `brim_width=5`, a plate-wide setting, so the body on `robot-red-1` gets it too) but Bambu
-Studio lays almost none: the leg's first layer is a hairline and the tree support's own base is what holds it. Watch
-the first layer: four legs share a plate now.
+**Changed since the 2026-12-13 plates** (volume, area and inertia compared with the meshes in the old `.3mf`):
+new: `leg-post-0..7`. Changed: `base` (+69 % volume: leg cups, wedges, front boss counterbores), `body` (+1 %),
+`leg-0..7` (slot and lands, 0.1-0.4 %), `transfer`, `pinion`, `idler-1..3` (bed chamfer / teeth, 0.5-2.5 %), `crank-1..4`
+(area +0.3 %, bed chamfer). Unchanged: `spine`, `cell-holder`, `cell-lid`, `motor-u`, `transfer-cheek`, `journal-cap`.
 
-**Crank pins.** The cranks' support (27-33 %) touches the pin surface on its underside: no orientation avoids it with
+**Orientations.** Legs: `@-130,0,0` beats ±110° (11.6-15.5 % against 14-27 %). Legs 3 and 7 at `@130,0,0` cost only 11.6 %
+but bend their snap ring across the layers (check 20: limits ×0.54, WARN); at `@-130,0,0` the ring bends along the
+layers, for 20 % support. Base: the side print (`@0,-90,0`) now costs
+38 % (the new cups) and plugs the two body-screw counterbores (23-35 mm of filament); `@0,50,0` costs 14.7 % and keeps
+the keel and the body-screw counterbores empty (55° is 10.5 % but leaves 0.8 mm of support at one counterbore mouth).
+The tilted base touches the bed along an edge only: the first layer is a contact of about 15 mm (G-code layer 1: 4 mm of part wall) with no brim laid, and the tree support's own base holds it (centre of mass about 29 mm past the contact line, 41 mm up). **Print the blue plate first in the run and watch layers 1-30**; stop it if the base lifts. The leg-post
+sockets of cups 0-3 get 3-10 mm of support filament each (about 0.03 g, 0.01 g per socket, in the cone seat's range):
+no orientation of the base avoids all of it (see the cups, 0-28 mm in every candidate); ream the sockets before the
+first post goes in. Posts print on their flat (`@x,y,180/0` as in the remake), no support, pilots clean.
+
+**Brim on the leg and base plates.** A tilted part touches the bed over a hairline. The brim is set
+(`brim_type=outer_only`, `brim_width=5`, plate-wide, so the body on `robot-red-1` gets it too) but Bambu Studio lays
+almost none: the support's own base is what holds the part. Watch the first layer.
+
+**Crank pins.** The cranks' support (26-31 %) touches the pin surface on its underside: no orientation avoids it with
 the pin axis horizontal. Sand or scrape the scar before the leg goes on.
 
-**Bed-side faces.** Gear faces and journals on the bed come out wider than modelled (first-layer flare) and were
-sanded on robot batch 1; a 0.4 mm chamfer is an Open item.
+**Bed-side faces.** The gear train's 0.4 mm bed chamfer (check 19) is on the bed side in these orientations.
 
 ### Remake
 
 ```bash
 O=cad/robot/out; R=print/robot; B="--standard --set brim_type=outer_only brim_width=5"
-uv run rh plate $R/robot-red-1.3mf $O/body.stl@180,0,0:8,8 $O/leg-0.stl@-110,0,0:115,8 \
-  $O/leg-4.stl@-110,0,0:8,130 $O/leg-3.stl@110,0,0:90,130 $O/leg-7.stl@110,0,0:172,130 $B
-uv run rh plate $R/robot-red-2.3mf $O/leg-1.stl@-110,0,0:8,8 $O/leg-2.stl@-110,0,0:135,8 \
-  $O/leg-5.stl@-110,0,0:8,115 $O/leg-6.stl@-110,0,0:135,115 $B
+uv run rh plate $R/robot-red-1.3mf $O/body.stl@180,0,0:8,8 $O/leg-0.stl@-130,0,0:115,8 \
+  $O/leg-4.stl@-130,0,0:8,130 $O/leg-3.stl@-130,0,0:90,130 $O/leg-7.stl@-130,0,0:172,130 $B
+uv run rh plate $R/robot-red-2.3mf $O/leg-1.stl@-130,0,0:8,8 $O/leg-2.stl@-130,0,0:135,8 \
+  $O/leg-5.stl@-130,0,0:8,115 $O/leg-6.stl@-130,0,0:135,115 $B
 uv run rh plate $R/robot-yellow.3mf $O/spine.stl $O/crank-{1,2,3,4}.stl@-90,0,0 $O/cell-holder.stl \
   $O/idler-{1,2,3}.stl@0,90,0 $O/transfer.stl@0,90,0 $O/pinion.stl@0,90,0 $O/motor-u.stl@0,-90,0 \
-  $O/transfer-cheek.stl@0,90,0 $O/journal-cap.stl@180,0,0 $O/cell-lid.stl@180,0,0 --standard
-uv run rh plate $R/robot-blue.3mf $O/base.stl@0,-90,0 --standard
+  $O/transfer-cheek.stl@0,90,0 $O/journal-cap.stl@180,0,0 $O/cell-lid.stl@180,0,0 \
+  $O/leg-post-0.stl@90,-82.192,180 $O/leg-post-1.stl@90,-84.450,180 $O/leg-post-2.stl@-90,-88.429,0 \
+  $O/leg-post-3.stl@90,-80.326,180 $O/leg-post-4.stl@90,82.192,180 $O/leg-post-5.stl@90,84.450,180 \
+  $O/leg-post-6.stl@-90,88.429,0 $O/leg-post-7.stl@90,80.326,180 --standard
+uv run rh plate $R/robot-blue.3mf $O/base.stl@0,50,0 $B
 ```
 
 A new or renamed plate changes the [assembly manual](../kits/assembly-manual/)'s «What to print»: update its
-`notes.json` and make it again (`uv run rh fresh check` says so). No support in the base's two keel
-counterbores (checked in the G-code on 2026-12-10, same part and settings).
+`notes.json` and make it again (`uv run rh fresh check` says so). Base counterbores (2 keel, 2 body-screw M3x6) checked
+in the G-code on 2026-12-20: no support inside.
 
 ## Coupon plates
 
