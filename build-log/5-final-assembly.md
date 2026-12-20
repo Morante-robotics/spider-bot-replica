@@ -9,7 +9,7 @@ Each step follows the public [assembly manual](https://morante-robotics.github.i
 which is made again with every design change, and the [3D viewer](https://morante-robotics.github.io/spider-bot-replica/)
 shows the robot as it stands. The first robot plates (base, mechanism and leg 0) printed and went together, but the gear
 train only turned after its bed-side faces were sanded by hand: the first layer prints wider than the model. Leg 0 snaps
-on and the N20 motor turns the train. The body and legs printed next did not hold: the body rocks on the base, the LED has no opening and the legs spin about their crank pins ([batch 1b](#robot-batch-1b-body-and-legs-on-the-base)). The joint and the leg guide were redesigned and tested on coupon c14, whose front was too weak ([c14](#coupon-c14-the-body-base-joint)); the fix, thicker hooks and two M3 screws, was modelled and, with the leg guide, passed all 15 tests of its coupons ([c15 and g5](#coupons-c15-and-g5-the-joint-front-and-the-leg-guide)). On 2026-12-18 the design checks were extended with strength and walking simulations ([Process](#process-lessons-from-a-physics-verified-robot)).
+on and the N20 motor turns the train. The body and legs printed next did not hold: the body rocks on the base, the LED has no opening and the legs spin about their crank pins ([batch 1b](#robot-batch-1b-body-and-legs-on-the-base)). The joint and the leg guide were redesigned and tested on coupon c14, whose front was too weak ([c14](#coupon-c14-the-body-base-joint)); the fix, thicker hooks and two M3 screws, was modelled and, with the leg guide, passed all 15 tests of its coupons ([c15 and g5](#coupons-c15-and-g5-the-joint-front-and-the-leg-guide)). On 2026-12-18 the design checks were extended with strength and walking simulations ([Process](#process-lessons-from-a-physics-verified-robot)). On 2026-12-20 the project moved to robotics-harness v0.4.0 with the same check numbers, and coupon c14 was retired ([harness move](#process-the-project-moves-to-robotics-harness-v040)).
 
 ### Robot batch 1: the train jams until it is sanded
 
@@ -285,5 +285,62 @@ left cup's roof, or the number of cycles.
 - **Lesson, the pieces picture:** the first kit 06 drew the pieces top-down in robot orientation under «as printed», and
   Morante could not match them to his parts. `pieces()` in `make_figures.py` now renders them from the plate's 3MF in bed
   orientation; the kit was rebuilt in both languages.
+
+[↑ Contents](../build-log.md#contents)
+
+### Process: the project moves to robotics-harness v0.4.0
+
+**Phase 5 · Final build · 2026-12-20** · Status: ✅ full check passes with the same numbers; coupon c14 retired
+
+> **In short.** The project's own tools now come from [robotics-harness](https://github.com/Morante-robotics/robotics-harness)
+> v0.4.0 (the `rh` commands, agents and skills). The full check of the robot gives the same numbers as before: 274 g,
+> 42.9 mm/s forward, 25.0 mm per crank turn, torque margin 3.30. The move found one silent fault: a stale import had
+> dropped the nine power parts from the check, and it still passed. Coupon c14 is retired so the coupons build again.
+
+#### What changed
+
+- **The harness replaces the project's copies** (`tools/`, `cad/common.py`, `cad/METHOD.md`, `viewer/`, `sim/watch.py`,
+  the step kits' `make_figures.py`); git history keeps them. The template's shared files are copied as they are (hooks,
+  CI workflows, `.gitignore`, `AGENTS.md`, `cad/_template`, `build-log/STYLE.md`). The project adapts to the harness,
+  never the other way round; only what any project would want goes upstream.
+- **Upstream from here:** the live viewer is now `rh viewer` in the harness. CI publishes it on
+  [Pages](https://morante-robotics.github.io/spider-bot-replica/), and the README's «Start here» still reads right. Two
+  more lessons are in [a pull request](https://github.com/Morante-robotics/robotics-harness/pull/13) for the next
+  release: every option reaches the owner's choice and none is dropped on a test that cannot represent it; a stale STL is
+  decided by its sources' contents, not by file dates (a merge had made every STL look stale).
+- **Kits and the assembly manual are English only**; the Spanish copies are gone. The manual was remade with `rh kit`
+  and reads the same (58 steps, same text); the wiring picture and five glossary terms moved into
+  `kits/assembly-manual/notes.json`.
+- **The MuJoCo model download** is now `mujoco-model.zip` (`robot.xml`) in the `mujoco-latest` release
+  ([sim/README.md](../sim/README.md#the-mujoco-model)).
+
+<img src="../sim/images/walk.gif" width="480" alt="The robot walking in MuJoCo">
+
+*Fig. 1 · The robot walking in MuJoCo (the clip of 2026-12-18); the check after the move gives the same 42.9 mm/s.*
+
+#### Result
+
+| | Before | After |
+|---|---|---|
+| Full check, `cad/robot` | PASS, 0 FAIL, 93 WARN | PASS, 0 FAIL, 93 WARN |
+| Mass | 274 g | 274 g |
+| Walk, forward | 42.9 mm/s | 42.9 mm/s |
+| Per crank turn | 25.0 mm | 25.0 mm |
+| Motor margin | 3.30 | 3.30 |
+
+- **The silent fault.** A stale import dropped the nine power parts from the check: it read 250 g and still passed.
+  Found by comparing the two reports. A broken import inside a spec now fails the run instead of being skipped.
+- `WALK["reference_stride"]` is 16.08 mm a turn (the toy leg at this scale) and replaces the old comparison.
+- **Coupon c14 retired.** It was the first body-on-base joint (printed and tested 2026-12-16; it taught
+  `fits.PIN_SOCKET`). The joint changed to A + C ([c15](#coupons-c15-and-g5-the-joint-front-and-the-leg-guide)) and c14 no
+  longer cut from today's body, so `cad/coupons` could not build (already so on `main` before the move). Without it the
+  coupons build and `rh verify cad/coupons/verify.py` passes (0 failures, 25 warnings); CI now checks «robot coupons».
+
+#### Decisions
+
+- **The optimizer's four speed proposals were discarded** (Morante): three went against the harness's method or
+  template, one only hid slowness.
+- **The build time limit is off on this computer** (`harness.local.toml`, `[compute] budget_s = 0`, a harness setting);
+  the base builds in about 284 s.
 
 [↑ Contents](../build-log.md#contents)

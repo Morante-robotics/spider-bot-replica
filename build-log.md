@@ -79,6 +79,7 @@ The robot's story in five parts, then what is left to do and a glossary.
    - [Coupon c14: the body-base joint](build-log/5-final-assembly.md#coupon-c14-the-body-base-joint) · 2026-12-16 · ❌ front too weak; A + C decided
    - [Coupons c15 and g5: the joint front and the leg guide](build-log/5-final-assembly.md#coupons-c15-and-g5-the-joint-front-and-the-leg-guide) · 2026-12-20 · ✅ all 15 tests pass
    - [Process: lessons from a physics-verified robot](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) · 2026-12-18 · ✅ checks added; turning sense confirmed, masses computed
+   - [Process: the project moves to robotics-harness v0.4.0](build-log/5-final-assembly.md#process-the-project-moves-to-robotics-harness-v040) · 2026-12-20 · ✅ same check numbers; c14 retired
 6. **[Open items](#open-items)**: everything still to do.
 7. **[Glossary](#glossary)**: the terms used in the entries.
 
