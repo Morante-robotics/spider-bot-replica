@@ -26,7 +26,7 @@ jobs:
     env:
       CAD_BUDGET: "0"          # the time budget is for iterating on the laptop
       MPLBACKEND: Agg
-      DESIGNS: "robot"         # the design folders to build and check, e.g. "robot" (cad/robot)
+      DESIGNS: "robot coupons" # the design folders to build and check, e.g. "robot" (cad/robot)
       ROBOT: "robot"           # harness.toml [project] robot: its model and viewer are published when it has WALK
     steps:
       - uses: actions/checkout@v4

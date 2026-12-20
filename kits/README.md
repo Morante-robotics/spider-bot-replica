@@ -33,5 +33,5 @@ A new step kit (a coupon or a test the manual does not cover) goes in `kits/<NN-
 
 | Kit | Step |
 |---|---|
-| [05-c14-joint](https://morante-robotics.github.io/spider-bot-replica/kits/05-c14-joint/kit.html) | Coupon c14: body-base joint (5 tests on the real joint cut as rings) |
+| [05-c14-joint](https://morante-robotics.github.io/spider-bot-replica/kits/05-c14-joint/kit.html) | Coupon c14: body-base joint (5 tests on the real joint cut as rings; the coupon is retired, the page stays as printed) |
 | [06-c15-g5](https://morante-robotics.github.io/spider-bot-replica/kits/06-c15-g5/kit.html) | Coupons c15 + g5: joint front (7 tests) and leg guide (8 tests), plus motor, spring and screw-head measures |
