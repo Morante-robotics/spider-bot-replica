@@ -437,3 +437,25 @@ WALK = {
     # S / 1.2, 16.08 mm a crank turn at S 1.0 (2026-12-20, as check 21 reported it before). Compute again if the leg changes.
     "reference_stride": 16.08,
 }
+# Behaviour in use (check 22, `rh sim`, harness v0.6.0): what coupons c14, c15 and g5 tested that is not print-dependent
+# (their fits, snap catch and screw threads stay with the coupons, measured). Robot batch 1b: nothing guided the legs
+# and they spun about their crank pins, while check 21's ideal pivot held them; here each leg keeps only its crank pin
+# and what touches it. The front screws are rigid in the model: how their thread grips the plastic is c15's (thread).
+_BODY_GROUND = ["base", *FSCREWS]
+SIM = {"scenarios": [
+    {"name": "legs guided while walking", "why": "each leg's post holds its line through the pivot (g5 test 3)",
+     "walk": {"release": LEGS, "guides": {n: [POSTS[k]] for k, n in enumerate(LEGS)}, "pin_mm": 3.0},
+     "seconds": 2.0, "limit": {"turn_deg": 10},
+     "accepted": {"leg-3": "Morante, 2026-12-21: the 10° limit stays, judged at the first walk"}},
+    {"name": "corner legs as built", "why": "legs 0 and 3 held by their post, the body and the base together",
+     "walk": {"release": ["leg-0", "leg-3"],
+              "guides": {"leg-0": ["leg-post-0", "body", "base"], "leg-3": ["leg-post-3", "body", "base"]}},
+     "seconds": 2.0, "limit": {"turn_deg": 10},
+     "accepted": {"leg-3": "Morante, 2026-12-21: the 10° limit stays, judged at the first walk"}},
+    {"name": "body on the base, upside down", "why": "pins, hooks and front screws keep it on (c14, c15)",
+     "free": ["body"], "ground": _BODY_GROUND, "gravity": [0, 0, 1], "seconds": 0.6,
+     "limit": {"move_mm": 0.3, "turn_deg": 1.0}},
+    {"name": "body on the base, pushed 10 N at the front", "why": "c15 test 7: the seam shifts 0.1 or less under 10 N",
+     "free": ["body"], "ground": _BODY_GROUND, "push": [{"part": "body", "N": [0, 10, 0], "at": [0, -40, 40]}],
+     "seconds": 0.6, "limit": {"move_mm": 0.3, "turn_deg": 1.0}},
+]}

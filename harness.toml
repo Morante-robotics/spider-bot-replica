@@ -15,6 +15,20 @@ chat_language = "es"           # the language the main session talks to the owne
 docs_language = "en"           # the public repo's build log and READMEs (kits are in English)
 when_torn = "the fewest changes, prints and tests that still do the job"
 
+[product]                      # the brief: the coordinator decides engineering by it and asks only what it leaves open
+goal = "a printed replica of the Mini Spider-Bot toy (jenscolt's shell) that walks forward on a table: one N20 gear motor, four cranks, eight legs, two LED eyes; no microcontroller, no LiPo"
+scale = "S 1.0 (cad/robot/spec.json, 2026-11-26); a larger scale (0.75, 0.8) is only offered, never taken"
+budget = "everything is already in the workshop (hardware.md, 2026-12-18); nothing bought in advance «just in case»"
+buy_from = "Amazon.es and Leantec (hardware.md)"
+likeness = "jenscolt's model (its photos and meshes), more or less: not the internet photo of the toy"
+hidden_faces_free = true       # confirmed by Morante, 2026-12-21
+visible_hardware = "screw heads underneath, and on the sides where they simplify assembly; none from above (Morante, 2026-12-21)"
+max_play = "a leg 10° about its crank pin while walking (g5), judged again at the first walk (Morante, 2026-12-21); the body 0.3 mm / 1° on the base"
+max_plate_hours = 0
+tools = "fingers, a 2 mm hex key or screwdriver, and the soldering iron for the leads and nickel strips; no glue (Morante, 2026-12-21)"
+service = "the body comes off to change the six AG13 cells"
+ask_about = []
+
 [printer]
 model = "Bambu Lab P2S"        # with AMS
 bed = [256, 256, 256]          # mm
