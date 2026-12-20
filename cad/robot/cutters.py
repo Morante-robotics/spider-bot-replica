@@ -24,7 +24,7 @@ from trimesh.remesh import subdivide_to_size
 SLACK = 0.05        # mm on top of WR when picking wall samples near the sweep (with SMOOTH: gaps 0.94-1.16 for WR 0.9)
 SLACK2 = 0.12       # outline buffer for the 0.4 mm wall sampling
 SMOOTH = 0.25       # outline grown and simplified by this: 11-13 sides per window
-NOTCH_GROW = 0.35   # extra outline buffer of a notch: body x leg-0/4/7 came out 0.22-0.29 against LEG_PATH 0.5 (column envelope + simplify)
+NOTCH_GROW = 0.35   # extra outline buffer of a notch: body x leg-0/4/7 came out 0.22-0.29 against MOVING_PATH 0.5 (column envelope + simplify)
 COL = 0.25          # floor columns along the wall
 MINW = 1.6          # wall between two windows narrower than this is cut (4 lines of a 0.4 nozzle)
 LEG_STEP = 0.8      # leg surface samples at most this far apart

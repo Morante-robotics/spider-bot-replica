@@ -10,7 +10,8 @@ def loaded():
     for m in MODULES:
         try:
             out.append(importlib.import_module(m))
-        except ImportError:
+        except ModuleNotFoundError as e:
+            if e.name != m: raise
             print(f"{m}.py missing: skipped")
     return out
 

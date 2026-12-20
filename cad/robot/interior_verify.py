@@ -4,7 +4,7 @@ ALLOWED_CONTACT, MINIMUMS, GEAR_GEOM, MARK_GEOM. Missing modules are skipped."""
 import importlib
 
 PARTS, RETAIN, JOINTS, MARKS, PRINT_ORIENT, ALLOWED_CONTACT = {}, {}, {}, {}, {}, {}
-LABELS, MEASURE, ACCESS, ASSEMBLY, GEARS = {"es": {}, "en": {}}, [], [], [], []
+LABELS, MEASURE, ACCESS, ASSEMBLY, GEARS = {"en": {}}, [], [], [], []
 SUBASSEMBLY, WIRING = {}, {}
 PAIR_GAP, KEEP_OUT, MARK_GEOM = {}, {}, {}
 GEAR_GEOM, MINIMUMS = [], None
@@ -12,8 +12,8 @@ _MODS = []
 for _m in ("drive_verify", "power_verify"):
     try:
         _MODS.append(importlib.import_module(_m))
-    except ImportError:
-        pass
+    except ModuleNotFoundError as e:      # only a spec not written yet is skipped: a broken import inside one fails
+        if e.name != _m: raise
 for _v in _MODS:
     for _d, _n in ((PARTS, "PARTS"), (RETAIN, "RETAIN"), (JOINTS, "JOINTS"), (MARKS, "MARKS"),
                    (PRINT_ORIENT, "PRINT_ORIENT"), (ALLOWED_CONTACT, "ALLOWED_CONTACT"),

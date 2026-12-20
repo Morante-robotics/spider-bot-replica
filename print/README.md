@@ -47,18 +47,18 @@ sanded on robot batch 1; a 0.4 mm chamfer is an Open item.
 
 ```bash
 O=cad/robot/out; R=print/robot; B="--standard --set brim_type=outer_only brim_width=5"
-uv run python tools/bambu_plate.py $R/robot-red-1.3mf $O/body.stl@180,0,0:8,8 $O/leg-0.stl@-110,0,0:115,8 \
+uv run rh plate $R/robot-red-1.3mf $O/body.stl@180,0,0:8,8 $O/leg-0.stl@-110,0,0:115,8 \
   $O/leg-4.stl@-110,0,0:8,130 $O/leg-3.stl@110,0,0:90,130 $O/leg-7.stl@110,0,0:172,130 $B
-uv run python tools/bambu_plate.py $R/robot-red-2.3mf $O/leg-1.stl@-110,0,0:8,8 $O/leg-2.stl@-110,0,0:135,8 \
+uv run rh plate $R/robot-red-2.3mf $O/leg-1.stl@-110,0,0:8,8 $O/leg-2.stl@-110,0,0:135,8 \
   $O/leg-5.stl@-110,0,0:8,115 $O/leg-6.stl@-110,0,0:135,115 $B
-uv run python tools/bambu_plate.py $R/robot-yellow.3mf $O/spine.stl $O/crank-{1,2,3,4}.stl@-90,0,0 $O/cell-holder.stl \
+uv run rh plate $R/robot-yellow.3mf $O/spine.stl $O/crank-{1,2,3,4}.stl@-90,0,0 $O/cell-holder.stl \
   $O/idler-{1,2,3}.stl@0,90,0 $O/transfer.stl@0,90,0 $O/pinion.stl@0,90,0 $O/motor-u.stl@0,-90,0 \
   $O/transfer-cheek.stl@0,90,0 $O/journal-cap.stl@180,0,0 $O/cell-lid.stl@180,0,0 --standard
-uv run python tools/bambu_plate.py $R/robot-blue.3mf $O/base.stl@0,-90,0 --standard
+uv run rh plate $R/robot-blue.3mf $O/base.stl@0,-90,0 --standard
 ```
 
 A new or renamed plate changes the [assembly manual](../kits/assembly-manual/)'s «What to print»: update its
-`notes.json` and make it again (`python3 tools/fresh.py check` says so). No support in the base's two keel
+`notes.json` and make it again (`uv run rh fresh check` says so). No support in the base's two keel
 counterbores (checked in the G-code on 2026-12-10, same part and settings).
 
 ## Coupon plates
@@ -78,7 +78,7 @@ The first two are printed and their results are in the [build log](../build-log/
 coupon geometry has moved on since (c1 v2, c12 v3), so a remake slices today's STLs, not these:
 
 ```bash
-uv run python tools/bambu_plate.py print/coupons/<plate>.3mf cad/coupons/out/<coupon>.stl ... --standard
+uv run rh plate print/coupons/<plate>.3mf cad/coupons/out/<coupon>.stl ... --standard
 ```
 
 ## Standard settings
@@ -86,10 +86,10 @@ uv run python tools/bambu_plate.py print/coupons/<plate>.3mf cad/coupons/out/<co
 Every plate uses the same settings, so the measured fits in [`../cad/fits.py`](../cad/fits.py) stay valid from one
 print to the next: P2S, 0.4 mm nozzle, Textured PEI plate, Bambu PLA Basic, **0.20 mm Standard**, supports
 **tree(auto)**, **On build plate only**, X-Y hole and contour compensation left at 0.
-[`bambu_plate.py --standard`](../tools/bambu_plate.py) adds them:
+`rh plate --standard` adds them:
 
 ```bash
-uv run python tools/bambu_plate.py print/<group>/<plate>.3mf <part>.stl[@rx,ry,rz][:x,y][xN] ... --standard
+uv run rh plate print/<group>/<plate>.3mf <part>.stl[@rx,ry,rz][:x,y][xN] ... --standard
 ```
 
 `@rx,ry,rz` turns a part into its print orientation, `:x,y` places it by hand on the bed (nothing is arranged),

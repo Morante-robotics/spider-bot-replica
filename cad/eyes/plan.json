@@ -110,11 +110,11 @@
   {
    "id": "p1",
    "text": "the default fidelity gate passes for each part, the sweep's variants are valid solids, and the judge scores ≥ 0.70 against the meshes",
-   "how": "morante",
+   "how": "owner",
    "priority": "must",
    "from": "spec.pass_criterion"
   }
  ],
  "open_questions": [],
- "_validated": "2355da73a5a803a2:699c3dfcaf01"
+ "_validated": "527fe3b5e0519ed7:32d036f01d54"
 }

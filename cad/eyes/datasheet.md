@@ -29,8 +29,8 @@ frame (N1 form parts, not printed).
 ## Commands (from this folder)
 
 ```bash
-(cd ../.. && uv run python tools/rounds.py validate cad/eyes)
-../../.venv/bin/python build.py --sweep
-(cd ../.. && uv run python tools/rounds.py check cad/eyes)
-(cd ../.. && uv run python tools/rounds.py round cad/eyes 0)
+uv run rh rounds validate cad/eyes
+uv run python build.py --sweep
+uv run rh rounds check cad/eyes
+(cd ../.. && uv run rh rounds round cad/eyes 0)
 ```

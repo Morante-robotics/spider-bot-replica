@@ -68,12 +68,9 @@ def cutout(length, head="socket", fit=HOLE_FIT, thread="pilot", head_depth=None,
 
 
 def keepout(head="socket", tool="hex-key", reach=None):
-    """The tool that turns it: a cylinder from the head's top out along +z, the size of tools/cad_verify.TOOLS[tool]
+    """The tool that turns it: a cylinder from the head's top out along +z, the size of robotics_harness.cad.verify.TOOLS[tool]
     (hex-key Ø4 x 50, screwdriver Ø6 x 100), as cad_verify.tool() checks ACCESS."""
-    import os
-    import sys
     from build123d import Align, Cylinder, Pos
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
-    from cad_verify import TOOLS
+    from robotics_harness.cad.verify import TOOLS
     d, r0 = TOOLS[tool]
     return Pos(0, 0, HEADS[head][1]) * Cylinder(d / 2, reach or r0, align=(Align.CENTER, Align.CENTER, Align.MIN))

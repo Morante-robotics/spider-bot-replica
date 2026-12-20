@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """body: jenscolt's top shell (spideybot_body.stl) rebuilt as parameters.
 
-    ../../.venv/bin/python build.py            # out/body.stl (coarse) + out/body.step
-    ../../.venv/bin/python build.py --fine     # finer STL
-    ../../.venv/bin/python build.py --sweep    # also S 0.65, wall 0.8x / 1.2x, section scale 0.8x / 1.2x
+    uv run python build.py            # out/body.stl (coarse) + out/body.step
+    uv run python build.py --fine     # finer STL
+    uv run python build.py --sweep    # also S 0.65, wall 0.8x / 1.2x, section scale 0.8x / 1.2x
 
 Frame: the reference's (mm, S = 1), mirror plane x = CX, front -y, rim at the bottom (z = Z_RIM), top +z.
 Structure:

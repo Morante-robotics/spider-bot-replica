@@ -1,6 +1,6 @@
 # Carcass base model: Spidey-Bot by jenscolt
 
-Reference meshes only (Morante, 2026-11-20): every printed part is rebuilt from parameters ([`../METHOD.md`](../METHOD.md#from-a-mesh)), and these files are what the conversions are measured against. Unmodified files of [Spidey-Bot](https://www.thingiverse.com/thing:5196618) by **jenscolt** (Thingiverse, January 2022), a
+Reference meshes only (Morante, 2026-11-20): every printed part is rebuilt from parameters (the harness's `mesh-to-cad`), and these files are what the conversions are measured against. Unmodified files of [Spidey-Bot](https://www.thingiverse.com/thing:5196618) by **jenscolt** (Thingiverse, January 2022), a
 static display model of the Avengers Campus Spider-Bot with room inside the body for lights. It is the robot's looks
 reference: [`../body/`](../body/), [`../base/`](../base/), [`../eyes/`](../eyes/) and [`../legs/`](../legs/) rebuild
 its parts as parameters, and [`../robot/views.py`](../robot/views.py) shows the robot next to it for the looks judge.
@@ -40,9 +40,9 @@ Sizes at 100 % scale. For the full robot print 4 of each leg file (L and R) and 
 - Every file has some mesh errors (non-manifold edges, reversed faces); Bambu Studio flags them on import. They are
   only measured against, never printed, so they are kept as downloaded.
 - The legs are static: no joints to move. They are a reference for the outer shape of the walking legs.
-- No build or check reads these meshes (jenscolt's body is 102k triangles): only the fidelity gates (`tools/mesh_ref.py`), the
+- No build or check reads these meshes (jenscolt's body is 102k triangles): only the fidelity gates (`rh mesh`), the
   judge's views (`cad/robot/views.py`) and some figures do.
 - Thingiverse rejects scripted downloads (HTTP 403). Download by hand with **Download all files** on the thing page.
-- Images regenerated with [`stl_preview.py`](https://github.com/Morante-robotics/spider-bot-replica/blob/pre-redesign-2026-11-17/tools/stl_preview.py) (archived; views now come from `tools/mesh_ref.py views`):
+- Images regenerated with [`stl_preview.py`](https://github.com/Morante-robotics/spider-bot-replica/blob/pre-redesign-2026-11-17/tools/stl_preview.py) (archived; views now come from `rh mesh views`):
   `python3 stl_preview.py images/parts.png *.stl` and `--elev -70` for the underside; turntable with
   [`stl_turntable.py`](https://github.com/Morante-robotics/spider-bot-replica/blob/pre-redesign-2026-11-17/tools/stl_turntable.py) `images/assembled-turntable.gif spideybot_assembled.stl`.

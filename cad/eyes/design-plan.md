@@ -1,6 +1,6 @@
 # eyes · plan
 
-Generated from `plan.json` by `tools/rounds.py validate`: edit the JSON, never this page.
+Generated from `plan.json` by `rh rounds validate`: edit the JSON, never this page.
 
 **jenscolt's three dome cups (large eye, small eye, front sensor) as one revolved parametric cup with three parameter sets, each in its reference frame; nothing moves.**
 
@@ -37,4 +37,4 @@ Level N1 · purpose: jenscolt's eye domes as parameters: the large eye, the smal
 | a5 | build.py reads no mesh | measure |  | must |
 | m1 | one parametric cup (radius, depth, wall, rim) used by all three parts, each with its own numbers | measure |  | must |
 | n1 | not: build.py reads a mesh: the reference meshes are read only by the gates and the designer's probes | measure |  | must |
-| p1 | the default fidelity gate passes for each part, the sweep's variants are valid solids, and the judge scores ≥ 0.70 against the meshes | morante |  | must |
+| p1 | the default fidelity gate passes for each part, the sweep's variants are valid solids, and the judge scores ≥ 0.70 against the meshes | owner |  | must |

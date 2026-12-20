@@ -17,7 +17,7 @@
   "print support as little as possible; up to 20-30 % on a part is accepted when a valid solution needs it",
   "screwdriver access: where it blocks a solution, it is put to Morante before the solution is dropped",
   "when something collides: first layout; then the colliding part is reshaped locally to make room (a pocket, relief, notch or bulge), any bulge outward on the shell (base) or the body first; a larger S is not wanted and is only put to Morante when nothing else works (Morante, 2026-11-21: «cada vez que te encuentres con un problema de colisiones, modifica o deforma la pieza local para dar cabida a lo que falta… empiezas por fuera en la carcasa o en el cuerpo»; «no quiero aumentar la escala más»)",
-  "views.py places jenscolt's meshes (body, base, eyes, sensor, 8 legs; leg placement as the archived tools/assemble_jenscolt.py) at the robot's S and frame, writes out/reference.stl, and renders robot and reference with tools/mesh_ref.py views; `views.py --reference` writes images/reference.png; meshes are read only here, never by build.py or a gate",
+  "views.py places jenscolt's meshes (body, base, eyes, sensor, 8 legs; leg placement as the archived assemble_jenscolt.py, in git history) at the robot's S and frame, writes out/reference.stl, and renders robot and reference with rh mesh views; `views.py --reference` writes images/reference.png; meshes are read only here, never by build.py or a gate",
   "cell contacts: conical springs + nickel strip (to buy)",
   "eye LEDs: red or yellow from the Arduino kit, with their resistors placed and counted",
   "wiring through one 3-pin JST-XH (to buy); hook-up wire from the Arduino kit",
@@ -41,7 +41,7 @@
   "back_sheet_pocket": {
    "value": [3.0, 17.2, 10.0, 23.7],
    "unit": "mm outward (radial), |x| <=, z0, z1 (robot mm), cup with fits.WALL_MIN walls",
-   "source": "S 1.0 n1: legs 3/7 overlap the base's back sheet 0.62 mm over 24 poses; the leg sweep (coarse STL, 24 poses) comes within LEG_PATH of the sheet's inner face by at most 2.95 mm at |x| 7.0-16.7, z 10.5-23.2 (crank 4: 0.85); depth 2.95 rounded up to 3.0, extents + LEG_PATH; pocket concept approved at 0.70 (Morante, 2026-11-21: «Tu recomendación»)"
+   "source": "S 1.0 n1: legs 3/7 overlap the base's back sheet 0.62 mm over 24 poses; the leg sweep (coarse STL, 24 poses) comes within MOVING_PATH of the sheet's inner face by at most 2.95 mm at |x| 7.0-16.7, z 10.5-23.2 (crank 4: 0.85); depth 2.95 rounded up to 3.0, extents + MOVING_PATH; pocket concept approved at 0.70 (Morante, 2026-11-21: «Tu recomendación»)"
   },
   "crank_2_3_shift": {
    "value": 2.8,

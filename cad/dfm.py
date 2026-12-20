@@ -7,7 +7,7 @@ phase 1» (measured on prints 2026-11-11/12). The numbers that live in fits.py a
     part = dfm.bed_chamfer(part, bed_normal=(-1, 0, 0))     # the face printed on the bed is the part's -x face
 
 The bed chamfer: build-log/5-final-assembly.md «Robot batch 1» (2026-12): every bed-side gear face and journal needed
-sanding before the train turned (the first layer's flare, «elephant's foot»). tools/cad_verify.py check 19 «bed chamfer»
+sanding before the train turned (the first layer's flare, «elephant's foot»). `rh verify` check 19 «bed chamfer»
 fails a GEARS part (or one listed in a spec's BED_CHAMFER) whose bed outline is not inset by the chamfer.
 """
 import numpy as np

@@ -6,7 +6,7 @@ pinion. The N20 and the M3 screws are hardware: their meshes are in drive_verify
 Every layout number is layout.py's (the retired fit check's layout, read by shells.CL), re-derived here with the same formulas, never typed. Clearances only from cad/fits.py.
 Robot frame, mm: x across (right legs +x), y along (front -y), z up; crank axes along x.
 
-    ../../.venv/bin/python drive.py [--part spine] [--fine]
+    uv run python drive.py [--part spine] [--fine]
 """
 import os, sys, math
 import numpy as np
@@ -14,7 +14,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 for p in (ROOT, ROOT + "/cad", HERE):
     if p not in sys.path: sys.path.insert(0, p)
 from build123d import Box, Cylinder, Pos, Rot, Plane, Polygon, extrude, Align, Compound, Sphere, Axis
-from cad import common, fits as F
+from cad import fits as F
+from robotics_harness.cad import build as B
 from cad.cots import m3, n20
 from cad import dfm
 import shells as SH                        # CL (layout.py), FE (S, P, patched pivots, A_ALL)
@@ -396,11 +397,11 @@ def layout():
 
 def write_all(names=None, fine=None):
     for n in names or PARTS:
-        sh = PARTS[n](); common.export(n, sh, OUT, fine=fine)
+        sh = PARTS[n](); B.export(n, sh, OUT, fine=fine)
         print(f"    {n}: {len(sh.solids())} solid(s), valid {sh.is_valid}", flush=True)
 
 
 if __name__ == "__main__":
-    a = common.part_args(__doc__, PARTS, extra=lambda ap: ap.add_argument("--layout", action="store_true"))
+    a = B.part_args(__doc__, PARTS, extra=lambda ap: ap.add_argument("--layout", action="store_true"))
     layout()
     if not a.layout: write_all(a.part, a.fine)

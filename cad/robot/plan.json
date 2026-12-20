@@ -10,7 +10,7 @@
   },
   {
    "name": "body",
-   "role": "shell snapped on the base, eye bores, switch window; leg notches over the caps of legs 0, 1, 2, 4, 5, 6 raised to a flat top at z 30.5 (today's roof 25.3-25.8, so ~4.7-5.2 up; cap top 29.6 + tilted corner 0.16 + LEG_PATH 0.5 + 0.24) over 12 across at legs 0/1/4/5 and 13.5 at legs 2/6 (Morante 2026-12-16 «~3.6 x 12», resized by probe lg9/wayon2.py with the post tilted 1.94 deg the worst way; the cap shows inside the notch, cap and lands unchanged); rear notches (legs 3/7) widened to 16 across up to z 30.5 (the 1.0 chamfer alone: leg 7 -0.20 untilted, -0.94 tilted, leg 3 -0.73 tilted, over LEG_PATH; probe lg9/wayon.py); outside otherwise unchanged; front snap fingers (x +-8.57, 7.14 wide) 2.0 thick (was 1.14, grown +y: y -42.06..-40.06), hook 0.79 deep (front y -42.85: 0.50 over the rib's tip; the screws carry the load), its catch face at 45 deg and >= 0.2 under the rib's when clamped (hook top z <= 13.56); a foot at each finger's lower end, 7.14 x 5.2 (y -42.06..-36.86), bottom z 13.0 (0.1 over its pad, closed by the screw as preload), top flat z 18.6 to y -38.0 then 45 deg down behind (no support, prints roof-on-bed), M3 pilot Ø2.8 (cots.m3.PILOT_D) 4.5 deep from below (end z 17.5, 1.1 under the top), axis (+-8.57, -39.46), pilot wall 1.2 (j12); feet >= 0.61 from the spine and >= 2.79 from the crank-1 sweep, at rest and on the way off (probe scratchpad j15/p5.py on the built STLs, 2026-12-18)",
+   "role": "shell snapped on the base, eye bores, switch window; leg notches over the caps of legs 0, 1, 2, 4, 5, 6 raised to a flat top at z 30.5 (today's roof 25.3-25.8, so ~4.7-5.2 up; cap top 29.6 + tilted corner 0.16 + MOVING_PATH 0.5 + 0.24) over 12 across at legs 0/1/4/5 and 13.5 at legs 2/6 (Morante 2026-12-16 «~3.6 x 12», resized by probe lg9/wayon2.py with the post tilted 1.94 deg the worst way; the cap shows inside the notch, cap and lands unchanged); rear notches (legs 3/7) widened to 16 across up to z 30.5 (the 1.0 chamfer alone: leg 7 -0.20 untilted, -0.94 tilted, leg 3 -0.73 tilted, over MOVING_PATH; probe lg9/wayon.py); outside otherwise unchanged; front snap fingers (x +-8.57, 7.14 wide) 2.0 thick (was 1.14, grown +y: y -42.06..-40.06), hook 0.79 deep (front y -42.85: 0.50 over the rib's tip; the screws carry the load), its catch face at 45 deg and >= 0.2 under the rib's when clamped (hook top z <= 13.56); a foot at each finger's lower end, 7.14 x 5.2 (y -42.06..-36.86), bottom z 13.0 (0.1 over its pad, closed by the screw as preload), top flat z 18.6 to y -38.0 then 45 deg down behind (no support, prints roof-on-bed), M3 pilot Ø2.8 (cots.m3.PILOT_D) 4.5 deep from below (end z 17.5, 1.1 under the top), axis (+-8.57, -39.46), pilot wall 1.2 (j12); feet >= 0.61 from the spine and >= 2.79 from the crank-1 sweep, at rest and on the way off (probe scratchpad j15/p5.py on the built STLs, 2026-12-18)",
    "why_separate": "the visible shell, lifts off for service",
    "grams": 128.7,
    "print_orient": "roof on the bed"
@@ -786,7 +786,7 @@
     "a larger chamfer on the caps (1.5-2.0) and the rear notches unchanged"
    ],
    "choice": "notches sized from the tilted-cap sweep: top z 30.5, 12 at 0/1/4/5, 13.5 at 2/6, rear widened to 16 at 3/7",
-   "why": "with the post tilted 1.94 deg the worst way the 12 notches leave -0.29 at legs 2/6 and the chamfer alone -0.73 / -0.94 at 3/7 (below LEG_PATH); sized: min +0.15 over LEG_PATH; a 2.0 chamfer cleared only untilted (lg5/a1 +0.41) and shrinks the cap's bearing over the lands"
+   "why": "with the post tilted 1.94 deg the worst way the 12 notches leave -0.29 at legs 2/6 and the chamfer alone -0.73 / -0.94 at 3/7 (below MOVING_PATH); sized: min +0.15 over MOVING_PATH; a 2.0 chamfer cleared only untilted (lg5/a1 +0.41) and shrinks the cap's bearing over the lands"
   },
   {
    "topic": "body-on-base front clamp (C, Morante 2026-12-16; probe scratchpad j15/p3.py, p4.py on the built STLs, 2026-12-18, p2.py)",
@@ -902,7 +902,7 @@
   },
   {
    "id": "m14",
-   "text": "views.py places jenscolt's meshes (body, base, eyes, sensor, 8 legs; leg placement as the archived tools/assemble_jenscolt.py) at the robot's S and frame, writes out/reference.stl, and renders robot and reference with tools/mesh_ref.py views; `views.py --reference` writes images/reference.png; meshes are read only here, never by build.py or a gate",
+   "text": "views.py places jenscolt's meshes (body, base, eyes, sensor, 8 legs; leg placement as the archived assemble_jenscolt.py, in git history) at the robot's S and frame, writes out/reference.stl, and renders robot and reference with rh mesh views; `views.py --reference` writes images/reference.png; meshes are read only here, never by build.py or a gate",
    "how": "visual",
    "priority": "must"
   },
@@ -936,7 +936,7 @@
   },
   {
    "id": "m19",
-   "text": "cranks 2 and 3 (and their mirror) 2.6 mm further apart along Y than motion.py's uniform DY, standard fits.LEG_PATH on every leg pair (no waiver); the middle…",
+   "text": "cranks 2 and 3 (and their mirror) 2.6 mm further apart along Y than motion.py's uniform DY, standard fits.MOVING_PATH on every leg pair (no waiver); the middle…",
    "how": "verify",
    "priority": "must",
    "check": "motion"
@@ -979,7 +979,7 @@
   {
    "id": "p1",
    "text": "full cad_verify PASS with every part inside (no collision over the 24 poses, each part's assembly path) at the chosen S, and the judge >= 0.60 against jenscolt's model (his photos and his assembled meshes in the same views as the robot)",
-   "how": "morante",
+   "how": "owner",
    "priority": "must",
    "from": "spec.pass_criterion"
   },
@@ -1063,7 +1063,7 @@
   },
   {
    "id": "j3",
-   "text": "pins + gussets, sockets, back pad, back rib, rim fills >= LEG_PATH 0.5 from every leg at the 24 poses (probe: bosses 1.19, pins 2.25, rib 4.40, back pad 5.54, rim fills 8.26); the body's tilted path on and off at crank pose 12 (tilt 6 deg about the back catch, slide 1.4 mm +y, lift) >= LEG_PATH 0.5 from every leg (the rear-leg notches widened by the on/off path at all 24 poses, decided; probe today 0.10 at leg 7's notch); the tab-foot relief kept to |x| <= 19.5 and >= 1.07 from every interior part",
+   "text": "pins + gussets, sockets, back pad, back rib, rim fills >= MOVING_PATH 0.5 from every leg at the 24 poses (probe: bosses 1.19, pins 2.25, rib 4.40, back pad 5.54, rim fills 8.26); the body's tilted path on and off at crank pose 12 (tilt 6 deg about the back catch, slide 1.4 mm +y, lift) >= MOVING_PATH 0.5 from every leg (the rear-leg notches widened by the on/off path at all 24 poses, decided; probe today 0.10 at leg 7's notch); the tab-foot relief kept to |x| <= 19.5 and >= 1.07 from every interior part",
    "how": "verify",
    "check": "assembly",
    "priority": "must"
@@ -1102,14 +1102,14 @@
   },
   {
    "id": "g3",
-   "text": "motion, 24 poses: every leg clears the wedge supports by >= LEG_PATH 0.5 (probe lg7: 0.57-0.71, legs 3/7 the limit) and the posts and caps by >= TURN at the slot faces and the upper and lower lands; the lower lands over the pads >= TURN at rest; support, socket and post are FEATURES boxes >= 95 % inside their part",
+   "text": "motion, 24 poses: every leg clears the wedge supports by >= MOVING_PATH 0.5 (probe lg7: 0.57-0.71, legs 3/7 the limit) and the posts and caps by >= TURN at the slot faces and the upper and lower lands; the lower lands over the pads >= TURN at rest; support, socket and post are FEATURES boxes >= 95 % inside their part",
    "how": "verify",
    "check": "motion",
    "priority": "must"
   },
   {
    "id": "g4",
-   "text": "assembly: each leg slides on over its wedge support and pads >= LEG_PATH 0.5, except the lower lands over their pads (TURN) (probe lg9/slide8.py with the legs 3/7 pads outboard: min 0.56 at leg 0); each post drops in from +z >= 0.5 past every leg (probe legs 0/4 1.88-1.92); ACCESS: one tool(...) per post-screw, a 2 mm hex key + Ø5.7 head along +z from z <= -10 to the cup floor, >= 0.5 from base and legs at all 24 poses (probe rv2/key.py: base >= 17.2, legs >= 58.8); body on and off along joint.way_on_path >= LEG_PATH from every cap with the post tilted 1.94 deg the worst way (cap envelope: ~0.7 sideways, a corner up 0.16) through the raised notches (top z 30.5; 12 across at 0/1/4/5, 13.5 at 2/6) and the widened rear notches (16 at 3/7) (probe lg9/wayon2.py: min +0.15 over LEG_PATH at leg 6, 24 tilt directions x 71 path samples; today's 12 / chamfer-only notches: -0.29 at 2/6, -0.73 / -0.94 at 3/7) and from the supports (lg7 >= 6); and back out",
+   "text": "assembly: each leg slides on over its wedge support and pads >= MOVING_PATH 0.5, except the lower lands over their pads (TURN) (probe lg9/slide8.py with the legs 3/7 pads outboard: min 0.56 at leg 0); each post drops in from +z >= 0.5 past every leg (probe legs 0/4 1.88-1.92); ACCESS: one tool(...) per post-screw, a 2 mm hex key + Ø5.7 head along +z from z <= -10 to the cup floor, >= 0.5 from base and legs at all 24 poses (probe rv2/key.py: base >= 17.2, legs >= 58.8); body on and off along joint.way_on_path >= MOVING_PATH from every cap with the post tilted 1.94 deg the worst way (cap envelope: ~0.7 sideways, a corner up 0.16) through the raised notches (top z 30.5; 12 across at 0/1/4/5, 13.5 at 2/6) and the widened rear notches (16 at 3/7) (probe lg9/wayon2.py: min +0.15 over MOVING_PATH at leg 6, 24 tilt directions x 71 path samples; today's 12 / chamfer-only notches: -0.29 at 2/6, -0.73 / -0.94 at 3/7) and from the supports (lg7 >= 6); and back out",
    "how": "verify",
    "check": "assembly",
    "priority": "must"
@@ -1123,7 +1123,7 @@
   {
    "id": "g6",
    "text": "looks: the legs change only at the root (slot, rails, upper and lower lands), the base only under each root (8 wedge supports with pads, the bed flats on cups 5/6), the body only at the 6 raised notch tops (top z 30.5, 12 / 13.5 across, the cap seen inside) and the rear notches of legs 3/7 widened to 16; checks 14 and 17 PASS; Morante approves the render",
-   "how": "morante",
+   "how": "owner",
    "priority": "must"
   },
   {
@@ -1233,5 +1233,5 @@
   }
  ],
  "diagram": "images/plan-joint-front-es.png",
- "_validated": "6fac7f12b2c84036:84a90d3d83d6"
+ "_validated": "0961cad27e64bce7:56aa8061340f"
 }

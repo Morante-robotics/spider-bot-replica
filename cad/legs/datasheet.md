@@ -11,7 +11,7 @@ parameter block at the top of `build.py` (each with the probe or section it came
 | leg-blade-r | `spideybot_R_leg1.stl` | leg-blade mirrored about x = 35.45 (`side="R"`; jenscolt's R meshes are the L ones mirrored there to 0.0000 mm, probe) | 30.0 × 29.5 × 90.5 | 15.8 cm³ | 2.8 MB | coarse |
 | leg-arm-r | `spideybot_R_leg2.stl` | leg-arm mirrored the same way | 36.4 × 39.9 × 48.5 | 5.6 cm³ | 3.6 MB | coarse |
 
-## Fidelity (`tools/mesh_ref.py compare`, max on p99.9)
+## Fidelity (`rh mesh compare`, max on p99.9)
 
 Limits: the size-relative default since 2026-11-21 (3 % / 6 % of the largest extent, floors 1.0 / 2.0 mm): blade
 p95 ≤ 2.74 / max ≤ 5.48 mm, arm p95 ≤ 1.43 / max ≤ 2.87 mm. The arm's own limits of 2026-11-20 (0.6 / 1.25 mm, an
@@ -30,7 +30,7 @@ Earlier (pilot, limits then p95 ≤ 0.6 / max ≤ 1.5): blade v1 26 sections 1.1
 ## Blade fidelity vs control sections
 
 Each row: every skin number fitted at once (scratch probe: least squares of the both-way distance to v1's skin), the
-blade then built with v1's socket, eye and grooves and measured with `tools/mesh_ref.py compare` (max / p95, mm; the r00 gate, another sampling, gives 0.98 / 0.51 and 1.04 / 0.55 for 6).
+blade then built with v1's socket, eye and grooves and measured with `rh mesh compare` (max / p95, mm; the r00 gate, another sampling, gives 0.98 / 0.51 and 1.04 / 0.55 for 6).
 
 | Control sections | Skin numbers | part → ref max / p95 | ref → part max / p95 | Pass (pilot limits p95 ≤ 0.6, max ≤ 1.5) |
 |---|---|---|---|---|

@@ -17,7 +17,7 @@ WIRE_ROOM = 6.0                     # behind the can: terminal tabs + solder + t
 
 # torque (N mm; 1 kg cm = 98.07 N mm). Stall: sellers of the 3 V 100 rpm N20 give 0.8-1.2 kg cm (Tronic.lk RB0067
 # 0.8-1.2, Zbotic 1.0, Kamami 0.9 «max»; the CHANCS listing none): the top of the range, for the gear teeth
-# (tools/strength.py). Walking: the robot's need, datasheet robot «Motor» (an estimate, not measured).
+# (rh strength). Walking: the robot's need, datasheet robot «Motor» (an estimate, not measured).
 STALL_TORQUE = 1.2 * 98.07          # assumed: sellers' figures, not measured
 WALK_TORQUE = 0.09 * 98.07          # estimate (datasheet robot)
 TORQUE_SOURCE = "sellers' stall 0.8-1.2 kg cm (Tronic.lk, Zbotic, Kamami), top of the range; not measured"
