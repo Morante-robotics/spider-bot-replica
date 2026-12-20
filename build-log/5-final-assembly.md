@@ -350,8 +350,9 @@ left cup's roof, or the number of cycles.
 **Phase 5 · Final build · 2026-12-20** · Status: ✅ same numbers; nothing printed
 
 > **In short.** The project's tools now come from [robotics-harness v0.5.0](https://github.com/Morante-robotics/robotics-harness/releases/tag/v0.5.0)
-> (`pyproject.toml` pin, `uv sync`). `rh doctor` passes with one warning: the Claude Code plugin is still 0.4.0 on
-> this computer (its update fails: GitHub over SSH, no key here); the Python tools are 0.5.0. The numbers did not move.
+> (`pyproject.toml` pin, `uv sync`) and the Claude Code plugin is 0.5.0 too: `rh doctor` passes with no warning. The
+> plugin's update first failed (it fetched GitHub over SSH, with no key on this computer) and now goes over HTTPS. The
+> numbers did not move.
 
 #### What changed
 
