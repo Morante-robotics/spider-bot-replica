@@ -9,7 +9,7 @@ Each step follows the public [assembly manual](https://morante-robotics.github.i
 which is made again with every design change, and the [3D viewer](https://morante-robotics.github.io/spider-bot-replica/)
 shows the robot as it stands. The first robot plates (base, mechanism and leg 0) printed and went together, but the gear
 train only turned after its bed-side faces were sanded by hand: the first layer prints wider than the model. Leg 0 snaps
-on and the N20 motor turns the train. The body and legs printed next did not hold: the body rocks on the base, the LED has no opening and the legs spin about their crank pins ([batch 1b](#robot-batch-1b-body-and-legs-on-the-base)). The joint and the leg guide were redesigned and tested on coupon c14, whose front was too weak ([c14](#coupon-c14-the-body-base-joint)); the fix, thicker hooks and two M3 screws, was modelled and, with the leg guide, passed all 15 tests of its coupons ([c15 and g5](#coupons-c15-and-g5-the-joint-front-and-the-leg-guide)). On 2026-12-18 the design checks were extended with strength and walking simulations ([Process](#process-lessons-from-a-physics-verified-robot)). On 2026-12-20 the project moved to robotics-harness v0.4.0 with the same check numbers, and coupon c14 was retired ([harness move](#process-the-project-moves-to-robotics-harness-v040)).
+on and the N20 motor turns the train. The body and legs printed next did not hold: the body rocks on the base, the LED has no opening and the legs spin about their crank pins ([batch 1b](#robot-batch-1b-body-and-legs-on-the-base)). The joint and the leg guide were redesigned and tested on coupon c14, whose front was too weak ([c14](#coupon-c14-the-body-base-joint)); the fix, thicker hooks and two M3 screws, was modelled and, with the leg guide, passed all 15 tests of its coupons ([c15 and g5](#coupons-c15-and-g5-the-joint-front-and-the-leg-guide)). On 2026-12-18 the design checks were extended with strength and walking simulations ([Process](#process-lessons-from-a-physics-verified-robot)). On 2026-12-20 the project moved to robotics-harness v0.4.0 with the same check numbers, and coupon c14 was retired ([harness move](#process-the-project-moves-to-robotics-harness-v040)); the same day it moved on to v0.5.0 with the same numbers ([v0.5.0](#process-the-project-moves-to-robotics-harness-v050)).
 
 ### Robot batch 1: the train jams until it is sanded
 
@@ -342,5 +342,39 @@ left cup's roof, or the number of cycles.
   template, one only hid slowness.
 - **The build time limit is off on this computer** (`harness.local.toml`, `[compute] budget_s = 0`, a harness setting);
   the base builds in about 284 s.
+
+[↑ Contents](../build-log.md#contents)
+
+### Process: the project moves to robotics-harness v0.5.0
+
+**Phase 5 · Final build · 2026-12-20** · Status: ✅ same numbers; nothing printed
+
+> **In short.** The project's tools now come from [robotics-harness v0.5.0](https://github.com/Morante-robotics/robotics-harness/releases/tag/v0.5.0)
+> (`pyproject.toml` pin, `uv sync`). `rh doctor` passes with one warning: the Claude Code plugin is still 0.4.0 on
+> this computer (its update fails: GitHub over SSH, no key here); the Python tools are 0.5.0. The numbers did not move.
+
+#### What changed
+
+- **STLs are judged stale by their sources' contents, not by dates**: each STL has `out/<part>.sources.json`. The robot
+  and the coupons were rebuilt once (40 and 15 stamps, 171 s and 70 s).
+- **After assembly, tests in stages**, each with its «stop if»: unpowered, first power off the table, first walk.
+  Calibrating the simulation on the real robot (`WALK["measured"]`, `rh walk --compare`) is optional and offered once,
+  after the first walk.
+- The harness roadmap now lists what DeepMind's robotics plugins offer the domains to come (electronics, servo safety,
+  locomotion).
+
+#### Result
+
+| | v0.4.0 | v0.5.0 |
+|---|---|---|
+| `rh walk cad/robot/verify.py` mass (computed) | 274.3 g | 274.3 g |
+| Walk, forward | 42.9 mm/s | 42.9 mm/s |
+| Per crank turn | 25.0 mm | 25.0 mm |
+| Motor margin | 3.30 | 3.30 |
+| `rh verify --smoke` | | PARTIAL PASS, 0 failures, 36 warnings |
+
+#### Decisions
+
+- **Calibrating stays optional** for this robot (Morante); no other plugin idea is applied now.
 
 [↑ Contents](../build-log.md#contents)

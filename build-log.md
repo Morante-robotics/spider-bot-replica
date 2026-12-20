@@ -80,6 +80,7 @@ The robot's story in five parts, then what is left to do and a glossary.
    - [Coupons c15 and g5: the joint front and the leg guide](build-log/5-final-assembly.md#coupons-c15-and-g5-the-joint-front-and-the-leg-guide) · 2026-12-20 · ✅ all 15 tests pass
    - [Process: lessons from a physics-verified robot](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) · 2026-12-18 · ✅ checks added; turning sense confirmed, masses computed
    - [Process: the project moves to robotics-harness v0.4.0](build-log/5-final-assembly.md#process-the-project-moves-to-robotics-harness-v040) · 2026-12-20 · ✅ same check numbers; c14 retired
+   - [Process: the project moves to robotics-harness v0.5.0](build-log/5-final-assembly.md#process-the-project-moves-to-robotics-harness-v050) · 2026-12-20 · ✅ same numbers; stale STLs by content
 6. **[Open items](#open-items)**: everything still to do.
 7. **[Glossary](#glossary)**: the terms used in the entries.
 
