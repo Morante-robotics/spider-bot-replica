@@ -9,7 +9,7 @@ Each step follows the public [assembly manual](https://morante-robotics.github.i
 which is made again with every design change, and the [3D viewer](https://morante-robotics.github.io/spider-bot-replica/)
 shows the robot as it stands. The first robot plates (base, mechanism and leg 0) printed and went together, but the gear
 train only turned after its bed-side faces were sanded by hand: the first layer prints wider than the model. Leg 0 snaps
-on and the N20 motor turns the train. The body and legs printed next did not hold: the body rocks on the base, the LED has no opening and the legs spin about their crank pins ([batch 1b](#robot-batch-1b-body-and-legs-on-the-base)). The joint and the leg guide were redesigned and tested on coupon c14, whose front was too weak ([c14](#coupon-c14-the-body-base-joint)); the fix, thicker hooks and two M3 screws, is decided and not modelled yet. On 2026-12-18 the design checks were extended with strength and walking simulations ([Process](#process-lessons-from-a-physics-verified-robot)).
+on and the N20 motor turns the train. The body and legs printed next did not hold: the body rocks on the base, the LED has no opening and the legs spin about their crank pins ([batch 1b](#robot-batch-1b-body-and-legs-on-the-base)). The joint and the leg guide were redesigned and tested on coupon c14, whose front was too weak ([c14](#coupon-c14-the-body-base-joint)); the fix, thicker hooks and two M3 screws, was modelled and, with the leg guide, passed all 15 tests of its coupons ([c15 and g5](#coupons-c15-and-g5-the-joint-front-and-the-leg-guide)). On 2026-12-18 the design checks were extended with strength and walking simulations ([Process](#process-lessons-from-a-physics-verified-robot)).
 
 ### Robot batch 1: the train jams until it is sanded
 
@@ -137,7 +137,7 @@ https://github.com/user-attachments/assets/b13e85ac-4c13-4cab-9756-4449ba1bb659
 
 ### Coupon c14: the body-base joint
 
-**Phase 5 · Final build · 2026-12-16** · Status: ❌ the joint's front is too weak; fix decided (A + C), not modelled yet
+**Phase 5 · Final build · 2026-12-16** · Status: ❌ the joint's front is too weak; fixed by A + C, proved in [c15](#coupons-c15-and-g5-the-joint-front-and-the-leg-guide)
 
 > **In short.** Coupon c14 cut the new joint from the real body and base into rings, printed in 1 h 04 (23.5 g). Morante:
 > «engancha muy suavemente y se mueve ante cualquier fuerza»; in the video the body ring comes off at the front with one
@@ -177,11 +177,6 @@ base's front rib is detached from the wall over a stretch.
   finger: thicker fingers, or two bosses of their own at the front, put to Morante with a picture if neither fits. The base's
   front rib is joined to the wall along its length. The back tab (B) stays.
 - Details: [datasheet §0](../cad/robot/datasheet.md).
-
-#### Next
-
-A cad-designer plan for A + C, then one coupon plate: c15 (the joint's front) with the leg-guide coupon g5. The plan agent
-stopped on a usage limit before writing anything. Open items hold the rest.
 
 ### Process: lessons from a physics-verified robot
 
@@ -255,5 +250,40 @@ stopped on a usage limit before writing anything. Open items hold the rest.
 - **Chamfer applied in code** (the Open item of batch 1): the mechanism has to be printed to measure `FIRST_LAYER`.
 - **Walk and strength run only in the full check and in `verify.yml`**, not in every iteration.
 - `mujoco` 3.10.0 and `coacd` 1.0.7 are pinned: newer ones have no macOS x86_64 wheel.
+
+### Coupons c15 and g5: the joint front and the leg guide
+
+**Phase 5 · Final build · 2026-12-20** · Status: ✅ all 15 tests pass; motor, spring and screw heads taken at their design values
+
+> **In short.** One plate, c15 (the new front of the body-on-base joint: 2.0 mm hooks with a 45° catch and two M3×6
+> screws from below) and g5 (the leg guide: a screwed post and a sliding leg stub), printed in 58 min (18.0 g). Morante
+> ran [kit 06](https://morante-robotics.github.io/spider-bot-replica/kits/06-c15-g5/kit.html): «Las pruebas salen bien».
+> Every test passes its criterion. He wrote down no readings and took no photos or video, so the log has only
+> pass. The joint and the leg guide can go into the new body and base.
+
+Coupon c14 came off with one finger ([c14](#coupon-c14-the-body-base-joint)); [datasheet §0](../cad/robot/datasheet.md)
+holds the redesign and its numbers. c15 is cut from the real body and base, g5 from the real post, cup and leg. Kit 06
+also asked for a caliper step (the motor, a spring and a screw head), which was not done (Decisions).
+
+#### Result
+
+| Coupon | Tests | Passes if |
+|---|---|---|
+| c15 | 7 | two clicks; the 0.1 feeler enters under none of the 4 seats; screws in and out 10 of 10 with no crack; 2 kg at the rim and the 0.2 feeler stays out; off by hand only when unscrewed; the feeler enters at no rib; the seam shifts 0.1 or less under 10 N in four directions |
+| g5 | 8 | post seats on its cone in both cups; screws 5 of 5 with no crack; the stub stops within ±10° and rolls 0.084 × distance or less; it slides free; cap gap 0.6–1.0; 2 kg for 1 minute with no crack and no give |
+
+All 15 pass (Morante, 2026-12-20). Not recorded: forces, angles, the cap gap in mm, the sag of the slot bridge and of the
+left cup's roof, or the number of cycles.
+
+#### Decisions
+
+- **Joint A + C and the leg guide are proved on coupons**; the next print is the new body and base ([Open items](../build-log.md#open-items)).
+- **No photos** for these coupons (Morante: «No hace falta fotos para esta probeta»).
+- **The motor, spring and screw-head readings are the design values** (Morante: «Cerramos el paso sin ellos y damos las medidas por buenas»):
+  N20 12 × 10 with a Ø3 D-shaft 10 long, conical spring Ø7 → Ø4 flat at 2.0, ISO 7380 M3 head Ø5.7 × 1.65. The first
+  assembled robot is the check. He has all the hardware ([hardware.md](../hardware.md)).
+- **Lesson, the pieces picture:** the first kit 06 drew the pieces top-down in robot orientation under «as printed», and
+  Morante could not match them to his parts. `pieces()` in `make_figures.py` now renders them from the plate's 3MF in bed
+  orientation; the kit was rebuilt in both languages.
 
 [↑ Contents](../build-log.md#contents)

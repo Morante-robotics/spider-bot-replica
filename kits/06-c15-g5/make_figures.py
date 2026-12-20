@@ -24,7 +24,12 @@ FS = F.FONT
 
 T = {
  "en": {
-  "pieces": "Plate c15 (top row) + g5 (bottom row): the pieces as printed",
+  "pieces": "Plate c15 + g5: each piece as it comes off the printer (resting as on the bed)",
+  "p_body": "c15 body piece\n(arch with 2 round pins\nand 2 fingers with a hook)",
+  "p_base": "c15 base piece\n(the tallest, stands on end;\nthin brim around it)",
+  "p_cupr": "g5 right cup\n(leg 1 socket)", "p_cupl": "g5 left cup\n(leg 5 socket,\nwith a flat side)",
+  "p_post1": "g5 post\n(cylinder with a head,\nlies on its side)", "p_post2": "g5 post\n(the other one, same)",
+  "p_stub": "g5 leg stub\n(block with a slot)", "p_tag": "g5 tag\n(plate with the number 5)",
   "body": "c15 body piece\n(front of the body)", "base": "c15 base piece\n(front of the base)",
   "cupr": "right cup\n(leg 1 socket)", "cupl": "left cup\n(leg 5 socket)", "post": "post", "stub": "leg stub",
   "tag": "number tag",
@@ -54,7 +59,12 @@ T = {
   "sp_f": "I  free height", "sp_c": "J  pressed flat (compressed)", "hd_d": "K  head Ø", "hd_h": "L  head height",
  },
  "es": {
-  "pieces": "Placa c15 (fila de arriba) + g5 (fila de abajo): las piezas como se imprimen",
+  "pieces": "Placa c15 + g5: cada pieza como sale de la impresora (apoyada como en la cama)",
+  "p_body": "c15 pieza del cuerpo\n(arco con 2 pasadores redondos\ny 2 dedos con gancho)",
+  "p_base": "c15 pieza de la base\n(la más alta, de pie;\nborde fino alrededor)",
+  "p_cupr": "g5 copa derecha\n(casquillo de la pata 1)", "p_cupl": "g5 copa izquierda\n(casquillo de la pata 5,\ncon un lado plano)",
+  "p_post1": "g5 poste\n(cilindro con cabeza,\nsale tumbado)", "p_post2": "g5 poste\n(el otro, igual)",
+  "p_stub": "g5 trozo de pata\n(bloque con una ranura)", "p_tag": "g5 etiqueta\n(placa con el número 5)",
   "body": "c15 pieza del cuerpo\n(frente del cuerpo)", "base": "c15 pieza de la base\n(frente de la base)",
   "cupr": "copa derecha\n(casquillo pata 1)", "cupl": "copa izquierda\n(casquillo pata 5)", "post": "poste", "stub": "trozo de pata",
   "tag": "etiqueta con el número",
@@ -100,22 +110,21 @@ def parts():
 
 
 def pieces(lang, out):
+    """The 8 pieces as they sit on the bed, read from the plate's 3mf."""
     t = T[lang]
-    (body, base), g = parts()
-    cupr, cupl, post1, post2, stub, tag = g
-    body = body.copy()
-    base = base.copy()
-    items = [(body, RED, t["body"]), (base, BLUE, t["base"]), (cupr, GRN, t["cupr"]), (cupl, GRN, t["cupl"]),
-             (post1, YEL, t["post"]), (post2, YEL, t["post"]), (stub, PUR, t["stub"]), (tag, GREY, t["tag"])]
-    fig, ax = plt.subplots(figsize=(11, 6.5))
-    proj = F.draw(ax, [{"mesh": m, "color": c} for m, c, _ in items], view=(90, -90))
-    for m, c, name in items:
-        x, y = proj(m.bounds.mean(axis=0))[0]
-        top = m.bounds.mean(axis=0)[1] > 30
-        k = items.index((m, c, name))
-        ax.annotate(name, (x, y), (x, y + (22 if top else (-14 if k % 2 else -26))), ha="center", va="center", fontsize=FS - 1,
-                    bbox=dict(boxstyle="round", fc="white", ec=c), arrowprops=dict(arrowstyle="-", color=c, lw=1.2))
-    ax.set_title(t["pieces"], fontsize=FS + 2, pad=50)
+    sc = trimesh.load(os.path.join(ROOT, "print/coupons/coupons-c15-g5.3mf"), force="scene")
+    g = {m.metadata.get("name"): m for m in sc.dump()}
+    order = [("3", RED, "p_body"), ("1", BLUE, "p_base"), ("7", GRN, "p_cupr"), ("9", GRN, "p_cupl"),
+             ("11", YEL, "p_post1"), ("13", YEL, "p_post2"), ("5", PUR, "p_stub"), ("15", GREY, "p_tag")]
+    fig, axs = plt.subplots(2, 4, figsize=(16, 9.2))
+    for ax, (k, col, key) in zip(axs.flat, order):
+        m = g[k].copy()
+        m.apply_translation(-m.bounds[0])
+        e = m.bounds[1] - m.bounds[0]
+        F.draw(ax, [{"mesh": m, "color": col}], view=(28, -55), smooth=True)
+        ax.set_title(t[key] + f"\n{e[0]:.0f} x {e[1]:.0f} x {e[2]:.0f} mm", fontsize=11)
+    fig.suptitle(t["pieces"], fontsize=14)
+    plt.tight_layout(rect=(0, 0, 1, 0.95))
     save(fig, out)
 
 

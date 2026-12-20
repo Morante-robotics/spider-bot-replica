@@ -1,7 +1,7 @@
 # Spider-Bot · Hardware
 
 Everything on the robot that is not printed, counted from the code (`cad/robot`, scale S 1.0). A design uses only what
-is listed here: a new item comes here first. **Have** is whether it is in the workshop (`yes`: all of it, Morante 2026-12-18 «Tengo todo ya»; `?`: not counted yet; his caliper readings of the motor, springs and screw heads are in kit 06). Prices
+is listed here: a new item comes here first. **Have** is whether it is in the workshop (`yes`: all of it, Morante 2026-12-18 «Tengo todo ya»; `?`: not counted yet). The motor, spring and screw heads were not caliper-measured: the design values stand (Morante, 2026-12-20; [c15 and g5](build-log/5-final-assembly.md#coupons-c15-and-g5-the-joint-front-and-the-leg-guide)). Prices
 were checked on 2026-12-03 and change; every shop is in the EU, and the Amazon.es listings are dispatched by Amazon.
 
 ## Parts
@@ -36,11 +36,11 @@ were checked on 2026-12-03 and change; every shop is in the EU, and the Amazon.e
 ## Notes
 
 - **Motor:** what matters is 100 rpm at 3 V. The gearbox ratio that gives it differs between makers (Kamami: 150:1;
-  CHANCS does not say). Modelled 12 × 10 × 24: measure the body, the shaft and the length on arrival. At the robot's
+  CHANCS does not say). Modelled 12 × 10 × 24; design values taken as good, the first assembled robot is the check. At the robot's
   ≈ 0.09 kg·cm it should draw ≈ 0.06 A (≈ 20 mA a cell): an estimate from sellers' figures, not measured.
 - **Springs:** no EU shop sells the Ø7 → Ø4 spring on its own, so the kit gives sizes to try. Those that fit the Ø7
   seat (wire × tip × base × free length × coils): 0.5 × 3.5 × 6 × 5 × 4 (the likeliest to flatten to 2.0),
-  0.5 × 3 × 7 × 8.5 × 10 and 0.3 × 3.5 × 6.5 × 10 × 7. On arrival, check that the spring compresses to 2.0.
+  0.5 × 3 × 7 × 8.5 × 10 and 0.3 × 3.5 × 6.5 × 10 × 7. Design value: compresses to 2.0 (not measured).
   The conical springs of a 3 × AAA holder are usually about Ø7 → Ø4, but the shop gives no sizes: measure them the
   same way before using them.
 - **Nickel strip:** two 0.15 layers stacked make the modelled 0.3; cut them to 37. No shop in Spain sells 5 mm nickel

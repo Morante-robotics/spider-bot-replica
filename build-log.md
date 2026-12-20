@@ -69,14 +69,15 @@ The robot's story in five parts, then what is left to do and a glossary.
    - [Top-down redesign, phase 2: the whole mechanism turns at S 1.0](build-log/4-looks-first.md#top-down-redesign-phase-2-the-whole-mechanism-turns-at-s-10) · 2026-11-26 · ✅ turns, no layout move
    - [Top-down redesign, phase 3: simplify, and the leg joint](build-log/4-looks-first.md#top-down-redesign-phase-3-simplify-and-the-leg-joint) · 2026-11-28 · ✅ design passes
    - [Pre-print review: spine stubs, a dropped snap and the kit](build-log/4-looks-first.md#pre-print-review-spine-stubs-a-dropped-snap-and-the-kit) · 2026-11-28 · 🔄 ready to print, coupons first
-   - [Motor change: N10 07 to GA12-N20 3 V 100:1](build-log/4-looks-first.md#motor-change-n10-07-to-ga12-n20-3-v-1001) · 2026-12-01 · 🔄 model updated, motor to buy
-   - [Where to buy: AliExpress dropped, EU shops only](build-log/4-looks-first.md#where-to-buy-aliexpress-dropped-eu-shops-only) · 2026-12-03 · 🔄 list rewritten, nothing bought
+   - [Motor change: N10 07 to GA12-N20 3 V 100:1](build-log/4-looks-first.md#motor-change-n10-07-to-ga12-n20-3-v-1001) · 2026-12-01 · ✅ model updated; motor in hand
+   - [Where to buy: AliExpress dropped, EU shops only](build-log/4-looks-first.md#where-to-buy-aliexpress-dropped-eu-shops-only) · 2026-12-03 · ✅ list rewritten; he has all the hardware (2026-12-18)
    - [Coupons batch 1: results and the motor](build-log/4-looks-first.md#coupons-batch-1-results-and-the-motor) · 2026-12-10 · ✅ 8 of 12 measured, leg snap failed
    - [Coupons batch 2 results](build-log/4-looks-first.md#coupons-batch-2-results) · 2026-12-10 · 🔄 leg snap set; batch 3 next
 5. **[Final assembly](build-log/5-final-assembly.md#final-assembly)**: the robot printed and put together, after the coupons.
    - [Robot batch 1: the train jams until it is sanded](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) · 2026-12-13 · 🔄 leg 0 and motor work after sanding; turning sense confirmed
    - [Robot batch 1b: body and legs on the base](build-log/5-final-assembly.md#robot-batch-1b-body-and-legs-on-the-base) · 2026-12-15 · 🔄 body does not hold, legs spin; redesigned in code
    - [Coupon c14: the body-base joint](build-log/5-final-assembly.md#coupon-c14-the-body-base-joint) · 2026-12-16 · ❌ front too weak; A + C decided
+   - [Coupons c15 and g5: the joint front and the leg guide](build-log/5-final-assembly.md#coupons-c15-and-g5-the-joint-front-and-the-leg-guide) · 2026-12-20 · ✅ all 15 tests pass
    - [Process: lessons from a physics-verified robot](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) · 2026-12-18 · ✅ checks added; turning sense confirmed, masses computed
 6. **[Open items](#open-items)**: everything still to do.
 7. **[Glossary](#glossary)**: the terms used in the entries.
@@ -95,9 +96,7 @@ printed and assembled ([Final assembly](build-log/5-final-assembly.md)); the fir
 
 | Pending | Came up in | Phase |
 |---|---|---|
-| Print the coupon plate c15 + g5 (joint A + C modelled, full check PASS 0 FAIL; [kit 06](kits/06-c15-g5/kit.html), 18.0 g, 58 min) and report the tests and the hardware measurements | [Coupon c14](build-log/5-final-assembly.md#coupon-c14-the-body-base-joint) | 5 |
-| Leg guide: design review done 2026-12-18 (CHANGES fixed in code); proved by coupon g5, [kit 06](kits/06-c15-g5/kit.html) | [Batch 1b](build-log/5-final-assembly.md#robot-batch-1b-body-and-legs-on-the-base) | 5 |
-| Robot batch 2: base, body, 8 posts, legs 0–7 and the chamfered gear train (check 19); re-slice the plates, then measure `FIRST_LAYER` | [Batch 1b](build-log/5-final-assembly.md#robot-batch-1b-body-and-legs-on-the-base) | 5 |
+| Robot batch 2: the new body and base (joint A + C, leg guide), 8 posts, legs 0–7 and the chamfered gear train (check 19); re-slice the plates, then measure `FIRST_LAYER` | [c15 and g5](build-log/5-final-assembly.md#coupons-c15-and-g5-the-joint-front-and-the-leg-guide) | 5 |
 | Counterbores on the bed side came out filled with support in c5; the base's keel counterbores are open (screws bit). Pilots Ø2.8 hold for the 2 keel screws; the other screw seats are not reported | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
 | Cell lid click (option b, `power.py`): not reported on the robot; try it (c12 v3 kept, unprinted, if it fails) | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
 | Film the robot walking and compare its speed with check 21 (42.9 mm/s) | [Process](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) | 5 |

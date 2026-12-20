@@ -475,7 +475,7 @@ and Morante's own look at the result.
 
 ### Motor change: N10 07 to GA12-N20 3 V 100:1
 
-**Phase 5 · Final build · 2026-12-01** · Status: 🔄 model updated; the motor is not bought yet
+**Phase 5 · Final build · 2026-12-01** · Status: ✅ model updated; the motor is in hand (2026-12-18)
 
 > **In short.** The planned N10 07 100:1 motor could not be found in the elongated 12 × 10 mm body the design uses
 > (shops only showed wider formats with the motor beside the output). Morante chose the GA12-N20 3 V 100:1, which has
@@ -514,7 +514,7 @@ Ratios ruled out: 50:1 (too little torque margin) and 210:1 or more (under 40 rp
 
 ### Where to buy: AliExpress dropped, EU shops only
 
-**Phase 5 · Final build · 2026-12-03** · Status: 🔄 shopping list rewritten; nothing is bought yet
+**Phase 5 · Final build · 2026-12-03** · Status: ✅ shopping list rewritten; Morante has all the hardware (2026-12-18)
 
 > **In short.** AliExpress was dropped because customs fees apply to parcels into Spain, and the Amazon.es motor
 > listing from the [motor change](#motor-change-n10-07-to-ga12-n20-3-v-1001) cost 18.71 € for one motor. Every item now
