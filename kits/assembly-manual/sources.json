@@ -1,8 +1,8 @@
 {
  "cad/__init__.py": "f9cf2d4fd1ab5c01bf4293c4e2c6f9c44e70db64e8323f64813b6fef8abbfd24",
- "cad/_template/build.py": "0ee2faf428d433e81c4c1986f3bfbb216c2d7716e096d3cf651305751648eb57",
+ "cad/_template/build.py": "a918cbe89a8a3ebd5dbcf997027ffe7fc33194eb070a910f7a02b2b024de63b4",
  "cad/_template/spec.json": "5397a7276bfba199d95d0112dcd22f5d6f8a4050b39193e3de18018be7574a2a",
- "cad/_template/verify.py": "691db9c6eaa2625602f85c678c57980f04c9d00a75a172b044b8f22a6d0bd59e",
+ "cad/_template/verify.py": "d30c6a0b30db4af9cbf61946e0a3f7f7e5a6022c7acb3406279d180347cbe688",
  "cad/base/build.py": "2d2e4353df656d011fac29e2141eecb57345f9d458de21e3bb9d5f2580989084",
  "cad/base/spec.json": "929a07a0decdb337529ced7e297fa3523c426a62e3fe324b3dd4268d41c12c82",
  "cad/body/build.py": "0be62460ceb184873b8a318b85ed6d4023a092d7219d5a2d7fe497ee22ae8b3d",
