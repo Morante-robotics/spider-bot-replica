@@ -1,4 +1,4 @@
-cad_verify: PASS (0 failures, 90 warnings)
+cad_verify: PASS (0 failures, 92 warnings)
 
 == 1 integrity (printed parts)
   WARN  base: closed solid, 25051 mm³, 75.2 × 86.5 × 81.5 mm; 1.5% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[-15.5, 38.0, 6.6], [-37.6, 17.9, 13.6], [-41.6, -14.9, 6.0]])
@@ -27,7 +27,7 @@ cad_verify: PASS (0 failures, 90 warnings)
   ok    idler-1: closed solid, 240 mm³, 12.0 × 11.8 × 3.9 mm; walls ≥ 0.8 mm
   ok    idler-2: closed solid, 240 mm³, 11.7 × 12.0 × 3.9 mm; walls ≥ 0.8 mm
   ok    idler-3: closed solid, 240 mm³, 11.7 × 12.0 × 3.9 mm; walls ≥ 0.8 mm
-  ok    transfer: closed solid, 1438 mm³, 19.0 × 18.9 × 11.4 mm; walls ≥ 0.8 mm
+  ok    transfer: closed solid, 1435 mm³, 19.0 × 18.9 × 11.4 mm; walls ≥ 0.8 mm
   ok    journal-cap: closed solid, 2146 mm³, 10.8 × 61.5 × 13.5 mm; walls ≥ 0.8 mm
   ok    motor-u: closed solid, 2737 mm³, 35.1 × 32.3 × 10.8 mm; walls ≥ 0.8 mm
   ok    transfer-cheek: closed solid, 998 mm³, 27.0 × 13.3 × 18.7 mm; walls ≥ 0.8 mm
@@ -37,13 +37,13 @@ cad_verify: PASS (0 failures, 90 warnings)
 
 == 2 motion: overlaps and gaps at every step   3 gears: backlash
   ok    no undeclared overlaps over 24 steps
-        1988 pair positions computed, 4495 repeats reused
-        swept envelopes (still part × moving part): 91 pairs clear at every step in one query each, 0 closer (gaps step by step, no overlap); scanned step by step: 0 overlapping or touching, 44 close last time, 0 close at their first step; 593 never near, 10 declared contacts skipped; 77 envelope results from the cache
+        1988 pair positions computed, 4308 repeats reused
+        swept envelopes (still part × moving part): 91 pairs clear at every step in one query each, 0 closer (gaps step by step, no overlap); scanned step by step: 0 overlapping or touching, 44 close last time, 0 close at their first step; 593 never near, 10 declared contacts skipped; 85 envelope results from the cache
   WARN  n20-motor × transfer-cheek: gap 0.10 mm < 0.2 (at 0): coarse, fixed parts with no fit, within 0.4
         axle-3 × idler-3: gap 0.15 mm (closest at 21)
-        transfer × transfer-pin: gap 0.15 mm (closest at 13)
         axle-1 × idler-1: gap 0.15 mm (closest at 23)
         axle-2 × idler-2: gap 0.15 mm (closest at 13)
+        transfer × transfer-pin: gap 0.15 mm (closest at 11)
         cell-holder × cell-springs: gap 0.15 mm (closest at 0)
         ag13-cells × cell-holder: gap 0.15 mm (closest at 0)
         holder-screw × journal-cap: gap 0.15 mm (closest at 0)
@@ -82,7 +82,6 @@ cad_verify: PASS (0 failures, 90 warnings)
         motor-u × transfer: gap 0.45 mm (closest at 0)
         pinion × transfer-cheek: gap 0.45 mm (closest at 17)
         body × leg-5: gap 0.62 mm (closest at 23)
-        leg-1 × transfer: gap 0.64 mm (closest at 19)
         body × spine: gap 0.66 mm (closest at 0)
         transfer-cheek × transfer-pin: gap 0.67 mm (closest at 0)
         transfer × transfer-cheek: gap 0.80 mm (closest at 0)
@@ -95,6 +94,7 @@ cad_verify: PASS (0 failures, 90 warnings)
         body × leg-post-4: gap 0.90 mm (closest at 0)
         body × leg-post-5: gap 0.90 mm (closest at 0)
         body × leg-post-6: gap 0.90 mm (closest at 0)
+        leg-1 × transfer: gap 0.93 mm (closest at 19)
         body × leg-1: gap 0.96 mm (closest at 14)
         journal-cap × transfer-pin: gap 0.98 mm (closest at 0)
         body × leg-4: gap 0.99 mm (closest at 15)
@@ -369,7 +369,7 @@ cad_verify: PASS (0 failures, 90 warnings)
         idler-1: no overhangs
         idler-2: no overhangs
         idler-3: no overhangs
-  WARN  transfer: 174 mm² of overhang needing support, 85 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [-33.4, 0.3, 5.2] in print orientation): open it, split the part, or give the reason in the design review
+  WARN  transfer: 82 mm² of overhang needing support, 81 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [30.2, -9.2, -1.9] in print orientation): open it, split the part, or give the reason in the design review
   WARN  journal-cap: upright feature thinner than Ø4 (3.9 mm² section) from z -22.5 to -18.5 at [-5.4, -16.9] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
   WARN  journal-cap: upright feature thinner than Ø4 (4.0 mm² section) from z -22.5 to -18.5 at [-5.4, -14.3] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
   WARN  journal-cap: upright feature thinner than Ø4 (8.5 mm² section) from z -26.1 to -19.7 at [-3.4, -6.4] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
@@ -577,7 +577,7 @@ cad_verify: PASS (0 failures, 90 warnings)
   ok    idler-1: walls ≥ 2.0 mm outside teeth and marks (thinnest 2.06)
   ok    idler-2: walls ≥ 2.0 mm outside teeth and marks (thinnest 2.06)
   ok    idler-3: walls ≥ 2.0 mm outside teeth and marks (thinnest 2.06)
-  WARN  transfer: 6.7% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  WARN  transfer: 15.6% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
   ok    transfer: walls ≥ 2.0 mm outside teeth and marks (thinnest 2.00)
   WARN  journal-cap: 57.2% of its surface reads 0.05 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
   WARN  journal-cap: 0.8% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.20, e.g. at [-6.2, 18.3, 20.1] (≤ 1%: edges or a few samples; look at it)
@@ -777,7 +777,7 @@ cad_verify: PASS (0 failures, 90 warnings)
   ok    idler-2: bed outline inset min 0.35, median 0.35 mm (needs 0.25), 0% of its 76 mm under it
   ok    idler-3: bed outline inset min 0.35, median 0.35 mm (needs 0.25), 0% of its 76 mm under it
   ok    pinion: bed outline inset min 0.35, median 0.35 mm (needs 0.25), 0% of its 104 mm under it
-  ok    transfer: bed outline inset min 0.35, median 0.35 mm (needs 0.25), 0% of its 97 mm under it
+  ok    transfer: bed outline inset min 0.35, median 0.35 mm (needs 0.25), 0% of its 125 mm under it
 
 == 20 strength: snaps against their coupons, gear teeth at the motor's stall, sections and junctions under a hand (10 N at 5 mm); PLA 39 MPa in the layers, 19.5 across (assumed x0.5); SF >= 2
   ok    snap leg tube on the crank pin, legs 0 and 4 (leg-0, leg-4): strain 0.55%: within 0.55%, the step that went on (coupon c1 v2, 2026-12-10: 0.05 a side snapped on; 0.10 would not go on); tilted 11-13 deg at its assembly pose it went on in Morante's hands too (c1 v2)
@@ -840,16 +840,40 @@ cad_verify: PASS (0 failures, 90 warnings)
   ok    section base at s 4.50 (the two keel screw bosses (x 0, y +-4.57; merged pair) between the floor's fillets and the keel block, printed at 50 deg): 132.1 mm2, Z 170.8 mm3, 0.4 MPa under the hand, allow 31, SF 84.0
   ok    section base at s 12.60 (front screw boss +x (Ø8.4) above the wall, printed at 50 deg): 37.4 mm2, Z 32.9 mm3, 1.8 MPa under the hand, allow 31, SF 17.3
   ok    section base at s 12.60 (front screw boss -x (Ø8.4) above the wall, printed at 50 deg): 37.4 mm2, Z 32.9 mm3, 1.8 MPa under the hand, allow 31, SF 17.3
-  ok    FEA leg-0 (tube -> rod -> arm junction (leg 0, mirror leg 4)): 4.2 MPa max principal at s 12.8 under 10 N across the axis, allow 37 (cos 0.35 to the print's up), SF 8.7; 6075 nodes, 7 s
-  ok    FEA leg-1 (tube -> rod -> arm junction (leg 1, mirror leg 5)): 5.9 MPa max principal at s 3.7 under 10 N across the axis, allow 35 (cos 0.46 to the print's up), SF 5.9; 5849 nodes, 6 s
-  ok    FEA leg-2 (tube -> rod -> arm junction (leg 2, mirror leg 6)): 5.9 MPa max principal at s 3.9 under 10 N across the axis, allow 38 (cos 0.22 to the print's up), SF 6.5; 5986 nodes, 6 s
-  ok    FEA leg-3 (tube -> rod -> arm junction (leg 3, mirror leg 7)): 7.1 MPa max principal at s 3.3 under 10 N across the axis, allow 35 (cos 0.45 to the print's up), SF 4.9; 6071 nodes, 7 s
+  ok    FEA leg-0 (tube -> rod -> arm junction (leg 0, mirror leg 4)): 4.2 MPa max principal at s 12.8 under 10 N across the axis, allow 37 (cos 0.35 to the print's up), SF 8.7; 6075 nodes, 8 s
+  ok    FEA leg-1 (tube -> rod -> arm junction (leg 1, mirror leg 5)): 5.9 MPa max principal at s 3.7 under 10 N across the axis, allow 35 (cos 0.46 to the print's up), SF 5.9; 5849 nodes, 7 s
+  ok    FEA leg-2 (tube -> rod -> arm junction (leg 2, mirror leg 6)): 5.9 MPa max principal at s 3.9 under 10 N across the axis, allow 38 (cos 0.22 to the print's up), SF 6.5; 5986 nodes, 7 s
+  ok    FEA leg-3 (tube -> rod -> arm junction (leg 3, mirror leg 7)): 7.1 MPa max principal at s 3.3 under 10 N across the axis, allow 35 (cos 0.45 to the print's up), SF 4.9; 6071 nodes, 8 s
 
 == 21 walk: MuJoCo, a few seconds on a table (inputs computed: `sim/walk.py`)
   inputs: robot 270 g (computed from the sliced plates and datasheets, not measured), foot friction 0.35 (spec WALK["friction"], not measured), motor stall 118 N mm and 100 rpm free (its sellers' figures), printed train 70% efficient (literature)
-  ok    walk: 43.0 mm/s forward (computed), 25.0 mm per crank turn at 103 rpm; the legs' quasi-static stride 28.4 mm/turn, reference 16.1 mm/turn; sideways drift 0.9 mm over 5.2 turns
+  ok    walk: 43.0 mm/s forward (computed), 25.0 mm per crank turn at 103 rpm; the legs' quasi-static stride 28.4 mm/turn, reference 16.1 mm/turn; sideways drift 1.0 mm over 5.2 turns
   ok    walk: does not tip: largest body tilt 1.2° while walking (1.2° overall)
-  ok    walk: motor torque margin 3.34 (computed): motor stall 118 N mm over a peak of 24.6 N mm (mean 10.8) near crank pose 11.3, / 70% train efficiency = 35.2; slowest 79 of 100 rpm
+  ok    walk: motor torque margin 3.36 (computed): motor stall 118 N mm over a peak of 24.5 N mm (mean 10.8) near crank pose 11.3, / 70% train efficiency = 35.0; slowest 79 of 100 rpm
   ok    walk: only the feet touch the table
-  ok    walk: no part touches another between the sweep's poses (hulls over one crank turn every 1°, 5066 hull hits, settled on the meshes in 46 queries, 22 s)
-  sim 4.0 s simulated in 36 s; pin-to-leg error 0.017 mm (the joints' softness)
+  ok    walk: no part touches another between the sweep's poses (hulls over one crank turn every 1°, 5066 hull hits, settled on the meshes in 46 queries, 27 s)
+  sim 4.0 s simulated in 36 s; pin-to-leg error 0.018 mm (the joints' softness)
+
+== 22 scenarios: behaviour in MuJoCo, held by contact only (`sim/scenarios.py`)
+  ok    legs guided while walking: leg-0's line leaves its pivot by 4.9° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
+  ok    legs guided while walking: leg-1's line leaves its pivot by 3.8° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
+  ok    legs guided while walking: leg-2's line leaves its pivot by 4.4° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
+  WARN  legs guided while walking: leg-3's line leaves its pivot by 11.8° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3)): accepted by the owner, Morante, 2026-12-21: the 10° limit stays, judged at the first walk
+  ok    legs guided while walking: leg-4's line leaves its pivot by 7.5° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
+  ok    legs guided while walking: leg-5's line leaves its pivot by 4.5° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
+  ok    legs guided while walking: leg-6's line leaves its pivot by 7.6° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
+  ok    legs guided while walking: leg-7's line leaves its pivot by 7.2° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
+  ok    corner legs as built: leg-0's line leaves its pivot by 3.9° walking (limit 10°) (legs 0 and 3 held by their post, the body and the base together)
+  WARN  corner legs as built: leg-3's line leaves its pivot by 10.2° walking (limit 10°) (legs 0 and 3 held by their post, the body and the base together): accepted by the owner, Morante, 2026-12-21: the 10° limit stays, judged at the first walk
+  body on the base, upside down: body × base fastened as designed (0.10 mm of designed interference: body rim seated on the base ledge; snap hooks under the front ribs (fits.PRESS, coupon c1)): rigid here, its grip is its coupon's (why_print thread or fit)
+  body on the base, upside down: body × front-screw-0 fastened as designed (0.18 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
+  body on the base, upside down: body × front-screw-1 fastened as designed (0.18 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
+  ok    body on the base, upside down: body stays within 0.00 mm / 0.0° under gravity [0, 0, 1]; seated 0.00 mm from design (fastened by front-screw-1's designed interference) (pins, hooks and front screws keep it on (c14, c15))
+  body on the base, pushed 10 N at the front: body × base fastened as designed (0.10 mm of designed interference: body rim seated on the base ledge; snap hooks under the front ribs (fits.PRESS, coupon c1)): rigid here, its grip is its coupon's (why_print thread or fit)
+  body on the base, pushed 10 N at the front: body × front-screw-0 fastened as designed (0.18 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
+  body on the base, pushed 10 N at the front: body × front-screw-1 fastened as designed (0.18 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
+  ok    body on the base, pushed 10 N at the front: body stays within 0.15 mm / 0.1° under 10 N on body; seated 0.00 mm from design (fastened by front-screw-1's designed interference) (c15 test 7: the seam shifts 0.1 or less under 10 N)
+  legs guided while walking: 249 s; contacts within 0.20 mm, 4544 contact pairs; largest contact forces floor × leg-6 5.7 N, floor × leg-5 3.9 N, leg-3 × leg-post-3 3.1 N
+  corner legs as built: 348 s; contacts within 0.18 mm, 24356 contact pairs; largest contact forces floor × leg-2 5.3 N, floor × leg-6 4.5 N, floor × leg-3 4.3 N
+  body on the base, upside down: 20 s; contacts within 0.11 mm, 3039 contact pairs
+  body on the base, pushed 10 N at the front: 21 s; contacts within 0.11 mm, 3039 contact pairs

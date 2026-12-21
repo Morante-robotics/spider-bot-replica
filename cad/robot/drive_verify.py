@@ -142,7 +142,8 @@ ACCESS = [*[{"at": n, "tool": tool("hex-key", _key(n), [-1, 0, 0]), "why": "2 mm
           {"at": ("n20-motor", "n20-shaft", "pinion"), "tool": tool("finger", [D.MX0 + 3, D.MC[0], D.MC[1] + D.N20_H / 2], [0, 0, 1], d=10.0), "why": "pressed down into the U by hand"}]
 _X2Z = np.array([[0, 0, -1, 0], [0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1.0]])   # robot +x up (about y)
 _MX2Z = np.array([[0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, 0], [0, 0, 0, 1.0]])  # robot -x up
-PRINT_ORIENT = {"spine": np.eye(4), **{n: _X2Z for n in CRANKS + IDLERS + ["transfer", "pinion"]},
+PRINT_ORIENT = {"spine": np.eye(4), **{n: _X2Z for n in CRANKS + IDLERS + ["pinion"]},
+                "transfer": _MX2Z,                                            # +x face (the big gear) on the bed: least support (2026-12-21)
                 "journal-cap": np.diag([1.0, -1.0, -1.0, 1.0]),               # top face on the bed (180 deg about x): rails, tongues, lug 3 rise
                 "motor-u": _X2Z,                                              # -x face on the bed, the U rises along +x
                 "transfer-cheek": _MX2Z}                                      # +x face on the bed, the strap rises along -x

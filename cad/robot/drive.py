@@ -255,12 +255,13 @@ def mark_cutter(i):
     return fuse([cylx(o[0] + dy, o[1] + dz, MARK_DOT_D / 2, WB1 - MARK_DEPTH, WB1 + 0.5) for dy, dz in MARK_DOTS[i + 1]])
 
 
-BED_NORMAL = (-1.0, 0.0, 0.0)    # cranks, idlers, transfer, pinion print on their -x face (drive_verify.PRINT_ORIENT: dfm.bed_normal(_X2Z))
+TRANSFER_BED_NORMAL = (1.0, 0.0, 0.0)    # the transfer prints on its +x face, the big gear (2026-12-21: on -x the big gear overhangs, 37 % support in the teeth)
+BED_NORMAL = (-1.0, 0.0, 0.0)    # cranks, idlers, pinion print on their -x face (drive_verify.PRINT_ORIENT: dfm.bed_normal(_X2Z))
 
 
-def bed(sh):
+def bed(sh, normal=BED_NORMAL):
     """the bed-side edges of a printed gear part, outline and bores, chamfered dfm.BED_CHAMFER against the first layer's flare"""
-    return dfm.bed_chamfer(sh, BED_NORMAL)
+    return dfm.bed_chamfer(sh, normal)
 
 
 def crank(i):
@@ -311,7 +312,7 @@ def idler(i):
 def transfer():
     g = gear(ZS, -GX + IDL_T, GX - IDL_T, T[0], T[1], PH["transfer-small"]) + cylx(T[0], T[1], HUB_R, GX - IDL_T - 0.01, XB0 + 0.01) \
         + gear(ZB, XB0, XB0 + GW, T[0], T[1], PH["transfer-big"])
-    return bed(g - cylx(T[0], T[1], IDLER_BORE, -10, 12))
+    return bed(g - cylx(T[0], T[1], IDLER_BORE, -10, 12), TRANSFER_BED_NORMAL)
 
 
 def pinion():

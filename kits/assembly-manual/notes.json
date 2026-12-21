@@ -1,18 +1,18 @@
 {
  "title": "Spider-Bot Replica: assembly manual",
- "what": "A 3D-printed walking spider robot, 225 mm across the legs: a red body and eight red legs, a blue base, and a yellow gear mechanism inside. One N20 motor turns four cranks through a gear train; each leg snaps onto a crank pin and walks as the cranks turn. Six AG13 button cells (3 V) feed two LED eyes and the motor through a slide switch. No nuts, no steel pins: every screw is M3 and cuts its own thread in the plastic. Status: batch 1 built the base, the mechanism and leg 0. Batch 2 (this manual) prints a changed base, body, legs, cranks, idlers, double gear and pinion, and eight new leg-guide posts held by screws from below; the body now also takes two front screws from below. The reused batch-1 parts are listed under Print notes. Legs 1 to 7, the posts, the body and the electronics (steps 19-26, 27-42, 49-58) are designed and checked in CAD but not built yet, so those steps are untested: if one does not fit, please report it. The robot's looks are based on «Spidey-Bot» by jenscolt (https://www.thingiverse.com/thing:5196618), licensed CC BY-NC-SA. This manual and the parts derived from that design are also licensed CC BY-NC-SA 4.0: share and adapt them with credit and under the same licence, not for commercial use.",
+ "what": "A 3D-printed walking spider robot, 225 mm across the legs: a red body and eight red legs, a blue base with eight blue leg posts, and a yellow gear mechanism inside. One N20 motor turns four cranks through a gear train; each leg snaps onto a crank pin and walks as the cranks turn. Six AG13 button cells (3 V) feed two LED eyes and the motor through a slide switch. No nuts, no steel pins: every screw is M3 and cuts its own thread in the plastic. Status: batch 1 built the base, the mechanism and leg 0. Batch 2 (this manual) prints a changed base, body, legs, cranks, idlers, double gear and pinion, and eight new leg-guide posts held by screws from below; the body now also takes two front screws from below. The reused batch-1 parts are listed under Print notes. Legs 1 to 7, the posts, the body and the electronics (steps 19-26, 27-42, 49-58) are designed and checked in CAD but not built yet, so those steps are untested: if one does not fit, please report it. The robot's looks are based on «Spidey-Bot» by jenscolt (https://www.thingiverse.com/thing:5196618), licensed CC BY-NC-SA. This manual and the parts derived from that design are also licensed CC BY-NC-SA 4.0: share and adapt them with credit and under the same licence, not for commercial use.",
  "print": [
   {
    "plate": "robot-blue.3mf",
-   "what_for": "Blue: the base, tilted 50° on the bed (new, changed). Support 3.7 g (15 %). Watch layers 1-30 (it stands on an edge). Clear the support from the post sockets 0-3 by hand (see Clean the parts).",
-   "grams": 28.6,
-   "hours": "1 h 27"
+   "what_for": "Blue: the base, tilted 50° on the bed (changed), and the 8 leg-guide posts lying in a row beside it (new). Print it whole. Support 3.5 g (12 %), none on the posts. Watch layers 1-30 (it stands on an edge). Clear the support from the post sockets 0-3 by hand (see Clean the parts).",
+   "grams": 32.2,
+   "hours": "1 h 36"
   },
   {
    "plate": "robot-yellow.3mf",
-   "what_for": "Yellow, batch 2: print only cranks 1-4, idlers 1-3, double gear (transfer), pinion and the 8 leg-guide posts (new or changed). The spine, motor holder, motor cheek, journal cap, cell holder and cell lid are unchanged from batch 1: reuse them, do not print them again. Support 3.2 g (11 %).",
-   "grams": 31.2,
-   "hours": "1 h 46"
+   "what_for": "Yellow, batch 2: if your batch-1 gear train is sanded and turns smoothly by hand, reuse it and print nothing from this plate. Otherwise print only cranks 1-4, idlers 1-3, double gear (transfer) and pinion (their only change is a 0.4 mm chamfer against the first layer's flare). The spine, motor holder, motor cheek, journal cap, cell holder and cell lid are unchanged from batch 1: reuse them, do not print them again. Support 3.3 g (14 %).",
+   "grams": 27.5,
+   "hours": "1 h 37"
   },
   {
    "plate": "robot-red-1.3mf",
@@ -31,12 +31,12 @@
   {
    "title": "Print notes",
    "items": [
-    "All four plates: Bambu Lab P2S, 0.4 mm nozzle, Textured PEI plate, Bambu PLA Basic, 0.20 mm Standard, tree supports on the build plate only. Whole plates: 257 g of PLA, 12 h 56. Any printer and PLA of the same quality should do, but the fits are tuned to these settings.",
-    "Print the blue plate first and watch its layers 1-30: the tilted base touches the bed only along an edge of about 15 mm, no brim is laid and the tree support holds it. If it lets go, stop: you lose 1 h 27, not 13 h.",
+    "All four plates: Bambu Lab P2S, 0.4 mm nozzle, Textured PEI plate, Bambu PLA Basic, 0.20 mm Standard, tree supports on the build plate only. Whole plates: 257 g of PLA, 12 h 57. Any printer and PLA of the same quality should do, but the fits are tuned to these settings.",
+    "Print the blue plate first and watch its layers 1-30: the tilted base touches the bed only along an edge of about 15 mm, no brim is laid and the tree support holds it. If it lets go, stop: you lose at most 1 h 36, not 13 h.",
     "Every part is its own object: to print only some, select them in Bambu Studio and slice that selection.",
-    "Batch 2 prints these (new or changed): body, base, legs 0-7, cranks 1-4, idlers 1-3, double gear (transfer), pinion, leg-guide posts 0-7. Reuse from batch 1 (geometry unchanged, do not print): spine, cell holder, cell lid, motor holder (U), motor cheek (transfer cheek), journal cap. On the yellow plate, select only the changed objects; the red and blue plates are printed whole.",
-    "The first layer prints wider than the model. The gear faces on the bed side are now chamfered 0.4 mm, so no sanding is expected. If a gear or journal still binds, note which one and which face: that measures the first-layer flare (FIRST_LAYER) for the next revision. Also measure, with a caliper, the width of the first layer on the base and a leg against the model, and report it.",
-    "Colours are only a suggestion: red body and legs, blue base, yellow mechanism.",
+    "Batch 2 prints these (new or changed): body, base, leg-guide posts 0-7, legs 0-7; and cranks 1-4, idlers 1-3, double gear (transfer) and pinion, unless your batch-1 ones are sanded and turn smoothly. Reuse from batch 1 (geometry unchanged, do not print): spine, cell holder, cell lid, motor holder (U), motor cheek (transfer cheek), journal cap. On the yellow plate, select only the changed objects; the red and blue plates are printed whole.",
+    "The first layer prints wider than the model. The idlers, the double gear and the pinion now have a 0.4 mm chamfer on the bed side against that, which should avoid the sanding batch 1 needed (not printed yet). If a gear or journal binds, note which one and which face: that measures the first-layer flare (FIRST_LAYER) for the next revision. Also measure, with a caliper, the width of the first layer on the base and a leg against the model, and report it.",
+    "Colours are only a suggestion: red body and legs, blue base and leg posts, yellow mechanism.",
     "Plates carry all parts of a colour; select and print only what you do not already have."
    ]
   },
@@ -51,7 +51,7 @@
     "Hold each leg by its arm, never by the end tube: levering on the arm bends it.",
     "If an M3×5 keel screw binds, ream its pilot hole by hand with a 3 mm drill bit (do not use a longer screw: the wall over the pilot gets too thin).",
     "Leg-guide posts: they print lying on their flat with no support; check each drops through its leg's slot and sits in its socket.",
-    "Gears, idlers and journals: test-fit each; if any binds on its bed-side face, note where (do not sand without noting it).",
+    "Gears, idlers and journals: test-fit each; if any binds on its bed-side face, note where, then sand that face.",
     "Base, alone, before any leg goes on: clear the support filament from the leg-post sockets of cups 0-3 (a few mm each) with a pick or a toothpick, by hand. Never drill and never go to the bottom: a drill takes off the socket's flat (the post could spin) and cuts the 90° cone seat that sets the cap gap. Then dry-fit each post: it goes in one way only and sits on its cone. Do this before the legs go on, because their slots then sit over the sockets. Then push each seated post sideways by hand, firmly, at its cap: the cup must not crack or tilt (the base prints tilted 50°, so its cups have layers no coupon tested; a crack or a tilt means the base is reprinted at another angle: stop and send a photo)."
    ]
   },

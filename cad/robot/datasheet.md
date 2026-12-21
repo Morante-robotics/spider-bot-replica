@@ -16,6 +16,8 @@ manual names the objects to select.
 (3) Looks of batch 2, on round r01's views next to jenscolt and r00 (judge 0.65; the base's leg-post cups stand 4 mm out
 of the bowl under the mouth, a flat strip in the front view) and the MuJoCo viewer: «Tal cual» (offered: round the bowl
 over the cups first, not evaluated). Follows: p1 accepted by Morante; print batch 2 as plated.
+(4) Morante, 2026-12-21: «Mueve los postes a la placa azul. Los quiero en azul». Follows: `leg-post-0..7` print in blue on
+`robot-blue.3mf` with the base; `robot-yellow.3mf` keeps only the mechanism and the cell holder; `PRINT_COLOUR` says so.
 
 **Modelled 2026-12-18 (plan.json, PLAN gate passed; `joint.py`; full check PASS, 0 FAIL, 93 WARN): body-on-base joint A + C** (Morante, 2026-12-16; c14 came off with
 one finger). **A** front hooks 2.0 thick (grown backward), catch face at 45° on hook and rib, overlap cut to 0.50 over the

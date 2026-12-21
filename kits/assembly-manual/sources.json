@@ -26,8 +26,8 @@
  "cad/motion.py": "01d3601ecddb28dd107718486d5ff0214c6f6e98060db03130a32f9c9d444bad",
  "cad/robot/build.py": "8e3a40515af7dc2defdcd206053a28c5a416159e0280b0be748e44a26b7f473d",
  "cad/robot/cutters.py": "3a09e9505145eb3a39f3bb7ec28e4d875a5aeee05544d5f8cd3ae118cb3117ad",
- "cad/robot/drive.py": "2671dfe6b118559453b80fe07752e6f6c9ab238ee58c6a8d53c03de4437756c5",
- "cad/robot/drive_verify.py": "1faac1cf8f0e7d14ab3b55b9845a1f3a62a530cb45f2ee7d4d68c4620197a35c",
+ "cad/robot/drive.py": "a6f3fd6c7e5f6046e41b79b30cc0f7251ca18aa611fd45d7d3fe480e3dd23c2c",
+ "cad/robot/drive_verify.py": "fc9af13fa36662b713b72e9e187a7241a2538a392e506634137fbb25935758a5",
  "cad/robot/interior.py": "27fa8138c45a5a1e6d12769f17349b884d7c9fa9743b4738d3ab91aef2e10ebb",
  "cad/robot/interior_verify.py": "91786c459025972f033d89ee633f68ebcae53dbafdb234cbc19b58ac7aace29c",
  "cad/robot/joint.py": "e1fd8fb343046b7983b25d8f6877f82d12f31cc5a98e5a5c7d4a7489ed95a435",
@@ -37,11 +37,11 @@
  "cad/robot/power_verify.py": "d6bc3342d86c27d183f62254e93b8a7cf03a1ccc2889dba8198ebd90318886ba",
  "cad/robot/shells.py": "2de90808432f14063bcc3b270ed1ecbf4e57244f0188e6ff4dc25c78f341836d",
  "cad/robot/spec.json": "098556627f73d15864e5226cf4e92fbc9a356b8789aedd3c855ea374de3c864b",
- "cad/robot/verify.py": "15438c7cef78a6da8409cab62186bdbd823754884cf3a25cb029256e7ea1d8fc",
+ "cad/robot/verify.py": "041599bc0c79f265ab3f0cfd760e2a4ecac0e44621fc70d2de2ca0317d812dda",
  "cad/robot/views.py": "9a02be4c35237c2cad79e1ba6c1c537067fd65e2931155ba9f4841ba61eae3ea",
- "kits/assembly-manual/notes.json": "f1715a34b2df691f3166a8f11ed1e95c65a3201e9a78f22c48eae89c72562015",
- "print/robot/robot-blue.3mf": "f8d32782511b91fba6d9a75abd00a01923e09a924e21a0c7f50ecc015d7c1a61",
+ "kits/assembly-manual/notes.json": "e8801c4ae97ebd8bf8868c0573fd6bea9f8d2f27c26aa4e8b053bad2b2b785b6",
+ "print/robot/robot-blue.3mf": "9250f06aa6f0f9a3893d390f7ec85d3917b05cd7bf6f0219271dc684db47e23a",
  "print/robot/robot-red-1.3mf": "c2c6dff6cd04fd9e4f981d0c1cb47f5a71de1d9e153ea59ef8eae72219605f93",
  "print/robot/robot-red-2.3mf": "766eaf8015da9bd515e612c1af08e3e894824eda5f9990e841876210be03b5b2",
- "print/robot/robot-yellow.3mf": "9163ea13d553530cebeb394045980fd2ae395f996870c8a33ed710770dc38f94"
+ "print/robot/robot-yellow.3mf": "fe694d6401d8222653501f055c37cf0dcde74865cb5e0d1c501991a891f4d3ff"
 }

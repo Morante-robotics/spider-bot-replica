@@ -222,8 +222,8 @@ MARK_TEXT = {"en": {"body": "put the body on with the cranks at pose 12",
                     "cell-lid": "keyed: the back lips over the back wall and the key in the back notch (it goes on one way)",
                     "ag13-cells": "the + face toward the nickel strip (the back); a + is engraved on the holder's back wall"}}
 SUBASSEMBLY[("body", "ss12d00-switch", "leds")] = {"en": "body with its switch and LEDs"}
-# the filament each printed part is made of (print/README.md: blue base; yellow mechanism, cell holder and lid; red body and legs)
-PRINT_COLOUR = {n: ("blue" if n == "base" else "red" if n == "body" or n in LEGS else "yellow")
+# the filament each printed part is made of (print/README.md: blue base and leg posts; yellow mechanism, cell holder and lid; red body and legs)
+PRINT_COLOUR = {n: ("blue" if n == "base" or n.startswith("leg-post-") else "red" if n == "body" or n in LEGS else "yellow")
                 for n, p in PARTS.items() if not p.get("hardware")}
 # Gap Morante accepted under 0.2 (2026-11-23): the snap bead against its groove's neck on crank 4 (0.19 at poses 19/7,
 # a turning part). The body's hairlines to the fixed parts inside are the coarse class now (cad_verify COARSE).

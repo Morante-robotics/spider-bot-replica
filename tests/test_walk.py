@@ -134,12 +134,16 @@ def test_printed_parts_weigh_what_the_slicer_lays_down(spec):
     """2026-12-18 (Morante: «tienes todos los datos»): solid PLA made the robot 466 g; the sliced plates give each
     part its walls and infill. Bambu numbers unnamed G-code labels in object order: the red plate's first object is
     the body, 71.3 g, not the 129 g of its solid volume. Robot batch 2 (2026-12-20) re-sliced the plates for the new
-    body and base (joint A + C, leg guide): 68.8 g and 24.9 g."""
+    body and base (joint A + C, leg guide): 68.8 g and 24.9 g. On 2026-12-21 the leg posts joined the base on
+    the blue plate (Morante wants them blue) and it was re-sliced: base 24.7 g, posts 0.48 g each."""
     body = PR.object_masses(os.path.join(ROOT, "print", "robot", "robot-red-1.3mf"))
     assert {o["name"] for o in body} == {"body-0.stl", "leg-0-1.stl", "leg-4-2.stl", "leg-3-3.stl", "leg-7-4.stl"}
     b = next(o for o in body if o["name"] == "body-0.stl")
     assert b["part_g"] == pytest.approx(68.8, abs=0.1) and b["part_g"] / b["volume"] < 0.8 * MX.RHO_PLA.value
     base = PR.object_masses(os.path.join(ROOT, "print", "robot", "robot-blue.3mf"))
-    assert base[0]["name"] == "base.stl" and base[0]["part_g"] == pytest.approx(24.9, abs=0.1)
+    g = {o["name"]: o["part_g"] for o in base}
+    assert set(g) == {"base.stl"} | {f"leg-post-{i}.stl" for i in range(8)}
+    assert g["base.stl"] == pytest.approx(24.7, abs=0.1) and g["leg-post-0.stl"] == pytest.approx(0.48, abs=0.02)
     sl = MX.sliced(spec.WALK["sliced"], spec.PARTS)
+    assert {"base"} | {f"leg-post-{i}" for i in range(8)} <= set(sl)
     assert {f"leg-{i}" for i in range(8)} <= set(sl) and "crank-2" in sl and "body" in sl

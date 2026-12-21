@@ -19,6 +19,7 @@ so [CC BY-NC-SA](../carcass-jenscolt/LICENSE.txt); the drive and power parts are
 | `body` | The top shell with the eyes, the front panel and the snap fingers | 95.7 × 111.9 × 67.6 | red |
 | `leg-0` … `leg-7` | The eight legs: 0–3 on the right, front to rear, 4–7 their mirrors on the left; each snaps onto its crank pin | 74–102 × 35–66 × 100 | red |
 | `base` | The bottom bowl with the leg windows and the keel | 97.0 × 86.4 × 31.2 | blue |
+| `leg-post-0` … `leg-post-7` | The posts the legs slide on, screwed to the base from below | 9.2 × 21.3 × 5.4 (lying as printed) | blue |
 | `spine` | The beam that carries the four crankshafts | 8.8 × 67.6 × 21.1 | yellow |
 | `crank-1` … `crank-4` | The crankshafts, each with the crank pins of one pair of legs and its gear | 27.6 × 12.5 × 12 | yellow |
 | `idler-1` … `idler-3` | The idler gears between the cranks (10 teeth, identical) | 3.9 × 12 × 12 | yellow |
