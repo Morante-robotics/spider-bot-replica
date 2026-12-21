@@ -1,207 +1,88 @@
 # Robot datasheet
 
 The robot as it stands: status, where each topic lives, the commands. Every number is read from
-the file named next to it. How it got here: [Top-down redesign, phases 1–3](../../build-log/4-looks-first.md#top-down-redesign-phase-1-size-s-10) and
-[the leg ↔ crank joint](../../build-log/4-looks-first.md#top-down-redesign-phase-3-simplify-and-the-leg-joint). What is left: [Open items](../../build-log.md#open-items).
+the file named next to it. How it got here: the [build log](../../build-log.md) (from
+[Top-down redesign](../../build-log/4-looks-first.md#top-down-redesign-phase-1-size-s-10) on). What is left:
+[Open items](../../build-log.md#open-items).
 
-## 0. Where we stopped (2026-12-18, start here; the 2026-11-28 notes follow)
+## 0. Decided, not planned yet
 
-**Decided, not planned yet (Morante, 2026-12-20, robot batch 2).** (1) Base printed tilted 50° (`@0,50,0`), all four
-plates in one go: «50°, todo de una vez» (offered: base first and re-test g5 on it; on its side like the coupons, 38 %
-support; 55°). Follows: the base's cups, pin sockets and rib catches print with layers c15/g5 did not test; watch the
-blue plate's first layers (edge contact, held by the tree support). (2) «Todas las placas se preparan con todas las
-piezas. Después me dices lo que tengo que seleccionar para imprimir. Reutilizaré lo que ya tenga. Pero las placas tienen
-que ser únicas por color, o las mínimas posibles»: full plates, one per colour (red two: the bed is too small); the
-manual names the objects to select.
-(3) Looks of batch 2, on round r01's views next to jenscolt and r00 (judge 0.65; the base's leg-post cups stand 4 mm out
-of the bowl under the mouth, a flat strip in the front view) and the MuJoCo viewer: «Tal cual» (offered: round the bowl
-over the cups first, not evaluated). Follows: p1 accepted by Morante; print batch 2 as plated.
-
-**Modelled 2026-12-18 (plan.json, PLAN gate passed; `joint.py`; full check PASS, 0 FAIL, 93 WARN): body-on-base joint A + C** (Morante, 2026-12-16; c14 came off with
-one finger). **A** front hooks 2.0 thick (grown backward), catch face at 45° on hook and rib, overlap cut to 0.50 over the
-rib (0.33 % strain, ≈ 4.9 N per hook; the screws carry the load); the base's front ribs rooted to the wall at every x.
-**C** two **M3×6** ISO 7380 from below into a foot under each finger (7.14 × 5.2, z 12.9–18.6, flat top to y −38.0 then
-45°), Ø2.8 pilot at (±8.57, −39.46), 3.9 thread; base boss Ø8.4 z 9.0–12.9 with a Ø6.0 counterbore (teardrop roof to +x);
-feet 0.1 over their bosses (the screw closes it); datum stays the pins + back pad. Back tab (B) unchanged. Morante
-2026-12-18: the heads stand up to 1.24 below the skin («(a) Que asomen 1.2 mm», `images/plan-joint-heads-es.png`); the pin
-sockets r PIN_R + 0.20 (c14 test 5, «Fila 20»); go-ahead to model and print c15 + g5 («Sí, sigue»). Coupon plate:
-c15 (the joint's front, 7 tests) with g5 (the leg guide). Plan text: `design-plan.md`; diagram `images/plan-joint-front-es.png`.
-
-**Body-on-base joint (`joint.py`; c14 tested 2026-12-16, to change as above).** Two Ø4 pins on the body's front wall at ±27°
-(`PA`), radius 39.8 about C (0, −5) = (±18.07, −40.46), 3.5 long (`PIN_R` 2.0, 0.6 tip chamfer), each on a Ø8 × 2.0 pad whose
-underside is the seat at z 21.5 (`ZS`). Base sockets on Ø8.5 wall bosses: bore r 2.25 (`fits.TURN`, 0.25 a side), 4.2 deep,
-0.6 lead-in; +x round, −x a slot ±0.5 in x. Three flat seats: the two pin shoulders and a back pad on the cup top (z 25.7,
-±7 in x). Front: two snap hooks (`shells.snap_geometry`, c11). Back: the tab foot (front face y 36.5) under a rib on the cup's
-outer face (catch z 21.0, 1.5 proud, 16 wide, gap `TURN`). Seam lips: a skirt 1.4 thick, `LOCATOR` 0.2 inside the base's inner
-face, behind each rim seam the front window sees. Way on (`joint.way_on_path()`, crank pose 12): up 0.25, tilt 6° about the
-back catch (limit 8°), slide 1.4 back, lift 20. LED seat made; small eyes and the roof holes without a function closed.
-
-**Leg guide at P (`legguide.py`, plan `legs-on-pins`; r00 approved 2026-12-16, not reviewed).** Each leg slides on a printed
-post screwed from below into a cup on the base. Base: 8 wedge supports (cup to bowl wall, `shells.CAV_IN` 0.3 short of the inner
-face); cup r 5.05 (5.25 at legs 5/6, flat at x −49.53), z 6–13.9; D socket r 3.05 (flat at u −2.7, `fits.LOCATOR`) with a 90°
-cone seat z 8.0–9.3; floor 2.0, Ø3.3 hole; two pads per cup at the lowest lower land z − `TURN` (14.76 / 14.95 / 14.93 / 15.12
-for legs 0–3, mirrored 4–7). Posts `leg-post-0..7`: one shape, 0.594 g, any post in any socket; D Ø5.7 (flat at u −2.5), z
-8.3–28.4, cap 3 × 9.2 × 1.2 to z 29.6, Ø2.6 pilot 8 deep; held by `post-screw-0..7` (M3×10 ISO 7380; RETAIN `"with"`), spin ±10°
-(RETAIN `"spin"`). Legs: slot 6.2 wide swept over the 24 poses (pitch 2.8–19.5°), upper lands z 27.62 (legs 3/7 lowered by
-`LAND_DROP` 0.20), lower lands 15.5; every leg ≥ 0.25 from its post at the 24 poses and ±10° spin. Body: notches to z 30.5 from
-u −7.5 (`NOTCH_U`). Grams (PLA 1.24 g/cm³): base 30.6, body 126.5, posts 4.8.
-
-**Checks added with them** (`verify.py`): RETAIN `"by"` (check 4), SEAT 16, OPENINGS / LED_VISIBLE 17, NOZZLE 18 (no region over
-5 mm² under 0.4 mm), and the rotation assembly paths. Full check 2026-12-18: PASS, 0 FAIL, 85 WARN.
-
-**Leg guide after its review (2026-12-18, CHANGES, fixed in code):** post pilot Ø2.8 (`m3.PILOT_R`; was Ø2.6, c4) 9.0 deep, teardrop cut flat at u 1.7 (wall ≥ 1.10 above the cone); sockets of legs 0–3 get a 45° roof toward print-up +x (`ROOF_UP`); SECTION_MIN planes on the posts and leg rails; cup grown 0.75 toward the roof on legs 0–3 (`ROOF_LOBE`, wall 2.00); an island of bowl wall between leg windows 4 and 5 cut away (`WEB_LO`/`WEB_HI`). Body-pin sockets r PIN_R + 0.20 (`fits.PIN_SOCKET`, c14 test 5). Hook WARNs until c15: strain 0.33 % vs c11 derated 0.21 %, finger sections SF 1.4 across the layers. Cold builds over 60 s (base 162 s, body 89 s): run with `CAD_BUDGET=300` until fixed.
-
-**Step state (2026-12-20: c15 + g5 printed and passed all 15 tests, [entry](../../build-log/5-final-assembly.md#coupons-c15-and-g5-the-joint-front-and-the-leg-guide)):** coupons `c15-front`, `g5-guide`, `g5-stub` built (`cad/coupons`, check 0 FAIL); plate `print/coupons/coupons-c15-g5.3mf` 18.0 g, 58 min, support 0.08 g (stub and left cup without support, c15 base piece threshold 20°); pre-print review APPROVE (risk: the bridges over the stub's slot and the left cup's socket roof may sag a little; the tests show it); kit 06 (`kits/06-c15-g5`, Spanish copy in Montaje) sent with «imprime». `rounds.py ready`: only m14 FAILs (the reference views, a code behaviour the blind judge cannot see; unverified since r00, holds in `views.py`). Next: the new body and base, robot batch 2.
-
-**Open.** Harness lessons (for step-close): (i) `rh rounds ready` took r00 (2026-11-23, a design that no longer
-exists: before joint A + C and the leg guide) as the best round over r01 (the printed design, 0.65 vs 0.66, judge
-noise) and said «run best», which would have restored November's source; rounds should be tied to the design they
-scored (r00 moved to the private `archivo/rounds-robot-r00-2026-11-23`). (ii) `--owner-looks` turns every «visual» must
-into the owner's word, also ones that are not looks (screw lengths, wire paths, walls). (iii) the coordinator asked for
-p1 with no pictures and a stale judge score: p1 always comes with the current round's views and the walk viewer. (v) r01's score leaves j2 (check 16 seat: 0.002 mm³ ≤ 0.05) and g10 (keep-in) «pending» though the full check carries them, and marks j5, j6, j7, j11, m14 «failed» that the files verify (check 15 features 99-100 %, wire slots at x 0 vs bosses at ±8.57 r 4.2, checks 14/17 ok, Ø8.4 = 6.0 + 2 × 1.2, rib-root sections SF 147, views.py --reference); checked by hand 2026-12-20. s4 «at most 2 screw lengths» is superseded by Morante's decisions (M3×6 front screws 2026-12-18, M3×16 transfer axle). (iv) `verify.py` hard-codes the print orientations (`PRINT_ORIENT`, `_LEG_ORIENT`), so the batch-2 re-slice (2026-12-20: base @0,50,0, legs ∓130) left checks 6/19/20/21 on the old ones until synced by hand; the check should read them from the `"sliced"` plates, or fail when they differ. m14 as a code check; one WARN not traced: a sliver on the
-body, 0.2 mm² section at (−40.2, −1.0), z 24.5–26.5; builds over the 60 s rule when cold (base 162 s, body 89 s); verify-result lists leg-3 × crank-4 «ok» at fit 0.18 against 0.25, to trace.
-
-### 2026-11-28 notes
-
-
-Pipeline step 10–11 (plates and pre-print review). Done on 2026-11-28 (commit `f523368` and the working tree after it):
-
-- Mouth closed again: at S 1.0 `front_panel()`'s clip box was still the S 0.70 one and the panel came out empty; the
-  box now follows the skin. New `cad_verify` check **14 closed** (`CLOSED` in `verify.py`: body + base over the mouth;
-  seams under `COARSE` are not holes): FAILs on the open body, PASS now.
-- Full check after it: **PASS, 0 FAIL, 92 WARN**, only with `--jobs 1` (the default second process does not finish:
-  «retention, print … did not finish»).
-- Coupons (`cad/coupons/`, 12): c1/c7 lying like the legs, c9 0.40/0.50/0.60, c11 body–base snap, c12 lid lips (its
-  bump was extruded the wrong way, fixed in `_prism_x`). A c13 for the body–base rim was built and dropped: the joint
-  is the snap (c11) with the rim resting on the ledge, so c13 only repeated c8.
-- Plates (`print/README.md`): coupon batches 1 and 2 printed (`print/coupons/`). The robot plates of 2026-11-28 were removed
-  unprinted on 2026-12-10 (stale: snap bead, cell lid, pilots Ø2.8); the next ones go in `print/robot/`, base and one leg first.
-- Snap ribs and fingers (bug found 2026-11-28): `shells.snap_geometry` scanned the cavity wall over y −40..−20, the S 0.70
-  range; at S 1.0 the wall is at **yw −43.84**, the scan clipped it, the base ribs floated (dropped by the fuse) and the
-  body finger/hook sat 3.85 mm off. The scan now grows with S (`FE.K`) and asserts it does not clip (`snap_boxes()`
-  holds the designed boxes). New `cad_verify` check **15 features** (`FEATURES` in `verify.py`: rib core, finger, hook ≥ 95 %
-  inside the part's solid): 6 FAIL on the old STLs, 6 ok now. Gap hook top to the rib's catch face 0.10 (`SNG`), finger
-  and hook 100 % fused in the body.
-- Base rib chamfer: printed `@−90,0,0` the rib's end face (8.1 mm² per rib) hung in the air under the support; now a 45°
-  chamfer on the end/ramp edge only (`shells.rib_profile`, `RIB_CH` 0.9, 0.1 flat left; catch face untouched), the same
-  section in coupon c11. Flat overhang at the ribs 8.1 → 0 mm² each (total base overhang 1743 → 1749 mm²).
-- Spine stubs: −y stubs +4.2 (12.8 mm², pass Ø4); the two +y stubs +1.5 below z 23.45, +1.0 above (7.4 mm² lower,
-  2.0 × 3.2 top 2.7 mm): 59 % of Ø4. Lowering the spine set past the base's rear lip blocks +2.1 and more (assembly
-  check, step 11); +3.5 would need a 3.6 mm slide and slotted keel pockets (Morante 2026-11-28, «Opción 1»); `MINIMUMS["except"]` box in `verify.py`, which `check 6 print` now also reads.
-- Wall check (check 1) made repeatable: `wall_thickness` sampled unseeded, so unchanged crank-3 and leg-2 crossed the
-  1 % FAIL line on some runs; now `seed=1`. Full check after all of the above (`--jobs 1`, twice, same result):
-  **PASS, 0 FAIL, 88 WARN**.
-- For the pre-print review: the spine's slot-wall tops (8.9–9.9 mm², z 21–23.8, 2.8 mm tall, at [3.4, −22.9] …) were
-  always there; the print check lists only the 3 worst per part.
-- Pre-print review 2026-11-28 (second): **CHANGES**, small: snap OK (gap 0.10, overlap 0.79, ramp on the entry side,
-  c11 the same section; print c11 first), spine OK; base support 33 % accepted over the 20–30 % rule (Morante 2026-11-28: «Acepto el 33%»); support
-  fills the finger slots and the back pocket: a cleaning step in the kit. Full check re-run on the rebuilt STLs: PASS,
-  0 FAIL, 88 WARN. First review: Done: keel screw M3×5 in
-  `plan.json`, c9 steps, yellow split.
-
-- Looks at S 1.0: Morante judged them himself on `views.py` (jenscolt above, the robot below, same four views):
-  «Se parece, adelante con lo siguiente» (2026-11-28). Differences shown to him and accepted: legs splay wider, dome a
-  little smaller and smooth, no front shoulder discs, flatter eyes and a wider mouth. `rounds.py ready --morante-looks`
-  records it (m14 visual: HAND).
-- Workshop kit `kits/02-s1-coupons-and-plates/`: sent to Morante; he prints the coupon plate first (c11 before the
-  others). Entry: [Pre-print review](../../build-log/4-looks-first.md#pre-print-review-spine-stubs-a-dropped-snap-and-the-kit).
+Nothing open. Robot batch 2's decisions (Morante, 2026-12-20) are in the plates and in [`design-review.md`](design-review.md):
+the base tilted 50° (`@0,50,0`), all four plates at once («50°, todo de una vez»), one plate per colour with every part
+(he reuses what he has; the manual names what to select), and the looks of round r01 as they are («Tal cual»; offered:
+round the bowl over the leg-post cups first). They go into batch 2's build-log entry once it is printed.
 
 ## 1. Scale and minimums
 
 Scale **S 1.0** (`spec.json` `S_start`; Morante: «S 1.0 máximo»): jenscolt's size (225 mm across the legs, not in code). Below 1.0 the
 crank gear falls under 9 T. Printable minimums, measured on prints (`fits.py`, `measurements.csv`), checked by
-`cad_verify` check 13 (`MINIMUMS`, `GEAR_GEOM`, `MARK_GEOM` in `verify.py`):
+`rh verify` check 13 (`MINIMUMS`, `GEAR_GEOM`, `MARK_GEOM` in `verify.py`):
 
 | Feature | Minimum | Where |
 |---|---|---|
 | gear module | 1.0 | `fits.MODULE_MIN` |
 | wall / plate | 2.0 | `fits.WALL_MIN`, `drive.DU_W` |
 | crank journal / turning fit | Ø4 journal, `TURN` 0.25 a side | `fits.TURN` |
-| screw | M3 in Ø3.3 holes, `STEEL` 0.15 a side | `fits.STEEL` |
+| screw | M3 self-tapping into a Ø2.8 pilot | `cots/m3.PILOT_R` |
 | mark | engraved number, 3 mm | `MINIMUMS["mark"]` |
 
-Other fits: `MOVING_PATH` 0.5 (moving leg to anything), `LEG_OPEN` 0.4, `WINDOW` 0.5, `GEAR_AXIAL` 0.8; `PRESS` (snap, c11 v2 2026-12-10) is `measured`; `SNAP_PIN` (leg bead over the crank pin, interference 0.05 a side, c1 v2 tube 4) is `measured`; `GEAR_TIP` is still `assumed` (never on a coupon).
+Other fits (`fits.py`, each `measured` or `assumed` there): `MOVING_PATH` 0.5, `LEG_OPEN` 0.4, `WINDOW` 0.5,
+`GEAR_AXIAL` 0.8, `PRESS`, `SNAP_PIN`, `PIN_SOCKET`; `GEAR_TIP` is still `assumed` (never on a coupon).
 
 ## 2. Parts
 
 - **Gears** (`drive.py`): module 1.0; crank and idlers 10 T, pinion 14 T, transfer 17 / 13 T. The crank turns 1.07 per
-  pinion turn (`RATIO`). Pitch diameters are the S 0.70 ones (comment in `drive.py`).
-- **Motor**: generic GA12-N20 100:1, 3 V, Ø3 D shaft (`hardware.md`; 12 × 10 × 24 mm, shaft Ø3 × 10, 2.5 over the flat, measured 2026-12-10 as modelled; `N20_*`). Torque need ≈ 0.09 kg·cm
-  at the cranks (estimate in `hardware.md`; the seller's rated 0.2 kg·cm; not measured).
-- **Drive unit** A + B + F: `journal-cap` (flat, also caps crank 4), `motor-u` (U closed by a strap), `transfer-cheek`;
-  idlers and transfer on M3 shanks, no sleeves; the cell holder comes out without freeing crank 4.
-- **Screws** (`hardware.md`): 2 × M3×5 (keel, `KEEL_LEN`), 2 × M3×10 (strap, holder), 3 × M3×10 and 1 × M3×16 ISO 7380
-  button heads (axles 1–3, transfer axle). No nuts, no steel pins.
-- **Counts** (`plan.json`): 13 printed rows (8 legs, 4 cranks, 3 idlers inside them), 7 hardware rows, 24 assembly steps.
-  Mass: `plan.json` grams (solid volume × 1.24, 100 % infill) add to ≈ 405 g printed, of which legs 234, body 128.
-- Marks: crank numbers 1–4 engraved on the +x web hub.
+  pinion turn (`RATIO`). Bed-side chamfers on every gear and journal (check 19, `dfm.bed_chamfer`).
+- **Motor**: GA12-N20 100:1, 3 V, Ø3 D shaft (`hardware.md`, `N20_*`; measured as modelled 2026-12-10). Torque need
+  ≈ 0.09 kg·cm at the cranks (estimate in `hardware.md`, not measured).
+- **Drive unit** A + B + F: `journal-cap`, `motor-u` (U closed by a strap), `transfer-cheek`; idlers and transfer on M3
+  shanks, no sleeves; the cell holder comes out without freeing crank 4.
+- **Body on base** (`joint.py`, joint A + C): two Ø4 pins at the front in sockets (`fits.PIN_SOCKET`), three flat seats,
+  two front snap hooks plus two M3×6 from below (heads up to 1.2 below the skin, Morante 2026-12-18), the back tab under
+  a rib. Way on: `joint.way_on_path()`. Proved on coupon c15 (c14, the joint before, came off with one finger).
+- **Leg guide** (`legguide.py`): each leg slides on a printed post (`leg-post-0..7`, one shape) screwed from below
+  (M3×10 ISO 7380) into a cup on the base; every leg ≥ 0.25 from its post over the 24 poses and ±10° spin. Proved on g5.
+- **Screws, counts, mass**: `hardware.md` (all M3, no nuts or steel pins); `plan.json` for parts, steps and grams
+  (volume × 1.24; nothing weighed yet). Crank numbers 1–4 engraved on the +x web hub.
 
 ## 3. Leg ↔ crank joint (option D, as built)
 
-The leg rides with its pin point on the crank pin (`leg_frame`); its end tube follows the pin's real swing cone
-(`pin_cone(i)` in `shells.py`, fitted over the 24 poses; the pin tilts only towards +y).
-
-- `CONE_TILT` 6.44 / 5.49 / 5.52 / 7.96° and `CONE_FLARE` 7.46 / 6.51 / 6.52 / 8.98° (swing + 1°) for leg classes
-  0/4, 1/5, 2/6, 3/7; `BORE_R` 2.416 / 2.412 / 2.412 / 2.422; outer wall = bore + `WALL_MIN`/cos(flare).
-- Closed end revolved about the tilted axis, `END_PAD` 0.05, slit stops `SLIT_END` 0.03 past the floor, slit edges
-  chamfered 0.5 × 45° (`SLIT_CHAMFER`); snap groove margin `SNAP_MARGIN` = `TURN` + 0.05; body notch `NOTCH_GROW` 0.35
-  (`cutters.py`), body rim `BRELD` 0.65; hub-plate rim kept to `HUBFLANGE_L/R` 5 / 6.
-- Gaps (last full check): base ≥ 0.49, legs / transfer / body ≥ 0.60, `TURN` 0.25–0.26; 36 retention rows ok.
-- Deliberately thin spots are `MINIMUMS["except"]` boxes in `verify.py` with measured walls: tube mouth and slit
-  chamfers (exact BREP wall ≥ 1.98), snap bead. Only the end tube is asked for 2.0; the rest of the leg is jenscolt's looks.
+The leg rides with its pin point on the crank pin (`leg_frame`); its end tube follows the pin's swing cone (`pin_cone(i)`
+in `shells.py`, fitted over the 24 poses) and snaps over the pin (`shells.snap_bead_r`, `fits.SNAP_PIN`). Per-class
+constants (`CONE_TILT`, `CONE_FLARE`, `BORE_R`, `SLIT_*`, `SNAP_MARGIN`) are in `shells.py`. Deliberately thin
+spots are `MINIMUMS["except"]` boxes in `verify.py`. Push-on: legs 0 and 4 go on tilted 12.9° (0.18 interference), the
+rest at 0.05; Morante files the bead if one sticks (2026-12-10).
 
 ## 4. Assembly
 
 `cutters.ASM_POSE`: legs 1, 2, 4–7 go on at crank pose 0; then the cranks turn half a turn (pose 12) for legs 0 and 3
-and the body (`"at"` in the `cad_verify` ASSEMBLY step). Forward is −y: the robot walks forward with the crank pose
-falling (k 23, 22, …; the cranks turn −15° a pose, `crank_angle`), so the motor's leads must turn the cranks that way.
+and the body (`"at"` in `verify.py` `ASSEMBLY`). Forward is −y: the robot walks forward with the crank pose falling
+(k 23, 22, …; −15° a pose, `crank_angle`), so the motor's leads must turn the cranks that way. Every step with its
+picture: the [assembly manual](../../kits/assembly-manual/).
 
 ## 5. Check
 
-Last full `rh verify` (`verify-result.txt`, 2026-11-28, `--jobs 1`): **PASS, 0 FAIL, 88 WARN** (listed there).
-Run from `cad/robot/` with `uv run` (`build.py` with `python`):
-
-| Command | What | Time last recorded |
-|---|---|---|
-| `build.py` | every part into `out/` (watchdog `CAD_BUDGET`) | 41–47 s cold (2026-11-26, before D) |
-| `rh verify verify.py --out verify-result.txt --render images/verify` | full; add `--jobs 1` (the second process does not finish) | ≈ 4 min with `--jobs 1` (2026-11-28) |
-| same with `--smoke [--only <part>]` | rest pose only | seconds (not timed) |
-| same with `--quick --jobs 1` | no wall check, retention at the first step | not timed |
-
-There is no build time limit: off on this computer since 2026-12-20 (`[compute] budget_s = 0`) and off by default from
-robotics-harness 0.8.0. Builds and checks take what they take; the full check runs in about 5 min (287–339 s).
+Last full `rh verify`: [`verify-result.txt`](verify-result.txt) (first line: PASS or not, and the WARN count). From
+`cad/robot/`: `uv run python build.py`, then `uv run rh verify verify.py --smoke` after a fix (seconds) and
+`uv run rh verify verify.py --out verify-result.txt --render images/verify` before a push (about 5 min; CI runs it
+too). No build time limit (`[compute] budget_s = 0`).
 
 ## 6. Lessons that still hold
 
 - Rebuild `out/` (`build.py`) after switching branches and before any check: stale STLs gave false FAILs.
-- One motion module: import `SH.motion` / `FE.motion`, never `cad.motion` (a second copy that the old fit check had not scaled).
+- One motion module: import `SH.motion` / `FE.motion`, never `cad.motion` (a second copy the old fit check had not scaled).
 - Read a feature's comment before deleting it (the `END_REL` recess brought back the FAIL it was made for).
 - Each check asks its pair's own fit (leg ↔ crank `TURN`, leg ↔ other `MOVING_PATH`, base `LEG_OPEN`), not a blanket 0.2.
 
 ## 7. Open
 
-- Grams: the check prints volumes only; `plan.json` grams are from volumes × 1.24 and nothing was weighed.
-- Still saying M2: comments and names in `shells.py`, `drive.py`,
-  `power.py`. `hardware.md`, `drive_verify.py` and
-  `power_verify.py` are M3 (`hardware.md` as edited in the working tree, not yet committed).
-- Optimizer proposals awaiting Morante: the fork failure in `--quick`, a stale-STL guard, one motion import.
-- On coupons, not settled yet: `PRESS` lid lips (c12), `GEAR_TIP` (c3: needs the M3 screws). `DSHAFT` and `MOTOR_SEAT` measured on c10 and c2, 2026-12-10.
-
-## Leg snap push-on interference (2026-12-10, closed)
-
-`shells.snap_bead_r` = PINR - 0.05 (`fits.SNAP_PIN`, as c1 v2 tube 4, untilted) for every leg: retention overlap 0.05 at tilt 0. A tube tilted t to the pin has its
-bead corner at r cos t - SNAP_BW/2 sin t, so at the assembly pose (`cutters.ASM_POSE`) the push-on interference is, per leg
-(tilt from `shells.leg_frame`: the left legs 4-7 run 12 poses out of phase with the right legs 0-3; the first table, by k % 4, was wrong):
-
-| leg | assembly pose | tilt there | push-on interference |
-|---|---|---|---|
-| 0, 4 | 12, 0 | 12.88 deg | 0.184 |
-| 1, 6 | 12 (was 0: 10.99 deg, 0.157) | 0 | 0.050 |
-| 2, 3, 5, 7 | 0, 12, 0, 0 | 0 | 0.050 |
-
-Legs 1 and 6 moved to pose 12 (2026-12-10; their tilt-0 pose; path gaps 0.75 / 1.21 to the base, full check PASS). Legs 0 and 4
-have no tilt-0 pose whose path clears the base: at pose 0 (leg 0) / 12 (leg 4) the tube grazes the base front on the way out
-(gap 0.00, about 1.1 mm deep at the end of the slide); poses with a gap >= 0.35 are tilted >= 7.6 deg. Hand alignment gives
-about 1 deg before the leg meets the window. A per-leg bead pushed on at 0.05 leaves -0.086 overlap at tilt 0. Closed by Morante
-(2026-12-10): legs 0 and 4 stay as they are; on c1 v2 tube 4 went on by hand both straight and tilted, and he files the bead
-if one sticks. Coupon c1t was dropped unprinted.
+- `verify.py` hard-codes the print orientations (`PRINT_ORIENT`, `_LEG_ORIENT`): after a re-slice they must be synced
+  by hand with the plates (batch 2 was).
+- Not traced: slivers of 0.1–0.8 mm² on the base and body (check 6, listed in `design-review.md`); `verify-result.txt`
+  labels leg-3 × crank-4 «fit 0.18» although the gap meets `TURN`.
+- Comments in `shells.py` and `power.py` still say M2 where the screws are M3.
+- For the harness (send with `harness-lesson`): rounds should be tied to the design they scored (`rh rounds ready`
+  picked r00, a design that no longer exists); `--owner-looks` turns every «visual» must into the owner's word, also
+  ones that are not looks; p1 should always come with the current round's views and the walk viewer; r01's score
+  left j2 and g10 «pending» and j5–j7, j11, m14 «failed» though the full check verifies them (checked by hand
+  2026-12-20); `verify.py`'s print orientations should be read from the sliced plates.

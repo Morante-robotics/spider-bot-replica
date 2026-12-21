@@ -76,6 +76,9 @@ Axle screws used: not recorded; not a problem.
 - **No CAD change now.** When the mechanism is next printed, chamfer 0.4 mm on the bed-side edges of the gears and journals
   in `cad/robot/drive.py` (Open items).
 - **Next print unblocked:** `robot-red-body`, legs 1–3 and legs 4–7 waited on leg 0, which snapped on and turned.
+- **Taken at the pre-print review (2026-12-10), before printing:** crank pins printed as they were, then scraped and sanded
+  («Probar tal cual»); leg 0 printed and watched, with mouse ears on the plate if it lifted («Imprimir y vigilar»); the
+  screws stayed «?» in `hardware.md` and Morante used screws he already had for the trial.
 
 ### Robot batch 1b: body and legs on the base
 
