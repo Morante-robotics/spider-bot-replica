@@ -81,8 +81,9 @@ too). No build time limit (`[compute] budget_s = 0`).
 - Not traced: slivers of 0.1–0.8 mm² on the base and body (check 6, listed in `design-review.md`); `verify-result.txt`
   labels leg-3 × crank-4 «fit 0.18» although the gap meets `TURN`.
 - Comments in `shells.py` and `power.py` still say M2 where the screws are M3.
-- For the harness (send with `harness-lesson`): rounds should be tied to the design they scored (`rh rounds ready`
-  picked r00, a design that no longer exists); `--owner-looks` turns every «visual» must into the owner's word, also
-  ones that are not looks; p1 should always come with the current round's views and the walk viewer; r01's score
-  left j2 and g10 «pending» and j5–j7, j11, m14 «failed» though the full check verifies them (checked by hand
-  2026-12-20); `verify.py`'s print orientations should be read from the sliced plates.
+- For the harness, not sent yet (each needs a change in `rh rounds` or `rh verify` with its test): rounds should be
+  tied to the design they scored (`rh rounds ready` picked r00, a design that no longer exists); `--owner-looks` turns
+  every «visual» must into the owner's word, also ones that are not looks; r01's score left j2 and g10 «pending» and
+  j5–j7, j11, m14 «failed» though the full check verifies them (checked by hand 2026-12-20); `verify.py`'s print
+  orientations should be read from the sliced plates. On branch `lessons/spider-bot-replica-housekeeping` of
+  the harness: p1 shown with the round to print, its views and the walk viewer.
