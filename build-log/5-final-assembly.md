@@ -424,3 +424,40 @@ A 10° turn is about 16 mm at the foot.
 - **Leg 3 stays at 10.2° (WARN)**, accepted by Morante until the first walk.
 
 [↑ Contents](../build-log.md#contents)
+
+### Process: the project moves to robotics-harness v0.7.1
+
+**Phase 5 · Final build · 2026-12-21** · Status: ✅ full verify passes in CI's terms (0 failures)
+
+> **In short.** The first CI run of the new behaviour check failed five times on a model artefact, not on the robot. Each
+> front screw overlaps its Ø2.8 pilot by design (the thread it cuts), and rigid contact turned that overlap into some
+> 30 N pressing on the body. [robotics-harness v0.7.1](https://github.com/Morante-robotics/robotics-harness/releases/tag/v0.7.1)
+> fastens such a designed overlap where it was designed, and the full `rh verify` passes.
+
+#### What happened
+
+- CI's full `rh verify` (the local runs had been `rh sim` and the smoke check, which do not turn contact forces into
+  section loads) gave 5 failures: four body sections at the front fingers under «33.1 N» from the front screws
+  (44.5 MPa against 20 allowed), and the body moving 0.31 mm under the 10 N push (limit 0.3; 0.14 mm on the Mac). The
+  force was the same upside down and pushed: a preload from the overlap, not a load.
+- Harness v0.7.1 ([PR #18](https://github.com/Morante-robotics/robotics-harness/pull/18)): a pair declared in
+  `ALLOWED_CONTACT` that overlaps at the design pose is welded where it was designed instead of touching. Here that is
+  the two front screws in the body (0.18 mm) and the body rim on the base ledge (0.10 mm, the press fit of coupon c1).
+- This repo: pin v0.7.1 (with 0.7.0 in between); `[owner] chat_language` and `docs_language` removed, since the
+  harness no longer reads them; `rh doctor` 0 FAIL, 0 WARN; tests 16 passed.
+
+#### Result
+
+| Check | Before (v0.6.0, CI) | Now (v0.7.1) |
+|---|---|---|
+| Full `rh verify` | FAIL, 5 failures | PASS, 0 failures (92 warnings) |
+| Body on the base, upside down | ok | stays put, fastened at its screws and rim |
+| Body on the base, pushed 10 N | 0.31 mm, FAIL | 0.15 mm / 0.1° |
+| Legs walking | leg 3 10.2° (accepted) | unchanged |
+
+- **Caveat.** With the body fastened at its screws and rim, the two body scenarios now say only that the body stays if
+  those fits hold. Whether they hold depends on the print: coupons c1 and c15 answered that, and the robot will.
+- The body numbers in the [v0.6.0 entry](#process-the-project-moves-to-robotics-harness-v060) (seated 0.23 mm, moves
+  0.14 mm) came from that preload; this entry replaces them.
+
+[↑ Contents](../build-log.md#contents)

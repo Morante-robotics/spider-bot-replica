@@ -82,6 +82,7 @@ The robot's story in five parts, then what is left to do and a glossary.
    - [Process: the project moves to robotics-harness v0.4.0](build-log/5-final-assembly.md#process-the-project-moves-to-robotics-harness-v040) · 2026-12-20 · ✅ same check numbers; c14 retired
    - [Process: the project moves to robotics-harness v0.5.0](build-log/5-final-assembly.md#process-the-project-moves-to-robotics-harness-v050) · 2026-12-20 · ✅ same numbers; stale STLs by content
    - [Process: the project moves to robotics-harness v0.6.0](build-log/5-final-assembly.md#process-the-project-moves-to-robotics-harness-v060) · 2026-12-21 · ✅ behaviour simulated; leg 3 judged at the first walk
+   - [Process: the project moves to robotics-harness v0.7.1](build-log/5-final-assembly.md#process-the-project-moves-to-robotics-harness-v071) · 2026-12-21 · ✅ full verify passes (designed screw and rim overlaps fastened)
 6. **[Open items](#open-items)**: everything still to do.
 7. **[Glossary](#glossary)**: the terms used in the entries.
 
