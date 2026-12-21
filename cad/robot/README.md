@@ -10,7 +10,7 @@ so [CC BY-NC-SA](../carcass-jenscolt/LICENSE.txt); the drive and power parts are
 
 <img src="images/verify/assembly.png" alt="Exploded view of the robot, every part labelled with its assembly step">
 
-*The robot pulled apart, each part numbered by its assembly step (`cad_verify --render`).*
+*The robot pulled apart, each part numbered by its assembly step (`rh verify --render`).*
 
 ## Parts
 
@@ -18,7 +18,8 @@ so [CC BY-NC-SA](../carcass-jenscolt/LICENSE.txt); the drive and power parts are
 |---|---|---|---|
 | `body` | The top shell with the eyes, the front panel and the snap fingers | 95.7 × 111.9 × 67.6 | red |
 | `leg-0` … `leg-7` | The eight legs: 0–3 on the right, front to rear, 4–7 their mirrors on the left; each snaps onto its crank pin | 74–102 × 35–66 × 100 | red |
-| `base` | The bottom bowl with the leg windows and the keel | 97.0 × 86.4 × 31.2 | blue |
+| `base` | The bottom bowl with the leg windows, the keel and the eight leg-post cups | 97.0 × 86.4 × 31.2 | blue |
+| `leg-post-0` … `leg-post-7` | The posts the legs slide on, screwed from below into the base's cups (one shape) | 9.2 × 21.3 × 5.4 | yellow |
 | `spine` | The beam that carries the four crankshafts | 8.8 × 67.6 × 21.1 | yellow |
 | `crank-1` … `crank-4` | The crankshafts, each with the crank pins of one pair of legs and its gear | 27.6 × 12.5 × 12 | yellow |
 | `idler-1` … `idler-3` | The idler gears between the cranks (10 teeth, identical) | 3.9 × 12 × 12 | yellow |
@@ -32,14 +33,15 @@ Hardware (N20 motor, cells, springs, nickel strip, switch, JST-XH, LEDs, M3 scre
 
 | File | What it is |
 |---|---|
-| `build.py` | Builds every part into `out/` (`--part <name>` one part, `--fine` the printed STL) |
 | `shells.py`, `cutters.py` | The shells and legs in the robot frame, and the designed cutters that clear the legs' sweeps |
+| `joint.py`, `legguide.py` | The body-on-base joint (pins, seats, hooks, front screws) and the leg posts with their cups |
 | `drive.py`, `power.py`, `interior.py` | The drive, the power parts, and the module that merges them |
-| `verify.py`, `drive_verify.py`, `power_verify.py`, `interior_verify.py` | The `cad_verify` spec of the whole robot: parts, 24 crank poses, joints, retention, assembly, access |
-| `verify-result.txt` | The last full check: PASS, 0 FAIL |
+| `drive_verify.py`, `power_verify.py`, `interior_verify.py` | Their parts of the `rh verify` spec, merged by `verify.py` |
 | `views.py` | The judge's views: the robot and jenscolt's assembled model in the same four views |
-| `spec.json`, `plan.json`, `design-plan.md` | The request, the plan and the plan as tables |
 | `layout.py` | The layout numbers every shell and the drive take (from the retired pre-CAD fit check) |
+
+The files every design has (`build.py`, `verify.py`, `verify-result.txt`, `spec.json`, `plan.json`, …):
+[the CAD rules](../README.md#a-design-folder).
 
 ## Print
 

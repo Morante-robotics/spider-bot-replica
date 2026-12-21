@@ -27,7 +27,7 @@ jenscolt's frame at S = 1 (mm). The mesh is only the reference: `build.py` never
 
 Mirror: every left/right feature is one definition placed at `CX ∓ dx`.
 
-## Fidelity (`mesh_ref.py compare --view above`, default limits p95 3.3 / max 6.6 mm since 2026-11-21)
+## Fidelity (`rh mesh compare --view above`, default limits p95 3.3 / max 6.6 mm since 2026-11-21)
 
 Morante, 2026-11-20, after seeing round r00: «A mí me vale el cuerpo como está, haz que pase a 0.69». The spec
 held his own limits (p95 2.1 / max 6.0, dropped 2026-11-21: the default is now looser) and holds a judge pass

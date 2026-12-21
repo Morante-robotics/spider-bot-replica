@@ -7,7 +7,7 @@ frame (N1 form parts, not printed).
 
 | Part | Built by | Spec | Last full check |
 |---|---|---|---|
-| eye, small-eye, sensor | `build.py` (`cup()`, `CUPS`) | `spec.json` | `rounds.py check cad/eyes` |
+| eye, small-eye, sensor | `build.py` (`cup()`, `CUPS`) | `spec.json` | `rh rounds check cad/eyes` |
 
 ## Structure and numbers
 
