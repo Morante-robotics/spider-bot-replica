@@ -81,6 +81,7 @@ The robot's story in five parts, then what is left to do and a glossary.
    - [Process: lessons from a physics-verified robot](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) · 2026-12-18 · ✅ checks added; turning sense confirmed, masses computed
    - [Process: the project moves to robotics-harness v0.4.0](build-log/5-final-assembly.md#process-the-project-moves-to-robotics-harness-v040) · 2026-12-20 · ✅ same check numbers; c14 retired
    - [Process: the project moves to robotics-harness v0.5.0](build-log/5-final-assembly.md#process-the-project-moves-to-robotics-harness-v050) · 2026-12-20 · ✅ same numbers; stale STLs by content
+   - [Process: the project moves to robotics-harness v0.6.0](build-log/5-final-assembly.md#process-the-project-moves-to-robotics-harness-v060) · 2026-12-21 · ✅ behaviour simulated; leg 3 judged at the first walk
 6. **[Open items](#open-items)**: everything still to do.
 7. **[Glossary](#glossary)**: the terms used in the entries.
 
@@ -101,6 +102,7 @@ printed and assembled ([Final assembly](build-log/5-final-assembly.md)); the fir
 | Robot batch 2: the new body and base (joint A + C, leg guide), 8 posts, legs 0–7 and the chamfered gear train (check 19); re-slice the plates, then measure `FIRST_LAYER` | [c15 and g5](build-log/5-final-assembly.md#coupons-c15-and-g5-the-joint-front-and-the-leg-guide) | 5 |
 | Counterbores on the bed side came out filled with support in c5; the base's keel counterbores are open (screws bit). Pilots Ø2.8 hold for the 2 keel screws; the other screw seats are not reported | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
 | Cell lid click (option b, `power.py`): not reported on the robot; try it (c12 v3 kept, unprinted, if it fails) | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
+| Judge leg 3's play at the first walk: `rh sim` gives 10.2° about its crank pin against a 10° limit (accepted until then) | [Process](build-log/5-final-assembly.md#process-the-project-moves-to-robotics-harness-v060) | 5 |
 | Film the robot walking and compare its speed with check 21 (42.9 mm/s) | [Process](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) | 5 |
 | Coupons for the strength WARNs: legs 2, 3, 6, 7 and the body fingers bending across the layers, the cell-lid lips | [Process](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) | 5 |
 | Body: the curved top panels and the chin grille, if Morante wants them later (a build takes 60–80 s) | [Meshes become parameters](build-log/4-looks-first.md#meshes-become-parameters) | 3 |

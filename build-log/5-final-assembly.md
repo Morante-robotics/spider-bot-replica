@@ -9,7 +9,7 @@ Each step follows the public [assembly manual](https://morante-robotics.github.i
 which is made again with every design change, and the [3D viewer](https://morante-robotics.github.io/spider-bot-replica/)
 shows the robot as it stands. The first robot plates (base, mechanism and leg 0) printed and went together, but the gear
 train only turned after its bed-side faces were sanded by hand: the first layer prints wider than the model. Leg 0 snaps
-on and the N20 motor turns the train. The body and legs printed next did not hold: the body rocks on the base, the LED has no opening and the legs spin about their crank pins ([batch 1b](#robot-batch-1b-body-and-legs-on-the-base)). The joint and the leg guide were redesigned and tested on coupon c14, whose front was too weak ([c14](#coupon-c14-the-body-base-joint)); the fix, thicker hooks and two M3 screws, was modelled and, with the leg guide, passed all 15 tests of its coupons ([c15 and g5](#coupons-c15-and-g5-the-joint-front-and-the-leg-guide)). On 2026-12-18 the design checks were extended with strength and walking simulations ([Process](#process-lessons-from-a-physics-verified-robot)). On 2026-12-20 the project moved to robotics-harness v0.4.0 with the same check numbers, and coupon c14 was retired ([harness move](#process-the-project-moves-to-robotics-harness-v040)); the same day it moved on to v0.5.0 with the same numbers ([v0.5.0](#process-the-project-moves-to-robotics-harness-v050)).
+on and the N20 motor turns the train. The body and legs printed next did not hold: the body rocks on the base, the LED has no opening and the legs spin about their crank pins ([batch 1b](#robot-batch-1b-body-and-legs-on-the-base)). The joint and the leg guide were redesigned and tested on coupon c14, whose front was too weak ([c14](#coupon-c14-the-body-base-joint)); the fix, thicker hooks and two M3 screws, was modelled and, with the leg guide, passed all 15 tests of its coupons ([c15 and g5](#coupons-c15-and-g5-the-joint-front-and-the-leg-guide)). On 2026-12-18 the design checks were extended with strength and walking simulations ([Process](#process-lessons-from-a-physics-verified-robot)). On 2026-12-20 the project moved to robotics-harness v0.4.0 with the same check numbers, and coupon c14 was retired ([harness move](#process-the-project-moves-to-robotics-harness-v040)); the same day it moved on to v0.5.0 with the same numbers ([v0.5.0](#process-the-project-moves-to-robotics-harness-v050)). On 2026-12-21 it moved to v0.6.0, whose `rh sim` check shows the body seated and leg 3 at 10.2° ([v0.6.0](#process-the-project-moves-to-robotics-harness-v060)).
 
 ### Robot batch 1: the train jams until it is sanded
 
@@ -377,5 +377,50 @@ left cup's roof, or the number of cycles.
 #### Decisions
 
 - **Calibrating stays optional** for this robot (Morante); no other plugin idea is applied now.
+
+[↑ Contents](../build-log.md#contents)
+
+### Process: the project moves to robotics-harness v0.6.0
+
+**Phase 5 · Final build · 2026-12-21** · Status: ✅ behaviour simulated; leg 3 play judged at the first walk
+
+> **In short.** In ten sessions (2026-12-04 to 20) Morante was asked about 44 questions, about half of them engineering the
+> coordinator could decide, and coupons c14, c15 and g5 tested behaviour a simulation can show.
+> [robotics-harness v0.6.0](https://github.com/Morante-robotics/robotics-harness/releases/tag/v0.6.0) changes both, and
+> the project now uses it. A new check simulates the robot with parts held by contact only: the body stays seated under a
+> 10 N push, and leg 3 turns 10.2° on its post, which Morante accepts until the first walk.
+
+#### What changed
+
+- **Harness v0.6.0** ([PR #16](https://github.com/Morante-robotics/robotics-harness/pull/16)): a product brief
+  (`harness.toml` `[product]`, from an interview); only four kinds of question reach the owner (buy, looks, result,
+  scope), engineering is decided and listed as «Decided»; two approvals per step (the plan, in plan mode, and the final
+  shape); coupons only for questions that depend on the print (`why_print`); check 22, `rh sim`, runs behaviour scenarios
+  with parts held by contact only.
+- **This repo** (commit ddeb60f, then the pin): `[product]` filled from Morante's decisions and the 2026-12-21 interview;
+  `pyproject.toml` pins v0.6.0 (`uv.lock` updated); `rh doctor` gives 0 FAIL, 0 WARN. `cad/robot/verify.py` has a SIM
+  section with four scenarios; contacts are modelled within 0.2 mm of the real surface, and a run takes about 9 min with
+  the hull cache in `cad/robot/out/mjcf/hulls` (not in git).
+
+#### Result
+
+| Scenario | Result | Limit |
+|---|---|---|
+| Legs guided while walking, each with its post only | 3.8–7.6°; leg 3 11.8° | 10° (WARN, leg 3) |
+| Corner legs as built (post + body + base) | leg 0 3.9°; leg 3 10.2° | 10° (WARN, leg 3) |
+| Body on the base upside down, 10 N at the front | moves 0.14 mm / 0.1°; seated 0.23 mm from design | 0.3 mm / 1° |
+
+A 10° turn is about 16 mm at the foot.
+
+- **Caveats.** The front screws are rigid in the model, so their thread grip stays the question of c15's coupon. Batch 1b's
+  failure is not reproduced on today's geometry (body and base were redesigned since); without the posts legs 0 and 3
+  stay at 9.5° and 12.0°. The harness's synthetic test shows a leg with no guide spinning (134°).
+
+#### Decisions
+
+- **Product brief (Morante):** hidden faces are free for engineering; screw heads show underneath and on the sides, none
+  from above; tools are fingers, a 2 mm hex key or screwdriver and a soldering iron, no glue; leg play of 10° is judged at
+  the first walk.
+- **Leg 3 stays at 10.2° (WARN)**, accepted by Morante until the first walk.
 
 [↑ Contents](../build-log.md#contents)
