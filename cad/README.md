@@ -3,7 +3,7 @@
 Every printed part is modelled in code ([build123d](https://github.com/gumyr/build123d)), one folder per design; no
 printed part is a mesh (a part that exists only as a mesh is converted first: the harness's `mesh-to-cad` agent). How
 a design is made and checked (rounds, the checks, bought parts, strength, simulation): the harness's
-[method docs](https://github.com/Morante-robotics/robotics-harness/tree/main/docs/method).
+[method docs](https://github.com/Morante-robotics/robotics-harness/tree/main/rules).
 
 The whole robot is [`robot/`](robot/): it places every design in one frame and fits the drive and power inside.
 [`legs/`](legs/), [`body/`](body/), [`base/`](base/) and [`eyes/`](eyes/) are jenscolt's parts rebuilt as parameters;

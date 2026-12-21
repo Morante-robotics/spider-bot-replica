@@ -59,7 +59,7 @@ cranks stay inside the base read the 120 % carcass mesh and are archived at
 `rh mjcf` turns today's robot (the STLs of `cad/robot/out` and the mechanism in `cad/robot/verify.py` `WALK`) into a
 MuJoCo model; `rh walk` lets it walk 4 s on a table and reports what the 24-pose sweep of `rh verify` cannot see. It is
 check 21 of `rh verify` (full check only; GitHub Actions runs it on every push, `verify.yml`). How the model is made:
-the harness's [simulation method](https://github.com/Morante-robotics/robotics-harness/blob/main/docs/method/simulation.md).
+the harness's [simulation method](https://github.com/Morante-robotics/robotics-harness/blob/main/rules/simulation.md).
 
 - **Model.** Every part that never moves is one body on a free joint. The 4 cranks, 3 idlers, the transfer and the
   pinion are hinges tied by the real tooth counts (`drive.RATIO`). Each leg hangs on a gimbal at its pivot (yaw, and

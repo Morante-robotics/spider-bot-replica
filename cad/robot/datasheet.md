@@ -168,7 +168,8 @@ Run from `cad/robot/` with `uv run` (`build.py` with `python`):
 | same with `--smoke [--only <part>]` | rest pose only | seconds (not timed) |
 | same with `--quick --jobs 1` | no wall check, retention at the first step | not timed |
 
-A build or check over 60 s is a bug (`robotics_harness.core.timebudget`, `CAD_BUDGET` default 60, commit 3794e1a): the full check is over it.
+There is no build time limit: off on this computer since 2026-12-20 (`[compute] budget_s = 0`) and off by default from
+robotics-harness 0.8.0. Builds and checks take what they take; the full check runs in about 5 min (287–339 s).
 
 ## 6. Lessons that still hold
 

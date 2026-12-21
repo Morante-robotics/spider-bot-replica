@@ -57,7 +57,7 @@ AG13 button cells (3 V) power the motor and the two LED eyes through a switch.
 | [cad/robot/](cad/robot/) | **The robot**: shells, legs, drive and power at S 1.0, with its full check and datasheet |
 | [cad/legs/](cad/legs/), [eyes/](cad/eyes/), [base/](cad/base/), [body/](cad/body/) | jenscolt's parts rebuilt as parameters (build123d), each checked against its mesh; `cad/robot` builds the printed parts from them |
 | [cad/carcass-jenscolt/](cad/carcass-jenscolt/) | jenscolt's model, unmodified (CC BY-NC-SA): the looks reference the conversions are measured against |
-| [cad/](cad/) | The conventions every design follows ([how a design is made and checked](https://github.com/Morante-robotics/robotics-harness/tree/main/docs/method)); [`_template/`](cad/_template/) to start a new design |
+| [cad/](cad/) | The conventions every design follows ([how a design is made and checked](https://github.com/Morante-robotics/robotics-harness/tree/main/rules)); [`_template/`](cad/_template/) to start a new design |
 | [cad/motion.py](cad/motion.py), [cad/fits.py](cad/fits.py) | The approved leg motion over a crank turn, and the measured clearances every design takes its holes and gaps from |
 | [print/](print/) | Print plates: `robot/` (one per colour; pick single parts in Bambu Studio) and the printed `coupons/` batches, with the standard print settings |
 | [kits/](kits/) | The [assembly manual](kits/assembly-manual/) of the whole robot, and the [archived step kits](kits/README.md) of the coupon and test prints |
