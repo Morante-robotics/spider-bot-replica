@@ -87,10 +87,12 @@ in the G-code on 2026-12-20: no support inside.
 |---|---|---|---|---|---|
 | [`batch-1.3mf`](coupons/batch-1.3mf) | the 12 fit coupons (c1-c12, c9 re-modelled) of [`cad/coupons`](../cad/coupons/) as modelled (no rotation, arranged by the tool): c1 / c7 tubes lie horizontal, c11 / c12 flat | 1 h 12 min | 26.6 g | 0.07 g (c5 only) | [02](https://github.com/Morante-robotics/spider-bot-replica/tree/kits-archive-2026-12-13/kits/02-s1-coupons-and-plates) |
 | [`batch-2.3mf`](coupons/batch-2.3mf) | c1 leg snap (4 tubes) and c11 snap, each in its print orientation as modelled | 11 min | 3.9 g | 0 g | [03](https://github.com/Morante-robotics/spider-bot-replica/tree/kits-archive-2026-12-13/kits/03-s1-coupons-batch-2) |
-| [`coupons-c15-g5.3mf`](coupons/coupons-c15-g5.3mf) | c15 joint front (body piece, base piece) and g5 leg guide (2 cups, 2 posts, leg stub, tag), set up per object | 58 min | 18.0 g | 0.08 g | [06](../kits/06-c15-g5/kit.html) |
+| [`coupons-c15-g5.3mf`](coupons/coupons-c15-g5.3mf) | c15 joint front (body piece, base piece) and g5 leg guide (2 cups, 2 posts, leg stub, tag), set up per object | 58 min | 18.0 g | 0.08 g | [06](https://github.com/Morante-robotics/spider-bot-replica/tree/archive-2026-12-21/kits/06-c15-g5) |
 
-The first two are printed and their results are in the [build log](../build-log/4-looks-first.md#coupons-batch-2-results). The
-coupon geometry has moved on since (c1 v2, c12 v3), so a remake slices today's STLs, not these:
+All three are printed: the first two's results are in the [build log](../build-log/4-looks-first.md#coupons-batch-2-results),
+c15 + g5's in [Coupons c15 and g5](../build-log/5-final-assembly.md#coupons-c15-and-g5-the-joint-front-and-the-leg-guide).
+The plate of the retired coupon c14 is kept at the tag [`archive-2026-12-21`](https://github.com/Morante-robotics/spider-bot-replica/tree/archive-2026-12-21/print/coupons).
+The coupon geometry has moved on since batches 1 and 2 (c1 v2, c12 v3), so a remake slices today's STLs, not these:
 
 ```bash
 uv run rh plate print/coupons/<plate>.3mf cad/coupons/out/<coupon>.stl ... --standard

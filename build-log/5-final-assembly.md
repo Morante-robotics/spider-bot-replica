@@ -147,11 +147,11 @@ https://github.com/user-attachments/assets/b13e85ac-4c13-4cab-9756-4449ba1bb659
 > finger. The front hooks are too thin and their catch face prints rounded. The fix is thicker hooks with a 45° catch (A) plus
 > two M3×6 screws from below (C); it is not modelled yet. Test 5, the pin without play, was not reported.
 
-Kit [05](https://morante-robotics.github.io/spider-bot-replica/kits/05-c14-joint/kit.html) has five tests: put on tilted with
+Kit [05](https://github.com/Morante-robotics/spider-bot-replica/tree/archive-2026-12-21/kits/05-c14-joint) has five tests: put on tilted with
 two clicks, no rocking, three stops, off by hand ten times, and the pin in the socket bar (rows 20 and 25 = 0.20 and 0.25 mm a
 side). The pieces: a body ring, a base ring, a socket bar and a loose Ø4 pin (Fig. 1).
 
-<img src="../kits/05-c14-joint/pieces.png" alt="The four pieces of coupon c14">
+<img src="images/c14-pieces.png" alt="The four pieces of coupon c14">
 
 *Fig. 1 · The four c14 pieces: body ring (red), base ring (blue), socket bar with a loose Ø4 pin.*
 
@@ -260,7 +260,7 @@ base's front rib is detached from the wall over a stretch.
 
 > **In short.** One plate, c15 (the new front of the body-on-base joint: 2.0 mm hooks with a 45° catch and two M3×6
 > screws from below) and g5 (the leg guide: a screwed post and a sliding leg stub), printed in 58 min (18.0 g). Morante
-> ran [kit 06](https://morante-robotics.github.io/spider-bot-replica/kits/06-c15-g5/kit.html): «Las pruebas salen bien».
+> ran [kit 06](https://github.com/Morante-robotics/spider-bot-replica/tree/archive-2026-12-21/kits/06-c15-g5): «Las pruebas salen bien».
 > Every test passes its criterion. He wrote down no readings and took no photos or video, so the log has only
 > pass. The joint and the leg guide can go into the new body and base.
 

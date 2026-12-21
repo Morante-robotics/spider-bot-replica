@@ -5,20 +5,10 @@ The studies that chose the robot's leg: the toy leg on four lateral crankshafts.
 [`../cad/motion.py`](../cad/motion.py) reads the geometry in [`toy_leg_3d_rows_cad.json`](toy_leg_3d_rows_cad.json)
 and the notches, centre and gait groups in [`toy_leg_3d.py`](toy_leg_3d.py), and scales them to the robot.
 
-[`legs.py`](legs.py) simulates three walking legs driven by one crank (toy crank + sliding leg, Klann, Jansen),
-scaled so the crank axle is 55 mm above the ground, and prints the numbers used to choose one. It also checks the
-Grashof condition of a four-bar. It is 2D: the toy leg (the one chosen) moves in 3D, so its numbers here
-under-rate it; the 3D model is [`toy_leg_3d.py`](toy_leg_3d.py), below. How it was used and the results: [build log](../build-log/3-legs-and-drive.md#leg-simulator-and-comparison).
-
-```
-uv run python legs.py --png images/foot-paths.png --gif images/legs.gif   # --hip 60 for another axle height
-```
-
-From this folder; `uv sync` at the repo root installs numpy, matplotlib and pillow.
-
-![Foot paths](https://github.com/Morante-robotics/spider-bot-replica/blob/pre-redesign-2026-11-17/sim/images/foot-paths.png?raw=true)
-
-![Legs animated](https://github.com/Morante-robotics/spider-bot-replica/blob/pre-redesign-2026-11-17/sim/images/legs.gif?raw=true)
+The 2D comparison that chose the toy leg over Klann and Jansen (`legs.py`) is kept at the tag
+[`archive-2026-12-21`](https://github.com/Morante-robotics/spider-bot-replica/tree/archive-2026-12-21/sim): it under-rates
+the toy leg, which moves in 3D ([build log](../build-log/3-legs-and-drive.md#leg-simulator-and-comparison)).
+`uv sync` at the repo root installs what the scripts here need.
 
 ## Toy leg in 3D
 
@@ -112,11 +102,5 @@ In MuJoCo's viewer: Space pauses; Backspace resets (then **Simulation → Load k
 
 ## Motor sizing (archived)
 
-The first design's N20 sizing (`motor_sizing.py`) weighed the robot from meshes and designs that no longer exist
-([script](https://github.com/Morante-robotics/spider-bot-replica/blob/pre-redesign-2026-11-17/sim/motor_sizing.py), [result](https://github.com/Morante-robotics/spider-bot-replica/blob/pre-redesign-2026-11-17/sim/motor-sizing-result.txt),
-[build log](../build-log/3-legs-and-drive.md#whole-robot-first-motor-sizing-and-chassis-plan)). The robot today uses
-an N20 (GA12-N20, 3 V, 100:1) and six AG13 cells, sized by
-[`sizing.py`](https://github.com/Morante-robotics/spider-bot-replica/blob/n2-on-meshes-2026-11-20/cad/mockup/sizing.py)
-([build log](../build-log/4-looks-first.md#redesign-looks-first)); the motor is measured once it is bought.
-
-![N20 candidates](https://github.com/Morante-robotics/spider-bot-replica/blob/pre-redesign-2026-11-17/sim/images/motor-sizing.png?raw=true)
+The first design's sizing is in the [build log](../build-log/3-legs-and-drive.md#whole-robot-first-motor-sizing-and-chassis-plan);
+today's motor and cells were sized in [Redesign: looks first](../build-log/4-looks-first.md#redesign-looks-first).
