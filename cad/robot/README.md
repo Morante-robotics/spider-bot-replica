@@ -24,7 +24,7 @@ so [CC BY-NC-SA](../carcass-jenscolt/LICENSE.txt); the drive and power parts are
 | `crank-1` … `crank-4` | The crankshafts, each with the crank pins of one pair of legs and its gear | 27.6 × 12.5 × 12 | yellow |
 | `idler-1` … `idler-3` | The idler gears between the cranks (10 teeth, identical) | 3.9 × 12 × 12 | yellow |
 | `transfer`, `pinion` | The compound gear from the pinion to the idlers, and the gear on the motor's shaft | 11.4 × 18.9 × 19.0, 4.3 × 16.0 × 15.9 | yellow |
-| `motor-u`, `transfer-cheek` | The N20's clamp and the transfer gear's outer bearing | 10.8 × 32.3 × 35.1, 18.7 × 13.3 × 27.0 | yellow |
+| `motor-u`, `transfer-cheek` | The N20's U and its clamp (roof, sleeve round the motor's tail, arm at the transfer gear) | 10.8 × 32.3 × 35.1, 35.0 × 21.0 × 29.0 | yellow |
 | `journal-cap` | Holds the four crank journals down in the spine's slots | 10.8 × 61.5 × 13.5 | yellow |
 | `cell-holder`, `cell-lid` | The six AG13 cells (2S3P), with a snap lid | 42.0 × 27.6 × 19.4, 42.0 × 20.9 × 7.0 | yellow |
 

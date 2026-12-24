@@ -1,6 +1,6 @@
 {
  "title": "Spider-Bot Replica: assembly manual",
- "what": "A 3D-printed walking spider robot, 225 mm across the legs: a red body and eight red legs, a blue base with eight blue leg posts, and a yellow gear mechanism inside. One N20 motor turns four cranks through a gear train; each leg snaps onto a crank pin and walks as the cranks turn. Six AG13 button cells (3 V) feed two LED eyes and the motor through a slide switch. No nuts, no steel pins: every screw is M3 and cuts its own thread in the plastic. Status: batch 1 built the base, the mechanism and leg 0. Batch 2 (this manual) prints a changed base, body, legs, cranks, idlers, double gear and pinion, and eight new leg-guide posts held by screws from below; the body now also takes two front screws from below. The reused batch-1 parts are listed under Print notes. Legs 1 to 7, the posts, the body and the electronics (steps 19-26, 27-42, 49-58) are designed and checked in CAD but not built yet, so those steps are untested: if one does not fit, please report it. The robot's looks are based on «Spidey-Bot» by jenscolt (https://www.thingiverse.com/thing:5196618), licensed CC BY-NC-SA. This manual and the parts derived from that design are also licensed CC BY-NC-SA 4.0: share and adapt them with credit and under the same licence, not for commercial use.",
+ "what": "A 3D-printed walking spider robot, 225 mm across the legs: a red body and eight red legs, a blue base with eight blue leg posts, and a yellow gear mechanism inside. One N20 motor turns four cranks through a gear train; each leg snaps onto a crank pin and walks as the cranks turn. Six AG13 button cells (3 V) feed two LED eyes and the motor through a slide switch. No nuts, no steel pins: every screw is M3 and cuts its own thread in the plastic. Status: batch 1 built the base, the mechanism and leg 0. Batch 2 (this manual) prints a changed base, body, legs, cranks, idlers, double gear and pinion, and eight new leg-guide posts held by screws from below; the body now also takes two front screws from below. The motor clamp (motor cheek and strap) was redesigned on 2026-12-22 to hold the motor straight: it is not printed or tested yet, so steps 45-48 are untested with it. The reused batch-1 parts are listed under Print notes. Legs 1 to 7, the posts, the body and the electronics (steps 19-26, 27-42, 49-58) are designed and checked in CAD but not built yet, so those steps are untested: if one does not fit, please report it. The robot's looks are based on «Spidey-Bot» by jenscolt (https://www.thingiverse.com/thing:5196618), licensed CC BY-NC-SA. This manual and the parts derived from that design are also licensed CC BY-NC-SA 4.0: share and adapt them with credit and under the same licence, not for commercial use.",
  "print": [
   {
    "plate": "robot-blue.3mf",
@@ -10,9 +10,9 @@
   },
   {
    "plate": "robot-yellow.3mf",
-   "what_for": "Yellow, batch 2: if your batch-1 gear train is sanded and turns smoothly by hand, reuse it and print nothing from this plate. Otherwise print only cranks 1-4, idlers 1-3, double gear (transfer) and pinion (their only change is a 0.4 mm chamfer against the first layer's flare). The spine, motor holder, motor cheek, journal cap, cell holder and cell lid are unchanged from batch 1: reuse them, do not print them again. Support 3.3 g (14 %).",
-   "grams": 27.5,
-   "hours": "1 h 37"
+   "what_for": "Yellow, batch 2: the motor clamp (motor cheek and strap) is new since batch 1, so print it even if you reuse everything else (alone: 16 min, 4.0 g). If your batch-1 gear train is sanded and turns smoothly by hand, reuse it and select only the motor clamp. Otherwise print also cranks 1-4, idlers 1-3, double gear (transfer) and pinion (their only change is a 0.4 mm chamfer against the first layer's flare). The spine, motor holder, journal cap, cell holder and cell lid are unchanged from batch 1: reuse them. Support on the whole plate 3.8 g (14 %).",
+   "grams": 30.3,
+   "hours": "1 h 47"
   },
   {
    "plate": "robot-red-1.3mf",
@@ -31,10 +31,10 @@
   {
    "title": "Print notes",
    "items": [
-    "All four plates: Bambu Lab P2S, 0.4 mm nozzle, Textured PEI plate, Bambu PLA Basic, 0.20 mm Standard, tree supports on the build plate only. Whole plates: 257 g of PLA, 12 h 57. Any printer and PLA of the same quality should do, but the fits are tuned to these settings.",
+    "All four plates: Bambu Lab P2S, 0.4 mm nozzle, Textured PEI plate, Bambu PLA Basic, 0.20 mm Standard, tree supports on the build plate only. Whole plates: 260 g of PLA, 13 h 7. Any printer and PLA of the same quality should do, but the fits are tuned to these settings.",
     "Print the blue plate first and watch its layers 1-30: the tilted base touches the bed only along an edge of about 15 mm, no brim is laid and the tree support holds it. If it lets go, stop: you lose at most 1 h 36, not 13 h.",
     "Every part is its own object: to print only some, select them in Bambu Studio and slice that selection.",
-    "Batch 2 prints these (new or changed): body, base, leg-guide posts 0-7, legs 0-7; and cranks 1-4, idlers 1-3, double gear (transfer) and pinion, unless your batch-1 ones are sanded and turn smoothly. Reuse from batch 1 (geometry unchanged, do not print): spine, cell holder, cell lid, motor holder (U), motor cheek (transfer cheek), journal cap. On the yellow plate, select only the changed objects; the red and blue plates are printed whole.",
+    "Batch 2 prints these (new or changed): body, base, leg-guide posts 0-7, legs 0-7, the motor clamp (motor cheek and strap); and cranks 1-4, idlers 1-3, double gear (transfer) and pinion, unless your batch-1 ones are sanded and turn smoothly. Reuse from batch 1 (geometry unchanged, do not print): spine, cell holder, cell lid, motor holder (U), journal cap. On the yellow plate, select only the changed objects; the red and blue plates are printed whole.",
     "The first layer prints wider than the model. The idlers, the double gear and the pinion now have a 0.4 mm chamfer on the bed side against that, which should avoid the sanding batch 1 needed (not printed yet). If a gear or journal binds, note which one and which face: that measures the first-layer flare (FIRST_LAYER) for the next revision. Also measure, with a caliper, the width of the first layer on the base and a leg against the model, and report it.",
     "Colours are only a suggestion: red body and legs, blue base and leg posts, yellow mechanism.",
     "Plates carry all parts of a colour; select and print only what you do not already have."
@@ -52,20 +52,30 @@
     "If an M3×5 keel screw binds, ream its pilot hole by hand with a 3 mm drill bit (do not use a longer screw: the wall over the pilot gets too thin).",
     "Leg-guide posts: they print lying on their flat with no support; check each drops through its leg's slot and sits in its socket.",
     "Gears, idlers and journals: test-fit each; if any binds on its bed-side face, note where, then sand that face.",
-    "Base, alone, before any leg goes on: clear the support filament from the leg-post sockets of cups 0-3 (a few mm each) with a pick or a toothpick, by hand. Never drill and never go to the bottom: a drill takes off the socket's flat (the post could spin) and cuts the 90° cone seat that sets the cap gap. Then dry-fit each post: it goes in one way only and sits on its cone. Do this before the legs go on, because their slots then sit over the sockets. Then push each seated post sideways by hand, firmly, at its cap: the cup must not crack or tilt (the base prints tilted 50°, so its cups have layers no coupon tested; a crack or a tilt means the base is reprinted at another angle: stop and send a photo)."
+    "Base, alone, before any leg goes on: clear the support filament from the leg-post sockets of cups 0-3 (a few mm each) with a pick or a toothpick, by hand. Never drill and never go to the bottom: a drill takes off the socket's flat (the post could spin) and cuts the 90° cone seat that sets the cap gap. Then dry-fit each post: it goes in one way only and sits on its cone. Do this before the legs go on, because their slots then sit over the sockets. Then push each seated post sideways by hand, firmly, at its cap: the cup must not crack or tilt (the base prints tilted 50°, so its cups have layers no coupon tested; a crack or a tilt means the base is reprinted at another angle: stop and send a photo).",
+    "Motor clamp (motor cheek and strap): pull the tree support out of the sleeve through both open ends, gently. The two floor strips are thin overhangs (4.6 mm): never lever on the long arm. No stub may stay on the sleeve floor, the two ribs or the stop lips. Take the small block out of the screw's counterbore (it is open at the side)."
    ]
   },
   {
    "title": "Soldering: what and when",
    "items": [
     "Each lead below is soldered before the step that closes it in. Use thin hook-up wire; leave leads long (about 150 mm) so they reach the JST connector.",
-    "Before step 45: solder one lead to each of the N20 motor's two terminals. The other ends wait for the JST connector (before step 53). The motor leads are the only ones that can be swapped later if the cranks turn the wrong way.",
+    "Before step 45: solder one lead to each of the N20 motor's two terminals. The leads leave the motor straight back. Keep solder off the middle of the rear end, at its top and bottom edges (a 7 mm wide band on each): the motor clamp's two stop lips touch there. The leads slip sideways into the slot in the floor of the clamp's sleeve, so nothing has to be unsoldered to fit it. The other ends wait for the JST connector (before step 53). The motor leads are the only ones that can be swapped later if the cranks turn the wrong way.",
     "Before step 49: solder a lead to the nickel strip. It leaves through the back wire slot in the holder's wall: this is the + side.",
     "Before step 50: prepare the springs' lead for the − side (the three springs' bases are joined into one bus; it leaves through the front wire slot). This is the only joining method not worked out yet.",
     "Before step 53: solder the leads to the JST-XH connector. Pin 1 = battery + (nickel strip lead), pin 2 = battery − (springs lead), pin 3 = switched +. The slide switch goes between pin 1 and pin 3; every LED (in series with its resistor) and the motor go between pin 3 and pin 2. See the wiring diagram in Section 5.",
     "Before step 54: solder each LED to its resistor (100-220 Ω): resistor to the LED's long leg (+), and a lead to the LED's short leg (−). Mark which end is which on the wire.",
     "Before step 55: solder a lead to each of the two switch pins that the lever connects (find them with the multimeter). One goes to JST pin 1, the other to pin 3.",
     "A drop of glue holds the JST connector, the LEDs and the switch in place."
+   ]
+  },
+  {
+   "title": "Changing only the motor clamp on an assembled robot",
+   "items": [
+    "Switch off. Body off, if it is on: the two front screws from below (2 mm), tip the front up, slide the body 1.4 mm back, lift it, and unplug the JST connector.",
+    "Take out the strap screw from above (2.5 mm hex key). Lift off the old motor cheek. Lift the motor out of the motor holder, with its pinion still on.",
+    "Slide the motor into the new clamp (step 46), the leads into the floor slot. Lower the clamp, motor and pinion together (step 47) and put the screw back (step 48).",
+    "Nothing else comes apart: the cell holder, its screw, the legs and the gear train stay where they are (in CAD the clamp goes down with the cell holder already in place; not yet tried on a printed robot). Do not turn the cranks by hand while the motor is in."
    ]
   }
  ],
@@ -102,7 +112,7 @@
   "transfer-pin": "From the left side, push the M3×16 button head screw through the web hole, the boss and the double gear. 2 mm hex key. The double gear must still turn freely.",
   "spine": "Pick up the whole spine with its cranks, idlers, cap, double gear and motor holder. Lower the spine assembly into the base about 1 mm forward of its place, so crank 4 clears the base's rear lip, then slide it 1 mm back onto the keel bosses.",
   "keel-1": "Stand the base on its flank, holding the spine so it does not slide. From below, put an M3×5 socket head screw into the keel counterbore and its pilot hole. Use the 2.5 mm hex key and stop when the head sits in the counterbore.",
-  "keel-2": "Same for the second keel screw. Now turn crank 1: all four cranks must turn together, smoothly, then bring them back to pose 0 (pins level). Turning the train by hand is fine until the motor goes in (step 46), never after.",
+  "keel-2": "Same for the second keel screw. Now turn crank 1: all four cranks must turn together, smoothly, then bring them back to pose 0 (pins level). Turning the train by hand is fine until the motor goes in (step 47), never after.",
   "leg-2": "Snap this leg on first: legs 2 and 6 pass their snap with the least margin, so they tell you early if the fit is too tight. Cranks stay at pose 0. Leg 2 goes on crank 3's pin on the right side. Hold the leg by its arm, drop it through its window in the base beside the pin, then slide its end tube along the pin until the bead clicks into the groove. The leg is straight to the pin here: light force. Slide it 6.6 mm along the pin, as the arrow in the picture shows.",
   "leg-4": "Cranks still at pose 0. Leg 4 goes on crank 1's pin on the left side. The tube is tilted about 12.9° to the pin here, so push along the pin and expect a firm push. Same method as leg 2. If a bead sticks, file it a little. Slide it 6.6 mm along the pin, as the arrow in the picture shows.",
   "leg-5": "Cranks still at pose 0. Leg 5 goes on crank 2's pin on the left side. The tube is straight to the pin: light force. Slide it 10 mm along the pin, not 6.6: it starts 10 mm out because the drive unit's lug is in the way.",
@@ -113,10 +123,10 @@
   "leg-6": "Cranks stay at pose 12. Leg 6 goes on crank 3's pin on the left side. Straight to the pin: light force. Slide it 10 mm along the pin, not 6.6: it starts 10 mm out because the drive unit's lug is in the way.",
   "cell-holder": "Lower the cell holder with its tab behind the motor holder, slide it 4 mm forward, in under the U's floor, and set it on ear 2 and on the post of the cap. No rubber band.",
   "holder-screw": "Push an M3×10 socket head screw through the holder tab and the key hole in the U's floor. 2.5 mm hex key from above. Do not overtighten: it is plastic.",
-  "pinion": "Press the pinion onto the N20 motor's D-shaft to its stop, with its flat on the shaft's flat. Hold the motor by its body, not the shaft. Solder the motor's two leads before this step (see Soldering).",
-  "n20-motor": "Drop the motor with its pinion into the motor holder. The pinion meshes with the big gear of the double gear. Leave the leads hanging out of the back.",
-  "transfer-cheek": "From above, lower the motor cheek over the end of the transfer pin: the cheek goes on the right side of the big gear, the strap over the motor holder and the front ear.",
-  "strap-screw": "Push one M3×10 socket head screw through the strap into the motor holder: the motor is now clamped. 2.5 mm hex key from above. Do not turn the train by hand from now on: with the motor in, the hand turn works against its gearbox and feels like a jam. From now on the train is turned only by the motor (First run).",
+  "pinion": "Press the pinion onto the N20 motor's D-shaft, flat on flat. The shaft has no stop: press until the pinion's outer face is 5.1 mm from the gearbox face (a 0.8 mm gap between gearbox and pinion, about 4.9 mm of shaft showing beyond the pinion). Hold the motor by its body, not the shaft. Solder the motor's two leads before this step (see Soldering).",
+  "n20-motor": "On the bench. Feed the leads first through the motor clamp's sleeve and into the slot in its floor. Slide the motor in, pushing on the pinion's face, never on the end of the shaft, until the rear of the motor touches both stop lips.",
+  "transfer-cheek": "Lower the motor clamp with the motor and pinion, as one, into the motor holder (the U): the arm goes outside the big gear and the pinion meshes with it. Press on the clamp's roof until it sits flat on both walls of the U, before the screw. If it rocks, look for a support crumb; do not force it.",
+  "strap-screw": "Push one M3×10 socket head screw through the clamp into the motor holder, 2.5 mm hex key from above: firm, but do not strip the thread in the plastic. Do not turn the train by hand from now on: with the motor in, the hand turn works against its gearbox and feels like a jam. From now on the train is turned only by the motor (First run).",
   "nickel-strip": "Solder the + lead to the nickel strip first (see Soldering). Then, with tweezers, push the strip into its slot in the back wall of the cell holder, so its lead leaves through the back wire slot.",
   "cell-springs": "Drop the three conical springs into their three cradles, wide end into the Ø7 seat, then push each 2 mm into the socket of the front wall. Join the springs' bases with the − lead (see Soldering).",
   "ag13-cells": "Put in 6 AG13 (LR44) cells, as 3 stacks of 2. In every stack, both cells face the same way: the + face (the larger, marked face) toward the back wall and the nickel strip. A + is engraved on the back wall. With a multimeter, check that the strip's lead is + and the springs' lead is −.",
@@ -173,10 +183,10 @@
   "leg-6": "The bead clicks; the leg turns freely with its crank and stays on.",
   "cell-holder": "Seated on the post and the tab, no rocking.",
   "holder-screw": "The holder is held and nothing rubs the gears.",
-  "pinion": "Pressed to its stop; it does not spin on the shaft.",
-  "n20-motor": "The pinion meshes with the big gear and the motor sits in the U.",
-  "transfer-cheek": "The cheek sits flat and the strap lies over the motor.",
-  "strap-screw": "The motor is clamped and does not move. Nothing is turned by hand.",
+  "pinion": "Outer face 5.1 mm from the gearbox face; the pinion does not spin on the shaft.",
+  "n20-motor": "The rear of the motor touches both lips and the leads run out through the floor slot.",
+  "transfer-cheek": "The roof sits flat on both U walls with no rocking; the pinion meshes with the big gear.",
+  "strap-screw": "The motor's tail does not move when pushed with a finger, and the tip of the shaft touches nothing. Nothing is turned by hand.",
   "nickel-strip": "The strip sits upright in its slot.",
   "cell-springs": "The springs sit in their cradles and each one compresses to about 2 mm when pressed.",
   "ag13-cells": "The strip's lead is + and the springs' lead is − on the multimeter.",
@@ -206,8 +216,8 @@
  },
  "wiring": "wiring.png",
  "first_run": [
-  "Stage 1, unpowered (before the motor goes in, steps 1-43): turn crank 1 by hand one whole turn. All four cranks and all eight legs must move smoothly through the full turn, no leg touching its post, the window or the base. Stop if anything binds or clicks: find the part that rubs (gears first: note which bed-side face) and clean it before going on. After the motor is in (step 46) never turn the train by hand again: it feels like a jam through the gearbox.",
-  "Stage 2, first power, legs in the air: put the robot on its back or on a cup so the legs hang free. Put the 6 cells in (+ face towards the nickel strip), close the lid, switch on for a few seconds. Look from the right side with the front to your left: the cranks must turn counter-clockwise, so each pin goes down at the front and up at the back. Stop if the motor stalls, a leg catches its post or the window, or something smells hot: switch off and find what rubs. If the cranks turn the other way, switch off and swap the motor's two wires at the motor.",
+  "Stage 1, unpowered (before the motor goes in, steps 1-46): turn crank 1 by hand one whole turn. All four cranks and all eight legs must move smoothly through the full turn, no leg touching its post, the window or the base. Stop if anything binds or clicks: find the part that rubs (gears first: note which bed-side face) and clean it before going on. After the motor is in (step 47) never turn the train by hand again: it feels like a jam through the gearbox.",
+  "Stage 2, first power, legs in the air: put the robot on its back or on a cup so the legs hang free. Put the 6 cells in (+ face towards the nickel strip), close the lid, switch on for a few seconds. To test with an external AA or AAA holder instead, use 2 cells (3 V): three alkaline cells give 4.5 V and load the gears more. Look from the right side with the front to your left: the cranks must turn counter-clockwise, so each pin goes down at the front and up at the back. It must turn steadily without a finger on the motor. Stop if the motor's tail still moves, the shaft rubs, the motor stalls, a leg catches its post or the window, or something smells hot: switch off and find what rubs. If the cranks turn the other way, switch off and swap the motor's two wires at the motor.",
   "Stage 3, first walk (film it from the side and from above): put the robot on a flat table, switch on and let it walk about 50 cm. Stop if it stops, a leg comes off or the body lifts at the front: switch off and look at the front screws and the posts.",
   "The LEDs light with the switch on. If the motor runs but a LED does not, check that LED's long leg is toward the resistor and pin 3.",
   "Do not turn the legs or cranks by hand while the motor is in. If something binds, switch off, find which part rubs, and clean it."

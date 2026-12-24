@@ -18,6 +18,16 @@ of the bowl under the mouth, a flat strip in the front view) and the MuJoCo view
 over the cups first, not evaluated). Follows: p1 accepted by Morante; print batch 2 as plated.
 (4) Morante, 2026-12-21: «Mueve los postes a la placa azul. Los quiero en azul». Follows: `leg-post-0..7` print in blue on
 `robot-blue.3mf` with the base; `robot-yellow.3mf` keeps only the mechanism and the cell holder; `PRINT_COLOUR` says so.
+(5) Morante, 2026-12-22, whole mechanism assembled, N20 on AA/AAA cells: it turns in jerks or not at all; the motor tilts in
+its U (the U stays), held straight with a finger it runs well, and the shaft's tip touches the cheek. «Repensar solamente una
+pieza, la de la brida, conservando incluso el agujero y el tornillo», wrapping the motor, with a way out for the leads.
+Follows: only `transfer-cheek` changes. Tail sleeve (x -21.7..-6.6, walls 2.0, floor slot 3.0 for the leads, rear stop lips top
+and bottom), roof 4 thick over the whole U with two snug ribs (one layer, nominal press 0), arm beside the pinion so the real
+10 mm shaft passes, same M3×10 at the same place (head counterbored 2.0). The model drew the shaft 5.1 long: no check saw it.
+Pre-print review 2026-12-22, APPROVE: the real can has rounded sides (flat |y| ≤ 3.3 from its axis, estimated from the photos),
+so the ribs at ±4.5 bear on the gearbox plates only (x −4.6..4.4, at the nose, where the pinion lifts) and the sleeve floor on
+the can's flat beside the slot. The tilt limit (0.53°) is computed, not a check on the mesh: the proof is the robot. To
+measure on it: where the terminals and solder sit against the rear stop lips (|y| ≤ 3.5).
 
 **Modelled 2026-12-18 (plan.json, PLAN gate passed; `joint.py`; full check PASS, 0 FAIL, 93 WARN): body-on-base joint A + C** (Morante, 2026-12-16; c14 came off with
 one finger). **A** front hooks 2.0 thick (grown backward), catch face at 45° on hook and rib, overlap cut to 0.50 over the
@@ -130,7 +140,11 @@ Other fits: `MOVING_PATH` 0.5 (moving leg to anything), `LEG_OPEN` 0.4, `WINDOW`
   pinion turn (`RATIO`). Pitch diameters are the S 0.70 ones (comment in `drive.py`).
 - **Motor**: generic GA12-N20 100:1, 3 V, Ø3 D shaft (`hardware.md`; 12 × 10 × 24 mm, shaft Ø3 × 10, 2.5 over the flat, measured 2026-12-10 as modelled; `N20_*`). Torque need ≈ 0.09 kg·cm
   at the cranks (estimate in `hardware.md`; the seller's rated 0.2 kg·cm; not measured).
-- **Drive unit** A + B + F: `journal-cap` (flat, also caps crank 4), `motor-u` (U closed by a strap), `transfer-cheek`;
+- **Drive unit** A + B + F: `journal-cap` (flat, also caps crank 4), `motor-u` (U closed by a strap), `transfer-cheek`
+  (the motor clamp since 2026-12-22, §0 (5): roof 4.0 over the U with two snug 1.0 ribs one layer (0.2) high, nominal press 0; sleeve floor 0.2 under the U floor;
+  horizontal faces on whole 0.2 layers from the top face, sleeve x -21.7..-6.6
+  with walls 2.0 and a 3.0 lead slot, stop lips 2.0 thick 0.1 behind the can, arm x 10.3..13.3 outside the pinion's room;
+  prints top face down; the motor and pinion slide into it on the bench, then the four go down into the U);
   idlers and transfer on M3 shanks, no sleeves; the cell holder comes out without freeing crank 4.
 - **Screws** (`hardware.md`): 2 × M3×5 (keel, `KEEL_LEN`), 2 × M3×10 (strap, holder), 3 × M3×10 and 1 × M3×16 ISO 7380
   button heads (axles 1–3, transfer axle). No nuts, no steel pins.

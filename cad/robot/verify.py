@@ -218,7 +218,7 @@ MARK_TEXT = {"en": {"body": "put the body on with the cranks at pose 12",
                     "transfer": "any tooth (it meshes idler 2 and the pinion as it goes in)", "pinion": "any tooth",
                     "journal-cap": "it goes on one way: lug 3 on the robot's left side over idler hole 3, the 8 tongues in the 4 slots",
                     "motor-u": "it goes on one way: its lugs over idler holes 1 and 2 on the left wall, the U over the cap",
-                    "transfer-cheek": "it goes on one way: the cheek on the right side of the big gear, the strap over the motor holder",
+                    "transfer-cheek": "it goes on one way: the arm on the right side of the big gear, the roof over the motor holder, the sleeve round the motor's tail",
                     "cell-lid": "keyed: the back lips over the back wall and the key in the back notch (it goes on one way)",
                     "ag13-cells": "the + face toward the nickel strip (the back); a + is engraved on the holder's back wall"}}
 SUBASSEMBLY[("body", "ss12d00-switch", "leds")] = {"en": "body with its switch and LEDs"}
@@ -287,10 +287,14 @@ def _leg_except():
         out.append({"part": n, "box": [[xs[0], float(A0[1] - rr), float(A0[2] - rr)], [xs[1], float(A0[1] + rr), float(A0[2] + rr)]],
                     "why": "the snap bead: a deliberate ring SNAP_BW wide on the bore, flexing over the pin tip (fits.PRESS, coupon c1)"})
     return out
+import drive as _DC
 MINIMUMS = dict(MINIMUMS or {"module": 1.0, "mark": 3.0}, parts=list((MINIMUMS or {}).get("parts", [])) + LEGS, wall=fits.WALL_MIN,
                 **{"except": list((MINIMUMS or {}).get("except", [])) + _leg_except() + [
                     {"part": "spine", "box": [[-5.0, 27.5, 15.0], [5.0, 33.5, 26.5]],
-                     "why": "the two +y upright stubs (section 7.4 mm² lower, 2.0 x 3.2 top 2.7 mm tall): 59 % of Ø4; the spine set is lowered past the base's rear lip, which blocks growth over +1.5 (2.1 blocked); Morante 2026-11-28: «Opción 1»"}]})
+                     "why": "the two +y upright stubs (section 7.4 mm² lower, 2.0 x 3.2 top 2.7 mm tall): 59 % of Ø4; the spine set is lowered past the base's rear lip, which blocks growth over +1.5 (2.1 blocked); Morante 2026-11-28: «Opción 1»"}] + [
+                    {"part": "transfer-cheek", "box": [[float(_DC.SL_X0), float(_DC.MC[0] + sy * _DC.RIB_Y - _DC.RIB_W / 2 - 0.05), float(_DC.RIB_Z - 0.05)],
+                                                       [float(_DC.UX1), float(_DC.MC[0] + sy * _DC.RIB_Y + _DC.RIB_W / 2 + 0.05), float(_DC.UZ1 + 0.05)]],
+                     "why": "snug rib RIB_W 1.0, one LAYER high under the roof: it only takes up the motor's 0.1"} for sy in (-1, 1)]})
 
 # designed features fused into a part must be in its solid (cad_verify check 15): the front snap ribs (base), fingers and hooks (body), from
 # shells.snap_boxes (the same numbers the parts are built from; STL frame = robot frame)

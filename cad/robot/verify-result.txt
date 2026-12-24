@@ -30,16 +30,15 @@ cad_verify: PASS (0 failures, 92 warnings)
   ok    transfer: closed solid, 1435 mm³, 19.0 × 18.9 × 11.4 mm; walls ≥ 0.8 mm
   ok    journal-cap: closed solid, 2146 mm³, 10.8 × 61.5 × 13.5 mm; walls ≥ 0.8 mm
   ok    motor-u: closed solid, 2737 mm³, 35.1 × 32.3 × 10.8 mm; walls ≥ 0.8 mm
-  ok    transfer-cheek: closed solid, 998 mm³, 27.0 × 13.3 × 18.7 mm; walls ≥ 0.8 mm
+  ok    transfer-cheek: closed solid, 3707 mm³, 35.0 × 21.0 × 29.0 mm; walls ≥ 0.8 mm
   ok    pinion: closed solid, 580 mm³, 15.9 × 16.0 × 4.3 mm; walls ≥ 0.8 mm
   ok    cell-holder: closed solid, 5696 mm³, 42.0 × 19.4 × 27.6 mm; walls ≥ 0.8 mm
   ok    cell-lid: closed solid, 1582 mm³, 42.0 × 20.9 × 7.0 mm; walls ≥ 0.8 mm
 
 == 2 motion: overlaps and gaps at every step   3 gears: backlash
   ok    no undeclared overlaps over 24 steps
-        1988 pair positions computed, 4308 repeats reused
-        swept envelopes (still part × moving part): 91 pairs clear at every step in one query each, 0 closer (gaps step by step, no overlap); scanned step by step: 0 overlapping or touching, 44 close last time, 0 close at their first step; 593 never near, 10 declared contacts skipped; 85 envelope results from the cache
-  WARN  n20-motor × transfer-cheek: gap 0.10 mm < 0.2 (at 0): coarse, fixed parts with no fit, within 0.4
+        1966 pair positions computed, 4565 repeats reused
+        swept envelopes (still part × moving part): 94 pairs clear at every step in one query each, 0 closer (gaps step by step, no overlap); scanned step by step: 0 overlapping or touching, 43 close last time, 0 close at their first step; 591 never near, 10 declared contacts skipped; 87 envelope results from the cache
         axle-3 × idler-3: gap 0.15 mm (closest at 21)
         axle-1 × idler-1: gap 0.15 mm (closest at 23)
         axle-2 × idler-2: gap 0.15 mm (closest at 13)
@@ -85,7 +84,6 @@ cad_verify: PASS (0 failures, 92 warnings)
         body × spine: gap 0.66 mm (closest at 0)
         transfer-cheek × transfer-pin: gap 0.67 mm (closest at 0)
         transfer × transfer-cheek: gap 0.80 mm (closest at 0)
-        n20-shaft × transfer-cheek: gap 0.80 mm (closest at 0)
         motor-u × pinion: gap 0.80 mm (closest at 0)
         body × leg-0: gap 0.89 mm (closest at 21)
         body × leg-post-0: gap 0.90 mm (closest at 0)
@@ -142,7 +140,8 @@ cad_verify: PASS (0 failures, 92 warnings)
         journal-cap × spine: contact allowed (rails on the wall tops (plan cap-on-spine))
         motor-u × spine: contact allowed (web and lugs 1, 2 on the -x wall's outer face (plan motor-u-on-spine))
         journal-cap × motor-u: contact allowed (ledge, boss and ear 2 on the cap top; web on the cap rail's -x face (plan motor-u-on-spine))
-        motor-u × transfer-cheek: contact allowed (strap on the U wall tops and the -y ear (plan cheek-on-u))
+        motor-u × transfer-cheek: contact allowed (roof on the U wall tops and the -y ear (plan cheek-on-u))
+        n20-motor × transfer-cheek: contact allowed (two snug ribs on the motor lying on the U floor, nominal press 0 (the mesh sits centred in its seat, MOTOR_SEAT 0.1 higher: overlap only here))
         motor-u × n20-motor: contact allowed (in its U at MOTOR_SEAT 0.1, measured on coupon c2 (the JOINTS row checks the fit))
         n20-shaft × pinion: contact allowed (pressed on the D-shaft (fits.DSHAFT 0.1, measured on coupon c10))
         n20-motor × n20-shaft: contact allowed (the shaft leaves the gearbox face (one bought part))
@@ -155,7 +154,7 @@ cad_verify: PASS (0 failures, 92 warnings)
         axle-2 × motor-u: contact allowed (head on the motor-u lug (plan motor-u-on-spine))
         axle-3 × journal-cap: contact allowed (head on the cap's lug 3 (plan cap-on-spine))
         motor-u × transfer-pin: contact allowed (head on the web's -x face, self-tapping M3 in its pilot Ø2.5 (plan m3-screws, assumed, coupon c2) (web + boss, 4 mm))
-        strap-screw × transfer-cheek: contact allowed (head on the strap)
+        strap-screw × transfer-cheek: contact allowed (head on its counterbored seat in the roof)
         motor-u × strap-screw: contact allowed (self-tapping M3 in its pilot Ø2.5 (plan m3-screws, assumed, coupon c2) (the -y ear))
         keel-1 × spine: contact allowed (keel M3 from below, self-tapping M3 in its pilot Ø2.5 (plan m3-screws, assumed, coupon c2))
         keel-2 × spine: contact allowed (keel M3 from below, self-tapping M3 in its pilot Ø2.5 (plan m3-screws, assumed, coupon c2))
@@ -227,7 +226,7 @@ cad_verify: PASS (0 failures, 92 warnings)
   ok    motor-u: held within 0.3 mm / 5.0° (free: )
   ok    transfer-cheek: held within 0.3 mm / 5.0° (free: )
   ok    pinion: held within 0.3 mm / 5.0° (free: spin slide)
-  ok    n20-motor: held within 0.3 mm / 5.0° (free:  slide)
+  ok    n20-motor: held (moved with n20-shaft: one bought part) within 0.3 mm / 1.5° (free:  slide)
   ok    axle-1: held within 0.3 mm / 5.0° (free: spin slide)
   ok    axle-2: held within 0.3 mm / 5.0° (free: spin slide)
   ok    axle-3: held within 0.3 mm / 5.0° (free: spin slide)
@@ -302,8 +301,9 @@ cad_verify: PASS (0 failures, 92 warnings)
   ok    holder-screw goes in from +Z
         holder-screw: not checked against motor-u (self-tapping M3 in its pilot Ø2.5 (plan m3-screws, assumed, coupon c2))
   ok    pinion goes in from +X on the bench
-  ok    n20-motor + n20-shaft + pinion (as one body) goes in from +Z
-  ok    transfer-cheek goes in from +Z
+  ok    n20-motor + n20-shaft + pinion (as one body) goes in from +X on the bench
+        n20-motor + n20-shaft + pinion (as one body): not checked against transfer-cheek (snug ribs: the mesh sits centred in its seat, 0.1 into them)
+  ok    transfer-cheek + n20-motor + n20-shaft + pinion (as one body) goes in from +Z
   ok    strap-screw goes in from +Z
         strap-screw: not checked against motor-u (self-tapping M3 in its pilot Ø2.5 (plan m3-screws, assumed, coupon c2) (-y ear))
   ok    nickel-strip goes in from +Z
@@ -375,7 +375,7 @@ cad_verify: PASS (0 failures, 92 warnings)
   WARN  journal-cap: upright feature thinner than Ø4 (8.5 mm² section) from z -26.1 to -19.7 at [-3.4, -6.4] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
         journal-cap: 2 mm² of overhang needing support, all of it over the bed
         motor-u: no overhangs
-        transfer-cheek: no overhangs
+  WARN  transfer-cheek: 158 mm² of overhang needing support, 134 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [-11.4, -1.2, -43.3] in print orientation): open it, split the part, or give the reason in the design review
         pinion: no overhangs
   WARN  cell-holder: upright feature thinner than Ø4 (2.7 mm² section) from z -7.3 to -4.5 at [-2.6, 39.4] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
   WARN  cell-holder: upright feature thinner than Ø4 (2.7 mm² section) from z -7.3 to -4.5 at [2.6, 39.4] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
@@ -404,9 +404,9 @@ cad_verify: PASS (0 failures, 92 warnings)
   ok    keel-2: reachable (2.5 mm hex key from below, base on its flank)
   ok    journal-cap: reachable (pressed down by hand on the plate)
   ok    motor-u: reachable (pressed down by hand on the U's -x end)
-  ok    transfer-cheek: reachable (pressed down by hand on the strap)
   ok    spine + crank-1 + crank-2 + crank-3 + crank-4 + idler-1 + idler-2 + idler-3 + journal-cap + axle-3 + transfer + motor-u + axle-1 + axle-2 + transfer-pin: reachable (set onto the keel seat by hand, pressed on the cap)
-  ok    n20-motor + n20-shaft + pinion: reachable (pressed down into the U by hand)
+  ok    n20-motor + n20-shaft + pinion: reachable (pushed into the clamp by hand on the pinion's face)
+  ok    transfer-cheek + n20-motor + n20-shaft + pinion: reachable (pressed down by hand on the roof)
   ok    holder-screw: reachable (2.5 mm hex key from above, through the U's key hole (motor not in yet))
   ok    nickel-strip: reachable (tweezers tip (Ø1) on the strip's top edge, down into its slot)
   ok    cell-springs: reachable (fingertip (Ø3) on the middle spring, pressed against the front wall)
@@ -461,7 +461,7 @@ cad_verify: PASS (0 failures, 92 warnings)
   ok    transfer × transfer-pin (transfer on its M3 x 16 (plan transfer-on-pin)): ≥ 0.15 mm a side (fit 0.15, measured)
   ok    transfer × journal-cap (notch and hub cut round the tips (GEAR_TIP); small gear 0.45 off the rails (THRUST_IDLER)): ≥ 0.45 mm a side (fit 0.40, measured)
   ok    transfer × motor-u (small gear's -x face to the pin boss): ≥ 0.45 mm a side (fit 0.45, measured)
-  ok    transfer × transfer-cheek (big gear's +x face to the cheek (plan transfer-on-pin)): ≥ 0.80 mm a side (fit 0.80, measured)
+  ok    transfer × transfer-cheek (big gear's +x face to the clamp's arm (plan transfer-on-pin)): ≥ 0.80 mm a side (fit 0.80, measured)
   ok    n20-motor × motor-u (N20 in its U (plan motor-in-u)): ≥ 0.10 mm a side (fit 0.10, measured)
   ok    cell-lid × cell-holder (lid-on-holder: snap lips, LOCATOR 0.2 lips / 0.2 key (plan)): ≥ 0.00 mm a side (fit 0.00, measured)
   ok    ag13-cells × cell-holder (cells in their cradles (bought part in a printed seat)): ≥ 0.15 mm a side (fit 0.15, measured)
@@ -541,7 +541,7 @@ cad_verify: PASS (0 failures, 92 warnings)
         cell-lid: keyed: back lips over the back wall, key in the back notch (goes on one way)
         journal-cap: one way: lug 3 on the -x side over idler hole 3, 8 tongues in the 4 slots
         motor-u: one way: lugs over idler holes 1, 2 on the -x wall, U over the cap
-        transfer-cheek: one way: cheek on the +x side of the big gear, strap over the U
+        transfer-cheek: one way: arm on the +x side of the big gear, roof over the U, sleeve round the motor's tail
 
 == 13 minimums: printable features (gear module, walls, marks)
   ok    crank-1 gear at [0.0, -27.8, 17.0]: module 1.00 (10 T, tip Ø12.0) ≥ 1.0
@@ -583,8 +583,10 @@ cad_verify: PASS (0 failures, 92 warnings)
   WARN  journal-cap: 0.8% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.20, e.g. at [-6.2, 18.3, 20.1] (≤ 1%: edges or a few samples; look at it)
   WARN  motor-u: 47.0% of its surface reads 0.01 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
   WARN  motor-u: 0.5% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.09, e.g. at [-2.8, -5.5, 32.0] (≤ 1%: edges or a few samples; look at it)
-  WARN  transfer-cheek: 76.4% of its surface reads 0.04 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
-  WARN  transfer-cheek: 0.4% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.75, e.g. at [-1.0, -15.4, 54.3] (≤ 1%: edges or a few samples; look at it)
+        transfer-cheek: 1.1% of its surface excepted from the wall minimum: snug rib RIB_W 1.0, one LAYER high under the roof: it only takes up the motor's 0.1
+        transfer-cheek: 1.1% of its surface excepted from the wall minimum: snug rib RIB_W 1.0, one LAYER high under the roof: it only takes up the motor's 0.1
+  WARN  transfer-cheek: 29.6% of its surface reads 0.02 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  WARN  transfer-cheek: 0.5% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.57, e.g. at [-6.8, 5.6, 44.7] (≤ 1%: edges or a few samples; look at it)
   ok    pinion: walls ≥ 2.0 mm outside teeth and marks (thinnest 3.89)
         leg-0: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-0: 95.6% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
@@ -840,19 +842,19 @@ cad_verify: PASS (0 failures, 92 warnings)
   ok    section base at s 4.50 (the two keel screw bosses (x 0, y +-4.57; merged pair) between the floor's fillets and the keel block, printed at 50 deg): 132.1 mm2, Z 170.8 mm3, 0.4 MPa under the hand, allow 31, SF 84.0
   ok    section base at s 12.60 (front screw boss +x (Ø8.4) above the wall, printed at 50 deg): 37.4 mm2, Z 32.9 mm3, 1.8 MPa under the hand, allow 31, SF 17.3
   ok    section base at s 12.60 (front screw boss -x (Ø8.4) above the wall, printed at 50 deg): 37.4 mm2, Z 32.9 mm3, 1.8 MPa under the hand, allow 31, SF 17.3
-  ok    FEA leg-0 (tube -> rod -> arm junction (leg 0, mirror leg 4)): 4.2 MPa max principal at s 12.8 under 10 N across the axis, allow 37 (cos 0.35 to the print's up), SF 8.7; 6075 nodes, 8 s
-  ok    FEA leg-1 (tube -> rod -> arm junction (leg 1, mirror leg 5)): 5.9 MPa max principal at s 3.7 under 10 N across the axis, allow 35 (cos 0.46 to the print's up), SF 5.9; 5849 nodes, 7 s
-  ok    FEA leg-2 (tube -> rod -> arm junction (leg 2, mirror leg 6)): 5.9 MPa max principal at s 3.9 under 10 N across the axis, allow 38 (cos 0.22 to the print's up), SF 6.5; 5986 nodes, 7 s
-  ok    FEA leg-3 (tube -> rod -> arm junction (leg 3, mirror leg 7)): 7.1 MPa max principal at s 3.3 under 10 N across the axis, allow 35 (cos 0.45 to the print's up), SF 4.9; 6071 nodes, 8 s
+  ok    FEA leg-0 (tube -> rod -> arm junction (leg 0, mirror leg 4)): 4.2 MPa max principal at s 12.8 under 10 N across the axis, allow 37 (cos 0.35 to the print's up), SF 8.7; 6075 nodes, 7 s
+  ok    FEA leg-1 (tube -> rod -> arm junction (leg 1, mirror leg 5)): 5.9 MPa max principal at s 3.7 under 10 N across the axis, allow 35 (cos 0.46 to the print's up), SF 5.9; 5849 nodes, 6 s
+  ok    FEA leg-2 (tube -> rod -> arm junction (leg 2, mirror leg 6)): 5.9 MPa max principal at s 3.9 under 10 N across the axis, allow 38 (cos 0.22 to the print's up), SF 6.5; 5986 nodes, 6 s
+  ok    FEA leg-3 (tube -> rod -> arm junction (leg 3, mirror leg 7)): 7.1 MPa max principal at s 3.3 under 10 N across the axis, allow 35 (cos 0.45 to the print's up), SF 4.9; 6071 nodes, 7 s
 
 == 21 walk: MuJoCo, a few seconds on a table (inputs computed: `sim/walk.py`)
-  inputs: robot 270 g (computed from the sliced plates and datasheets, not measured), foot friction 0.35 (spec WALK["friction"], not measured), motor stall 118 N mm and 100 rpm free (its sellers' figures), printed train 70% efficient (literature)
-  ok    walk: 43.0 mm/s forward (computed), 25.0 mm per crank turn at 103 rpm; the legs' quasi-static stride 28.4 mm/turn, reference 16.1 mm/turn; sideways drift 1.0 mm over 5.2 turns
+  inputs: robot 273 g (computed from the sliced plates and datasheets, not measured), foot friction 0.35 (spec WALK["friction"], not measured), motor stall 118 N mm and 100 rpm free (its sellers' figures), printed train 70% efficient (literature)
+  ok    walk: 42.9 mm/s forward (computed), 25.0 mm per crank turn at 103 rpm; the legs' quasi-static stride 28.4 mm/turn, reference 16.1 mm/turn; sideways drift 1.2 mm over 5.2 turns
   ok    walk: does not tip: largest body tilt 1.2° while walking (1.2° overall)
-  ok    walk: motor torque margin 3.36 (computed): motor stall 118 N mm over a peak of 24.5 N mm (mean 10.8) near crank pose 11.3, / 70% train efficiency = 35.0; slowest 79 of 100 rpm
+  ok    walk: motor torque margin 3.32 (computed): motor stall 118 N mm over a peak of 24.8 N mm (mean 11.0) near crank pose 23.3, / 70% train efficiency = 35.5; slowest 79 of 100 rpm
   ok    walk: only the feet touch the table
-  ok    walk: no part touches another between the sweep's poses (hulls over one crank turn every 1°, 5066 hull hits, settled on the meshes in 46 queries, 27 s)
-  sim 4.0 s simulated in 36 s; pin-to-leg error 0.018 mm (the joints' softness)
+  ok    walk: no part touches another between the sweep's poses (hulls over one crank turn every 1°, 5066 hull hits, settled on the meshes in 46 queries, 22 s)
+  sim 4.0 s simulated in 14 s; pin-to-leg error 0.018 mm (the joints' softness)
 
 == 22 scenarios: behaviour in MuJoCo, held by contact only (`sim/scenarios.py`)
   ok    legs guided while walking: leg-0's line leaves its pivot by 4.9° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
@@ -861,9 +863,9 @@ cad_verify: PASS (0 failures, 92 warnings)
   WARN  legs guided while walking: leg-3's line leaves its pivot by 11.8° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3)): accepted by the owner, Morante, 2026-12-21: the 10° limit stays, judged at the first walk
   ok    legs guided while walking: leg-4's line leaves its pivot by 7.5° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
   ok    legs guided while walking: leg-5's line leaves its pivot by 4.5° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
-  ok    legs guided while walking: leg-6's line leaves its pivot by 7.6° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
+  ok    legs guided while walking: leg-6's line leaves its pivot by 7.7° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
   ok    legs guided while walking: leg-7's line leaves its pivot by 7.2° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
-  ok    corner legs as built: leg-0's line leaves its pivot by 3.9° walking (limit 10°) (legs 0 and 3 held by their post, the body and the base together)
+  ok    corner legs as built: leg-0's line leaves its pivot by 4.0° walking (limit 10°) (legs 0 and 3 held by their post, the body and the base together)
   WARN  corner legs as built: leg-3's line leaves its pivot by 10.2° walking (limit 10°) (legs 0 and 3 held by their post, the body and the base together): accepted by the owner, Morante, 2026-12-21: the 10° limit stays, judged at the first walk
   body on the base, upside down: body × base fastened as designed (0.10 mm of designed interference: body rim seated on the base ledge; snap hooks under the front ribs (fits.PRESS, coupon c1)): rigid here, its grip is its coupon's (why_print thread or fit)
   body on the base, upside down: body × front-screw-0 fastened as designed (0.18 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
@@ -873,7 +875,7 @@ cad_verify: PASS (0 failures, 92 warnings)
   body on the base, pushed 10 N at the front: body × front-screw-0 fastened as designed (0.18 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
   body on the base, pushed 10 N at the front: body × front-screw-1 fastened as designed (0.18 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
   ok    body on the base, pushed 10 N at the front: body stays within 0.15 mm / 0.1° under 10 N on body; seated 0.00 mm from design (fastened by front-screw-1's designed interference) (c15 test 7: the seam shifts 0.1 or less under 10 N)
-  legs guided while walking: 249 s; contacts within 0.20 mm, 4544 contact pairs; largest contact forces floor × leg-6 5.7 N, floor × leg-5 3.9 N, leg-3 × leg-post-3 3.1 N
-  corner legs as built: 348 s; contacts within 0.18 mm, 24356 contact pairs; largest contact forces floor × leg-2 5.3 N, floor × leg-6 4.5 N, floor × leg-3 4.3 N
-  body on the base, upside down: 20 s; contacts within 0.11 mm, 3039 contact pairs
-  body on the base, pushed 10 N at the front: 21 s; contacts within 0.11 mm, 3039 contact pairs
+  legs guided while walking: 204 s; contacts within 0.20 mm, 4544 contact pairs; largest contact forces floor × leg-6 9.0 N, floor × leg-5 3.5 N, leg-6 × leg-post-6 3.1 N
+  corner legs as built: 267 s; contacts within 0.18 mm, 24356 contact pairs; largest contact forces floor × leg-2 5.3 N, floor × leg-6 4.3 N, floor × leg-4 3.9 N
+  body on the base, upside down: 18 s; contacts within 0.11 mm, 3039 contact pairs
+  body on the base, pushed 10 N at the front: 18 s; contacts within 0.11 mm, 3039 contact pairs

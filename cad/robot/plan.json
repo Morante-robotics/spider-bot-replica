@@ -80,10 +80,10 @@
   },
   {
    "name": "transfer-cheek",
-   "role": "A: +x cheek for the transfer pin + strap over the N20 U, 1 M3x10 into the -y ear",
+   "role": "motor clamp: roof with snug ribs over the N20 U + sleeve round the motor tail + arm at the transfer big gear and pin, 1 M3x10 into the -y ear",
    "why_separate": "closes the U after the motor goes in",
    "grams": 0.9,
-   "print_orient": "+x face on the bed, strap rises along -x, no support"
+   "print_orient": "top face on the bed: sleeve, ribs and arm rise; the sleeve floor overhangs 4.6 mm each side of the lead slot"
   },
   {
    "name": "cell-holder",
@@ -299,14 +299,14 @@
    "fit": "fits.MOTOR_SEAT",
    "held": {
     "+x": "gearbox face on the U end stop",
-    "-x": "strap press",
+    "-x": "rear stop lips",
     "+y": "U wall",
     "-y": "U wall",
-    "+z": "strap",
+    "+z": "snug ribs (nominal press 0)",
     "-z": "U floor"
    },
    "in_from": "+z",
-   "apart_by": "strap off, lift"
+   "apart_by": "clamp off with the motor, motor out along +x"
   },
   {
    "name": "pinion-on-shaft",
@@ -542,14 +542,14 @@
    "from": "-z",
    "tool": "hand",
    "already": "n20-motor",
-   "check": "over the pin end, strap on the motor"
+   "check": "with the motor and pinion already in it, lowered into the U"
   },
   {
    "part": "m3-screws",
    "from": "-z",
    "tool": "2.5 mm hex key",
    "already": "transfer-cheek",
-   "check": "1 strap M3x10: motor clamped, train turns by hand"
+   "check": "1 M3x10: motor held by the ribs, train turns by hand"
   },
   {
    "part": "ag13-cells",

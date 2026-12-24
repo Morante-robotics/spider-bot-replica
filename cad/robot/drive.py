@@ -8,7 +8,7 @@ Robot frame, mm: x across (right legs +x), y along (front -y), z up; crank axes 
 
     uv run python drive.py [--part spine] [--fine]
 """
-import os, sys, math
+import os, sys, math, tomllib
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 for p in (ROOT, ROOT + "/cad", HERE):
@@ -134,9 +134,22 @@ CH_Y1 = T[0] + IDLER_BORE + W                       # cheek round the pin pocket
 CH_Z0 = T[1] - IDLER_BORE - W - 1.0
 PIN_R_CUT = rt(ZP) + F.GEAR_TIP.side + MESH_TOL     # pinion's room under the strap
 STRAP_CUT_Y = MC[0] - math.sqrt(PIN_R_CUT ** 2 - (UZ1 - MC[1]) ** 2)   # strap's +y edge beside the pinion (square cut, no wedge)
-SLOPE = 1.2                                         # self-supporting growth: 1 mm sideways per 1.2 mm of height (40 deg)
-STRAP_TIP_W = F.WALL_MIN + 0.4                   # strap's square end is this wide where the 40 deg edge meets it
-STRAP_LIP_Y = MC[0] - N20_W / 2 + W                 # strap's +y edge at the U's end: 2 mm over the motor's -y top edge
+# transfer-cheek = motor clamp (print 2026-12-22: the motor tilted in its 10.8 of U and the 10 mm shaft hit the old cheek)
+ROOF_T = 4.0                                        # roof over the whole U (the screw head counterbored down to ZS1)
+ZR = UZ1 + ROOF_T                                   # clamp's top face (the bed face in print)
+ARM_T = 3.0                                         # arm beside the pinion: big gear's and transfer pin's +x stop
+with open(os.path.join(ROOT, "harness.toml"), "rb") as _f:
+    LAYER = tomllib.load(_f)["printer"]["layer"]      # 0.2: the clamp prints top face down, its horizontal faces on whole layers from ZR
+RIB_W = 1.0                                         # snug ribs along x under the roof
+RIB_Z = UZ1 - LAYER                                  # rib bottoms, one layer: the top of the motor lying on the U floor (nominal press 0)
+RIB_Y = 4.5                                         # rib centres either side of MC (outside the stop lips)
+LIP_T, LIP_H, LIP_HW = F.WALL_MIN, 1.2, 3.5         # rear stop lips: along x, onto the can, half-width (terminals stay free)
+SLOT_HW = 1.5                                       # lead slot in the sleeve floor, open to the rear
+MOUTH = 0.6                                         # sleeve mouth chamfer (the motor's rear edge enters here)
+SL_X1 = LUG_X0 - F.LOCATOR.side                     # sleeve's +x end, behind the U and the web
+SL_X0 = MX0 - F.MOTOR_SEAT.side - LIP_T             # sleeve's rear end (lips' outer face)
+SL_Z1 = UZ0 + DU_W - LAYER                           # sleeve floor top: one layer below the U floor's, so the U floor governs
+SL_Z0 = SL_Z1 - F.WALL_MIN
 
 
 def _tip_over(y0, y1):
@@ -370,18 +383,51 @@ def motor_u():
     return m
 
 
+def _prism_x(pts, x0, x1):
+    """(y, z) polygon extruded along +x from x0 to x1."""
+    pl = Plane(origin=(x0, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0))
+    return extrude(pl * Polygon(*pts, align=None), amount=x1 - x0, dir=(1, 0, 0))     # dir: whatever the winding
+
+
+def _prism_y(pts, y0, y1):
+    """(x, z) polygon extruded along +y from y0 to y1."""
+    pl = Plane(origin=(0, y0, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
+    return extrude(pl * Polygon(*pts, align=None), amount=y1 - y0, dir=(0, 1, 0))
+
+
 def transfer_cheek():
-    """plan A: +x cheek (the big gear's and the pin's +x stop) + strap over the N20 onto the U and the -y ear,
-    one M3 x 10. Prints +x face on the bed: the strap runs along -x, its pinion relief and its +y edge grow at 40 deg."""
-    x0, x1 = XO, XO + DU_W
-    q = [box((x0, EARM_Y0, CH_Z0), (x1, CH_Y1, ZS1))]
-    sp = Plane(origin=(0, 0, UZ1), x_dir=(1, 0, 0), z_dir=(0, 0, 1))
-    y_end = min(UY1 - DU_W, STRAP_CUT_Y + (UX1 - LUG_X0) / SLOPE); xe = UX1 - (y_end - STRAP_CUT_Y) * SLOPE
-    y_sq = y_end - STRAP_TIP_W / SLOPE; xq = UX1 - (y_sq - STRAP_CUT_Y) * SLOPE      # square the tip: no wedge thinner than STRAP_TIP_W (was a 50 deg point)
-    poly = [(x0 + 0.01, EARM_Y0), (x0 + 0.01, STRAP_CUT_Y), (UX1, STRAP_CUT_Y), (xq, y_sq), (LUG_X0, y_sq), (LUG_X0, EARM_Y0)]
-    q.append(extrude(sp * Polygon(*poly, align=None), amount=DU_W))
-    ch = fuse(q)                                                                 # beside the pinion the strap stops at STRAP_CUT_Y; over the U its +y edge grows at 40 deg
-    ch = ch - tear_hole("z", (STRAP_X, STRAP_Y), M3_HOLE_R, UZ1 - 1, ZS1 + 1, (-1, 0))
+    """motor clamp, one M3 x 10: roof over the whole U with two snug ribs on the N20, a sleeve round the motor's tail
+    (lead slot in the floor, stop lips behind), a strip beside the pinion and an arm outside the pinion's room (the big
+    gear's and the pin's +x stop; motor + pinion slide in along -x past it). Prints top face on the bed."""
+    my, mz = MC
+    iy0, iy1 = UY0 + DU_W, UY1 - DU_W                                              # MOTOR_SEAT off the motor's sides
+    q = [box((LUG_X0, EARM_Y0, UZ1), (UX1, UY1, ZR)),                              # roof over the U and the -y ear
+         box((SL_X0, UY0, UZ1), (LUG_X0 + 0.01, UY1, ZR)),                         # sleeve roof
+         box((SL_X0, UY0, SL_Z0), (SL_X1, iy0, UZ1 + 0.01)), box((SL_X0, iy1, SL_Z0), (SL_X1, UY1, UZ1 + 0.01)),   # sleeve walls
+         box((SL_X0, UY0, SL_Z0), (SL_X1, UY1, SL_Z1)),                            # sleeve floor
+         box((UX1 - 0.01, EARM_Y0, UZ1), (XO + 0.01, STRAP_CUT_Y, ZR))]            # strip beside the pinion
+    lip_x = SL_X0 + LIP_T
+    q += [box((SL_X0, my - LIP_HW, RIB_Z - LIP_H), (lip_x, my + LIP_HW, UZ1 + 0.01)),        # stop lips
+          box((SL_X0, my - LIP_HW, SL_Z1 - 0.01), (lip_x, my + LIP_HW, UZ0 + DU_W + LIP_H))]
+    q += [box((SL_X0 + 0.01, my + s * RIB_Y - RIB_W / 2, RIB_Z), (UX1, my + s * RIB_Y + RIB_W / 2, UZ1 + 0.01)) for s in (-1, 1)]   # snug ribs
+    # arm: outside the circle PIN_R_CUT round MC, then 45 deg down to CH_Y1
+    arc = [(my - PIN_R_CUT * math.cos(a), mz - PIN_R_CUT * math.sin(a)) for a in np.linspace(0, math.pi / 4, 33)]
+    yt, zt = arc[-1]
+    q.append(_prism_x([(EARM_Y0, ZR), (my - PIN_R_CUT, ZR), *arc, (CH_Y1, zt - (CH_Y1 - yt)), (CH_Y1, CH_Z0), (EARM_Y0, CH_Z0)],
+                      XO, XO + ARM_T))
+    ch = fuse(q)
+    ch = ch - box((SL_X0 - 1, my - SLOT_HW, SL_Z0 - 1), (SL_X1 + 1, my + SLOT_HW, UZ0 + DU_W + LIP_H + 1)) \
+            - _prism_y([(SL_X1 - MOUTH, SL_Z1), (SL_X1 + 0.01, SL_Z1 - MOUTH - 0.01), (SL_X1 + 0.01, SL_Z1)], iy0, iy1)
+    for yy, s in ((iy0, -1), (iy1, 1)):                                            # mouth chamfer on the walls
+        pl = Plane(origin=(0, 0, SL_Z1), x_dir=(1, 0, 0), z_dir=(0, 0, 1))
+        ch = ch - extrude(pl * Polygon((SL_X1 - MOUTH, yy), (SL_X1 + 0.01, yy + s * (MOUTH + 0.01)), (SL_X1 + 0.01, yy), align=None),
+                          amount=UZ1 - SL_Z1, dir=(0, 0, 1))
+    front = [(EARM_Y0 - 1, ZS1 - 1), (EARM_Y0 + (ZR + 1 - ZS1), ZR + 1), (EARM_Y0 - 1, ZR + 1)]
+    ch = ch - _prism_x(front, SL_X0 - 1, XO + ARM_T + 1)                           # 45 deg: the body's eye block sweeps past
+    hr = M3_HEAD_R + F.STEEL.side
+    ch = ch - cylz(STRAP_X, STRAP_Y, M3_HOLE_R, UZ1 - 1, ZR + 1) \
+            - cylz(STRAP_X, STRAP_Y, hr, ZS1, ZR + 1) \
+            - box((STRAP_X - hr, EARM_Y0 - 1, ZS1), (STRAP_X + hr, STRAP_Y, ZR + 1))   # head seat at ZS1, open to -y (0.5 of wall would be left)
     return ch
 
 

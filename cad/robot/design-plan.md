@@ -21,7 +21,7 @@ Level N2 · purpose: The whole looks Spider-Bot as one assembly: the parametric 
 | pinion | 14 T on the N20 D-shaft (DSHAFT) | pressed on the bought motor | 0.7 | face down |
 | journal-cap | A/F: flat 2.0 plate over the wall tops above the idler tips, rails on the wall tops, 8 tongues in slots 1-4, transfer notch, lug on idler axle 3 | one flat cap for the 4 journals (F: also crank 4) | 2.9 | top face on the bed, no support |
 | motor-u | A: -x web (lugs on idler axles 1, 2, ledge over the cap, transfer pin's -x end) + the N20 U along x (open +z) + ear 2 for the holder screw | carries the motor and the transfer's -x end; flat yz profile | 2.1 | -x face on the bed, U rises along +x, no support |
-| transfer-cheek | A: +x cheek for the transfer pin + strap over the N20 U, 1 M3x10 into the -y ear | closes the U after the motor goes in | 0.9 | +x face on the bed, strap rises along -x, no support |
+| transfer-cheek | motor clamp: roof with snug ribs over the N20 U + sleeve round the motor tail + arm at the transfer big gear and pin, 1 M3x10 into the -y ear | closes the U after the motor goes in | 4.6 | top face on the bed; sleeve floor overhangs 4.6 mm each side of the lead slot |
 | cell-holder | 2S3P AG13 holder; F: no tongue over crank 4, post on the cap top, tab M3 into motor-u ear 2 | comes out without freeing crank 4 | 7.6 | floor down |
 | cell-lid | snap lid (unchanged) | opens for the cells | 2.0 | plate down |
 | n20-motor | N20 3 V gear motor (to buy; not measured) |  |  |  |
@@ -46,7 +46,7 @@ Level N2 · purpose: The whole looks Spider-Bot as one assembly: the parametric 
 | transfer-on-pin | transfer ↔ transfer-pin | turn | +x transfer-cheek (GEAR_AXIAL 0.8) · -x cap notch face (GEAR_AXIAL 0.8) · +y pin · -y pin · +z pin · -z pin | fits.STEEL | +z, pin along -x | M3x16 out |
 | pin-in-cheeks | transfer-pin ↔ motor-u | slide | +x transfer-cheek face · -x M3x16 thread in its Ø2.5 pilot or its head · +y web hole · -y web hole · +z web hole · -z web hole | fits.STEEL | -x | cheek off, pull along +x |
 | cheek-on-u | transfer-cheek ↔ motor-u | screwed | +x pin end in its hole · -x strap on the U ears · +y 1 M3x10 · -y 1 M3x10 · +z 1 M3x10 head · -z U ear tops | fits.STEEL | -z | 1 M3x10 out, lift |
-| motor-in-u | n20-motor ↔ motor-u | clamp | +x gearbox face on the U end stop · -x strap press · +y U wall · -y U wall · +z strap · -z U floor | fits.MOTOR_SEAT | +z | strap off, lift |
+| motor-in-u | n20-motor ↔ motor-u | clamp | +x gearbox face (pinion) · -x clamp's rear stop lips · +y U / sleeve wall · -y U / sleeve wall · +z snug ribs (nominal press 0) · -z U floor | fits.MOTOR_SEAT | -x into the clamp, then -z | clamp off with the motor, motor out along +x |
 | pinion-on-shaft | pinion ↔ n20-motor | press | +x shaft shoulder · -x press · +y D flat · -y D flat · +z D flat · -z D flat | fits.DSHAFT | -x | pull with pliers |
 | holder-on-cap | cell-holder ↔ journal-cap | screwed | +x tab M3x10 · -x tab M3x10 · +y post on the cap · -y tab M3x10 · +z M3x10 head · -z post on the cap top, tab on ear 2 | fits.STEEL | +z | 1 M3x10 out, lift (crank 4 stays capped) |
 | lid-on-holder | cell-lid ↔ cell-holder | snap | +x key · -x key · +y lips · -y lips · +z bumps in grooves · -z wall tops | fits.LOCATOR | +z | pull the back tab |
@@ -76,8 +76,8 @@ Level N2 · purpose: The whole looks Spider-Bot as one assembly: the parametric 
 | 16 | cell-holder | +z | 2.5 mm hex key | legs | post on the cap, tab on ear 2, M3x10 through the U floor's key hole; no rubber band |
 | 17 | pinion | -x | hand | n20-motor on the bench | pressed to its stop, flat to the D |
 | 18 | n20-motor | +z | hand | cell-holder | drops into the U, pinion meshes the big transfer gear |
-| 19 | transfer-cheek | -z | hand | n20-motor | over the pin end, strap on the motor |
-| 20 | m3-screws | -z | 2.5 mm hex key | transfer-cheek | 1 strap M3x10: motor clamped, train turns by hand |
+| 19 | transfer-cheek | -z | hand | n20-motor | with the motor and pinion already in it, lowered into the U |
+| 20 | m3-screws | -z | 2.5 mm hex key | transfer-cheek | 1 M3x10: motor held by the ribs, train turns by hand |
 | 21 | ag13-cells | +z | hand | transfer-cheek | + toward the strip |
 | 22 | cell-lid | +z | hand | ag13-cells | snaps shut |
 | 23 | jst-xh | +z | hand | cell-lid | latched |

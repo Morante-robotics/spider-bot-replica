@@ -22,21 +22,34 @@ part's own grams). The 2026-12-13 plates (batch 1) are in the
 [history](https://github.com/Morante-robotics/spider-bot-replica/tree/0900d34/print/robot). On 2026-12-21 the 8 leg
 posts moved from the yellow plate to the blue one (Morante's choice: he wants them blue); yellow and blue were re-sliced
 that day; the only geometry change is the transfer's bed chamfer, now on its other face («Bed-side faces» below).
+On 2026-12-22 the yellow plate was re-sliced for the redesigned motor clamp (`transfer-cheek`); to print only that part,
+select it (alone: 16 min, 4.0 g, 0.42 g of it support).
 
 | Plate | Parts (orientation `@rx,ry,rz`) | Time | PLA | Support |
 |---|---|---|---|---|
 | [`robot-red-1.3mf`](robot/robot-red-1.3mf) | body, roof on the bed (`@180,0,0`); legs 0, 4, 3, 7 (`@-130,0,0`), tilted on their side; brim 5 mm set | 6 h 30 min | 136.3 g | 15.4 g (13 %): body 10 %, legs 0, 4 11-12 %, legs 3, 7 20 % |
 | [`robot-red-2.3mf`](robot/robot-red-2.3mf) | legs 1, 2, 5, 6 (`@-130,0,0`); brim 5 mm set | 3 h 14 min | 61.4 g | 7.9 g (15 %): each leg 14-16 % |
-| [`robot-yellow.3mf`](robot/robot-yellow.3mf) | spine (as modelled), cranks 1-4 (`@-90,0,0`), idlers 1-3, pinion (`@0,-90,0`), transfer (`@0,90,0`), motor U (`@0,-90,0`), transfer cheek (`@0,90,0`), journal cap, cell lid (`@180,0,0`), cell holder (as modelled): 15 parts | 1 h 37 min | 27.5 g | 3.3 g (14 %): holder 22 %, spine 17 %, transfer 32 %, cranks 27-33 %, the rest 0 |
+| [`robot-yellow.3mf`](robot/robot-yellow.3mf) | spine (as modelled), cranks 1-4 (`@-90,0,0`), idlers 1-3, pinion (`@0,-90,0`), transfer (`@0,90,0`), motor U (`@0,-90,0`), transfer cheek (`@180,0,0`), journal cap, cell lid (`@180,0,0`), cell holder (as modelled): 15 parts | 1 h 47 min | 30.3 g | 3.8 g (14 %): holder 22 %, spine 17 %, transfer 32 %, cheek 12 %, cranks 26-35 %, the rest 0 |
 | [`robot-blue.3mf`](robot/robot-blue.3mf) | base tilted 50° about Y (`@0,50,0`), brim 5 mm set; **8 leg posts** lying on their flat, in a row beside it, no brim (set per object): 9 parts | 1 h 36 min | 32.2 g | 3.5 g (12 %): base 14 %, posts 0 |
 
-Total: 12 h 57 min, 257 g (30 g support). The red parts need more than the P2S's 65 000 mm² of bed, so red is two
+Total: 13 h 7 min, 260 g (31 g support). The red parts need more than the P2S's 65 000 mm² of bed, so red is two
 plates; their parts are placed by hand (`:x,y`).
 
 **Changed since the 2026-12-13 plates** (volume, area and inertia compared with the meshes in the old `.3mf`):
 new: `leg-post-0..7`. Changed: `base` (+69 % volume: leg cups, wedges, front boss counterbores), `body` (+1 %),
 `leg-0..7` (slot and lands, 0.1-0.4 %), `transfer`, `pinion`, `idler-1..3` (bed chamfer / teeth, 0.5-2.5 %), `crank-1..4`
 (area +0.3 %, bed chamfer). Unchanged: `spine`, `cell-holder`, `cell-lid`, `motor-u`, `transfer-cheek`, `journal-cap`.
+
+**Changed on 2026-12-22:** `transfer-cheek`, redesigned (tail sleeve round the motor, roof over the whole U with two
+one-layer ribs, arm clear of the shaft): 1.1 g → 3.5 g. Every other part is unchanged.
+
+**Motor clamp (`transfer-cheek`).** Robot top face on the bed (`@180,0,0`): its heights are whole 0.2 layers from that
+face (screw seat 2.0, roof 4.0, ribs 4.2, sleeve floor 14.4). Standard settings, nothing set per object. With «On build
+plate only» the tree comes in from the bed through both open ends of the sleeve and holds the two floor flanges and the
+stop lips; no support touches the roof or its ribs (G-code: ribs in the 4.2 layer only, flanges from the 14.6 layer on a
+0.2 gap). Pull it out through the rear openings and the front end before fitting the motor, and take the small block out
+of the screw's counterbore (open at the side). Support everywhere (0.36 g against 0.42 g) stands a trunk on the roof
+where the motor seats; with no support the flanges (4.6 mm cantilevers) and the screw seat ring print over air.
 
 **Orientations.** Legs: `@-130,0,0` beats ±110° (11.6-15.5 % against 14-27 %). Legs 3 and 7 at `@130,0,0` cost only 11.6 %
 but bend their snap ring across the layers (check 20: limits ×0.54, WARN); at `@-130,0,0` the ring bends along the
@@ -52,7 +65,7 @@ first post goes in. Posts print on their flat (`@±90,y,180/0` as in the remake)
 (`brim_type=outer_only`, `brim_width=5`, plate-wide, so the body on `robot-red-1` gets it too; the posts on `robot-blue` are set to No-brim) but Bambu Studio lays
 almost none: the support's own base is what holds the part. Watch the first layer.
 
-**Crank pins.** The cranks' support (27-33 %) touches the pin surface on its underside: no orientation avoids it with
+**Crank pins.** The cranks' support (26-35 %) touches the pin surface on its underside: no orientation avoids it with
 the pin axis horizontal. Sand or scrape the scar before the leg goes on.
 
 **Bed-side faces.** The 0.4 mm bed chamfer (check 19) of the idlers, the transfer and the pinion is on the bed. Until
@@ -71,7 +84,7 @@ uv run rh plate $R/robot-red-2.3mf $O/leg-1.stl@-130,0,0:8,8 $O/leg-2.stl@-130,0
   $O/leg-5.stl@-130,0,0:8,115 $O/leg-6.stl@-130,0,0:135,115 $B
 uv run rh plate $R/robot-yellow.3mf $O/spine.stl $O/crank-{1,2,3,4}.stl@-90,0,0 $O/cell-holder.stl \
   $O/idler-{1,2,3}.stl@0,-90,0 $O/transfer.stl@0,90,0 $O/pinion.stl@0,-90,0 $O/motor-u.stl@0,-90,0 \
-  $O/transfer-cheek.stl@0,90,0 $O/journal-cap.stl@180,0,0 $O/cell-lid.stl@180,0,0 --standard
+  $O/transfer-cheek.stl@180,0,0 $O/journal-cap.stl@180,0,0 $O/cell-lid.stl@180,0,0 --standard
 uv run rh plate $R/robot-blue.3mf $O/base.stl@0,50,0:90,85 \
   $O/leg-post-0.stl@90,-82.192,180:59,40 $O/leg-post-1.stl@90,-84.450,180:77,40 \
   $O/leg-post-2.stl@-90,-88.429,0:95,40 $O/leg-post-3.stl@90,-80.326,180:113,40 \
