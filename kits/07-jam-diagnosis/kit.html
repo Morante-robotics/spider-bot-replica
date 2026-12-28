@@ -1,0 +1,76 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Jam diagnosis: why the robot jerks and jams</title><style>body{font:17px/1.45 -apple-system,system-ui,sans-serif;margin:0 auto;max-width:760px;padding:16px;color:#1a1a1a;
+background:#fff}h1{font-size:1.5em;margin:.2em 0}h2{font-size:1.2em;border-bottom:2px solid #1a1a1a;margin-top:1.6em}
+img{width:100%;height:auto;border:1px solid #ddd;border-radius:6px}table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid #ddd;padding:6px 4px;text-align:left;vertical-align:top}.missing{color:#c0392b;
+font-weight:bold}.step{border:1px solid #ccc;border-radius:8px;padding:10px;margin:14px 0}.n{display:inline-block;
+background:#1a1a1a;color:#fff;border-radius:50%;width:1.8em;height:1.8em;text-align:center;line-height:1.8em;
+font-weight:bold;margin-right:.4em}.ok{color:#1e7e34}.mark{background:#fff3cd;padding:2px 6px;border-radius:4px}</style>
+<h1>Jam diagnosis: why the robot jerks and jams</h1>
+<h2>1 · What this tests</h2>
+<p>The assembled robot jerks at random and sometimes jams, also on 3 external AAA cells (4.5 V) with the motor firm in its new clamp (2026-12-24). The cause is not found. These tests look for it before anything is reprinted. Two suspects, neither proven: (1) the leg posts: the simulation jams on them, but its contact error (0.19 mm) is close to the 0.25 mm clearance; in its air test at 3 V the mean torque is 111 N·mm with all posts, 29 without the 4 corner posts and 44 without the 4 middle ones. (2) The new motor clamp: on 2026-12-22, with the older one, the robot ran well with a finger holding the motor. FIRST ROUND (2026-12-28): not the supply (2.5 to 3 V) nor the clamp; A3 and A4 say nothing (without posts the legs catch each other); by hand, one stretch of the turn blocks. The axle screws do not rub (looked at by hand). Main suspect now: the gears. Cranks and idlers have 10 teeth each, so the same teeth meet every turn and one bad tooth gives ONE hard stretch per turn (A5&#x27;s text said otherwise: wrong). CLOSED (2026-12-28): while it is jammed the legs move freely and the cranks are hard, so it is the gear train. No more tests: the legs cannot come off without breaking the cranks.</p>
+<p><b>Works if:</b> One test changes the behaviour clearly, or shows a hard spot, and the two tables at the end say what to do next. If none does, that is a result too: nothing is printed.</p>
+<h2>2 · What to print</h2>
+<table><tr><th>Plate</th><th>What for</th><th>g</th><th>h</th></tr><tr><td>none</td><td>Nothing to print. Every test uses the robot as it is, the cells and a multimeter.</td><td>0</td><td>0</td></tr></table>
+<p><b>Do not print yet:</b></p><ul><li>The new cell holder and lid, the leg posts and any other reprint: wait for these results.</li></ul>
+<p><b>Set-up for every powered test (A1 to A4 and A5b)</b></p><ul><li>Body off: take out the two front screws from below (2 mm key), lift the front of the body, slide it back a little and lift it off; unplug the JST connector.</li><li>Take the AG13 cells out of the holder. The motor is fed only from outside: 2 NEW AAA or AA cells in series (3 V) on the motor&#x27;s two wires. Use the same two cells for all tests.</li><li>Robot on a cup under the base, legs hanging in the air.</li><li>5 pulses of 2 to 3 s per test; count how many stop or jerk. Film every test.</li><li>Cut the power the moment it stops: a stalled motor can strip the gear teeth. Never hold it stalled.</li><li>NEVER turn the gears, cranks or legs by hand while the motor is in.</li></ul>
+<p><b>Order</b></p><ul><li>A1 to A6 in this order: the least dismantling first. Do all of them even if one already points somewhere, unless a «stop if» says otherwise. A6 needs no robot.</li></ul>
+<h2>3 · What you need</h2>
+<p><b>Printed parts</b></p><ul><li>base (on the robot)</li><li>motor clamp (on the robot)</li><li>leg-guide post of leg 0 (on the robot)</li><li>leg-guide post of leg 1 (on the robot)</li><li>leg-guide post of leg 2 (on the robot)</li><li>leg-guide post of leg 3 (on the robot)</li><li>leg-guide post of leg 4 (on the robot)</li><li>leg-guide post of leg 5 (on the robot)</li><li>leg-guide post of leg 6 (on the robot)</li><li>leg-guide post of leg 7 (on the robot)</li></ul>
+<p><b>Hardware</b></p><table><tr><td>8 ×</td><td>M3×10 button head (ISO 7380), post screw: already in the robot</td></tr><tr><td>2 ×</td><td>M3×6 button head (ISO 7380), front screw: already in the robot</td></tr><tr><td>1 ×</td><td>M3×10 socket head, clamp screw: already in the robot</td></tr></table>
+<p><b>Tools:</b> multimeter (DC volts and continuity), 2 new AAA or AA cells in an external 2-cell holder, 2.5 mm hex key (clamp screw), 2 mm hex key (post and front screws), a cup, caliper, marker or a bit of tape, phone for video, small dish for the screws</p>
+<h2>4 · Assembly</h2>
+<div class="step"><p><span class="n">·</span><b>Set the robot up</b></p>
+<img src="setup.png" loading="lazy">
+<p>Body off, AG13 cells out, external 3 V on the motor&#x27;s two wires, robot on the cup. Check that all eight legs hang free.</p>
+<p class="ok">✓ Nothing touches the table; the power is off until a pulse.</p>
+</div>
+<div class="step"><p><span class="n">A1</span><b>Volts at the motor while it turns and jams (also the reference video)</b></p>
+<img src="a1.png" loading="lazy">
+<p>Multimeter on DC volts, the probes on the motor&#x27;s two wires (their solder points at the rear of the motor, or the wire ends joined to the cells). Power on in pulses. Read the volts while it turns and at the moment it jams, then cut the power.</p>
+<p class="ok">✓ Stays near 3 V when it jams: the supply holds, so it is friction. Sinks to about 2 V or less: the cells, the leads or their contacts (the robot&#x27;s switch is not in this path). Stop if: it stays stalled, or anything gets hot or smells.</p>
+</div>
+<div class="step"><p><span class="n">A2</span><b>Clamp screw loose, motor held straight with a finger</b></p>
+<img src="a2.png" loading="lazy">
+<p>Power off. Back the clamp screw out exactly 1 turn (0.5 mm); do not take it out and do not lift the clamp. The double gear stays on its own screw, which the clamp does not carry. Rest one finger lightly on top of the clamp over the motor&#x27;s tail, keeping the motor straight and down, well clear of the gears. Same 5 pulses.</p>
+<p class="ok">✓ Clearly better than A1 (stops or jerks gone or far fewer): the clamp is the suspect. No change: the screw&#x27;s pressure is not it (this does not rule out the clamp&#x27;s shape). Stop if: the gears click or skip (power off, press the clamp flat). After the test: screw it back in, firm, with the clamp flat on both walls.</p>
+</div>
+<div class="step"><p><span class="n">A3</span><b>Without the 4 corner posts (legs 0, 3, 4, 7)</b></p>
+<img src="a3.png" loading="lazy">
+<p>Power off, clamp tight. From below, 2 mm key, take out the screws of the posts of legs 0, 3, 4 and 7, then lift those posts out upwards. Keep screws and posts in the dish (any post fits any place). Those legs now swing free on their pins: pulses of 1 to 2 s, fingers away.</p>
+<p class="ok">✓ Much better: the corner posts or their leg slots are the suspect. No change: not those alone. Stop if: legs hit each other, or a free leg catches the base or a gear (power off at once).</p>
+</div>
+<div class="step"><p><span class="n">A4</span><b>Control: corner posts back, the 4 middle ones out (legs 1, 2, 5, 6)</b></p>
+<img src="a4.png" loading="lazy">
+<p>Power off. Put the corner posts back and snug their screws, then take out the posts of legs 1, 2, 5 and 6 the same way. Same pulses as A3.</p>
+<p class="ok">✓ Compare with A3. Only A3 better: the corner posts. Only A4 better: the middle posts. Both better: posts and slots in general. Neither: the posts are less likely. Stop if: legs hit each other or catch. After the test: put the posts back.</p>
+</div>
+<div class="step"><p><span class="n">A5</span><b>Motor out, the train turned by hand, with posts and without</b></p>
+<img src="a5.png" loading="lazy">
+<p>Power off and cells disconnected. All 8 posts in. Take out the clamp screw, then lift the clamp with the motor and pinion straight up, as one (the holder stays; do not pull on the wires). Only now, with the motor out, turn the double gear with a fingertip until leg 0 is back where it started (one crank turn, about 3/4 of a turn of that gear), slowly, both ways. Mark where it feels hard. Then take out all 8 posts and turn the same way.</p>
+<p class="ok">✓ One hard spot per crank turn: a leg, a post, a crank that rubs or ONE bad tooth (cranks and idlers have the same number of teeth). Many small spots: teeth in general. Stop if: something blocks; do not force it, note where.</p>
+</div>
+<div class="step"><p><span class="n">A5b</span><b>The motor in its holder without the new clamp, held by a finger (as on 2026-12-22)</b></p>
+<img src="a5b.png" loading="lazy">
+<p>All 8 posts in, cells disconnected. Slide the motor with its pinion out of the clamp, its wires out through the clamp&#x27;s sleeve. If the wires or their connector do not pass, skip this test and say so. Lay the motor in the U with the pinion meshing with the big gear. If you still have the old clamp, put it on; if not, no clamp. Hold the motor flat and straight with a finger at its rear, away from the gears. Same 5 pulses of 2 to 3 s at 3 V.</p>
+<p class="ok">✓ Clearly better than A1: the new clamp is the cause (its shape, not only its screw). Same as A1: the clamp is cleared. Stop if: the pinion climbs or the gears click (power off at once). After: motor back in the clamp against both stop lips, clamp + motor + pinion down flat on both walls, screw firm.</p>
+</div>
+<div class="step"><p><span class="n">A6</span><b>On the bench: cells, springs, strip</b></p>
+<img src="a6.png" loading="lazy">
+<p>Voltage of each loose LR44. Caliper height of a column of 3 LR44. One spring: height free and fully crushed. Height of a spring with its solder on the strip. Thickness of the metal strip. Then, holder empty and unplugged, multimeter on continuity between the + strip and the springs.</p>
+<p class="ok">✓ New LR44 read about 1.5 V: discard any under 1.35 V. A beep between + strip and springs means a short. Write every number. Stop if: it beeps (do not put cells in that holder).</p>
+</div>
+<div class="step"><p><span class="n">R</span><b>Results to fill in</b></p>
+<img src="results.png" loading="lazy">
+<p>One row per test: what you read or saw, and how many of the 5 pulses stopped.</p>
+<p class="ok">✓ Send me the filled table or the numbers in the chat, with the videos in the inbox.</p>
+</div>
+<div class="step"><p><span class="n">D</span><b>What your result decides</b></p>
+<img src="decide.png" loading="lazy">
+<p>Find the row that matches. These are suspects until a test shows them.</p>
+<p class="ok">✓ More than one row can match: tell me all of them.</p>
+</div>
+<h2>5 · Measure</h2>
+<ul><li>The readings go in the table «Results to fill in» above (step R).</li></ul>
+<h2>6 · What to film</h2>
+<ul><li>A1 to A4 and A5b: one video each, from the side and a little above, the multimeter in view for A1.</li><li>A5: a video of the hand turn with posts and without; say aloud where it feels hard.</li><li>A6: a photo of each reading (meter and caliper).</li></ul>
+<h2>Glossary</h2><table><tr><td><b>crank</b></td><td>The shaft that moves two legs; four of them.</td></tr><tr><td><b>post</b></td><td>The printed guide screwed into the base that a leg slides on.</td></tr><tr><td><b>clamp</b></td><td>The yellow part that holds the motor, with one screw on top.</td></tr><tr><td><b>double gear</b></td><td>The yellow gear next to the motor&#x27;s small gear: a big and a small one in one piece.</td></tr><tr><td><b>idler</b></td><td>The three loose yellow gears between the cranks, each on its own screw.</td></tr></table>
