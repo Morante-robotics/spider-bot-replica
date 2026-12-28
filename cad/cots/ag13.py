@@ -1,4 +1,4 @@
-"""Button cell AG13 / LR44 (alkaline, 1.5 V), stacked 2 per column in the cell holder.
+"""Button cell AG13 / LR44 (alkaline, 1.5 V), stacked power.N_STACK per column in the cell holder.
 
 Local origin: centre of the cell's flat (negative) face; axis +z; a stack of n is n * H tall.
 """
@@ -9,10 +9,13 @@ SOURCE = ("https://www.amazon.es/dp/B098SLL8GW",
           "https://leantec.es/tienda/pila-de-boton-ag13-lr44-gp76a-l1154-357-a76-v13ga-1-5v/")
 
 D, H = 11.6, 5.4                    # IEC LR44 datasheet; hardware.md Ø11.6 x 5.4
+H_MIN = 5.0                         # shortest LR44 the IEC 60086-2 size allows (5.4 - 0.4): from memory, neither the standard nor a cell checked
 R = D / 2
 CRADLE_FIT = F.STEEL                # bought part in a printed cradle (power.PD = CELL_D + 2 * STEEL.side)
 MASS = 1.85                         # g per cell: Energizer A76 (LR44) datasheet, typical weight
 MASS_SOURCE = "datasheet: Energizer A76 (LR44) typical 1.85 g a cell"
+VOLTS = 1.5
+OHMS = (3.0, 9.0)                   # impedance of a fresh cell at 40 Hz: Energizer A76 datasheet (an AAA: 0.15-0.3)
 
 MEASURED_ON_ARRIVAL = False
 MEASURED = {}                       # nothing measured yet: datasheet sizes

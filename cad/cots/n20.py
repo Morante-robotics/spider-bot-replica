@@ -23,6 +23,8 @@ WALK_TORQUE = 0.09 * 98.07          # estimate (datasheet robot)
 TORQUE_SOURCE = "sellers' stall 0.8-1.2 kg cm (Tronic.lk, Zbotic, Kamami), top of the range; not measured"
 FREE_RPM = 100.0                    # output shaft, no load, 3 V: the listings' «100 rpm» (not measured)
 GEARBOX = 100                       # gearbox ratio (the listings' 100:1)
+RATED_V = 3.0
+STALL_AMPS = (0.17, 0.67)           # at RATED_V: what sellers of like N20s list (Phipps GA12-N20-50 0.17; a generic sheet 0.67); not measured
 ROTOR_INERTIA = 1.0e-8              # kg m², the can's rotor (estimate: Ø8 x 10 copper-iron, ~1.5 g; no listing gives it)
 MASS = 10.0                         # g, motor + gearbox: N20 gearmotor datasheet «net weight 10 g» (HESTORE)
 MASS_SOURCE = "datasheet: N20 gearmotor net weight 10 g (HESTORE; listings 9.5-12 g)"
@@ -37,6 +39,13 @@ MEASURED = {"W": (12.0, "caliper 2026-12-10, measurements.csv; coupon c2: MOTOR_
             "SHAFT_D": (3.0, "caliper 2026-12-10; coupon c10: DSHAFT +0.10 goes on with a firm press"),
             "SHAFT_FLAT": (0.5, "caliper 2026-12-10: 2.5 over the flat; coupon c10"),
             "SHAFT_L": (10.0, "caliper 2026-12-10")}
+
+
+def line(volts, ohms, amps):
+    """(stall torque N mm, free rpm) at the output shaft on a supply of `volts` behind `ohms`, for a motor that draws
+    `amps` stalled at RATED_V: the cells' own resistance eats part of the stall torque, not of the free speed."""
+    r = RATED_V / amps
+    return STALL_TORQUE * volts / RATED_V * r / (r + ohms), FREE_RPM * volts / RATED_V
 
 
 def body():

@@ -1,8 +1,8 @@
-cad_verify: PASS (0 failures, 92 warnings)
+cad_verify: PASS (0 failures, 100 warnings)
 
 == 1 integrity (printed parts)
   WARN  base: closed solid, 25051 mm³, 75.2 × 86.5 × 81.5 mm; 1.5% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[-15.5, 38.0, 6.6], [-37.6, 17.9, 13.6], [-41.6, -14.9, 6.0]])
-  WARN  body: closed solid, 102939 mm³, 95.7 × 111.9 × 67.9 mm; 2.5% of the surface is thinner than 0.8 mm (thinnest 0.11 mm, e.g. at [[6.0, -52.3, 57.6], [-4.9, -50.8, 53.2], [-20.0, -53.6, 53.3]])
+  WARN  body: closed solid, 102938 mm³, 95.7 × 111.9 × 67.9 mm; 2.3% of the surface is thinner than 0.8 mm (thinnest 0.11 mm, e.g. at [[-12.5, -54.8, 49.7], [-18.7, -50.4, 60.7], [-8.0, -54.3, 51.9]])
   WARN  leg-0: closed solid, 23415 mm³, 73.7 × 65.8 × 100.1 mm; 1.5% of the surface is thinner than 0.8 mm (thinnest 0.01 mm, e.g. at [[58.5, -48.3, 74.7], [47.1, -54.8, 79.1], [44.0, -25.3, 25.9]])
   WARN  leg-1: closed solid, 23475 mm³, 101.5 × 36.2 × 100.1 mm; 1.2% of the surface is thinner than 0.8 mm (thinnest 0.02 mm, e.g. at [[70.3, -25.5, 75.5], [87.5, -35.2, 43.1], [72.7, -27.6, 71.4]])
   WARN  leg-2: closed solid, 23528 mm³, 101.9 × 39.2 × 100.1 mm; 1.2% of the surface is thinner than 0.8 mm (thinnest 0.01 mm, e.g. at [[75.3, 14.7, 65.8], [51.6, 10.7, 19.7], [84.6, 34.1, 48.5]])
@@ -19,45 +19,46 @@ cad_verify: PASS (0 failures, 92 warnings)
   ok    leg-post-5: closed solid, 466 mm³, 9.2 × 21.3 × 5.4 mm; walls ≥ 0.8 mm
   ok    leg-post-6: closed solid, 466 mm³, 9.2 × 21.3 × 5.4 mm; walls ≥ 0.8 mm
   ok    leg-post-7: closed solid, 466 mm³, 9.2 × 21.3 × 5.3 mm; walls ≥ 0.8 mm
-  ok    spine: closed solid, 3571 mm³, 8.8 × 67.6 × 21.1 mm; walls ≥ 0.8 mm
-  ok    crank-1: closed solid, 734 mm³, 11.5 × 12.5 × 27.6 mm; walls ≥ 0.8 mm
-  ok    crank-2: closed solid, 736 mm³, 12.0 × 12.5 × 27.6 mm; walls ≥ 0.8 mm
-  ok    crank-3: closed solid, 735 mm³, 11.8 × 12.5 × 27.6 mm; walls ≥ 0.8 mm
-  ok    crank-4: closed solid, 728 mm³, 11.9 × 12.5 × 27.6 mm; walls ≥ 0.8 mm
-  ok    idler-1: closed solid, 240 mm³, 12.0 × 11.8 × 3.9 mm; walls ≥ 0.8 mm
-  ok    idler-2: closed solid, 240 mm³, 11.7 × 12.0 × 3.9 mm; walls ≥ 0.8 mm
-  ok    idler-3: closed solid, 240 mm³, 11.7 × 12.0 × 3.9 mm; walls ≥ 0.8 mm
-  ok    transfer: closed solid, 1435 mm³, 19.0 × 18.9 × 11.4 mm; walls ≥ 0.8 mm
-  ok    journal-cap: closed solid, 2146 mm³, 10.8 × 61.5 × 13.5 mm; walls ≥ 0.8 mm
-  ok    motor-u: closed solid, 2737 mm³, 35.1 × 32.3 × 10.8 mm; walls ≥ 0.8 mm
-  ok    transfer-cheek: closed solid, 3707 mm³, 35.0 × 21.0 × 29.0 mm; walls ≥ 0.8 mm
-  ok    pinion: closed solid, 580 mm³, 15.9 × 16.0 × 4.3 mm; walls ≥ 0.8 mm
-  ok    cell-holder: closed solid, 5696 mm³, 42.0 × 19.4 × 27.6 mm; walls ≥ 0.8 mm
-  ok    cell-lid: closed solid, 1582 mm³, 42.0 × 20.9 × 7.0 mm; walls ≥ 0.8 mm
+  ok    spine: closed solid, 5831 mm³, 13.8 × 65.3 × 50.1 mm; walls ≥ 0.8 mm
+  ok    crank-1: closed solid, 470 mm³, 27.6 × 10.9 × 4.1 mm; walls ≥ 0.8 mm
+  WARN  crank-2: closed solid, 471 mm³, 27.6 × 10.9 × 4.1 mm; 1.0% of the surface is thinner than 0.8 mm (thinnest 0.16 mm, e.g. at [[7.5, -11.9, 15.2], [7.4, -12.7, 16.0], [11.9, -8.6, 15.2]])
+  WARN  crank-3: closed solid, 471 mm³, 27.6 × 10.9 × 4.1 mm; 0.7% of the surface is thinner than 0.8 mm (thinnest 0.06 mm, e.g. at [[7.3, 8.3, 17.9], [-1.8, 7.9, 14.8], [-0.9, 2.5, 17.3]])
+  WARN  crank-4: closed solid, 466 mm³, 27.6 × 10.9 × 4.1 mm; 1.7% of the surface is thinner than 0.8 mm (thinnest 0.26 mm, e.g. at [[7.4, 25.0, 17.6], [7.3, 23.0, 17.8], [7.6, 23.6, 15.7]])
+  WARN  crank-gear-1: closed solid, 590 mm³, 15.8 × 15.8 × 6.1 mm; 17.3% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[-2.9, -33.2, 12.9], [-2.3, -22.9, 12.6], [-2.9, -23.1, 21.8]])
+  WARN  crank-gear-2: closed solid, 590 mm³, 15.8 × 15.8 × 6.1 mm; 17.1% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[-2.9, -10.2, 24.3], [-2.9, -15.6, 20.2], [-2.3, -12.4, 23.8]])
+  WARN  crank-gear-3: closed solid, 589 mm³, 15.8 × 15.8 × 6.1 mm; 18.0% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[-2.7, 13.0, 13.3], [1.7, 13.4, 20.1], [-2.9, 3.7, 23.1]])
+  WARN  crank-gear-4: closed solid, 589 mm³, 15.8 × 15.8 × 6.1 mm; 17.3% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[-2.9, 32.0, 14.9], [1.8, 27.7, 9.8], [-2.9, 30.8, 19.8]])
+  WARN  idler-1: closed solid, 560 mm³, 14.9 × 14.9 × 6.1 mm; 20.8% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[2.9, -12.5, 27.2], [-1.5, -14.8, 32.5], [2.7, -26.1, 29.8]])
+  WARN  idler-2: closed solid, 560 mm³, 14.9 × 14.9 × 6.1 mm; 20.1% of the surface is thinner than 0.8 mm (thinnest 0.01 mm, e.g. at [[-1.5, -5.3, 21.7], [2.3, 3.8, 25.6], [-1.1, -6.3, 21.5]])
+  WARN  idler-3: closed solid, 560 mm³, 14.9 × 14.9 × 6.1 mm; 20.1% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[-1.5, 18.0, 33.2], [2.7, 8.9, 29.1], [-1.1, 19.0, 33.5]])
+  WARN  pinion: closed solid, 569 mm³, 14.3 × 14.3 × 6.1 mm; 18.5% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[-2.9, 1.0, 45.1], [1.3, -4.1, 34.6], [-2.3, -5.8, 34.4]])
+  ok    front-cap: closed solid, 1141 mm³, 15.1 × 23.6 × 14.9 mm; walls ≥ 0.8 mm
+  ok    rear-cap: closed solid, 1158 mm³, 15.1 × 25.1 × 14.9 mm; walls ≥ 0.8 mm
+  ok    motor-holder: closed solid, 3007 mm³, 27.6 × 16.2 × 25.1 mm; walls ≥ 0.8 mm
+  ok    cell-holder: closed solid, 6092 mm³, 43.5 × 30.0 × 23.6 mm; walls ≥ 0.8 mm
+  ok    cell-lid: closed solid, 2146 mm³, 50.3 × 18.9 × 14.5 mm; walls ≥ 0.8 mm
 
 == 2 motion: overlaps and gaps at every step   3 gears: backlash
   ok    no undeclared overlaps over 24 steps
-        1966 pair positions computed, 4565 repeats reused
-        swept envelopes (still part × moving part): 94 pairs clear at every step in one query each, 0 closer (gaps step by step, no overlap); scanned step by step: 0 overlapping or touching, 43 close last time, 0 close at their first step; 591 never near, 10 declared contacts skipped; 87 envelope results from the cache
-        axle-3 × idler-3: gap 0.15 mm (closest at 21)
-        axle-1 × idler-1: gap 0.15 mm (closest at 23)
-        axle-2 × idler-2: gap 0.15 mm (closest at 13)
-        transfer × transfer-pin: gap 0.15 mm (closest at 11)
+        1805 pair positions computed, 4680 repeats reused
+        swept envelopes (still part × moving part): 107 pairs clear at every step in one query each, 0 closer (gaps step by step, no overlap); scanned step by step: 0 overlapping or touching, 41 close last time, 0 close at their first step; 704 never near, 9 declared contacts skipped; 107 envelope results from the cache
+        n20-shaft × spine: gap 0.15 mm (closest at 8)
+        axle-3 × idler-3: gap 0.15 mm (closest at 9)
+        axle-1 × idler-1: gap 0.15 mm (closest at 0)
+        axle-2 × idler-2: gap 0.15 mm (closest at 9)
         cell-holder × cell-springs: gap 0.15 mm (closest at 0)
-        ag13-cells × cell-holder: gap 0.15 mm (closest at 0)
-        holder-screw × journal-cap: gap 0.15 mm (closest at 0)
         cell-holder × nickel-strip: gap 0.15 mm (closest at 0)
-        cell-lid × nickel-strip: gap 0.15 mm (closest at 0)
-        ag13-cells × cell-lid: gap 0.17 mm (closest at 0)
+        ag13-cells × cell-holder: gap 0.15 mm (closest at 0)
+        ag13-cells × cell-lid: gap 0.18 mm (closest at 0)
   WARN  body × ss12d00-switch: gap 0.20 mm < 0.2 (at 0): coarse, fixed parts with no fit, within 0.4
+  WARN  front-cap × motor-holder: gap 0.20 mm < 0.2 (at 0): coarse, fixed parts with no fit, within 0.4
+        motor-holder × rear-cap: gap 0.20 mm (closest at 0)
+        motor-screw-1 × motor-screw-2: gap 0.20 mm (closest at 0)
         body × leds: gap 0.20 mm (closest at 0)
-        crank-2 × motor-u: gap 0.20 mm (closest at 10)
-        crank-3 × motor-u: gap 0.20 mm (closest at 14)
-        crank-1 × motor-u: gap 0.20 mm (closest at 22)
-        crank-1 × spine: gap 0.24 mm (closest at 0)
-        crank-4 × spine: gap 0.24 mm (closest at 0)
-        crank-2 × spine: gap 0.24 mm (closest at 0)
-        crank-3 × spine: gap 0.24 mm (closest at 16)
+        crank-1 × spine: gap 0.24 mm (closest at 20)
+        crank-3 × spine: gap 0.24 mm (closest at 20)
+        crank-4 × spine: gap 0.24 mm (closest at 8)
+        crank-2 × spine: gap 0.24 mm (closest at 16)
         base × leg-3: gap 0.25 mm (closest at 16)
         base × leg-7: gap 0.25 mm (closest at 4)
         base × leg-0: gap 0.25 mm (closest at 19)
@@ -66,25 +67,31 @@ cad_verify: PASS (0 failures, 92 warnings)
         base × leg-5: gap 0.25 mm (closest at 19)
         base × leg-6: gap 0.25 mm (closest at 5)
         base × leg-2: gap 0.25 mm (closest at 17)
-        crank-1 × journal-cap: gap 0.25 mm (closest at 16)
-        crank-4 × journal-cap: gap 0.25 mm (closest at 16)
-        crank-2 × journal-cap: gap 0.25 mm (closest at 12)
-        crank-3 × journal-cap: gap 0.25 mm (closest at 12)
-        idler-1 × journal-cap: gap 0.40 mm (closest at 15)
-        idler-1 × spine: gap 0.45 mm (closest at 0)
-        idler-2 × spine: gap 0.45 mm (closest at 0)
-        idler-3 × spine: gap 0.45 mm (closest at 0)
-        spine × transfer: gap 0.45 mm (closest at 0)
-        idler-2 × journal-cap: gap 0.45 mm (closest at 0)
-        idler-3 × journal-cap: gap 0.45 mm (closest at 0)
-        journal-cap × transfer: gap 0.45 mm (closest at 0)
-        motor-u × transfer: gap 0.45 mm (closest at 0)
-        pinion × transfer-cheek: gap 0.45 mm (closest at 17)
+        crank-1 × front-cap: gap 0.25 mm (closest at 12)
+        crank-3 × rear-cap: gap 0.25 mm (closest at 12)
+        crank-gear-1 × spine: gap 0.25 mm (closest at 0)
+        crank-gear-2 × spine: gap 0.25 mm (closest at 0)
+        crank-gear-3 × spine: gap 0.25 mm (closest at 0)
+        crank-gear-4 × spine: gap 0.25 mm (closest at 0)
+        idler-1 × spine: gap 0.25 mm (closest at 0)
+        idler-2 × spine: gap 0.25 mm (closest at 0)
+        idler-3 × spine: gap 0.25 mm (closest at 0)
+        pinion × spine: gap 0.25 mm (closest at 0)
+        crank-2 × front-cap: gap 0.25 mm (closest at 0)
+        crank-4 × rear-cap: gap 0.25 mm (closest at 0)
+        cell-lid × nickel-strip: gap 0.25 mm (closest at 0)
+        cell-holder × motor-holder: gap 0.30 mm (closest at 0)
+        cell-lid × cell-springs: gap 0.34 mm (closest at 0)
+        front-cap × idler-1: gap 0.42 mm (closest at 6)
+        crank-gear-1 × front-cap: gap 0.45 mm (closest at 0)
+        crank-gear-2 × front-cap: gap 0.45 mm (closest at 0)
+        crank-gear-3 × rear-cap: gap 0.45 mm (closest at 0)
+        crank-gear-4 × rear-cap: gap 0.45 mm (closest at 0)
+        axle-2 × motor-holder: gap 0.49 mm (closest at 0)
+        front-cap × idler-2: gap 0.50 mm (closest at 0)
+        idler-2 × rear-cap: gap 0.50 mm (closest at 0)
+        idler-3 × rear-cap: gap 0.50 mm (closest at 0)
         body × leg-5: gap 0.62 mm (closest at 23)
-        body × spine: gap 0.66 mm (closest at 0)
-        transfer-cheek × transfer-pin: gap 0.67 mm (closest at 0)
-        transfer × transfer-cheek: gap 0.80 mm (closest at 0)
-        motor-u × pinion: gap 0.80 mm (closest at 0)
         body × leg-0: gap 0.89 mm (closest at 21)
         body × leg-post-0: gap 0.90 mm (closest at 0)
         body × leg-post-1: gap 0.90 mm (closest at 0)
@@ -92,14 +99,9 @@ cad_verify: PASS (0 failures, 92 warnings)
         body × leg-post-4: gap 0.90 mm (closest at 0)
         body × leg-post-5: gap 0.90 mm (closest at 0)
         body × leg-post-6: gap 0.90 mm (closest at 0)
-        leg-1 × transfer: gap 0.93 mm (closest at 19)
+        base × crank-gear-4: gap 0.96 mm (closest at 10)
         body × leg-1: gap 0.96 mm (closest at 14)
-        journal-cap × transfer-pin: gap 0.98 mm (closest at 0)
         body × leg-4: gap 0.99 mm (closest at 15)
-        axle-2 × crank-2: gap 0.99 mm (closest at 10)
-        axle-2 × crank-3: gap 0.99 mm (closest at 14)
-        axle-1 × crank-1: gap 0.99 mm (closest at 22)
-        axle-1 × crank-2: gap 0.99 mm (closest at 2)
         base × body: contact allowed (body rim seated on the base ledge; snap hooks under the front ribs (fits.PRESS, coupon c1))
         base × leg-post-0: contact allowed (the post's 0.8 cone seated on the socket's 90 deg cone (designed seat, plan post-in-bracket))
         base × post-screw-0: contact allowed (button head under the cup floor (its seat); shank through the Ø3.3 hole)
@@ -137,37 +139,38 @@ cad_verify: PASS (0 failures, 92 warnings)
         body × front-screw-0: contact allowed (self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R))
         base × front-screw-1: contact allowed (button head on the counterbore's roof (z 10.9): the screw clamps the boss's 2.0)
         body × front-screw-1: contact allowed (self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R))
-        journal-cap × spine: contact allowed (rails on the wall tops (plan cap-on-spine))
-        motor-u × spine: contact allowed (web and lugs 1, 2 on the -x wall's outer face (plan motor-u-on-spine))
-        journal-cap × motor-u: contact allowed (ledge, boss and ear 2 on the cap top; web on the cap rail's -x face (plan motor-u-on-spine))
-        motor-u × transfer-cheek: contact allowed (roof on the U wall tops and the -y ear (plan cheek-on-u))
-        n20-motor × transfer-cheek: contact allowed (two snug ribs on the motor lying on the U floor, nominal press 0 (the mesh sits centred in its seat, MOTOR_SEAT 0.1 higher: overlap only here))
-        motor-u × n20-motor: contact allowed (in its U at MOTOR_SEAT 0.1, measured on coupon c2 (the JOINTS row checks the fit))
+        front-cap × spine: contact allowed (rails on the wall tops, tongues in the slots (plan cap-on-spine))
+        rear-cap × spine: contact allowed (rails on the wall tops, tongues in the slots (plan cap-on-spine))
+        motor-holder × spine: contact allowed (flange on the bridge, feet on the -x wall (plan motor-holder-on-spine))
+        motor-holder × n20-motor: contact allowed (in its tube at MOTOR_SEAT 0.1, measured on coupon c2 (the JOINTS row checks the fit))
         n20-shaft × pinion: contact allowed (pressed on the D-shaft (fits.DSHAFT 0.1, measured on coupon c10))
         n20-motor × n20-shaft: contact allowed (the shaft leaves the gearbox face (one bought part))
-        n20-motor × pinion: contact allowed (the pinion's hub tip covers the gearbox face (pressed on the shaft))
-        base × spine: contact allowed (keel foot on the bowl floor (plan spine-on-keel))
-        axle-1 × spine: contact allowed (M3 thread in the -x wall's pilot Ø2.5, tip in the +x wall's STEEL hole (plan B))
-        axle-2 × spine: contact allowed (M3 thread in the -x wall's pilot Ø2.5, tip in the +x wall's STEEL hole (plan B))
-        axle-3 × spine: contact allowed (M3 thread in the -x wall's pilot Ø2.5, tip in the +x wall's STEEL hole (plan B))
-        axle-1 × motor-u: contact allowed (head on the motor-u lug (plan motor-u-on-spine))
-        axle-2 × motor-u: contact allowed (head on the motor-u lug (plan motor-u-on-spine))
-        axle-3 × journal-cap: contact allowed (head on the cap's lug 3 (plan cap-on-spine))
-        motor-u × transfer-pin: contact allowed (head on the web's -x face, self-tapping M3 in its pilot Ø2.5 (plan m3-screws, assumed, coupon c2) (web + boss, 4 mm))
-        strap-screw × transfer-cheek: contact allowed (head on its counterbored seat in the roof)
-        motor-u × strap-screw: contact allowed (self-tapping M3 in its pilot Ø2.5 (plan m3-screws, assumed, coupon c2) (the -y ear))
-        keel-1 × spine: contact allowed (keel M3 from below, self-tapping M3 in its pilot Ø2.5 (plan m3-screws, assumed, coupon c2))
-        keel-2 × spine: contact allowed (keel M3 from below, self-tapping M3 in its pilot Ø2.5 (plan m3-screws, assumed, coupon c2))
+        base × spine: contact allowed (keel foot on the base's two screw bosses)
+        crank-1 × crank-gear-1: contact allowed (slid on the key, crush ribs (the JOINTS row asks fits.KEY beside the ribs))
+        crank-2 × crank-gear-2: contact allowed (slid on the key, crush ribs (the JOINTS row asks fits.KEY beside the ribs))
+        crank-3 × crank-gear-3: contact allowed (slid on the key, crush ribs (the JOINTS row asks fits.KEY beside the ribs))
+        crank-4 × crank-gear-4: contact allowed (slid on the key, crush ribs (the JOINTS row asks fits.KEY beside the ribs))
+        axle-1 × spine: contact allowed (self-tapping M3 in its pilot Ø2.8 (m3.PILOT_R) in the -x wall, tip in the +x wall's STEEL hole)
+        axle-2 × spine: contact allowed (self-tapping M3 in its pilot Ø2.8 (m3.PILOT_R) in the -x wall, tip in the +x wall's STEEL hole)
+        axle-3 × spine: contact allowed (self-tapping M3 in its pilot Ø2.8 (m3.PILOT_R) in the -x wall, tip in the +x wall's STEEL hole)
+        axle-1 × front-cap: contact allowed (head on the front cap's lug)
+        axle-3 × rear-cap: contact allowed (head on the rear cap's lug)
+        motor-holder × motor-screw-1: contact allowed (head on the flange)
+        motor-holder × motor-screw-2: contact allowed (head on the flange)
+        motor-screw-1 × spine: contact allowed (self-tapping M3 in its pilot Ø2.8 (m3.PILOT_R) in the bridge)
+        motor-screw-2 × spine: contact allowed (self-tapping M3 in its pilot Ø2.8 (m3.PILOT_R) in the bridge)
+        keel-1 × spine: contact allowed (keel M3 from below, self-tapping M3 in its pilot Ø2.8 (m3.PILOT_R))
+        keel-2 × spine: contact allowed (keel M3 from below, self-tapping M3 in its pilot Ø2.8 (m3.PILOT_R))
         base × keel-1: contact allowed (head in its counterbored boss on the bowl floor)
         base × keel-2: contact allowed (head in its counterbored boss on the bowl floor)
-        cell-holder × cell-lid: contact allowed (lid plate rests on the wall tops; lips snap in the grooves (PRESS, coupon))
+        cell-holder × cell-lid: contact allowed (lid plate rests on the side walls and the ribs; its legs hook under the ridges)
         ag13-cells × cell-springs: contact allowed (spring pressed on the front cell (the contact))
         ag13-cells × nickel-strip: contact allowed (strip on the back cells' + faces (the contact))
         cell-holder × holder-screw: contact allowed (M3 head clamps the tab)
+        cell-holder × spine: contact allowed (tab on the bridge)
+        cell-holder × rear-cap: contact allowed (foot on the cap (its rib in the groove: the JOINTS row))
+        holder-screw × spine: contact allowed (self-tapping M3 in the bridge's pilot Ø2.8 (m3.PILOT_R))
         cell-lid × jst-xh: contact allowed (the JST pair stands on the lid, glued (drop of glue))
-        cell-holder × motor-u: contact allowed (tab rests on the motor-u's ear 2 (plan holder-on-cap))
-        cell-holder × journal-cap: contact allowed (post on the cap top (plan holder-on-cap, F))
-        holder-screw × motor-u: contact allowed (M3 self-tapping into ear 2 (pilot 2.5, coupon c2))
         crank-1 × leg-0: contact allowed (turning joint: the JOINTS row asks its fit (fits.TURN), not MIN_GAP)
         crank-2 × leg-1: contact allowed (turning joint: the JOINTS row asks its fit (fits.TURN), not MIN_GAP)
         crank-3 × leg-2: contact allowed (turning joint: the JOINTS row asks its fit (fits.TURN), not MIN_GAP)
@@ -176,14 +179,13 @@ cad_verify: PASS (0 failures, 92 warnings)
         crank-2 × leg-5: contact allowed (turning joint: the JOINTS row asks its fit (fits.TURN), not MIN_GAP)
         crank-3 × leg-6: contact allowed (turning joint: the JOINTS row asks its fit (fits.TURN), not MIN_GAP)
         crank-4 × leg-7: contact allowed (turning joint: the JOINTS row asks its fit (fits.TURN), not MIN_GAP)
-  ok    gears crank-1 × idler-1: gap 0.13–0.14 mm over the motion
-  ok    gears crank-2 × idler-1: gap 0.13–0.14 mm over the motion
-  ok    gears crank-2 × idler-2: gap 0.13–0.14 mm over the motion
-  ok    gears crank-3 × idler-2: gap 0.13–0.14 mm over the motion
-  ok    gears crank-3 × idler-3: gap 0.13–0.14 mm over the motion
-  ok    gears crank-4 × idler-3: gap 0.13–0.14 mm over the motion
-  ok    gears idler-2 × transfer: gap 0.13–0.14 mm over the motion
-  ok    gears pinion × transfer: gap 0.13–0.13 mm over the motion
+  ok    gears crank-gear-1 × idler-1: gap 0.40–0.40 mm over the motion
+  ok    gears crank-gear-2 × idler-1: gap 0.40–0.40 mm over the motion
+  ok    gears crank-gear-2 × idler-2: gap 0.40–0.40 mm over the motion
+  ok    gears crank-gear-3 × idler-2: gap 0.40–0.40 mm over the motion
+  ok    gears crank-gear-3 × idler-3: gap 0.40–0.40 mm over the motion
+  ok    gears crank-gear-4 × idler-3: gap 0.40–0.40 mm over the motion
+  ok    gears idler-2 × pinion: gap 0.40–0.40 mm over the motion
 
 == 4 retention: can a part fall, lift or tip out?
   ok    body: held by base, front-screw-0, front-screw-1 within 0.3 mm / 1.0° (free: )
@@ -218,20 +220,23 @@ cad_verify: PASS (0 failures, 92 warnings)
   ok    crank-2: held within 0.6 mm / 5.0° (free: spin)
   ok    crank-3: held within 0.6 mm / 5.0° (free: spin)
   ok    crank-4: held within 0.6 mm / 5.0° (free: spin)
+  ok    crank-gear-1: held within 0.6 mm / 5.0° (free: spin)
+  ok    crank-gear-2: held within 0.6 mm / 5.0° (free: spin)
+  ok    crank-gear-3: held within 0.6 mm / 5.0° (free: spin)
+  ok    crank-gear-4: held within 0.6 mm / 5.0° (free: spin)
   ok    idler-1: held within 0.6 mm / 8.0° (free: spin)
   ok    idler-2: held within 0.6 mm / 8.0° (free: spin)
   ok    idler-3: held within 0.6 mm / 8.0° (free: spin)
-  ok    transfer: held within 0.6 mm / 8.0° (free: spin)
-  ok    journal-cap: held within 0.3 mm / 5.0° (free: )
-  ok    motor-u: held within 0.3 mm / 5.0° (free: )
-  ok    transfer-cheek: held within 0.3 mm / 5.0° (free: )
   ok    pinion: held within 0.3 mm / 5.0° (free: spin slide)
+  ok    front-cap: held within 0.3 mm / 5.0° (free: )
+  ok    rear-cap: held within 0.3 mm / 5.0° (free: )
+  ok    motor-holder: held within 0.3 mm / 5.0° (free: )
   ok    n20-motor: held (moved with n20-shaft: one bought part) within 0.3 mm / 1.5° (free:  slide)
   ok    axle-1: held within 0.3 mm / 5.0° (free: spin slide)
   ok    axle-2: held within 0.3 mm / 5.0° (free: spin slide)
   ok    axle-3: held within 0.3 mm / 5.0° (free: spin slide)
-  ok    transfer-pin: held within 0.3 mm / 5.0° (free: spin slide)
-  ok    strap-screw: held within 0.3 mm / 5.0° (free: spin slide)
+  ok    motor-screw-1: held within 0.3 mm / 5.0° (free: spin slide)
+  ok    motor-screw-2: held within 0.3 mm / 5.0° (free: spin slide)
   ok    keel-1: held within 0.3 mm / 5.0° (free: spin slide)
   ok    keel-2: held within 0.3 mm / 5.0° (free: spin slide)
   ok    cell-holder: held within 0.6 mm / 5.0° (free: )
@@ -242,29 +247,39 @@ cad_verify: PASS (0 failures, 92 warnings)
   ok    holder-screw: held within 0.6 mm / 5.0° (free: spin slide)
 
 == 5 assembly order
-  ok    crank-1 goes in from +Z on the bench
-  ok    crank-2 goes in from +Z on the bench
-  ok    crank-3 goes in from +Z on the bench
-  ok    crank-4 goes in from +Z on the bench
-  ok    idler-1 goes in from +Z on the bench
-  ok    idler-2 goes in from +Z on the bench
-  ok    idler-3 goes in from +Z on the bench
-  ok    journal-cap goes in from +Z on the bench
-  ok    axle-3 goes in from -X on the bench
-        axle-3: not checked against spine (self-tapping M3 in its pilot Ø2.5 (plan m3-screws, assumed, coupon c2) (-x wall))
-  ok    transfer goes in from +Z on the bench
-  ok    motor-u goes in from +Z on the bench
-  ok    axle-1 goes in from -X on the bench
-        axle-1: not checked against spine (self-tapping M3 in its pilot Ø2.5 (plan m3-screws, assumed, coupon c2) (-x wall))
+  ok    crank-gear-1 goes in: -X 19.55 mm, then +Y 1.66667 mm, then -X 2.45 mm on the bench
+        crank-gear-1: not checked against crank-1 (crush ribs on the key)
+  ok    crank-gear-2 goes in: -X 19.55 mm, then -Y 1.66667 mm, then -X 2.45 mm on the bench
+        crank-gear-2: not checked against crank-2 (crush ribs on the key)
+  ok    crank-gear-3 goes in: -X 19.55 mm, then +Y 1.66667 mm, then -X 2.45 mm on the bench
+        crank-gear-3: not checked against crank-3 (crush ribs on the key)
+  ok    crank-gear-4 goes in: -X 19.55 mm, then -Y 1.66667 mm, then -X 2.45 mm on the bench
+        crank-gear-4: not checked against crank-4 (crush ribs on the key)
+  ok    crank-1 + crank-gear-1 (as one body) goes in: down 40 mm, then +X 0.12 mm on the bench (machine at step 6)
+  ok    crank-2 + crank-gear-2 (as one body) goes in: +Y 32 mm, then down 17.5 mm, then +X 0.12 mm on the bench (machine at step 6)
+  ok    crank-3 + crank-gear-3 (as one body) goes in: -Y 32 mm, then down 17.5 mm, then +X 0.12 mm on the bench (machine at step 6)
+  ok    crank-4 + crank-gear-4 (as one body) goes in: down 40 mm, then +X 0.12 mm on the bench (machine at step 6)
+  ok    idler-2 goes in: +Y-Z 16.4924 mm, then down 8 mm on the bench
   ok    axle-2 goes in from -X on the bench
-        axle-2: not checked against spine (self-tapping M3 in its pilot Ø2.5 (plan m3-screws, assumed, coupon c2) (-x wall))
-  ok    transfer-pin goes in from -X on the bench
-        transfer-pin: not checked against motor-u (self-tapping M3 in its pilot Ø2.5 (plan m3-screws, assumed, coupon c2) (boss))
-  ok    spine + crank-1 + crank-2 + crank-3 + crank-4 + idler-1 + idler-2 + idler-3 + journal-cap + axle-3 + transfer + motor-u + axle-1 + axle-2 + transfer-pin (as one body) goes in: -Y-Z 30.0167 mm, then +Y 1 mm
+        axle-2: not checked against spine (self-tapping M3 in its pilot Ø2.8 (m3.PILOT_R))
+  ok    idler-1 goes in from +Z on the bench
+  ok    front-cap goes in from +Z on the bench
+  ok    axle-1 goes in from -X on the bench
+        axle-1: not checked against spine (self-tapping M3 in its pilot Ø2.8 (m3.PILOT_R))
+  ok    idler-3 goes in from +Z on the bench
+  ok    rear-cap goes in from +Z on the bench
+  ok    axle-3 goes in from -X on the bench
+        axle-3: not checked against spine (self-tapping M3 in its pilot Ø2.8 (m3.PILOT_R))
+  ok    n20-motor + n20-shaft (as one body) goes in from +X on the bench
+  ok    pinion goes in from +X on the bench
+  ok    pinion + n20-shaft + n20-motor + motor-holder (as one body) goes in: down 40 mm, then +X 14 mm on the bench
+  ok    motor-screw-1 + motor-screw-2 (as one body) goes in from -X on the bench
+        motor-screw-1 + motor-screw-2 (as one body): not checked against spine (self-tapping M3 in its pilot Ø2.8 (m3.PILOT_R))
+  ok    spine + crank-1 + crank-gear-1 + crank-2 + crank-gear-2 + crank-3 + crank-gear-3 + crank-4 + crank-gear-4 + idler-2 + axle-2 + idler-1 + front-cap + axle-1 + idler-3 + rear-cap + axle-3 (as one body) goes in: down 29 mm, then +Y 3.5 mm, then down 1 mm (machine at step 12)
   ok    keel-1 goes in from -Z
-        keel-1: not checked against spine (self-tapping M3 in its pilot Ø2.5 (plan m3-screws, assumed, coupon c2))
+        keel-1: not checked against spine (self-tapping M3 in its pilot Ø2.8 (m3.PILOT_R))
   ok    keel-2 goes in from -Z
-        keel-2: not checked against spine (self-tapping M3 in its pilot Ø2.5 (plan m3-screws, assumed, coupon c2))
+        keel-2: not checked against spine (self-tapping M3 in its pilot Ø2.8 (m3.PILOT_R))
   ok    leg-2 goes in: down 30 mm, then -X-Y-Z 6.6 mm (machine at step 0)
         leg-2: not checked against crank-3 (the snap bead flexes over the pin tip (slit, fits.PRESS, coupon c1))
   ok    leg-4 goes in: down 30 mm, then +X-Y-Z 6.6 mm (machine at step 0)
@@ -297,24 +312,23 @@ cad_verify: PASS (0 failures, 92 warnings)
   ok    post-screw-5 goes in from -Z
   ok    post-screw-6 goes in from -Z
   ok    post-screw-7 goes in from -Z
-  ok    cell-holder goes in: down 30 mm, then -Y 3.97199 mm, then down 0.3 mm
+  ok    motor-holder + n20-motor + n20-shaft + pinion (as one body) goes in: down 40 mm, then +X 14 mm (machine at step 12)
+  ok    motor-screw-1 goes in from -X
+        motor-screw-1: not checked against spine (self-tapping M3 in its pilot Ø2.8 (m3.PILOT_R))
+  ok    motor-screw-2 goes in from -X
+        motor-screw-2: not checked against spine (self-tapping M3 in its pilot Ø2.8 (m3.PILOT_R))
+  ok    cell-holder goes in from +Z
   ok    holder-screw goes in from +Z
-        holder-screw: not checked against motor-u (self-tapping M3 in its pilot Ø2.5 (plan m3-screws, assumed, coupon c2))
-  ok    pinion goes in from +X on the bench
-  ok    n20-motor + n20-shaft + pinion (as one body) goes in from +X on the bench
-        n20-motor + n20-shaft + pinion (as one body): not checked against transfer-cheek (snug ribs: the mesh sits centred in its seat, 0.1 into them)
-  ok    transfer-cheek + n20-motor + n20-shaft + pinion (as one body) goes in from +Z
-  ok    strap-screw goes in from +Z
-        strap-screw: not checked against motor-u (self-tapping M3 in its pilot Ø2.5 (plan m3-screws, assumed, coupon c2) (-y ear))
+        holder-screw: not checked against spine (self-tapping M3 in the bridge's pilot Ø2.8)
   ok    nickel-strip goes in from +Z
-  ok    cell-springs goes in: down 30 mm, then -Y 2 mm
+  ok    cell-springs goes in: down 30 mm, then -Y 1.8 mm
   ok    ag13-cells goes in from +Z
   ok    cell-lid goes in from +Z
-        cell-lid: not checked against cell-holder (the lid's snap lips flex into the holder's grooves (fits.PRESS, coupon c1))
+        cell-lid: not checked against cell-holder (the lid's snap legs bend out over the holder's side ridges)
   ok    jst-xh goes in from +Z
   ok    leds goes in: up 20 mm, then -Y 25.5 mm on the bench
   ok    ss12d00-switch goes in from -Y on the bench
-  ok    body + ss12d00-switch + leds (as one body) goes in (way on, swept from the seat): up 0.25 mm, then turn 6 deg, then +Y 1.4 mm, then up 20 mm (machine at step 12); smallest gap 0.61 mm against spine in move 3 at 0.47
+  ok    body + ss12d00-switch + leds (as one body) goes in (way on, swept from the seat): up 0.25 mm, then turn 6 deg, then +Y 1.4 mm, then up 20 mm (machine at step 12); smallest gap 1.15 mm against leg-2 in move 1 at 0.25
         body + ss12d00-switch + leds (as one body): not checked against base (the front snap hooks flex over their ribs (fits.PRESS, coupon c11): the tool excepts whole parts only; the rest of body x base on this path is swept hooks-off (scratchpad j2/hookless.py, see the report))
   ok    front-screw-0 goes in from -Z
   ok    front-screw-1 goes in from -Z
@@ -323,7 +337,7 @@ cad_verify: PASS (0 failures, 92 warnings)
   WARN  base: upright feature thinner than Ø4 (0.1 mm² section) from z 33.7 to 37.3 at [-0.1, 37.2] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
   WARN  base: upright feature thinner than Ø4 (0.2 mm² section) from z -21.5 to -19.1 at [46.5, -15.9] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
   WARN  base: upright feature thinner than Ø4 (0.3 mm² section) from z 39.7 to 43.7 at [-4.7, -34.3] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  base: 2562 mm² of overhang needing support, 358 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [0.2, 34.5, 22.6] in print orientation): open it, split the part, or give the reason in the design review
+  WARN  base: 2560 mm² of overhang needing support, 358 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [0.2, 34.5, 22.6] in print orientation): open it, split the part, or give the reason in the design review
   WARN  body: upright feature thinner than Ø4 (0.1 mm² section) from z -26.9 to -24.9 at [25.1, 29.3] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
   WARN  body: upright feature thinner than Ø4 (0.3 mm² section) from z -28.1 to -24.5 at [38.5, 15.4] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
   WARN  body: upright feature thinner than Ø4 (0.8 mm² section) from z -24.1 to -22.1 at [-22.2, 38.0] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
@@ -348,38 +362,35 @@ cad_verify: PASS (0 failures, 92 warnings)
   WARN  leg-post-5: 28 mm² of overhang needing support, 14 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [12.3, 11.3, 44.8] in print orientation): open it, split the part, or give the reason in the design review
   WARN  leg-post-6: 21 mm² of overhang needing support, 5 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [-6.7, 11.3, 46.0] in print orientation): open it, split the part, or give the reason in the design review
   WARN  leg-post-7: 28 mm² of overhang needing support, 14 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [-22.4, 11.3, 39.1] in print orientation): open it, split the part, or give the reason in the design review
-        spine: upright feature 6.4 mm² at [-3.4, 28.9] excepted: the two +y upright stubs (section 7.4 mm² lower, 2.0 x 3.2 top 2.7 mm tall): 59 % of Ø4; the spine set is lowered past the base's rear lip, which blocks growth over +1.5 (2.1 blocked); Morante 2026-11-28: «Opción 1»
-        spine: upright feature 6.4 mm² at [3.4, 28.9] excepted: the two +y upright stubs (section 7.4 mm² lower, 2.0 x 3.2 top 2.7 mm tall): 59 % of Ø4; the spine set is lowered past the base's rear lip, which blocks growth over +1.5 (2.1 blocked); Morante 2026-11-28: «Opción 1»
-  WARN  spine: upright feature thinner than Ø4 (8.9 mm² section) from z 21.0 to 23.8 at [3.4, -22.9] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  spine: upright feature thinner than Ø4 (8.9 mm² section) from z 21.0 to 23.8 at [3.4, -15.8] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  spine: upright feature thinner than Ø4 (9.1 mm² section) from z 21.0 to 23.8 at [3.4, -5.7] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  spine: 253 mm² of overhang needing support, 27 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [3.1, -18.3, 23.8] in print orientation): open it, split the part, or give the reason in the design review
-  WARN  crank-1: upright feature thinner than Ø4 (6.4 mm² section) from z -11.0 to -9.0 at [-17.0, -24.5] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  crank-1: upright feature thinner than Ø4 (6.4 mm² section) from z 9.0 to 11.0 at [-17.0, -31.2] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  crank-1: 138 mm² of overhang needing support, 64 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [-19.6, -29.3, 4.6] in print orientation): open it, split the part, or give the reason in the design review
-  WARN  crank-2: upright feature thinner than Ø4 (6.4 mm² section) from z -11.0 to -9.0 at [-17.0, -14.2] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  crank-2: upright feature thinner than Ø4 (6.4 mm² section) from z 9.0 to 11.0 at [-17.0, -7.5] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  crank-2: 138 mm² of overhang needing support, 64 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [-19.6, -9.4, 4.6] in print orientation): open it, split the part, or give the reason in the design review
-  WARN  crank-3: upright feature thinner than Ø4 (6.4 mm² section) from z -11.0 to -9.0 at [-17.0, 9.7] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  crank-3: upright feature thinner than Ø4 (6.4 mm² section) from z 9.0 to 11.0 at [-17.0, 3.0] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  crank-3: 138 mm² of overhang needing support, 65 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [-19.6, 4.9, 4.6] in print orientation): open it, split the part, or give the reason in the design review
-  WARN  crank-4: upright feature thinner than Ø4 (6.4 mm² section) from z 9.0 to 11.0 at [-17.0, 28.2] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  crank-4: upright feature thinner than Ø4 (6.4 mm² section) from z -11.0 to -9.0 at [-17.0, 21.6] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  crank-4: 138 mm² of overhang needing support, 65 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [-19.6, 26.3, 4.6] in print orientation): open it, split the part, or give the reason in the design review
+  WARN  spine: upright feature thinner than Ø4 (6.4 mm² section) from z 15.0 to 19.8 at [4.4, 28.9] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
+  WARN  spine: upright feature thinner than Ø4 (6.8 mm² section) from z 15.0 to 19.8 at [-4.3, 28.9] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
+  WARN  spine: upright feature thinner than Ø4 (7.6 mm² section) from z 15.0 to 19.8 at [4.4, -32.1] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
+  WARN  spine: 420 mm² of overhang needing support, 117 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [-2.5, -0.2, 48.3] in print orientation): open it, split the part, or give the reason in the design review
+        crank-1: 14 mm² of overhang needing support, all of it over the bed
+        crank-2: 15 mm² of overhang needing support, all of it over the bed
+        crank-3: 15 mm² of overhang needing support, all of it over the bed
+        crank-4: 16 mm² of overhang needing support, all of it over the bed
+        crank-gear-1: 2 mm² of overhang needing support, all of it over the bed
+        crank-gear-2: 2 mm² of overhang needing support, all of it over the bed
+        crank-gear-3: 2 mm² of overhang needing support, all of it over the bed
+        crank-gear-4: 2 mm² of overhang needing support, all of it over the bed
         idler-1: no overhangs
         idler-2: no overhangs
         idler-3: no overhangs
-  WARN  transfer: 82 mm² of overhang needing support, 81 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [30.2, -9.2, -1.9] in print orientation): open it, split the part, or give the reason in the design review
-  WARN  journal-cap: upright feature thinner than Ø4 (3.9 mm² section) from z -22.5 to -18.5 at [-5.4, -16.9] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  journal-cap: upright feature thinner than Ø4 (4.0 mm² section) from z -22.5 to -18.5 at [-5.4, -14.3] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  journal-cap: upright feature thinner than Ø4 (8.5 mm² section) from z -26.1 to -19.7 at [-3.4, -6.4] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-        journal-cap: 2 mm² of overhang needing support, all of it over the bed
-        motor-u: no overhangs
-  WARN  transfer-cheek: 158 mm² of overhang needing support, 134 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [-11.4, -1.2, -43.3] in print orientation): open it, split the part, or give the reason in the design review
         pinion: no overhangs
-  WARN  cell-holder: upright feature thinner than Ø4 (2.7 mm² section) from z -7.3 to -4.5 at [-2.6, 39.4] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  cell-holder: upright feature thinner than Ø4 (2.7 mm² section) from z -7.3 to -4.5 at [2.6, 39.4] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  cell-holder: 969 mm² of overhang needing support, 398 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [10.9, 49.8, -13.9] in print orientation): open it, split the part, or give the reason in the design review
+  WARN  front-cap: upright feature thinner than Ø4 (4.0 mm² section) from z -29.1 to -26.3 at [-6.6, 17.2] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
+  WARN  front-cap: upright feature thinner than Ø4 (4.0 mm² section) from z -29.1 to -26.3 at [6.6, 17.2] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
+  WARN  front-cap: upright feature thinner than Ø4 (4.0 mm² section) from z -29.1 to -26.3 at [-6.6, 21.5] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
+  WARN  front-cap: 11 mm² of overhang needing support, 10 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [-6.2, 18.3, -26.3] in print orientation): open it, split the part, or give the reason in the design review
+  WARN  rear-cap: upright feature thinner than Ø4 (4.0 mm² section) from z -28.3 to -25.5 at [-6.6, -17.7] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
+  WARN  rear-cap: upright feature thinner than Ø4 (4.0 mm² section) from z -28.3 to -25.5 at [6.6, -17.7] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
+  WARN  rear-cap: upright feature thinner than Ø4 (4.0 mm² section) from z -28.3 to -25.5 at [-6.6, -13.6] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
+  WARN  rear-cap: 39 mm² of overhang needing support, 10 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [-6.2, -16.6, -25.7] in print orientation): open it, split the part, or give the reason in the design review
+        motor-holder: 29 mm² of overhang needing support, all of it over the bed
+  WARN  cell-holder: upright feature thinner than Ø4 (2.8 mm² section) from z 47.5 to 49.9 at [-6.5, 13.8] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
+  WARN  cell-holder: upright feature thinner than Ø4 (2.8 mm² section) from z 47.5 to 49.9 at [6.5, 13.8] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
+  WARN  cell-holder: upright feature thinner than Ø4 (3.6 mm² section) from z 47.5 to 49.9 at [-6.5, 22.3] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
+        cell-holder: 895 mm² of overhang needing support, all of it over the bed
         cell-lid: no overhangs
 
 == 8 access: can a finger or tool reach each fastener when it goes in?
@@ -395,25 +406,32 @@ cad_verify: PASS (0 failures, 92 warnings)
   ok    body: reachable (the way off: one hand's fingers under the front rim (y -46, z 27) pull the front up ~6 deg about the back hook, slide it 1.4 back, lift (joint.body_path))
   ok    front-screw-0: reachable (2 mm hex key or hex screwdriver from below along the screw's axis (robot on its back; Ø4 envelope as the post screws, a Ø6 shaft cleared the legs by 9.51 at all 24 crank poses), ISO 7380 button head; clear of the legs at all 24 crank poses (probe in the report))
   ok    front-screw-1: reachable (2 mm hex key or hex screwdriver from below along the screw's axis (robot on its back; Ø4 envelope as the post screws, a Ø6 shaft cleared the legs by 9.51 at all 24 crank poses), ISO 7380 button head; clear of the legs at all 24 crank poses (probe in the report))
-  ok    axle-1: reachable (2 mm hex key from -x (ISO 7380 button head))
-  ok    axle-2: reachable (2 mm hex key from -x (ISO 7380 button head))
-  ok    axle-3: reachable (2 mm hex key from -x (ISO 7380 button head))
-  ok    transfer-pin: reachable (2 mm hex key from -x (ISO 7380 button head))
-  ok    strap-screw: reachable (2.5 mm hex key from above)
+  ok    axle-1: reachable (2 mm hex key from the left (ISO 7380 button head))
+  ok    axle-2: reachable (2 mm hex key from the left (ISO 7380 button head))
+  ok    axle-3: reachable (2 mm hex key from the left (ISO 7380 button head))
+  ok    motor-screw-1: reachable (2 mm hex key from the left (ISO 7380 button head))
+  ok    motor-screw-2: reachable (2 mm hex key from the left (ISO 7380 button head))
   ok    keel-1: reachable (2.5 mm hex key from below, base on its flank)
   ok    keel-2: reachable (2.5 mm hex key from below, base on its flank)
-  ok    journal-cap: reachable (pressed down by hand on the plate)
-  ok    motor-u: reachable (pressed down by hand on the U's -x end)
-  ok    spine + crank-1 + crank-2 + crank-3 + crank-4 + idler-1 + idler-2 + idler-3 + journal-cap + axle-3 + transfer + motor-u + axle-1 + axle-2 + transfer-pin: reachable (set onto the keel seat by hand, pressed on the cap)
-  ok    n20-motor + n20-shaft + pinion: reachable (pushed into the clamp by hand on the pinion's face)
-  ok    transfer-cheek + n20-motor + n20-shaft + pinion: reachable (pressed down by hand on the roof)
-  ok    holder-screw: reachable (2.5 mm hex key from above, through the U's key hole (motor not in yet))
+  ok    front-cap: reachable (pressed down by hand on its end bar)
+  ok    rear-cap: reachable (pressed down by hand on its end bar)
+  ok    crank-gear-1: reachable (pushed along the key by its hub)
+  ok    crank-gear-2: reachable (pushed along the key by its hub)
+  ok    crank-gear-3: reachable (pushed along the key by its hub)
+  ok    crank-gear-4: reachable (pushed along the key by its hub)
+  ok    pinion: reachable (pressed on the shaft with a thumb, on the bench)
+  ok    spine + crank-1 + crank-gear-1 + crank-2 + crank-gear-2 + crank-3 + crank-gear-3 + crank-4 + crank-gear-4 + idler-2 + axle-2 + idler-1 + front-cap + axle-1 + idler-3 + rear-cap + axle-3: reachable (set onto the keel seat by hand, pressed on the rear cap)
+  ok    n20-motor + n20-shaft: reachable (pushed in by hand on its gearbox)
+  ok    motor-screw-1 + motor-screw-2: reachable (2 mm hex key from the left, on the bench)
+  ok    motor-holder + n20-motor + n20-shaft + pinion: reachable (held by its tube between two fingers)
+  ok    pinion + n20-shaft + n20-motor + motor-holder: reachable (held by its tube between two fingers)
+  ok    holder-screw: reachable (2 mm hex key from above)
   ok    nickel-strip: reachable (tweezers tip (Ø1) on the strip's top edge, down into its slot)
   ok    cell-springs: reachable (fingertip (Ø3) on the middle spring, pressed against the front wall)
   ok    leds: reachable (fingertip on the LED's back, pushed forward into its bore)
   ok    ss12d00-switch: reachable (fingertip on the switch body, pushed back until the lever stands out)
   ok    ag13-cells: reachable (cells pressed down against the spring)
-  ok    cell-lid: reachable (lid pressed shut; lifted by its back lips)
+  ok    cell-lid: reachable (lid pressed shut; to open, pull the two leg ends outward (under the floor), never lift the lid)
   ok    jst-xh: reachable (latched by hand)
 
 == 9 joints: every fit at least its measured clearance, at every step
@@ -444,36 +462,48 @@ cad_verify: PASS (0 failures, 92 warnings)
   ok    leg-7 × leg-post-7 (plan legs-on-pins at P: the post in the root's slot (TURN a side), the cap over the upper lands): ≥ 0.25 mm a side (fit 0.25, measured)
   ok    front-screw-0 × base (plan body-on-base +z: M3 shank in the boss's Ø3.3 hole (STEEL), head in the Ø6.0 counterbore (head 5.7 + 2 x STEEL)): ≥ 0.15 mm a side (fit 0.15, measured)
   ok    front-screw-1 × base (plan body-on-base +z: M3 shank in the boss's Ø3.3 hole (STEEL), head in the Ø6.0 counterbore (head 5.7 + 2 x STEEL)): ≥ 0.15 mm a side (fit 0.15, measured)
-  ok    crank-1 × spine (journal in its open-top slot (plan crank-in-spine)): ≥ 0.24 mm a side (fit 0.25, measured)
-  ok    crank-2 × spine (journal in its open-top slot (plan crank-in-spine)): ≥ 0.24 mm a side (fit 0.25, measured)
-  ok    crank-3 × spine (journal in its open-top slot (plan crank-in-spine)): ≥ 0.24 mm a side (fit 0.25, measured)
-  ok    crank-4 × spine (journal in its open-top slot (plan crank-in-spine)): ≥ 0.24 mm a side (fit 0.25, measured)
-  ok    crank-1 × journal-cap (cap tongue over the journal, 1-4 (plan crank-in-spine, F)): ≥ 0.25 mm a side (fit 0.25, measured)
-  ok    crank-2 × journal-cap (cap tongue over the journal, 1-4 (plan crank-in-spine, F)): ≥ 0.25 mm a side (fit 0.25, measured)
-  ok    crank-3 × journal-cap (cap tongue over the journal, 1-4 (plan crank-in-spine, F)): ≥ 0.25 mm a side (fit 0.25, measured)
-  ok    crank-4 × journal-cap (cap tongue over the journal, 1-4 (plan crank-in-spine, F)): ≥ 0.25 mm a side (fit 0.25, measured)
-  ok    idler-1 × axle-1 (idler on its M3 shank (plan idler-on-shank)): ≥ 0.15 mm a side (fit 0.15, measured)
-  ok    idler-2 × axle-2 (idler on its M3 shank (plan idler-on-shank)): ≥ 0.15 mm a side (fit 0.15, measured)
-  ok    idler-3 × axle-3 (idler on its M3 shank (plan idler-on-shank)): ≥ 0.15 mm a side (fit 0.15, measured)
-  ok    idler-1 × spine (idler faces to the walls): ≥ 0.45 mm a side (fit 0.45, measured)
-  ok    idler-2 × spine (idler faces to the walls): ≥ 0.45 mm a side (fit 0.45, measured)
-  ok    idler-3 × spine (idler faces to the walls): ≥ 0.45 mm a side (fit 0.45, measured)
-  ok    transfer × transfer-pin (transfer on its M3 x 16 (plan transfer-on-pin)): ≥ 0.15 mm a side (fit 0.15, measured)
-  ok    transfer × journal-cap (notch and hub cut round the tips (GEAR_TIP); small gear 0.45 off the rails (THRUST_IDLER)): ≥ 0.45 mm a side (fit 0.40, measured)
-  ok    transfer × motor-u (small gear's -x face to the pin boss): ≥ 0.45 mm a side (fit 0.45, measured)
-  ok    transfer × transfer-cheek (big gear's +x face to the clamp's arm (plan transfer-on-pin)): ≥ 0.80 mm a side (fit 0.80, measured)
-  ok    n20-motor × motor-u (N20 in its U (plan motor-in-u)): ≥ 0.10 mm a side (fit 0.10, measured)
-  ok    cell-lid × cell-holder (lid-on-holder: snap lips, LOCATOR 0.2 lips / 0.2 key (plan)): ≥ 0.00 mm a side (fit 0.00, measured)
+  ok    crank-1 × spine (journal in its open-top slot; webs on the walls): ≥ 0.24 mm a side (fit 0.25, measured)
+  ok    crank-2 × spine (journal in its open-top slot; webs on the walls): ≥ 0.24 mm a side (fit 0.25, measured)
+  ok    crank-3 × spine (journal in its open-top slot; webs on the walls): ≥ 0.24 mm a side (fit 0.25, measured)
+  ok    crank-4 × spine (journal in its open-top slot; webs on the walls): ≥ 0.24 mm a side (fit 0.25, measured)
+  ok    crank-1 × front-cap (cap tongue over the journal): ≥ 0.25 mm a side (fit 0.25, measured)
+  ok    crank-2 × front-cap (cap tongue over the journal): ≥ 0.25 mm a side (fit 0.25, measured)
+  ok    crank-3 × rear-cap (cap tongue over the journal): ≥ 0.25 mm a side (fit 0.25, measured)
+  ok    crank-4 × rear-cap (cap tongue over the journal): ≥ 0.25 mm a side (fit 0.25, measured)
+  ok    crank-gear-1 × crank-1 (gear on the crank's key, beside the crush ribs): ≥ 0.09 mm a side (fit 0.10, assumed)
+  WARN  crank-gear-1 × crank-1: fit not measured yet (cad/train plan, 2026-12-28: between the printed D-bore's press (DSHAFT 0.10, coupon c10) and a part that slides on (LOCATOR 0.20). Not printed: Morante skipped coupon k1, so crank 1 with its gear is the first trial): prove it on a coupon first
+  ok    crank-gear-2 × crank-2 (gear on the crank's key, beside the crush ribs): ≥ 0.09 mm a side (fit 0.10, assumed)
+  WARN  crank-gear-2 × crank-2: fit not measured yet (cad/train plan, 2026-12-28: between the printed D-bore's press (DSHAFT 0.10, coupon c10) and a part that slides on (LOCATOR 0.20). Not printed: Morante skipped coupon k1, so crank 1 with its gear is the first trial): prove it on a coupon first
+  ok    crank-gear-3 × crank-3 (gear on the crank's key, beside the crush ribs): ≥ 0.09 mm a side (fit 0.10, assumed)
+  WARN  crank-gear-3 × crank-3: fit not measured yet (cad/train plan, 2026-12-28: between the printed D-bore's press (DSHAFT 0.10, coupon c10) and a part that slides on (LOCATOR 0.20). Not printed: Morante skipped coupon k1, so crank 1 with its gear is the first trial): prove it on a coupon first
+  ok    crank-gear-4 × crank-4 (gear on the crank's key, beside the crush ribs): ≥ 0.09 mm a side (fit 0.10, assumed)
+  WARN  crank-gear-4 × crank-4: fit not measured yet (cad/train plan, 2026-12-28: between the printed D-bore's press (DSHAFT 0.10, coupon c10) and a part that slides on (LOCATOR 0.20). Not printed: Morante skipped coupon k1, so crank 1 with its gear is the first trial): prove it on a coupon first
+  ok    idler-1 × axle-1 (idler on its M3 shank): ≥ 0.15 mm a side (fit 0.15, measured)
+  ok    idler-2 × axle-2 (idler on its M3 shank): ≥ 0.15 mm a side (fit 0.15, measured)
+  ok    idler-3 × axle-3 (idler on its M3 shank): ≥ 0.15 mm a side (fit 0.15, measured)
+  ok    crank-gear-1 × spine (thrust rings to the walls): ≥ 0.25 mm a side (fit 0.25, measured)
+  ok    crank-gear-2 × spine (thrust rings to the walls): ≥ 0.25 mm a side (fit 0.25, measured)
+  ok    crank-gear-3 × spine (thrust rings to the walls): ≥ 0.25 mm a side (fit 0.25, measured)
+  ok    crank-gear-4 × spine (thrust rings to the walls): ≥ 0.25 mm a side (fit 0.25, measured)
+  ok    idler-1 × spine (thrust rings to the walls): ≥ 0.25 mm a side (fit 0.25, measured)
+  ok    idler-2 × spine (thrust rings to the walls): ≥ 0.25 mm a side (fit 0.25, measured)
+  ok    idler-3 × spine (thrust rings to the walls): ≥ 0.25 mm a side (fit 0.25, measured)
+  ok    pinion × spine (thrust rings to the walls): ≥ 0.25 mm a side (fit 0.25, measured)
+  ok    n20-shaft × spine (shaft end turning in the +x wall): ≥ 0.15 mm a side (fit 0.15, measured)
+  ok    axle-1 × front-cap (tip in the front cap's far lug): ≥ 0.15 mm a side (fit 0.15, measured)
+  ok    axle-3 × rear-cap (tip in the rear cap's far lug): ≥ 0.15 mm a side (fit 0.15, measured)
+  ok    n20-motor × motor-holder (N20 in its tube): ≥ 0.10 mm a side (fit 0.10, measured)
+  ok    cell-lid × cell-holder (lid-on-holder: snap legs, LOCATOR 0.2 a side): ≥ 0.00 mm a side (fit 0.00, measured)
   ok    ag13-cells × cell-holder (cells in their cradles (bought part in a printed seat)): ≥ 0.15 mm a side (fit 0.15, measured)
-  ok    holder-screw × journal-cap (M3 tip through the cap's hole): ≥ 0.15 mm a side (fit 0.15, measured)
-  ok    leg-0 × crank-1 (leg pin in its bore and mouth on the web: a turning joint (fits.TURN)): ≥ 0.25 mm a side (fit 0.25, measured)
-  ok    leg-1 × crank-2 (leg pin in its bore and mouth on the web: a turning joint (fits.TURN)): ≥ 0.25 mm a side (fit 0.25, measured)
-  ok    leg-2 × crank-3 (leg pin in its bore and mouth on the web: a turning joint (fits.TURN)): ≥ 0.25 mm a side (fit 0.25, measured)
-  ok    leg-3 × crank-4 (leg pin in its bore and mouth on the web: a turning joint (fits.TURN)): ≥ 0.25 mm a side (fit 0.18)
-  ok    leg-4 × crank-1 (leg pin in its bore and mouth on the web: a turning joint (fits.TURN)): ≥ 0.25 mm a side (fit 0.25, measured)
-  ok    leg-5 × crank-2 (leg pin in its bore and mouth on the web: a turning joint (fits.TURN)): ≥ 0.25 mm a side (fit 0.25, measured)
-  ok    leg-6 × crank-3 (leg pin in its bore and mouth on the web: a turning joint (fits.TURN)): ≥ 0.25 mm a side (fit 0.25, measured)
-  ok    leg-7 × crank-4 (leg pin in its bore and mouth on the web: a turning joint (fits.TURN)): ≥ 0.25 mm a side (fit 0.18)
+  ok    cell-holder × rear-cap (the foot's rib in the cap's groove): ≥ 0.20 mm a side (fit 0.20, measured)
+  ok    leg-0 × crank-1 (leg pin in its bore and mouth on the web: a turning joint (fits.TURN)): ≥ 0.26 mm a side (fit 0.25, measured)
+  ok    leg-1 × crank-2 (leg pin in its bore and mouth on the web: a turning joint (fits.TURN)): ≥ 0.26 mm a side (fit 0.25, measured)
+  ok    leg-2 × crank-3 (leg pin in its bore and mouth on the web: a turning joint (fits.TURN)): ≥ 0.26 mm a side (fit 0.25, measured)
+  ok    leg-3 × crank-4 (leg pin in its bore and mouth on the web: a turning joint (fits.TURN)): ≥ 0.22 mm a side (fit 0.18)
+  ok    leg-4 × crank-1 (leg pin in its bore and mouth on the web: a turning joint (fits.TURN)): ≥ 0.26 mm a side (fit 0.25, measured)
+  ok    leg-5 × crank-2 (leg pin in its bore and mouth on the web: a turning joint (fits.TURN)): ≥ 0.26 mm a side (fit 0.25, measured)
+  ok    leg-6 × crank-3 (leg pin in its bore and mouth on the web: a turning joint (fits.TURN)): ≥ 0.26 mm a side (fit 0.25, measured)
+  ok    leg-7 × crank-4 (leg pin in its bore and mouth on the web: a turning joint (fits.TURN)): ≥ 0.22 mm a side (fit 0.18)
 
 == 9b junction sections: no thin plane through a neck
   ok    leg-0: thinnest plane 35.3 mm2 at s 15.98 (>= 15.0; s 4.48..16.18): tube -> neck rod -> arm, planes normal to the rod (rod alone 17.3)
@@ -516,78 +546,135 @@ cad_verify: PASS (0 failures, 92 warnings)
   ok    leg-post-7: thinnest plane 18.3 mm2 at s 13.70 (>= 15.0; s 13.70..14.10): post at the socket mouth (pilot Ø2.8 in the D; hand 20 N sideways + 9.1 N up: hand estimate SF ~2 in-plane, see POST_LOAD)
   ok    leg-post-7: thinnest plane 24.8 mm2 at s 28.20 (>= 20.0; s 28.20..28.40): post under the cap (cap junction)
   ok    leg-7: thinnest plane 24.3 mm2 at s -1.00 (>= 15.0; s -1.00..1.00): the 2.0 rails beside the slot (RAIL_HW - SLOT_HW) between the lands, planes through the slot at P
-  ok    body: thinnest plane 14.3 mm2 at s 34.75 (>= 14.0; s 34.00..35.00): front finger +x at its root (z 35): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)
+  ok    body: thinnest plane 14.3 mm2 at s 34.00 (>= 14.0; s 34.00..35.00): front finger +x at its root (z 35): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)
   ok    body: thinnest plane 14.3 mm2 at s 18.85 (>= 14.0; s 18.60..19.60): front finger +x where it meets its foot (z 18.6): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)
   ok    base: thinnest plane 180.7 mm2 at s -0.25 (>= 8.0; s -0.25..0.25): front rib +x at the wall's face (8.1 x 1.0, rooted at every x)
-  ok    body: thinnest plane 14.3 mm2 at s 34.00 (>= 14.0; s 34.00..35.00): front finger -x at its root (z 35): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)
-  ok    body: thinnest plane 14.3 mm2 at s 19.60 (>= 14.0; s 18.60..19.60): front finger -x where it meets its foot (z 18.6): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)
+  ok    body: thinnest plane 14.3 mm2 at s 34.75 (>= 14.0; s 34.00..35.00): front finger -x at its root (z 35): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)
+  ok    body: thinnest plane 14.3 mm2 at s 19.10 (>= 14.0; s 18.60..19.60): front finger -x where it meets its foot (z 18.6): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)
   ok    base: thinnest plane 180.7 mm2 at s -0.25 (>= 8.0; s -0.25..0.25): front rib -x at the wall's face (8.1 x 1.0, rooted at every x)
   ok    base: thinnest plane 132.1 mm2 at s 4.50 (>= 8.0; s 3.00..4.50): the two keel screw bosses (x 0, y +-4.57; merged pair) between the floor's fillets and the keel block, printed at 50 deg
   ok    base: thinnest plane 37.4 mm2 at s 12.60 (>= 8.0; s 12.10..12.80): front screw boss +x (Ø8.4) above the wall, printed at 50 deg
   ok    base: thinnest plane 37.4 mm2 at s 12.60 (>= 8.0; s 12.10..12.80): front screw boss -x (Ø8.4) above the wall, printed at 50 deg
+  ok    cell-holder: thinnest plane 20.6 mm2 at s 53.05 (>= 20.0; s 52.55..53.05): the holder's front wall raised to its tab (10.9 x 2.0)
+  ok    cell-holder: thinnest plane 21.9 mm2 at s -0.05 (>= 20.0; s -0.05..0.05): the tab's root (10.9 x 2.0)
+  ok    crank-1: thinnest plane 8.5 mm2 at s 10.83 (>= 8.0; s 9.08..10.92): pin of leg 0 at its groove (neck r 1.65)
+  ok    crank-2: thinnest plane 8.5 mm2 at s 9.89 (>= 8.0; s 9.14..10.86): pin of leg 1 at its groove (neck r 1.65)
+  ok    crank-3: thinnest plane 8.5 mm2 at s 10.39 (>= 8.0; s 9.14..10.86): pin of leg 2 at its groove (neck r 1.65)
+  ok    crank-4: thinnest plane 8.5 mm2 at s 9.94 (>= 8.0; s 8.94..11.06): pin of leg 3 at its groove (neck r 1.65)
+  ok    crank-1: thinnest plane 8.5 mm2 at s 9.58 (>= 8.0; s 9.08..10.92): pin of leg 4 at its groove (neck r 1.65)
+  ok    crank-2: thinnest plane 8.5 mm2 at s 9.39 (>= 8.0; s 9.14..10.86): pin of leg 5 at its groove (neck r 1.65)
+  ok    crank-3: thinnest plane 8.5 mm2 at s 10.14 (>= 8.0; s 9.14..10.86): pin of leg 6 at its groove (neck r 1.65)
+  ok    crank-4: thinnest plane 8.5 mm2 at s 9.19 (>= 8.0; s 8.94..11.06): pin of leg 7 at its groove (neck r 1.65)
 
 == 10 marks: can each part that must be lined up be lined up?
-  ok    crank-1: 1 round dot(s) Ø1.2 engraved (0.5 deep) on the +x web hub (which crank, which end right); its gear is printed at its phase: set at crank pose 0
-  ok    crank-2: 2 round dot(s) Ø1.2 engraved (0.5 deep) on the +x web hub (which crank, which end right); its gear is printed at its phase: set at crank pose 0
-  ok    crank-3: 3 round dot(s) Ø1.2 engraved (0.5 deep) on the +x web hub (which crank, which end right); its gear is printed at its phase: set at crank pose 0
-  ok    crank-4: 4 round dot(s) Ø1.2 engraved (0.5 deep) on the +x web hub (which crank, which end right); its gear is printed at its phase: set at crank pose 0
-  ok    idler-1: any tooth: the cranks' phases are printed in their gears, the idler meshes as it drops in at pose 0
-  ok    idler-2: any tooth: the cranks' phases are printed in their gears, the idler meshes as it drops in at pose 0
-  ok    idler-3: any tooth: the cranks' phases are printed in their gears, the idler meshes as it drops in at pose 0
-  ok    pinion: any tooth
-  ok    transfer: any tooth (meshes idler 2 and the pinion as it goes in)
+  ok    crank-gear-1: 1 round dot(s) Ø1.2 on the hub's +x face, beside the key: the gear of crank 1 only (each has its own phase); the key goes in one way (flat side)
+  ok    crank-gear-2: 2 round dot(s) Ø1.2 on the hub's +x face, beside the key: the gear of crank 2 only (each has its own phase); the key goes in one way (flat side)
+  ok    crank-gear-3: 3 round dot(s) Ø1.2 on the hub's +x face, beside the key: the gear of crank 3 only (each has its own phase); the key goes in one way (flat side)
+  ok    crank-gear-4: 4 round dot(s) Ø1.2 on the hub's +x face, beside the key: the gear of crank 4 only (each has its own phase); the key goes in one way (flat side)
+  ok    idler-1: any tooth: it meshes with its two cranks' pins level; the ring side goes to the left
+  ok    idler-2: any tooth: it meshes with its two cranks' pins level; the ring side goes to the left
+  ok    idler-3: any tooth: it meshes with its two cranks' pins level; the ring side goes to the left
+  ok    pinion: any tooth; its disc to the gearbox
         ag13-cells: + face toward the nickel strip (back); '+' engraved on the holder's back wall
         body: body-on mark: crank pose 12 (plan step 17)
-        cell-lid: keyed: back lips over the back wall, key in the back notch (goes on one way)
-        journal-cap: one way: lug 3 on the -x side over idler hole 3, 8 tongues in the 4 slots
-        motor-u: one way: lugs over idler holes 1, 2 on the -x wall, U over the cap
-        transfer-cheek: one way: arm on the +x side of the big gear, roof over the U, sleeve round the motor's tail
+        cell-lid: legs and the two stays under the lid go to the front, over the springs (turned round it does not shut); to open, pull the two leg ends outward, never lift the lid
+        crank-1: 1 round dot(s) Ø1.2 on the +x web: which crank, and its +x end
+        crank-2: 2 round dot(s) Ø1.2 on the +x web: which crank, and its +x end
+        crank-3: 3 round dot(s) Ø1.2 on the +x web: which crank, and its +x end
+        crank-4: 4 round dot(s) Ø1.2 on the +x web: which crank, and its +x end
+        front-cap: one way: no groove on top
+        motor-holder: one way: flange towards the shaft, feet down over idler 2's screw head
+        rear-cap: one way: the groove for the cell holder's foot on top, at the back
 
 == 13 minimums: printable features (gear module, walls, marks)
-  ok    crank-1 gear at [0.0, -27.8, 17.0]: module 1.00 (10 T, tip Ø12.0) ≥ 1.0
-  ok    crank-2 gear at [0.0, -10.8, 17.0]: module 1.00 (10 T, tip Ø12.0) ≥ 1.0
-  ok    crank-3 gear at [0.0, 6.4, 17.0]: module 1.00 (10 T, tip Ø12.0) ≥ 1.0
-  ok    crank-4 gear at [0.0, 24.9, 17.0]: module 1.00 (10 T, tip Ø12.0) ≥ 1.0
-  ok    idler-1 gear at [0.0, -19.3, 22.5]: module 1.00 (10 T, tip Ø12.0) ≥ 1.0
-  ok    idler-2 gear at [0.0, -2.2, 22.3]: module 1.00 (10 T, tip Ø12.0) ≥ 1.0
-  ok    idler-3 gear at [0.0, 15.6, 21.0]: module 1.00 (10 T, tip Ø12.0) ≥ 1.0
-  ok    transfer gear at [0.0, -5.7, 33.3]: module 1.00 (13 T, tip Ø15.0) ≥ 1.0
-  ok    transfer gear at [7.3, -5.7, 33.3]: module 1.00 (17 T, tip Ø19.0) ≥ 1.0
-  ok    pinion gear at [7.3, -2.5, 48.6]: module 1.00 (14 T, tip Ø16.0) ≥ 1.0
+  ok    crank-gear-1 gear at [-0.3, -27.8, 17.0]: module 1.31 (10 T, tip Ø15.7) ≥ 1.0
+  ok    crank-gear-2 gear at [-0.3, -10.8, 17.0]: module 1.31 (10 T, tip Ø15.7) ≥ 1.0
+  ok    crank-gear-3 gear at [-0.3, 6.4, 17.0]: module 1.31 (10 T, tip Ø15.7) ≥ 1.0
+  ok    crank-gear-4 gear at [-0.3, 24.9, 17.0]: module 1.31 (10 T, tip Ø15.7) ≥ 1.0
+  ok    idler-1 gear at [0.3, -19.3, 27.7]: module 1.35 (9 T, tip Ø14.9) ≥ 1.0
+  ok    idler-2 gear at [0.3, -2.2, 27.6]: module 1.35 (9 T, tip Ø14.9) ≥ 1.0
+  ok    idler-3 gear at [0.3, 15.6, 27.0]: module 1.35 (9 T, tip Ø14.9) ≥ 1.0
+  ok    pinion gear at [-0.3, -2.2, 40.4]: module 1.42 (8 T, tip Ø14.2) ≥ 1.0
   ok    crank-1: mark cut, 1 bodies, each ≥ 1.6 mm (≥ 1.2)
-  ok    crank-2: mark cut, 2 bodies, each ≥ 1.6 mm (≥ 1.2)
-  ok    crank-3: mark cut, 3 bodies, each ≥ 1.5 mm (≥ 1.2)
-  ok    crank-4: mark cut, 4 bodies, each ≥ 1.6 mm (≥ 1.2)
-  ok    idler-1: no mark feature (any tooth: the cranks' phases are printed in their gears, the idler meshes as it drops in at pose 0)
-  ok    idler-2: no mark feature (any tooth: the cranks' phases are printed in their gears, the idler meshes as it drops in at pose 0)
-  ok    idler-3: no mark feature (any tooth: the cranks' phases are printed in their gears, the idler meshes as it drops in at pose 0)
-  ok    transfer: no mark feature (any tooth (meshes idler 2 and the pinion as it goes in))
-  ok    pinion: no mark feature (any tooth)
-        spine: 4.2% of its surface excepted from the wall minimum: the two +y upright stubs (section 7.4 mm² lower, 2.0 x 3.2 top 2.7 mm tall): 59 % of Ø4; the spine set is lowered past the base's rear lip, which blocks growth over +1.5 (2.1 blocked); Morante 2026-11-28: «Opción 1»
-  WARN  spine: 65.9% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
-  WARN  spine: 0.8% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.17, e.g. at [0.1, -7.1, 5.5] (≤ 1%: edges or a few samples; look at it)
-  WARN  crank-1: 13.7% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
-  ok    crank-1: walls ≥ 2.0 mm outside teeth and marks (thinnest 2.00)
-  WARN  crank-2: 13.3% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
-  WARN  crank-2: 0.2% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.20, e.g. at [6.4, -13.5, 15.7] (≤ 1%: edges or a few samples; look at it)
-  WARN  crank-3: 13.1% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
-  WARN  crank-3: 0.2% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 0.96, e.g. at [6.6, 8.1, 19.3] (≤ 1%: edges or a few samples; look at it)
-  WARN  crank-4: 12.3% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
-  WARN  crank-4: 0.9% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 0.92, e.g. at [6.5, 22.7, 15.1] (≤ 1%: edges or a few samples; look at it)
-  ok    idler-1: walls ≥ 2.0 mm outside teeth and marks (thinnest 2.06)
-  ok    idler-2: walls ≥ 2.0 mm outside teeth and marks (thinnest 2.06)
-  ok    idler-3: walls ≥ 2.0 mm outside teeth and marks (thinnest 2.06)
-  WARN  transfer: 15.6% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
-  ok    transfer: walls ≥ 2.0 mm outside teeth and marks (thinnest 2.00)
-  WARN  journal-cap: 57.2% of its surface reads 0.05 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
-  WARN  journal-cap: 0.8% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.20, e.g. at [-6.2, 18.3, 20.1] (≤ 1%: edges or a few samples; look at it)
-  WARN  motor-u: 47.0% of its surface reads 0.01 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
-  WARN  motor-u: 0.5% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.09, e.g. at [-2.8, -5.5, 32.0] (≤ 1%: edges or a few samples; look at it)
-        transfer-cheek: 1.1% of its surface excepted from the wall minimum: snug rib RIB_W 1.0, one LAYER high under the roof: it only takes up the motor's 0.1
-        transfer-cheek: 1.1% of its surface excepted from the wall minimum: snug rib RIB_W 1.0, one LAYER high under the roof: it only takes up the motor's 0.1
-  WARN  transfer-cheek: 29.6% of its surface reads 0.02 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
-  WARN  transfer-cheek: 0.5% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.57, e.g. at [-6.8, 5.6, 44.7] (≤ 1%: edges or a few samples; look at it)
-  ok    pinion: walls ≥ 2.0 mm outside teeth and marks (thinnest 3.89)
+  ok    crank-2: mark cut, 2 bodies, each ≥ 1.7 mm (≥ 1.2)
+  ok    crank-3: mark cut, 1 bodies, each ≥ 3.3 mm (≥ 1.2)
+  ok    crank-4: mark cut, 4 bodies, each ≥ 1.7 mm (≥ 1.2)
+  ok    crank-gear-1: mark cut, 1 bodies, each ≥ 1.5 mm (≥ 1.2)
+  ok    crank-gear-2: mark cut, 2 bodies, each ≥ 1.5 mm (≥ 1.2)
+  ok    crank-gear-3: mark cut, 3 bodies, each ≥ 1.3 mm (≥ 1.2)
+  ok    crank-gear-4: mark cut, 4 bodies, each ≥ 1.4 mm (≥ 1.2)
+  ok    idler-1: no mark feature (any tooth: it meshes with its two cranks' pins level; the ring side goes to the left)
+  ok    idler-2: no mark feature (any tooth: it meshes with its two cranks' pins level; the ring side goes to the left)
+  ok    idler-3: no mark feature (any tooth: it meshes with its two cranks' pins level; the ring side goes to the left)
+  ok    pinion: no mark feature (any tooth; its disc to the gearbox)
+        spine: 1.2% of its surface excepted from the wall minimum: thrust ring 0.25 proud of the 2.0 wall: its rim, not a wall
+        spine: 1.3% of its surface excepted from the wall minimum: thrust ring 0.25 proud of the 2.0 wall: its rim, not a wall
+        spine: 0.9% of its surface excepted from the wall minimum: thrust ring 0.25 proud of the 2.0 wall: its rim, not a wall
+        spine: 1.0% of its surface excepted from the wall minimum: thrust ring 0.25 proud of the 2.0 wall: its rim, not a wall
+        spine: 0.9% of its surface excepted from the wall minimum: thrust ring 0.25 proud of the 2.0 wall: its rim, not a wall
+        spine: 0.8% of its surface excepted from the wall minimum: thrust ring 0.25 proud of the 2.0 wall: its rim, not a wall
+        spine: 0.9% of its surface excepted from the wall minimum: thrust ring 0.25 proud of the 2.0 wall: its rim, not a wall
+        spine: 1.2% of its surface excepted from the wall minimum: the walls' front ends beside slot 1: 2.0 x 4.58, only 3 tall over the slot's middle, 10 N by hand asserted in drive_verify.finger_safety
+        spine: 1.1% of its surface excepted from the wall minimum: the walls' rear ends beside slot 4: 2.0 x 3.18, only 3 tall over the slot's middle, 10 N by hand asserted in drive_verify.finger_safety
+  WARN  spine: 51.0% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  WARN  spine: 0.9% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.17, e.g. at [0.1, 6.0, 7.1] (≤ 1%: edges or a few samples; look at it)
+        crank-1: 3.6% of its surface excepted from the wall minimum: the pin's tip: a lead cone over the bed flat, sharp edges, no wall
+        crank-1: 3.5% of its surface excepted from the wall minimum: the pin's tip: a lead cone over the bed flat, sharp edges, no wall
+  WARN  crank-1: 0.9% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  WARN  crank-1: 0.9% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 0.60, e.g. at [-2.4, -24.0, 17.3] (≤ 1%: edges or a few samples; look at it)
+        crank-2: 3.5% of its surface excepted from the wall minimum: the pin's tip: a lead cone over the bed flat, sharp edges, no wall
+        crank-2: 3.9% of its surface excepted from the wall minimum: the pin's tip: a lead cone over the bed flat, sharp edges, no wall
+  WARN  crank-2: 0.7% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  WARN  crank-2: 0.3% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 0.30, e.g. at [11.9, -8.6, 15.2] (≤ 1%: edges or a few samples; look at it)
+        crank-3: 3.4% of its surface excepted from the wall minimum: the pin's tip: a lead cone over the bed flat, sharp edges, no wall
+        crank-3: 3.6% of its surface excepted from the wall minimum: the pin's tip: a lead cone over the bed flat, sharp edges, no wall
+  WARN  crank-3: 1.1% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  WARN  crank-3: 0.5% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 0.17, e.g. at [11.9, 4.0, 18.9] (≤ 1%: edges or a few samples; look at it)
+        crank-4: 4.0% of its surface excepted from the wall minimum: the pin's tip: a lead cone over the bed flat, sharp edges, no wall
+        crank-4: 3.4% of its surface excepted from the wall minimum: the pin's tip: a lead cone over the bed flat, sharp edges, no wall
+  WARN  crank-4: 0.7% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  WARN  crank-4: 0.4% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 0.60, e.g. at [-1.4, 28.8, 17.3] (≤ 1%: edges or a few samples; look at it)
+        crank-gear-1: 28.5% of its surface excepted from the wall minimum: the disc under the teeth, 0.6 thick (three layers): it carries no load, it takes the bed so that no tooth does
+        crank-gear-1: 13.9% of its surface excepted from the wall minimum: hub: 1.5 between the key's ends and the tooth roots, safety 3.0 stalled (cad/train/probes/strength3v.py)
+        crank-gear-1: 14.2% of its surface excepted from the wall minimum: hub: 1.5 between the key's ends and the tooth roots, safety 3.0 stalled (cad/train/probes/strength3v.py)
+        crank-gear-1: 10.1% of its surface excepted from the wall minimum: the hub's end face with its dots, 0.5 deep: 0.9 from a dot to the key's bore
+  ok    crank-gear-1: walls ≥ 2.0 mm outside teeth and marks (thinnest 2.37)
+        crank-gear-2: 28.3% of its surface excepted from the wall minimum: the disc under the teeth, 0.6 thick (three layers): it carries no load, it takes the bed so that no tooth does
+        crank-gear-2: 14.2% of its surface excepted from the wall minimum: hub: 1.5 between the key's ends and the tooth roots, safety 3.0 stalled (cad/train/probes/strength3v.py)
+        crank-gear-2: 14.1% of its surface excepted from the wall minimum: hub: 1.5 between the key's ends and the tooth roots, safety 3.0 stalled (cad/train/probes/strength3v.py)
+        crank-gear-2: 10.2% of its surface excepted from the wall minimum: the hub's end face with its dots, 0.5 deep: 0.9 from a dot to the key's bore
+  ok    crank-gear-2: walls ≥ 2.0 mm outside teeth and marks (thinnest 2.46)
+        crank-gear-3: 27.8% of its surface excepted from the wall minimum: the disc under the teeth, 0.6 thick (three layers): it carries no load, it takes the bed so that no tooth does
+        crank-gear-3: 13.9% of its surface excepted from the wall minimum: hub: 1.5 between the key's ends and the tooth roots, safety 3.0 stalled (cad/train/probes/strength3v.py)
+        crank-gear-3: 14.3% of its surface excepted from the wall minimum: hub: 1.5 between the key's ends and the tooth roots, safety 3.0 stalled (cad/train/probes/strength3v.py)
+        crank-gear-3: 10.4% of its surface excepted from the wall minimum: the hub's end face with its dots, 0.5 deep: 0.9 from a dot to the key's bore
+  ok    crank-gear-3: walls ≥ 2.0 mm outside teeth and marks (thinnest 2.37)
+        crank-gear-4: 28.2% of its surface excepted from the wall minimum: the disc under the teeth, 0.6 thick (three layers): it carries no load, it takes the bed so that no tooth does
+        crank-gear-4: 14.6% of its surface excepted from the wall minimum: hub: 1.5 between the key's ends and the tooth roots, safety 3.0 stalled (cad/train/probes/strength3v.py)
+        crank-gear-4: 13.7% of its surface excepted from the wall minimum: hub: 1.5 between the key's ends and the tooth roots, safety 3.0 stalled (cad/train/probes/strength3v.py)
+        crank-gear-4: 9.9% of its surface excepted from the wall minimum: the hub's end face with its dots, 0.5 deep: 0.9 from a dot to the key's bore
+  ok    crank-gear-4: walls ≥ 2.0 mm outside teeth and marks (thinnest 2.42)
+        idler-1: 31.5% of its surface excepted from the wall minimum: the disc under the teeth, 0.6 thick (three layers): it carries no load, it takes the bed so that no tooth does
+  WARN  idler-1: 23.6% of its surface reads 0.01 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  ok    idler-1: walls ≥ 2.0 mm outside teeth and marks (thinnest 1.99)
+        idler-2: 31.2% of its surface excepted from the wall minimum: the disc under the teeth, 0.6 thick (three layers): it carries no load, it takes the bed so that no tooth does
+  WARN  idler-2: 24.1% of its surface reads 0.01 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  ok    idler-2: walls ≥ 2.0 mm outside teeth and marks (thinnest 1.99)
+        idler-3: 32.0% of its surface excepted from the wall minimum: the disc under the teeth, 0.6 thick (three layers): it carries no load, it takes the bed so that no tooth does
+  WARN  idler-3: 23.3% of its surface reads 0.01 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  ok    idler-3: walls ≥ 2.0 mm outside teeth and marks (thinnest 1.99)
+        pinion: 31.4% of its surface excepted from the wall minimum: the disc under the teeth, 0.6 thick (three layers): it carries no load, it takes the bed so that no tooth does
+  ok    pinion: walls ≥ 2.0 mm outside teeth and marks (thinnest 2.04)
+        front-cap: 6.2% of its surface excepted from the wall minimum: a tongue's foot, 1.8 thick beside the gear's hub (CAP_IN): it stands in its slot between the walls and only keeps the journal down
+        front-cap: 6.2% of its surface excepted from the wall minimum: a tongue's foot, 1.8 thick beside the gear's hub (CAP_IN): it stands in its slot between the walls and only keeps the journal down
+  WARN  front-cap: 40.6% of its surface reads 0.04 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  WARN  front-cap: 0.3% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.45, e.g. at [-5.4, -8.7, 31.3] (≤ 1%: edges or a few samples; look at it)
+        rear-cap: 6.3% of its surface excepted from the wall minimum: a tongue's foot, 1.8 thick beside the gear's hub (CAP_IN): it stands in its slot between the walls and only keeps the journal down
+        rear-cap: 6.0% of its surface excepted from the wall minimum: a tongue's foot, 1.8 thick beside the gear's hub (CAP_IN): it stands in its slot between the walls and only keeps the journal down
+  WARN  rear-cap: 44.4% of its surface reads 0.01 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  WARN  rear-cap: 0.1% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.70, e.g. at [-5.1, 4.2, 32.8] (≤ 1%: edges or a few samples; look at it)
+  WARN  motor-holder: 73.5% of its surface reads 0.03 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  WARN  motor-holder: 0.1% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.76, e.g. at [-6.8, -5.0, 55.1] (≤ 1%: edges or a few samples; look at it)
         leg-0: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-0: 95.6% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-0: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
@@ -731,7 +818,7 @@ cad_verify: PASS (0 failures, 92 warnings)
   ok    body × base: 0.002 mm³ shared outside the snap boxes (≤ 0.05; total 0.00 in them)
 
 == 17 openings: every opening has a function; LEDs are seen
-  ok    body + base + leg-post-0 + leg-post-1 + leg-post-2 + leg-post-3 + leg-post-4 + leg-post-5 + leg-post-6 + leg-post-7 + post-screw-0 + post-screw-1 + post-screw-2 + post-screw-3 + post-screw-4 + post-screw-5 + post-screw-6 + post-screw-7 + front-screw-0 + front-screw-1: 1164 grid points, 697 in cavities, 41007 escaping rays (777 through walls under 0.4): all inside the 23 declared openings of 23
+  ok    body + base + leg-post-0 + leg-post-1 + leg-post-2 + leg-post-3 + leg-post-4 + leg-post-5 + leg-post-6 + leg-post-7 + post-screw-0 + post-screw-1 + post-screw-2 + post-screw-3 + post-screw-4 + post-screw-5 + post-screw-6 + post-screw-7 + front-screw-0 + front-screw-1: 1166 grid points, 699 in cavities, 40995 escaping rays (779 through walls under 0.4): all inside the 23 declared openings of 23
   ok    leds: big-eye LED +x visible from the front: the ray from [13.3, -100.0, 54.8] along [0, 1, 0] hits it first (42.1 mm)
   ok    leds: big-eye LED -x visible from the front: the ray from [-13.3, -100.0, 54.8] along [0, 1, 0] hits it first (42.1 mm)
 
@@ -759,27 +846,29 @@ cad_verify: PASS (0 failures, 92 warnings)
   ok    crank-2: no region over 5 mm² thinner than 0.4 mm
   ok    crank-3: no region over 5 mm² thinner than 0.4 mm
   ok    crank-4: no region over 5 mm² thinner than 0.4 mm
+  ok    crank-gear-1: no region over 5 mm² thinner than 0.4 mm
+  ok    crank-gear-2: no region over 5 mm² thinner than 0.4 mm
+  ok    crank-gear-3: no region over 5 mm² thinner than 0.4 mm
+  ok    crank-gear-4: no region over 5 mm² thinner than 0.4 mm
   ok    idler-1: no region over 5 mm² thinner than 0.4 mm
   ok    idler-2: no region over 5 mm² thinner than 0.4 mm
   ok    idler-3: no region over 5 mm² thinner than 0.4 mm
-  ok    transfer: no region over 5 mm² thinner than 0.4 mm
-  ok    journal-cap: no region over 5 mm² thinner than 0.4 mm
-  ok    motor-u: no region over 5 mm² thinner than 0.4 mm
-  ok    transfer-cheek: no region over 5 mm² thinner than 0.4 mm
   ok    pinion: no region over 5 mm² thinner than 0.4 mm
+  ok    front-cap: no region over 5 mm² thinner than 0.4 mm
+  ok    rear-cap: no region over 5 mm² thinner than 0.4 mm
+  ok    motor-holder: no region over 5 mm² thinner than 0.4 mm
   ok    cell-holder: no region over 5 mm² thinner than 0.4 mm
   ok    cell-lid: no region over 5 mm² thinner than 0.4 mm
 
 == 19 bed chamfer: bed-side edges chamfered 0.4 mm against the first-layer flare (default: the GEARS parts)
-  ok    crank-1: bed outline inset min 0.35, median 0.35 mm (needs 0.25), 0% of its 11 mm under it
-  ok    crank-2: bed outline inset min 0.35, median 0.35 mm (needs 0.25), 0% of its 11 mm under it
-  ok    crank-3: bed outline inset min 0.35, median 0.35 mm (needs 0.25), 0% of its 11 mm under it
-  ok    crank-4: bed outline inset min 0.35, median 0.35 mm (needs 0.25), 0% of its 11 mm under it
-  ok    idler-1: bed outline inset min 0.35, median 0.35 mm (needs 0.25), 0% of its 76 mm under it
-  ok    idler-2: bed outline inset min 0.35, median 0.35 mm (needs 0.25), 0% of its 76 mm under it
-  ok    idler-3: bed outline inset min 0.35, median 0.35 mm (needs 0.25), 0% of its 76 mm under it
-  ok    pinion: bed outline inset min 0.35, median 0.35 mm (needs 0.25), 0% of its 104 mm under it
-  ok    transfer: bed outline inset min 0.35, median 0.35 mm (needs 0.25), 0% of its 125 mm under it
+  ok    crank-gear-1: bed outline inset min 0.34, median 0.35 mm (needs 0.25), 0% of its 70 mm under it
+  ok    crank-gear-2: bed outline inset min 0.34, median 0.35 mm (needs 0.25), 0% of its 70 mm under it
+  ok    crank-gear-3: bed outline inset min 0.34, median 0.35 mm (needs 0.25), 0% of its 70 mm under it
+  ok    crank-gear-4: bed outline inset min 0.34, median 0.35 mm (needs 0.25), 0% of its 70 mm under it
+  ok    idler-1: bed outline inset min 0.34, median 0.35 mm (needs 0.25), 0% of its 56 mm under it
+  ok    idler-2: bed outline inset min 0.35, median 0.35 mm (needs 0.25), 0% of its 56 mm under it
+  ok    idler-3: bed outline inset min 0.34, median 0.35 mm (needs 0.25), 0% of its 56 mm under it
+  ok    pinion: bed outline inset min 0.35, median 0.35 mm (needs 0.25), 0% of its 54 mm under it
 
 == 20 strength: snaps against their coupons, gear teeth at the motor's stall, sections and junctions under a hand (10 N at 5 mm); PLA 39 MPa in the layers, 19.5 across (assumed x0.5); SF >= 2
   ok    snap leg tube on the crank pin, legs 0 and 4 (leg-0, leg-4): strain 0.55%: within 0.55%, the step that went on (coupon c1 v2, 2026-12-10: 0.05 a side snapped on; 0.10 would not go on); tilted 11-13 deg at its assembly pose it went on in Morante's hands too (c1 v2)
@@ -787,12 +876,7 @@ cad_verify: PASS (0 failures, 92 warnings)
   ok    snap leg tube on the crank pin, legs 2 and 6 (leg-2, leg-6): strain 0.55%: within 0.50%, the step that went on (coupon c1 v2, 2026-12-10: 0.05 a side snapped on; 0.10 would not go on; limits x 0.91: it bends across the layers more than its coupon); the plater lays this leg so its ring bends partly across the layers, unlike the coupon's
   ok    snap leg tube on the crank pin, legs 3 and 7 (leg-3, leg-7): strain 0.55%: within 0.55%, the step that went on (coupon c1 v2, 2026-12-10: 0.05 a side snapped on; 0.10 would not go on)
   ok    snap body front fingers over the base's ribs (body, base): strain 0.33%: within 0.33%, the step that went on (coupon c15, 2026-12-20: the real finger (2.0 x 7.14, 0.33 %) went on twice, held 2 kg and 10 N, came off only unscrewed); coupon c15 (the real finger, 2.0 x 7.14, 0.33 %, printed roof-down like the body: it bends across the layers) went on twice, held 2 kg and 10 N (fits.SNAP_CAL)
-  WARN  snap cell lid lips (cell-lid): strain 1.37% against the 2 % rule (cad-rules §3.2); it bends across the layers, where the rule was never tried: no coupon calibrates this snap, prove it on one; lip bends over its bump (power.py EPS_SNAP); coupon c12 could not test it
-        stalled motor 118 N mm (sellers' stall 0.8-1.2 kg cm (Tronic.lk, Zbotic, Kamami), top of the range; not measured): largest mesh force 22.0 N, at crank-1 (10 teeth); every tooth is checked at it
-  WARN  gear crank-1, crank-2, crank-3, crank-4, idler-1, idler-2, idler-3 (10 teeth, 4.29 wide): Lewis 25.5 MPa at the stall, allow 39 (in the layers), SF 1.53; walking (9 N mm) SF 20: only a stall comes near it, walking stays far below
-  WARN  gear transfer (13 teeth, 4.29 wide): Lewis 19.7 MPa at the stall, allow 39 (in the layers), SF 1.98; walking (9 N mm) SF 26: only a stall comes near it, walking stays far below
-  ok    gear transfer (17 teeth, 4.29 wide): Lewis 16.9 MPa at the stall, allow 39 (in the layers), SF 2.30; walking (9 N mm) SF 31
-  ok    gear pinion (14 teeth, 4.29 wide): Lewis 18.5 MPa at the stall, allow 39 (in the layers), SF 2.11; walking (9 N mm) SF 28
+  WARN  snap cell lid legs (cell-lid): strain 1.02% against the 2 % rule (cad-rules §3.2): no coupon calibrates this snap, prove it on one; leg bends out over the holder's ridge (power.py EPS_SNAP); printed on its side, it bends along the layers
   ok    section leg-0 at s 15.98 (tube -> neck rod -> arm, planes normal to the rod (rod alone 17.3)): 35.3 mm2, Z 29.5 mm3, 2.0 MPa under the hand, allow 37, SF 18.9
   ok    section leg-0 at s 1.75 (the tube's closed end wall and the rod running into it): 64.0 mm2, Z 66.5 mm3, 0.9 MPa under the hand, allow 39, SF 42.9
   ok    section leg-1 at s 16.16 (tube -> neck rod -> arm, planes normal to the rod (rod alone 17.3)): 35.3 mm2, Z 29.5 mm3, 2.0 MPa under the hand, allow 38, SF 19.2
@@ -833,49 +917,69 @@ cad_verify: PASS (0 failures, 92 warnings)
   ok    section leg-post-7 at s 13.70 (post at the socket mouth (pilot Ø2.8 in the D; hand 20 N sideways + 9.1 N up: hand estimate SF ~2 in-plane, see POST_LOAD)): 18.3 mm2, Z 15.2 mm3, 3.8 MPa under the hand, allow 39, SF 10.2
   ok    section leg-post-7 at s 28.20 (post under the cap (cap junction)): 24.8 mm2, Z 16.5 mm3, 3.4 MPa under the hand, allow 39, SF 11.3
   ok    section leg-7 at s -1.00 (the 2.0 rails beside the slot (RAIL_HW - SLOT_HW) between the lands, planes through the slot at P): 24.3 mm2, Z 6.7 mm3, 7.9 MPa under the hand, allow 37, SF 4.6
-  WARN  section body at s 34.00 (front finger +x at its root (z 35): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)): 14.3 mm2, Z 3.9 mm3, 13.5 MPa under the hand, allow 20 (across layers), SF 1.4
-  WARN  section body at s 18.85 (front finger +x where it meets its foot (z 18.6): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)): 14.3 mm2, Z 3.9 mm3, 13.5 MPa under the hand, allow 20 (across layers), SF 1.4
+  WARN  section body at s 34.25 (front finger +x at its root (z 35): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)): 14.3 mm2, Z 3.9 mm3, 13.5 MPa under the hand, allow 20 (across layers), SF 1.4
+  WARN  section body at s 19.10 (front finger +x where it meets its foot (z 18.6): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)): 14.3 mm2, Z 3.9 mm3, 13.5 MPa under the hand, allow 20 (across layers), SF 1.4
   ok    section base at s -0.25 (front rib +x at the wall's face (8.1 x 1.0, rooted at every x)): 180.7 mm2, Z 238.8 mm3, 0.3 MPa under the hand, allow 39, SF 147.3
   WARN  section body at s 34.50 (front finger -x at its root (z 35): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)): 14.3 mm2, Z 3.9 mm3, 13.5 MPa under the hand, allow 20 (across layers), SF 1.4
-  WARN  section body at s 18.85 (front finger -x where it meets its foot (z 18.6): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)): 14.3 mm2, Z 3.9 mm3, 13.5 MPa under the hand, allow 20 (across layers), SF 1.4
+  WARN  section body at s 19.10 (front finger -x where it meets its foot (z 18.6): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)): 14.3 mm2, Z 3.9 mm3, 13.5 MPa under the hand, allow 20 (across layers), SF 1.4
   ok    section base at s -0.25 (front rib -x at the wall's face (8.1 x 1.0, rooted at every x)): 180.7 mm2, Z 238.8 mm3, 0.3 MPa under the hand, allow 39, SF 147.3
   ok    section base at s 4.50 (the two keel screw bosses (x 0, y +-4.57; merged pair) between the floor's fillets and the keel block, printed at 50 deg): 132.1 mm2, Z 170.8 mm3, 0.4 MPa under the hand, allow 31, SF 84.0
   ok    section base at s 12.60 (front screw boss +x (Ø8.4) above the wall, printed at 50 deg): 37.4 mm2, Z 32.9 mm3, 1.8 MPa under the hand, allow 31, SF 17.3
   ok    section base at s 12.60 (front screw boss -x (Ø8.4) above the wall, printed at 50 deg): 37.4 mm2, Z 32.9 mm3, 1.8 MPa under the hand, allow 31, SF 17.3
+  ok    section cell-holder at s 52.80 (the holder's front wall raised to its tab (10.9 x 2.0)): 20.6 mm2, Z 5.5 mm3, 9.6 MPa under the hand, allow 20 (across layers), SF 2.0
+  ok    section cell-holder at s -0.05 (the tab's root (10.9 x 2.0)): 21.9 mm2, Z 6.0 mm3, 8.7 MPa under the hand, allow 39, SF 4.5
+  ok    section crank-1 at s 10.83 (pin of leg 0 at its groove (neck r 1.65)): 8.5 mm2, Z 3.5 mm3, 15.5 MPa under the hand, allow 39, SF 2.5
+  ok    section crank-2 at s 9.64 (pin of leg 1 at its groove (neck r 1.65)): 8.5 mm2, Z 3.5 mm3, 15.5 MPa under the hand, allow 39, SF 2.5
+  ok    section crank-3 at s 9.89 (pin of leg 2 at its groove (neck r 1.65)): 8.5 mm2, Z 3.5 mm3, 15.5 MPa under the hand, allow 39, SF 2.5
+  ok    section crank-4 at s 9.69 (pin of leg 3 at its groove (neck r 1.65)): 8.5 mm2, Z 3.5 mm3, 15.5 MPa under the hand, allow 39, SF 2.5
+  ok    section crank-1 at s 9.58 (pin of leg 4 at its groove (neck r 1.65)): 8.5 mm2, Z 3.5 mm3, 15.5 MPa under the hand, allow 39, SF 2.5
+  ok    section crank-2 at s 9.14 (pin of leg 5 at its groove (neck r 1.65)): 8.5 mm2, Z 3.5 mm3, 15.5 MPa under the hand, allow 39, SF 2.5
+  ok    section crank-3 at s 9.14 (pin of leg 6 at its groove (neck r 1.65)): 8.5 mm2, Z 3.5 mm3, 15.5 MPa under the hand, allow 39, SF 2.5
+  ok    section crank-4 at s 8.94 (pin of leg 7 at its groove (neck r 1.65)): 8.5 mm2, Z 3.5 mm3, 15.5 MPa under the hand, allow 39, SF 2.5
   ok    FEA leg-0 (tube -> rod -> arm junction (leg 0, mirror leg 4)): 4.2 MPa max principal at s 12.8 under 10 N across the axis, allow 37 (cos 0.35 to the print's up), SF 8.7; 6075 nodes, 7 s
   ok    FEA leg-1 (tube -> rod -> arm junction (leg 1, mirror leg 5)): 5.9 MPa max principal at s 3.7 under 10 N across the axis, allow 35 (cos 0.46 to the print's up), SF 5.9; 5849 nodes, 6 s
   ok    FEA leg-2 (tube -> rod -> arm junction (leg 2, mirror leg 6)): 5.9 MPa max principal at s 3.9 under 10 N across the axis, allow 38 (cos 0.22 to the print's up), SF 6.5; 5986 nodes, 6 s
   ok    FEA leg-3 (tube -> rod -> arm junction (leg 3, mirror leg 7)): 7.1 MPa max principal at s 3.3 under 10 N across the axis, allow 35 (cos 0.45 to the print's up), SF 4.9; 6071 nodes, 7 s
 
 == 21 walk: MuJoCo, a few seconds on a table (inputs computed: `sim/walk.py`)
-  inputs: robot 273 g (computed from the sliced plates and datasheets, not measured), foot friction 0.35 (spec WALK["friction"], not measured), motor stall 118 N mm and 100 rpm free (its sellers' figures), printed train 70% efficient (literature)
-  ok    walk: 42.9 mm/s forward (computed), 25.0 mm per crank turn at 103 rpm; the legs' quasi-static stride 28.4 mm/turn, reference 16.1 mm/turn; sideways drift 1.2 mm over 5.2 turns
+  inputs: robot 278 g (computed from the sliced plates and datasheets, not measured), foot friction 0.35 (spec WALK["friction"], not measured), motor stall 62 N mm and 100 rpm free (its sellers' figures), printed train 70% efficient (literature)
+  ok    walk: 32.5 mm/s forward (computed), 25.5 mm per crank turn at 76 rpm; the legs' quasi-static stride 28.4 mm/turn, reference 16.1 mm/turn; sideways drift 1.7 mm over 3.8 turns
   ok    walk: does not tip: largest body tilt 1.2° while walking (1.2° overall)
-  ok    walk: motor torque margin 3.32 (computed): motor stall 118 N mm over a peak of 24.8 N mm (mean 11.0) near crank pose 23.3, / 70% train efficiency = 35.5; slowest 79 of 100 rpm
+  ok    walk: motor torque margin 2.89 (computed): motor stall 62 N mm over a peak of 15.0 N mm (mean 7.7) near crank pose 10.3, / 70% train efficiency = 21.5; slowest 76 of 100 rpm
   ok    walk: only the feet touch the table
-  ok    walk: no part touches another between the sweep's poses (hulls over one crank turn every 1°, 5066 hull hits, settled on the meshes in 46 queries, 22 s)
-  sim 4.0 s simulated in 14 s; pin-to-leg error 0.018 mm (the joints' softness)
+  ok    walk: no part touches another between the sweep's poses (hulls over one crank turn every 1°, 5627 hull hits, settled on the meshes in 53 queries, 24 s)
+  sim 4.0 s simulated in 13 s; pin-to-leg error 0.015 mm (the joints' softness)
 
 == 22 scenarios: behaviour in MuJoCo, held by contact only (`sim/scenarios.py`)
-  ok    legs guided while walking: leg-0's line leaves its pivot by 4.9° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
-  ok    legs guided while walking: leg-1's line leaves its pivot by 3.8° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
-  ok    legs guided while walking: leg-2's line leaves its pivot by 4.4° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
-  WARN  legs guided while walking: leg-3's line leaves its pivot by 11.8° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3)): accepted by the owner, Morante, 2026-12-21: the 10° limit stays, judged at the first walk
-  ok    legs guided while walking: leg-4's line leaves its pivot by 7.5° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
+  ok    legs guided while walking: leg-0 tilts 8.3° on its crank pin (its bore leaves 12.0° free)
+  ok    legs guided while walking: leg-1 tilts 5.9° on its crank pin (its bore leaves 11.0° free)
+  ok    legs guided while walking: leg-2 tilts 5.9° on its crank pin (its bore leaves 11.0° free)
+  ok    legs guided while walking: leg-3 tilts 8.4° on its crank pin (its bore leaves 13.5° free)
+  ok    legs guided while walking: leg-4 tilts 8.2° on its crank pin (its bore leaves 12.0° free)
+  ok    legs guided while walking: leg-5 tilts 5.7° on its crank pin (its bore leaves 11.0° free)
+  ok    legs guided while walking: leg-6 tilts 5.7° on its crank pin (its bore leaves 11.0° free)
+  ok    legs guided while walking: leg-7 tilts 8.4° on its crank pin (its bore leaves 13.5° free)
+  ok    legs guided while walking: leg-0's line leaves its pivot by 3.0° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
+  ok    legs guided while walking: leg-1's line leaves its pivot by 4.5° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
+  ok    legs guided while walking: leg-2's line leaves its pivot by 6.3° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
+  WARN  legs guided while walking: leg-3's line leaves its pivot by 10.2° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3)): accepted by the owner, Morante, 2026-12-21: the 10° limit stays, judged at the first walk
+  ok    legs guided while walking: leg-4's line leaves its pivot by 3.1° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
   ok    legs guided while walking: leg-5's line leaves its pivot by 4.5° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
-  ok    legs guided while walking: leg-6's line leaves its pivot by 7.7° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
-  ok    legs guided while walking: leg-7's line leaves its pivot by 7.2° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
-  ok    corner legs as built: leg-0's line leaves its pivot by 4.0° walking (limit 10°) (legs 0 and 3 held by their post, the body and the base together)
-  WARN  corner legs as built: leg-3's line leaves its pivot by 10.2° walking (limit 10°) (legs 0 and 3 held by their post, the body and the base together): accepted by the owner, Morante, 2026-12-21: the 10° limit stays, judged at the first walk
-  body on the base, upside down: body × base fastened as designed (0.10 mm of designed interference: body rim seated on the base ledge; snap hooks under the front ribs (fits.PRESS, coupon c1)): rigid here, its grip is its coupon's (why_print thread or fit)
-  body on the base, upside down: body × front-screw-0 fastened as designed (0.18 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
+  ok    legs guided while walking: leg-6's line leaves its pivot by 6.3° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
+  WARN  legs guided while walking: leg-7's line leaves its pivot by 10.3° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3)): accepted by the owner, Morante, 2026-12-28: as leg 3, its twin, judged at the first walk
+  ok    corner legs as built: leg-0 tilts 7.5° on its crank pin (its bore leaves 12.0° free)
+  ok    corner legs as built: leg-3 tilts 8.5° on its crank pin (its bore leaves 13.5° free)
+  ok    corner legs as built: leg-0's line leaves its pivot by 1.3° walking (limit 10°) (legs 0 and 3 held by their post, the body and the base together)
+  ok    corner legs as built: leg-3's line leaves its pivot by 1.7° walking (limit 10°) (legs 0 and 3 held by their post, the body and the base together)
+  body on the base, upside down: body × base fastened as designed (0.09 mm of designed interference: body rim seated on the base ledge; snap hooks under the front ribs (fits.PRESS, coupon c1)): rigid here, its grip is its coupon's (why_print thread or fit)
+  body on the base, upside down: body × front-screw-0 fastened as designed (0.17 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
   body on the base, upside down: body × front-screw-1 fastened as designed (0.18 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
   ok    body on the base, upside down: body stays within 0.00 mm / 0.0° under gravity [0, 0, 1]; seated 0.00 mm from design (fastened by front-screw-1's designed interference) (pins, hooks and front screws keep it on (c14, c15))
-  body on the base, pushed 10 N at the front: body × base fastened as designed (0.10 mm of designed interference: body rim seated on the base ledge; snap hooks under the front ribs (fits.PRESS, coupon c1)): rigid here, its grip is its coupon's (why_print thread or fit)
-  body on the base, pushed 10 N at the front: body × front-screw-0 fastened as designed (0.18 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
+  body on the base, pushed 10 N at the front: body × base fastened as designed (0.09 mm of designed interference: body rim seated on the base ledge; snap hooks under the front ribs (fits.PRESS, coupon c1)): rigid here, its grip is its coupon's (why_print thread or fit)
+  body on the base, pushed 10 N at the front: body × front-screw-0 fastened as designed (0.17 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
   body on the base, pushed 10 N at the front: body × front-screw-1 fastened as designed (0.18 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
   ok    body on the base, pushed 10 N at the front: body stays within 0.15 mm / 0.1° under 10 N on body; seated 0.00 mm from design (fastened by front-screw-1's designed interference) (c15 test 7: the seam shifts 0.1 or less under 10 N)
-  legs guided while walking: 204 s; contacts within 0.20 mm, 4544 contact pairs; largest contact forces floor × leg-6 9.0 N, floor × leg-5 3.5 N, leg-6 × leg-post-6 3.1 N
-  corner legs as built: 267 s; contacts within 0.18 mm, 24356 contact pairs; largest contact forces floor × leg-2 5.3 N, floor × leg-6 4.3 N, floor × leg-4 3.9 N
-  body on the base, upside down: 18 s; contacts within 0.11 mm, 3039 contact pairs
-  body on the base, pushed 10 N at the front: 18 s; contacts within 0.11 mm, 3039 contact pairs
+  legs guided while walking: 449 s; contacts within 0.20 mm, 4544 contact pairs; largest contact forces leg-2 × leg-post-2 5.3 N, leg-6 × leg-post-6 4.9 N, leg-1 × leg-post-1 4.8 N
+  corner legs as built: 505 s; contacts within 0.18 mm, 24045 contact pairs; largest contact forces leg-3 × leg-post-3 4.6 N, floor × leg-2 3.1 N, floor × leg-5 2.5 N
+  body on the base, upside down: 18 s; contacts within 0.11 mm, 3113 contact pairs
+  body on the base, pushed 10 N at the front: 18 s; contacts within 0.11 mm, 3113 contact pairs

@@ -1,19 +1,18 @@
-"""Power parts of cad/robot (plan.json): the 2S3P AG13 cell holder (post on the journal-cap, plan F: no tongue over crank 4;
-front tab screwed into the motor-u's ear 2), its snap lid, and the bought parts as hardware
-from their datasheets: 6 x AG13, 3 conical springs + nickel strip, SS12D00 switch, two 5 mm LEDs + resistors, JST-XH.
+"""Power parts of cad/robot (plan.json): the 2S3P AG13 cell holder (3 columns of N_STACK cells; front tab
+screwed on the spine's bridge, foot on the rear cap: fixing()), its snap lid, and the bought parts as hardware
+from their datasheets: 6 x AG13, 3 conical springs soldered on a nickel strip (- bus), nickel strip (+), SS12D00 switch, two 5 mm LEDs + resistors, JST-XH.
 
     uv run python power.py [--part cell-holder] [--fine]
 
-Every layout number is the plan's probe (layout.py, read by shells.CL), every clearance cad/fits.py.
-The drive interface (crank 4 slot, spine wall tops under the post, drive block / ear 2) is derived from the same probe
-here until drive.py publishes it: `iface()` prefers drive.py's constants when they exist (never edited here).
+Every layout number is the plan's probe (layout.py, read by shells.CL), every clearance cad/fits.py; what the holder stands on is
+drive.POWER_IFACE.
 Robot frame, mm: x right, y back, z up.
 """
 import os, sys, math
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 for p in (ROOT, ROOT + "/cad", HERE):
     if p not in sys.path: sys.path.insert(0, p)
-from build123d import Box, Cylinder, Cone, Sphere, Pos, Rot, Align, Compound, Polygon, extrude, Plane
+from build123d import Box, Cylinder, Cone, Sphere, Pos, Rot, Align, Compound, Polygon, extrude, Plane, Axis, chamfer
 from cad import fits as F
 from robotics_harness.cad import build as B
 from cad.cots import m3, ag13, ss12d00, jst_xh, led5
@@ -24,186 +23,156 @@ CL, S, P, motion = SH.CL, FE.S, FE.P, FE.motion
 OUT = SH.OUT
 MIN = (Align.MIN, Align.MIN, Align.MIN)
 
-# ---------------------------------------------------------------- drive interface (probe; drive.py when published)
-def iface():
-    """Crank centres, spine wall x faces and tops, crank-4 slot, drive block / ear 2: drive.py's numbers if it
-    publishes them (POWER_IFACE dict), else the plan's probe (gear layout, same sources)."""
-    try:
-        import drive
-        if hasattr(drive, "POWER_IFACE"): return dict(drive.POWER_IFACE)
-    except ModuleNotFoundError as e:
-        if e.name != "drive": raise
-    M, ZT, ZS, W, GW = 0.6, 12, 15, CL.W, CL.GW         # m 0.6, 12 T cranks/idlers, 15 T transfer small
-    rp = lambda z: M * z / 2; rt = lambda z: M * z / 2 + M
-    cc = lambda a, b: rp(a) + rp(b) + F.GEAR_BACKLASH / 2
-    O = [motion.pivot(i, P)[1] for i in range(4)]; Oy = [float(o[1]) for o in O]; Oz = float(O[0][2])
-    def zfor(gap):
-        for z in range(12, 40):
-            if cc(ZT, z) ** 2 - (gap / 2) ** 2 >= 4.0: return z
-    ZI = [zfor(Oy[i + 1] - Oy[i]) for i in range(3)]
-    def idler(y1, y2, r):
-        d = y2 - y1; h = math.sqrt(max(r * r - (d / 2) ** 2, 0)); return ((y1 + y2) / 2, Oz + h)
-    I = [idler(Oy[i], Oy[i + 1], cc(ZT, ZI[i])) for i in range(3)]
-    gx = GW / 2; wx0 = gx + F.GEAR_THRUST_CRANK.side; wx1 = wx0 + W
-    ytop = max(c[1] + 1.0 + F.STEEL.side + W for c in I)              # spine wall top (idler M2 + STEEL + wall)
-    a = math.radians(CL.TANG); T = (I[1][0] + cc(ZS, ZI[1]) * math.cos(a), I[1][1] + cc(ZS, ZI[1]) * math.sin(a))
-    def top_below(y):
-        t = [c[1] + rt(ZI[i]) for i, c in enumerate(I) if abs(c[0] - y) < rt(ZI[i]) + 2.6] + \
-            [Oz + rt(ZT) for o in Oy if abs(o - y) < rt(ZT) + 2.6]
-        return max(t + [ytop])
-    y2 = T[0] + CL.DSY2; zb2 = top_below(y2) + F.GEAR_TIP.side
-    def tip_over(y0, y1, n=61):                       # highest gear tip + GEAR_TIP over y0..y1
-        best = ytop
-        for k in range(n):
-            y = y0 + (y1 - y0) * k / (n - 1)
-            for (c0, c1), R in [(c, rt(ZI[i]) + F.GEAR_TIP.side + 0.03) for i, c in enumerate(I)] + \
-                               [((o, Oz), rt(ZT) + F.GEAR_TIP.side + 0.03) for o in Oy]:
-                if abs(y - c0) < R: best = max(best, c1 + math.sqrt(R * R - (y - c0) ** 2))
-        return best
-    return dict(Oy=Oy, Oz=Oz, wx0=wx0, wx1=wx1, ytop=ytop, tip_over=tip_over, JR=1.5,
-                EAR2=((-2.6, y2 - CL.DBH, CL.DZT), (2.6, y2 + CL.DBH, CL.DZT + CL.EARH2)),
-                BLOCK2=((-wx1, y2 - CL.DBH, zb2), (wx1, y2 + CL.DBH, CL.DZT)), DZT=CL.DZT)
-
-D = iface()
+# ---------------------------------------------------------------- drive interface: what the holder stands on
+import drive as _DRV
+D = _DRV.POWER_IFACE          # bridge top and TAB (its screw), the rear cap's top and foot place, the motor holder's rear face
 K = SH.FE.K                                           # printed sizes set at S 0.70 grow with S
 W = CL.W                                              # wall fits.WALL_MIN (loaded, rules 3.2)
 # ---------------------------------------------------------------- cells, contacts (datasheets) and holder box (probe)
 CELL_D, CELL_H = ag13.D, ag13.H                            # AG13 / LR44: Ø11.6 x 5.4 (IEC LR44 datasheet)
-CY, CZ = CL.PY, CL.PZ                                 # cells' centre (probe LAYOUT PY 14.4, PZ 31)
-PD = CELL_D + 2 * F.STEEL.side                        # cradle Ø: cell + STEEL a side (bought part in printed seat)
+N_STACK = 2                                           # cells in series per column: 2 = 3 V, three columns in parallel (Morante 2026-12-28; 2026-12-27 to 28 it was 3 = 4.5 V)
+CZ = CL.PZ                                            # cells' axis height (PZ 31)
+PD = CELL_D + 2 * F.STEEL.side + 0.03                 # cradle Ø: cell + STEEL a side (bought part in printed seat); 0.03: the coarse mesh's facets cut 0.012 into it
 PITCH = PD + 0.8 * K                                      # 3 stacks side by side, 0.8 rib (two lines) between cradles
-SPR = CL.SPR                                          # conical spring compressed length 2.0
+SPR = CL.SPR                                          # spring room with the tallest cells and both strips STEEL off their walls, 3.2: at 2.0 it was crushed flat (Morante 2026-12-27); to measure
 SPR_R0, SPR_R1 = 3.5, 2.0                             # conical spring Ø7 base on the wall -> Ø4 on the cell (to buy)
 STRIP_T = 0.3                                         # nickel strip 0.3 thick (to buy, probe)
-L_IN = 2 * CELL_H + SPR + STRIP_T + 2 * F.STEEL.side  # inner length along y
+L_IN = N_STACK * CELL_H + SPR + 2 * STRIP_T + 2 * F.STEEL.side  # inner length along y: a strip at each end
+SPR_ROOM = tuple(L_IN - 2 * STRIP_T - N_STACK * h for h in (ag13.H, ag13.H_MIN))  # real room, strips flat on their walls, tallest / shortest cells: 3.5 to 4.3
 HX = 1.5 * PITCH - 0.4 * K + W; HY = L_IN / 2 + W         # outer half sizes (probe hx, hy)
 Z0 = CZ - PD / 2 - W                                  # floor underside
 ZT = CZ + PD / 2                                      # wall top = lid underside (cells' top + STEEL)
-YF, YB = CY - HY, CY + HY                             # front / back outer faces
+YB = D["FOOT_Y"][1]                                   # back outer face, over the end of the foot on the rear cap's last bar. Anywhere from here to 3 mm
+YF = YB - 2 * HY; CY = YF + HY                        # forward box, lid and legs stay 6 or more from body, base and legs, seat and way on (2026-12-28)
+assert YF >= D["HOLDER_Y1"] + F.WINDOW.side, "the cell box meets the motor holder"
 YFI, YBI = YF + W, YB - W                             # inner faces
 XS = (-PITCH, 0.0, PITCH)
-CYC = YBI - F.STEEL.side - STRIP_T - CELL_H           # cells' stack centre: pushed by the spring against the strip
+CYC = YBI - F.STEEL.side - STRIP_T - N_STACK * CELL_H / 2   # cells' stack centre: pushed by the spring against the strip
 NSX = HX - W - F.STEEL.side                           # strip half-width: inside the holder's side walls, STEEL a side (the probe's CL.NSX 18.5 x 1.43 overran the walls)
-# ---------------------------------------------------------------- post, post cap, tab (probe, re-plan 2026-11-22)
-OY4 = D["Oy"][3]
-SLW = D["JR"] + F.TURN.side                           # slot 4 half-width (journal + TURN)
-TG = SLW - F.TURN.side                                # cap tongue half-width in the slot (TURN a side)
-ZTG = D["Oz"] + D["JR"] + F.TURN.side                 # tongue foot: journal top + TURN
-ZHP = D.get("CAP_TOP", D["tip_over"](CY - 3, CY + 3))  # post foot: on the journal-cap's top (plan F); probe: idler 3's tip + GEAR_TIP
-PY1 = max(CY + 3, OY4 + SLW + W)                      # post cap's back end, over slot 4 + wall
-(E2x0, E2y0, E2z0), (E2x1, E2y1, E2z1) = D["EAR2"]
-(B2x0, B2y0, B2z0), (B2x1, B2y1, B2z1) = D["BLOCK2"]
-HSYY = 0.5 * (E2y0 + E2y1)                            # holder M2 at ear 2's centre
-TABHW = CL.TABHW                                      # tab half-width 2.6 (5.2 wide)
-ZTB = E2z1; TABZ1 = ZTB + W                           # tab rests on ear 2's top (lowered, EARH2 1.0), 1.2 thick
-M3_D, M3_HEAD_D, M3_HEAD_H = m3.D, m3.SOCKET_HEAD_D, m3.SOCKET_HEAD_H            # ISO 4762 M3: head Ø5.5 x 3.0
-M3_L = m3.M3X10                                           # M3 x 10 (plan): tab, ear 2 of the motor-u (thread), tip through the cap's STEEL hole
-HOLE_R = m3.HOLE_R                      # tab hole: shank + STEEL
-CB_R, CB_D = M3_HEAD_D / 2 + F.STEEL.side, 0.8 * K        # head counterbored 0.8 into the tab: the motor's underside (z 29.79) clears the head
-BZ = TABZ1 - CB_D                                     # head bearing face (tab left 0.4 under it)
-NOTCH = F.WINDOW.side                                 # front-bottom notch round block 2 / ear 2 (fixed printed part passed by)
-SEAT_W, SEAT_H = 0.8 * K, 0.8 * K                             # spring seat ring: 0.8 wall (two lines), 0.8 high
-WIRE_W, WIRE_D = 2.0, 1.5                             # wire slots in the wall tops (spring bus front, strip back), m3
-# ---------------------------------------------------------------- lid: plate, 2 front snap lips + 2 back lips, all OUTSIDE their wall; bumps oppose (front +y, back -y)
-LIDT = CL.LIDT                                        # 1.2
+SUPPLY_V = N_STACK * ag13.VOLTS                       # 3 V, behind the cells' own resistance (fresh, middle of the datasheet's range)
+SUPPLY_OHMS = N_STACK * sum(ag13.OHMS) / 2 / len(XS)  # all the columns full
+N_CELLS = N_STACK * len(XS)
+# ---------------------------------------------------------------- fixing: a tab over the spine's bridge (M3 x 6 down) and a foot with a rib in the rear cap's groove
+TX, TY = D["TAB"]; ZTB = D["BRIDGE_TOP"]; TABZ1 = ZTB + W                       # screw; tab on the bridge
+M3_D, M3_HEAD_D, M3_HEAD_H = m3.D, m3.BUTTON_HEAD_D, m3.BUTTON_HEAD_H           # ISO 7380 button head, 2 mm key
+M3_L = m3.M3X6; HOLE_R = m3.HOLE_R
+TAB_X = (-D["HALF_X"] + 0.3, TX + HOLE_R + W); TAB_Y0 = TY - HOLE_R - W
+MARK_W, MARK_D = 1.6, 0.8                             # a groove in the front wall over each spring's place: a mark, nothing stands proud (Morante 2026-12-27: the
+MARK_Z0 = CZ + 3.1                                    # springs are soldered on the strip, the rings were in the way); seen above the strip, up to the wall top
+STOP_D = F.STEEL.side + STRIP_T + 1.4                 # step at the bottom of each cradle, under strip and spring: a cell's rim (+) stays 1.4 off the - bus
+STOP_Z1 = CZ - 4.3                                    # its top: 0.8 under the spring's base
+BUS_H = 5.5                                           # - bus: nickel strip on the front wall, centred on the cells' axis, the springs soldered on it
+BUS_HZ = BUS_H / 2 + F.STEEL.side                     # half-height of its channel (through the cradle ribs)
+RIB_Y0 = YFI + 2.6                                    # ribs start here: the bus with its springs drops in front of them
+RIB_Y1 = YBI - F.STEEL.side - STRIP_T - 0.45          # ribs end here: the + strip drops behind them
+RIB_CUT_Z = CZ + 3.0                                  # cells out: between their ends the ribs stop here, a fingertip gets beside a cell
+RIB_END0, RIB_END1 = 2.5, 3.25                        # full-height rib ends kept, front / back (they block a turned-round lid)
+WIRE_W, WIRE_D = 2.0, 1.5                             # wire slots in the wall tops (- bus front, + strip back), m3
+WIRE_X = (10.5, 0.0)                                  # their x: the front one beside the tab, between a stay of the lid and a spring's groove
+# ---------------------------------------------------------------- lid: plate between the raised front and back walls (they hold it in y), one wide snap leg
+# down each SIDE wall (there the body leaves room), hooked under a ridge. The four 1.1 x 3.1 x 5 lips printed standing broke twice (Morante 2026-12-27): they
+# bent across the layers. The lid is one U profile printed standing on its front edge: the legs bend along the layers.
+LIDT = CL.LIDT                                        # lid plate, WALL_MIN
+ZW = ZT + LIDT                                        # front and back wall tops: flush with the lid
 JZ = ZT + LIDT + 11.5 / 2                             # JST pair stands on the lid (probe CL.JZ 43.5 put it 0.4 into the lid)
-LIP_T, LIP_L = 0.8 * K, 3.5 * K                       # snap lip: 0.8 thick (two lines), 3.5 long
-LIP_W = PITCH - 2 * (SPR_R0 + F.STEEL.side + SEAT_W) - 2 * F.LOCATOR.side   # 4 wide at most: between the spring seat rings (LOCATOR a side)
-LIP_X = PITCH / 2                                     # between the springs / cell columns
-BUMP = 0.2 + F.LOCATOR.side                           # bump proud of the lip: 0.2 engagement past the LOCATOR gap
-BUMP_H = 0.8 * K                                          # bump height (45 deg both faces: snaps on, pulls off)
-EPS_SNAP = 1.5 * LIP_T * (BUMP - F.LOCATOR.side) / LIP_L ** 2   # y = eps L^2 / (1.5 t): 1.96 % (<= 2 %, rules 3.2)
-GROOVE = BUMP                                         # groove depth: the bump reaches 0.2 past the face, + LOCATOR 0.2
-PAD = round(max(0.0, F.WALL_MIN - (W - GROOVE)), 3)           # local pad on the outer face behind each groove: the wall under it stays >= WALL_MIN
-PAD_M = 0.8 * K                                       # pad margin round the groove (x and z, towards the top)
-YFP, YBP = YF - PAD, YB + PAD                         # front / back outer faces where the pads are (grooves and lips go from here)
+LIP_T, LIP_W = 2.0, 10.0                              # snap leg: thickness (it was 1.1), width along y (3.1)
+HOOK = 0.5                                            # engagement; the leg bends out this much
+RIDGE = HOOK + F.LOCATOR.side                         # ridge proud of the side wall, and the leg's bump proud of the leg
+FLAT = 0.4                                            # their flat tips
+LEAD = 2 * RIDGE                                      # shallow flank that meets first when the lid goes down (half the push of a 45 deg one); the flank that holds is 45 deg
+LIP_X0 = HX + RIDGE + F.LOCATOR.side                  # leg's inner face
+LIP_Z0 = Z0 - 3.0                                     # leg's end, under the floor: the lid opens by pulling the two ends outward, never by lifting it
+BUMP_Z = Z0 + 0.2 + LEAD + FLAT / 2                   # centre of the bump's flat (the snap's place, not tied to the leg's end)
+RIDGE_Z = BUMP_Z + FLAT + RIDGE + 0.1                 # centre of the ridge's flat: the 45 deg flanks 0.3 apart vertically when shut
+LIP_L = ZT - BUMP_Z                                   # lever, plate to bump
+EPS_SNAP = 1.5 * LIP_T * HOOK / LIP_L ** 2            # y = eps L^2 / (1.5 t)
+PULL = 1.2                                            # the leg's end flares out: a fingertip pulls it outward (its edge 1.0 high)
+BED_CH = 0.4                                          # chamfer round the lid's bed face (its front edge): the first layer's flare
+GUSSET = 0.6                                          # 45 deg fillet in the corner leg / plate
+LID_Y0, LID_Y1 = YFI + F.LOCATOR.side, YBI - F.LOCATOR.side
+STAY_W, STAY_T, STAY_GAP = 4.0, 1.4, 0.3              # two stays under the lid's front edge, between the columns: they keep the spring strip down (nothing else
+                                                      # does since the rings went). Turned round they meet the + strip: the lid shuts one way only
 PLUS, PLUS_T, PLUS_D = 3.0 * K, 0.8 * K, 0.4 * K                  # '+' engraved on the back wall's outer face (wall left 0.8)
-KEY_END = 0.6 * K                                         # back wall left outside the key notch (a pocket, not through): the key's +y stop
-KEY_X, KEY_W, KEY_H = 10.0 * K, 3.0 * K, 1.0 * K                  # x-locating key in a notch on the back wall top (LOCATOR a side)
 
-def lip_bump(y_face, sgn, x0, x1, zc):
-    """45 deg ridge on a lip face at y_face, pointing sgn (+1 / -1 in y), x0..x1, centred at zc: BUMP proud."""
-    yo = y_face - sgn * 0.1                           # 0.1 rooted in the lip: a face-only touch left 4 loose solids (not watertight)
-    pts = [(yo, zc - BUMP_H / 2), (y_face, zc - BUMP_H / 2), (y_face + sgn * BUMP, zc - BUMP_H / 2 + BUMP),
-           (y_face + sgn * BUMP, zc + BUMP_H / 2 - BUMP), (y_face, zc + BUMP_H / 2), (yo, zc + BUMP_H / 2)]
-    face = Plane.YZ * Polygon(*pts, align=None)
-    return Pos(x1, 0, 0) * extrude(face, amount=x1 - x0)          # Plane.YZ's extrusion runs toward -x from x1
+def prism_y(pts, y0, y1):
+    """polygon of (x, z) points extruded along y, y0..y1."""
+    return extrude(Plane(origin=(0, y0, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0)) * Polygon(*pts, align=None), amount=y1 - y0, dir=(0, 1, 0))
+
+def fixing(b):
+    """The holder's fixing, all of it: the front wall raised to a tab over the spine's bridge, and a foot under the back wall on the rear
+    cap, its rib in the cap's groove (LOCATOR a side): the screw holds it down and in y, the rib and the screw in x."""
+    x0, x1 = TAB_X; rw, rd = D["FOOT_RIB"]; f0, f1 = D["FOOT_Y"]; hx, zc = D["HALF_X"], D["CAP_TOP"]
+    b += Pos(x0, YF, ZT - 1) * Box(x1 - x0, W, TABZ1 - ZT + 1, align=MIN)                       # front wall up
+    b += Pos(x0, TAB_Y0, ZTB) * Box(x1 - x0, YF + W - TAB_Y0, W, align=MIN)                     # tab
+    b -= Pos(TX, TY, ZTB - 1) * Cylinder(HOLE_R, W + 2, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    b += Pos(-hx, f0, zc) * Box(2 * hx, f1 - f0, Z0 - zc + 0.01, align=MIN) + Pos(-rw, f0, zc - rd) * Box(2 * rw, f1 - f0, rd + 0.01, align=MIN)
+    return b
 
 def holder():
     b = Pos(-HX, YF, Z0) * Box(2 * HX, 2 * HY, ZT - Z0, align=MIN)
     b -= Pos(-HX + W, YFI, CZ) * Box(2 * (HX - W), 2 * (HY - W), ZT - CZ + 1, align=MIN)            # open top
     for x in XS:                                                                                      # cradles
         b -= Pos(x, YFI, CZ) * Rot(-90, 0, 0) * Cylinder(PD / 2, YBI - YFI, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    # post down to the journal-cap's top (plan F: no tongue over crank 4, the cap holds it)
-    b += Pos(-D["wx1"], CY - 3, ZHP) * Box(2 * D["wx1"], PY1 - (CY - 3), Z0 - ZHP + 0.01, align=MIN)
-    # front tab on drive ear 2, M2 hole (STEEL), lead-in chamfer is the hole's countersink-free top (head seats flat)
-    b += Pos(-TABHW, HSYY - TABHW, ZTB) * Box(2 * TABHW, YFI - (HSYY - TABHW), W, align=MIN)
-    b -= Pos(0, HSYY, ZTB - 1) * Cylinder(HOLE_R, W + 2, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    b -= Pos(0, HSYY, BZ) * Cylinder(CB_R, CB_D + 1, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    # front-bottom notch round drive block 2 / ear 2 (WINDOW), open to the underside: lifts off +z
-    nx = max(E2x1, B2x1) + NOTCH
-    ny, nz = max(E2y1, B2y1) + NOTCH - (YF - 1), ZTB - (Z0 - 1)
-    if min(nx, ny, nz) > 0:                       # at S 1.0 the block may not reach the holder: no notch
-        b -= Pos(-nx, YF - 1, Z0 - 1) * Box(2 * nx, ny, nz, align=MIN)
-    else:
-        print(f"    holder: block-2 notch not cut (nx {nx:.2f}, ny {ny:.2f}, nz {nz:.2f})")
-    # spring seats: a ring on the front wall's inner face holds each spring's Ø7 base (STEEL a side, 0.8 high)
-    for x in XS:
-        b += Pos(x, YFI - 0.01, CZ) * Rot(-90, 0, 0) * (Cylinder(SPR_R0 + F.STEEL.side + SEAT_W, SEAT_H + 0.01, align=(Align.CENTER, Align.CENTER, Align.MIN))
-                                                       - Cylinder(SPR_R0 + F.STEEL.side, SEAT_H + 0.01, align=(Align.CENTER, Align.CENTER, Align.MIN)))
-    # wire slots in the wall tops at x 0: spring bus (front), strip lead (back)
-    for y0 in (YF - 0.5, YBI - 0.5):
-        b -= Pos(-WIRE_W / 2, y0, ZT - WIRE_D) * Box(WIRE_W, W + 1, WIRE_D + 1, align=MIN)
-    # lid snap grooves (x +-LIP_X): both on the OUTER faces, each behind a local pad (wall under the groove >= WALL_MIN); x key notch on the back wall top
-    zc = ZT - LIP_L + 0.4 + BUMP_H / 2
-    for sx in (1, -1):
-        x0, x1 = sx * LIP_X - LIP_W / 2 - F.LOCATOR.side, sx * LIP_X + LIP_W / 2 + F.LOCATOR.side
-        g0, g1 = zc - BUMP_H / 2 - F.LOCATOR.side, zc + BUMP_H / 2 + F.LOCATOR.side
-        if PAD > 0:
-            b += Pos(x0 - PAD_M, YFP, g0 - PAD_M) * Box(x1 - x0 + 2 * PAD_M, PAD + 0.01, ZT - (g0 - PAD_M), align=MIN)
-            b += Pos(x0 - PAD_M, YB - 0.01, g0 - PAD_M) * Box(x1 - x0 + 2 * PAD_M, PAD + 0.01, ZT - (g0 - PAD_M), align=MIN)
-        b -= Pos(x0, YFP, g0) * Box(x1 - x0, GROOVE, g1 - g0, align=MIN)
-        b -= Pos(x0, YBP - GROOVE, g0) * Box(x1 - x0, GROOVE, g1 - g0, align=MIN)
-    b -= Pos(KEY_X - KEY_W / 2, YBI - 0.5, ZT - KEY_H) * Box(KEY_W, W - KEY_END + 0.5, KEY_H + 1, align=MIN)
+    for x in (-PITCH / 2, PITCH / 2):                 # ribs between the columns up to the wall tops: a cell cannot lean on its neighbour
+        rib = Pos(x - PITCH / 2, RIB_Y0, CZ - 0.01) * Box(PITCH, RIB_Y1 - RIB_Y0, ZT - CZ + 0.01, align=MIN)
+        for xc in (x - PITCH / 2, x + PITCH / 2):
+            rib -= Pos(xc - PD / 2 - 0.02, RIB_Y0 - 1, CZ - 1) * Box(PD + 0.04, RIB_Y1 - RIB_Y0 + 2, ZT - CZ + 2, align=MIN)
+        rib -= Pos(x - PITCH / 2, RIB_Y0 + RIB_END0, RIB_CUT_Z) * Box(PITCH, RIB_Y1 - RIB_END1 - RIB_Y0 - RIB_END0, ZT - RIB_CUT_Z + 1, align=MIN)
+        b += rib
+    b -= Pos(-NSX - F.STEEL.side, YFI, CZ - BUS_HZ) * Box(2 * (NSX + F.STEEL.side), RIB_Y0 - YFI, BUS_HZ + 1, align=MIN)   # - bus channel through the cradle ribs
+    b = fixing(b)
+    for y0 in (YF, YBI):                              # front and back walls up to the lid's top: they hold the lid in y
+        b += Pos(-HX, y0, ZT - 0.01) * Box(2 * HX, W, LIDT + 0.01, align=MIN)
+    for x in XS:                                      # each spring's place: a groove in the front wall; the step under it keeps the cell off the bus
+        b -= Pos(x - MARK_W / 2, YFI - MARK_D, MARK_Z0) * Box(MARK_W, MARK_D + 0.01, ZW - MARK_Z0 + 1, align=MIN)
+        b += Pos(x, YFI - 0.01, CZ) * Rot(-90, 0, 0) * Cylinder(PD / 2 + 0.05, STOP_D + 0.01, align=(Align.CENTER, Align.CENTER, Align.MIN)) \
+            - Pos(x - PD, YFI - 1, STOP_Z1) * Box(2 * PD, STOP_D + 2, 2 * PD, align=MIN)
+    # wire slots in the wall tops: - bus lead (front), + strip lead (back)
+    for x0, y0 in zip(WIRE_X, (YF - 0.5, YBI - 0.5)):
+        b -= Pos(x0 - WIRE_W / 2, y0, ZT - WIRE_D) * Box(WIRE_W, W + 1, WIRE_D + LIDT + 1, align=MIN)
+    for sx in (1, -1):                                # ridges along the side walls, the lid's legs hook under them
+        q = [(HX - 0.1, RIDGE_Z - FLAT / 2 - RIDGE), (HX, RIDGE_Z - FLAT / 2 - RIDGE), (HX + RIDGE, RIDGE_Z - FLAT / 2),
+             (HX + RIDGE, RIDGE_Z + FLAT / 2), (HX, RIDGE_Z + FLAT / 2 + LEAD), (HX - 0.1, RIDGE_Z + FLAT / 2 + LEAD)]
+        b += prism_y([(sx * x, z) for x, z in q], YF, YB)
     for bx, bz in ((PLUS, PLUS_T), (PLUS_T, PLUS)):                                            # '+' mark: polarity
-        b -= Pos(-PITCH - bx / 2, YB - PLUS_D, CZ - bz / 2) * Box(bx, PLUS_D + 0.5, bz, align=MIN)
+        b -= Pos(-bx / 2, YB - PLUS_D, CZ - bz / 2) * Box(bx, PLUS_D + 0.5, bz, align=MIN)
     assert len(b.solids()) == 1 and b.is_valid, f"cell-holder: {len(b.solids())} solids"
     return b
 
 def lid():
-    l = Pos(-HX, YF, ZT) * Box(2 * HX, 2 * HY, LIDT, align=MIN)
-    zc = ZT - LIP_L + 0.4 + BUMP_H / 2
+    xo = LIP_X0 + LIP_T
+    l = Pos(-xo, LID_Y0, ZT) * Box(2 * xo, LID_Y1 - LID_Y0, LIDT, align=MIN)
     for sx in (1, -1):
-        x0, x1 = sx * LIP_X - LIP_W / 2, sx * LIP_X + LIP_W / 2
-        yf = YFP - F.LOCATOR.side                                       # front lip's wall-side face: outside the front wall (and its pad), pull tab
-        l += Pos(x0, yf - LIP_T, ZT) * Box(LIP_W, YF - (yf - LIP_T) + 0.01, LIDT, align=MIN)
-        l += Pos(x0, yf - LIP_T, ZT - LIP_L) * Box(LIP_W, LIP_T, LIP_L + 0.01, align=MIN)
-        l += lip_bump(yf, +1, x0, x1, zc)                               # bump toward +y, the back one toward -y: the lid is clamped
-        yb = YBP + F.LOCATOR.side                                       # back lip: outside the back wall (and its pad), pull tab
-        l += Pos(x0, YB, ZT) * Box(LIP_W, yb + LIP_T - YB, LIDT, align=MIN)
-        l += Pos(x0, yb, ZT - LIP_L) * Box(LIP_W, LIP_T, LIP_L + 0.01, align=MIN)
-        l += lip_bump(yb, -1, x0, x1, zc)
-    k0 = KEY_X - KEY_W / 2 + F.LOCATOR.side
-    l += Pos(k0, YBI, ZT - (KEY_H - F.LOCATOR.side)) * Box(KEY_W - 2 * F.LOCATOR.side, W - KEY_END - F.LOCATOR.side, KEY_H - F.LOCATOR.side + 0.01, align=MIN)
+        q = [(xo, ZT + 0.01), (xo, LIP_Z0 + 1 + PULL), (xo + PULL, LIP_Z0 + 1), (xo + PULL, LIP_Z0), (LIP_X0, LIP_Z0), (LIP_X0, BUMP_Z - FLAT / 2 - LEAD), (LIP_X0 - RIDGE, BUMP_Z - FLAT / 2),
+             (LIP_X0 - RIDGE, BUMP_Z + FLAT / 2), (LIP_X0, BUMP_Z + FLAT / 2 + RIDGE), (LIP_X0, ZT - GUSSET), (LIP_X0 - GUSSET, ZT + 0.01)]
+        l += prism_y([(sx * x, z) for x, z in q], LID_Y0, LID_Y0 + LIP_W)      # from the front edge: that is the bed when it prints
+    for x in (-PITCH / 2, PITCH / 2):
+        l += Pos(x - STAY_W / 2, LID_Y0, CZ + BUS_H / 2 + STAY_GAP) * Box(STAY_W, STAY_T, ZT - CZ - BUS_H / 2 - STAY_GAP + 0.01, align=MIN)
+    l = chamfer(l.faces().filter_by(Axis.Y).group_by(Axis.Y)[0].edges(), BED_CH)      # the face at LID_Y0: on the bed
+    assert len(l.solids()) == 1 and l.is_valid, f"cell-lid: {len(l.solids())} solids"
     return l
 
 # ---------------------------------------------------------------- hardware (datasheets)
 def cells():
     out = []
-    for x in XS:                                      # each stack of 2 as one cylinder (two faces touching would not export watertight)
-        out.append(Pos(x, CYC - CELL_H, CZ) * Rot(-90, 0, 0) * Cylinder(CELL_D / 2, 2 * CELL_H, align=(Align.CENTER, Align.CENTER, Align.MIN)))
+    for x in XS:                                      # each stack as one cylinder (two faces touching would not export watertight)
+        out.append(Pos(x, CYC - N_STACK * CELL_H / 2, CZ) * Rot(-90, 0, 0) * Cylinder(CELL_D / 2, N_STACK * CELL_H, align=(Align.CENTER, Align.CENTER, Align.MIN)))
     return Compound(out)
 
 def springs():
+    """the - bus, one piece made on the bench: the 3 springs soldered on a nickel strip that lies on the front wall."""
     y0 = YFI + F.STEEL.side
-    return Compound([Pos(x, y0, CZ) * Rot(-90, 0, 0) * Cone(SPR_R0, SPR_R1, SPR, align=(Align.CENTER, Align.CENTER, Align.MIN)) for x in XS])
+    b = Pos(-NSX, y0, CZ - BUS_H / 2) * Box(2 * NSX, STRIP_T, BUS_H, align=MIN)
+    for x in XS:
+        b += Pos(x, y0 + STRIP_T, CZ) * Rot(-90, 0, 0) * Cone(SPR_R0, SPR_R1, SPR, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    return b
 
 def strip():
     return Pos(-NSX, YBI - F.STEEL.side - STRIP_T, CZ + 0.2) * Box(2 * NSX, STRIP_T, ZT - 0.25 - CZ - 0.2, align=MIN)   # above the cradle ribs (z >= CZ), under the lid
 
 def holder_screw():
-    return Compound([Pos(0, HSYY, BZ - M3_L) * Cylinder(M3_D / 2, M3_L, align=(Align.CENTER, Align.CENTER, Align.MIN)),
-                     Pos(0, HSYY, BZ) * Cylinder(M3_HEAD_D / 2, M3_HEAD_H, align=(Align.CENTER, Align.CENTER, Align.MIN))])
+    up = (Align.CENTER, Align.CENTER, Align.MIN)
+    return Compound([Pos(TX, TY, TABZ1 - M3_L) * Cylinder(M3_D / 2, M3_L, align=up), Pos(TX, TY, TABZ1) * Cylinder(M3_HEAD_D / 2, M3_HEAD_H, align=up)])
 
 # SS12D00G3 slide switch (datasheet): body 8.6 x 3.6 x 3.5, lever 1.5 x 1.5 x 3.0 proud; pins bendable (no volume)
 SW_BODY, SW_LEVER = ss12d00.BODY, ss12d00.LEVER  # (x, y, z): y along the lever, out through the body's back wall
@@ -266,4 +235,4 @@ def write_all(names=None, fine=False):
 if __name__ == "__main__":
     a = B.part_args(__doc__, {**PARTS, **HARDWARE})
     write_all(a.part, a.fine)
-    print(f"snap lip strain {EPS_SNAP * 100:.2f} %, post foot z {ZHP:.2f}, tab z {ZTB:.2f}, M3 y {HSYY:.2f}, notch to y {max(E2y1, B2y1) + NOTCH:.2f}")
+    print(f"snap leg strain {EPS_SNAP * 100:.2f} %, box y {YF:.2f}..{YB:.2f}, foot on z {D['CAP_TOP']:.2f}, tab on z {ZTB:.2f}")

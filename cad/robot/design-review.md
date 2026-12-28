@@ -73,7 +73,12 @@ Items and what was done:
 5. Stale comment: the leg snap's «ring bends partly across the layers» now applies to leg 2 only (legs 3/7 at -130).
 6. This entry (item 5 of the review).
 
+7. New train, pre-print, 2026-12-28 (design-reviewer: opus, then sonnet on the changes): APPROVE for the yellow plate without cell holder and lid. The
+   leg-post failure was the simulator's (datasheet §0 (6)). First tries on the print: gear on key (`fits.KEY`, assumed) and leg on the new pin.
+
 WARN groups explained:
+- New train, check 6 thin uprights: the spine's walls and both caps' tongues (4-8 mm², 3-5 mm tall): held by the part they slide into; the risk is in
+  the hand, taking brim and support off (the manual says how to hold them). Crank gear × crank: assumed fit, tried on the bench before anything is cut.
 - Check 1: thin-surface mesh chord noise; check 18 (nozzle) clean.
 - Check 2: coarse gaps between fixed parts (n20 × cheek 0.10, body × switch 0.20).
 - Check 6 thin uprights: spine, cranks, cap, holder explained before; base slivers 0.1-0.3 mm² at new places at 50°, body

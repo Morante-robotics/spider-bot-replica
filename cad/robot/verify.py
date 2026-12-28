@@ -181,6 +181,14 @@ SECTION_MIN += [{"part": "base", "origin": [0.0, 0.0, 0.0], "axis": [0.0, 0.0, 1
 for _sx, _xy, _d in JT.front_xy(SH):
     SECTION_MIN += [{"part": "base", "origin": [float(_xy[0]), float(_xy[1]), 0.0], "axis": [0.0, 0.0, 1.0], "s0": 12.1, "s1": 12.8, "min": 8.0,
                      "why": f"front screw boss {'+x' if _sx > 0 else '-x'} (Ø8.4) above the wall, printed at 50 deg"}]
+import power as _PWT, drive as _DS   # a hand on the holder bends its front wall under the tab; a leg pulled askew bends its pin at the groove
+_tw = _PWT.TAB_X[1] - _PWT.TAB_X[0]
+SECTION_MIN += [{"part": "cell-holder", "origin": [sum(_PWT.TAB_X) / 2, _PWT.YF + _PWT.W / 2, 0.0], "axis": [0.0, 0.0, 1.0], "s0": _PWT.ZW + 0.3, "s1": _PWT.ZW + 0.8, "min": 20.0,
+                 "why": f"the holder's front wall raised to its tab ({_tw:.1f} x {_PWT.W:.1f})"},
+                {"part": "cell-holder", "origin": [0.0, _PWT.YF - 0.06, _PWT.ZTB + 1.0], "axis": [0.0, 1.0, 0.0], "s0": -0.05, "s1": 0.05, "min": 20.0,
+                 "why": f"the tab's root ({_tw:.1f} x {_PWT.W:.1f})"}]
+SECTION_MIN += [{"part": f"crank-{k % 4 + 1}", "origin": [0.0, *[float(v) for v in SH.A_ALL[k, 0][1:3]]], "axis": [1.0 if k < 4 else -1.0, 0.0, 0.0],
+                 "s0": SH.snap_groove(k % 4)[0] + 0.2, "s1": SH.snap_groove(k % 4)[1] - 0.2, "min": 8.0, "why": f"pin of leg {k} at its groove (neck r {_DS.NECK_R})"} for k in range(8)]
 # post under a hand estimate (cad-fixer 2026-12-18; legguide post sections z 13.9: area 18.3 mm2, Z 15.2 mm3): 20 N sideways at the lands (lever ~14.6 to
 # the mouth: 292 N mm) + 9.1 N pull from the screw: 19.7 MPa; Bambu PLA allow 39 MPa in-plane (SF 2.0), 19.5 across layers (SF 1.0): the plater lays the post on its flat
 POST_LOAD = {"side_N": 20.0, "up_N": 9.1, "lever_mm": 14.6, "sigma_MPa": 19.7, "sf_in_plane": 2.0, "sf_across_layers": 1.0}
@@ -213,13 +221,13 @@ ASSEMBLY += [(n, [0, 0, -1], {"note": "robot on its back on a folded cloth, legs
 # the builder's text of each MARKS line for the manual (rh kit --manual): the robot's right is +x, front is -y; no axis names here
 _IDL = ("idler-1", "idler-2", "idler-3")
 MARK_TEXT = {"en": {"body": "put the body on with the cranks at pose 12",
-                    **{f"crank-{i}": f"{i} dot{'s' if i > 1 else ''} on the hub on the robot's right side: it is crank {i}. Its gear is printed at the crank's phase, so set the crank at pose 0" for i in range(1, 5)},
-                    **{n: "any tooth: the cranks' phases are printed in their gears, so the idler meshes as it drops in at pose 0" for n in _IDL},
-                    "transfer": "any tooth (it meshes idler 2 and the pinion as it goes in)", "pinion": "any tooth",
-                    "journal-cap": "it goes on one way: lug 3 on the robot's left side over idler hole 3, the 8 tongues in the 4 slots",
-                    "motor-u": "it goes on one way: its lugs over idler holes 1 and 2 on the left wall, the U over the cap",
-                    "transfer-cheek": "it goes on one way: the arm on the right side of the big gear, the roof over the motor holder, the sleeve round the motor's tail",
-                    "cell-lid": "keyed: the back lips over the back wall and the key in the back notch (it goes on one way)",
+                    **{f"crank-{i}": f"{i} dot{'s' if i > 1 else ''} on the web on the robot's right side: it is crank {i}" for i in range(1, 5)},
+                    **{n: "any tooth: it drops in with the pins of its two cranks level; its ring side to the left" for n in _IDL},
+                    **{f"crank-gear-{i}": f"{i} dot{'s' if i > 1 else ''} beside the key: it goes on crank {i} only, dots on the same side as the crank's" for i in range(1, 5)},
+                    "pinion": "any tooth; its disc towards the gearbox",
+                    "front-cap": "the cap with no groove on top", "rear-cap": "the cap with a groove on top; the groove goes to the back",
+                    "motor-holder": "it goes on one way: the flange towards the shaft, the feet down over idler 2's screw head",
+                    "cell-lid": "legs and the two stays under the lid go to the front, over the springs (turned round it does not shut); to open, pull the two leg ends outward, never lift the lid",
                     "ag13-cells": "the + face toward the nickel strip (the back); a + is engraved on the holder's back wall"}}
 SUBASSEMBLY[("body", "ss12d00-switch", "leds")] = {"en": "body with its switch and LEDs"}
 # the filament each printed part is made of (print/README.md: blue base and leg posts; yellow mechanism, cell holder and lid; red body and legs)
@@ -290,11 +298,9 @@ def _leg_except():
 import drive as _DC
 MINIMUMS = dict(MINIMUMS or {"module": 1.0, "mark": 3.0}, parts=list((MINIMUMS or {}).get("parts", [])) + LEGS, wall=fits.WALL_MIN,
                 **{"except": list((MINIMUMS or {}).get("except", [])) + _leg_except() + [
-                    {"part": "spine", "box": [[-5.0, 27.5, 15.0], [5.0, 33.5, 26.5]],
-                     "why": "the two +y upright stubs (section 7.4 mm² lower, 2.0 x 3.2 top 2.7 mm tall): 59 % of Ø4; the spine set is lowered past the base's rear lip, which blocks growth over +1.5 (2.1 blocked); Morante 2026-11-28: «Opción 1»"}] + [
-                    {"part": "transfer-cheek", "box": [[float(_DC.SL_X0), float(_DC.MC[0] + sy * _DC.RIB_Y - _DC.RIB_W / 2 - 0.05), float(_DC.RIB_Z - 0.05)],
-                                                       [float(_DC.UX1), float(_DC.MC[0] + sy * _DC.RIB_Y + _DC.RIB_W / 2 + 0.05), float(_DC.UZ1 + 0.05)]],
-                     "why": "snug rib RIB_W 1.0, one LAYER high under the roof: it only takes up the motor's 0.1"} for sy in (-1, 1)]})
+                    {"part": "spine", "box": [[-5.5, min(y0, y1) - 0.1, _DC.Oz], [5.5, max(y0, y1) + 0.1, _DC.FINGER_Z + 0.1]],
+                     "why": f"the walls' {n} ends beside slot {k}: 2.0 x {abs(y1 - y0):.2f}, only {_DC.FINGER_Z - _DC.Oz:.0f} tall over the slot's middle, 10 N by hand asserted in drive_verify.finger_safety"}
+                    for n, k, y0, y1 in (("front", 1, _DC.Y0, _DC.Oy[0] - _DC.SLW), ("rear", 4, _DC.Oy[3] + _DC.SLW, _DC.Y1))]})
 
 # designed features fused into a part must be in its solid (cad_verify check 15): the front snap ribs (base), fingers and hooks (body), from
 # shells.snap_boxes (the same numbers the parts are built from; STL frame = robot frame)
@@ -354,7 +360,7 @@ NOZZLE = {"min": 0.4, "area": 5.0}
 # every SECTION_MIN plane, and FEA of each leg's tube -> rod -> arm junction (legs 4-7 mirror 0-3)
 from robotics_harness.cad import strength as ST
 from cad.cots import n20 as _N20
-import drive as _D
+import drive as _D, power as _PWS
 def _leg_hoop(i):
     """unit direction of the leg snap's hoop stress opposite its slit (the C-ring's most bent fibre), leg frame
     (shells._leg_right: the slit on the side away from the arm, radial rh about the cone axis c)."""
@@ -372,10 +378,10 @@ _PO = lambda n: _LEG_ORIENT.get(n, PRINT_ORIENT.get(n))
 _BODY_UP = ST.cos_to([0, 0, 1.0], ST.print_up(_PO("body")))      # the front fingers hang along z: printed rim up, across the layers
 try:
     import power as _PW
-    _LID = [{"name": "cell lid lips", "parts": ["cell-lid"], "kind": "cantilever", "cal": None,
+    _LID = [{"name": "cell lid legs", "parts": ["cell-lid"], "kind": "cantilever", "cal": None,
              "cos_up": ST.cos_to([0, 0, 1.0], ST.print_up(_PO("cell-lid"))),
-             "geom": {"t": _PW.LIP_T, "length": _PW.LIP_L, "deflection": _PW.BUMP - fits.LOCATOR.side},
-             "why": "lip bends over its bump (power.py EPS_SNAP); coupon c12 could not test it"}] if "cell-lid" in PARTS else []
+             "geom": {"t": _PW.LIP_T, "length": _PW.LIP_L, "deflection": _PW.HOOK},
+             "why": "leg bends out over the holder's ridge (power.py EPS_SNAP); printed on its side, it bends along the layers"}] if "cell-lid" in PARTS else []
 except ModuleNotFoundError as e:
     if e.name != "power": raise
     _LID = []
@@ -396,8 +402,7 @@ STRENGTH = {
                "geom": {"t": JT.FING_T, "length": SH.FING_Z0 - JT.FOOT_Z1, "deflection": _FING_DEFL},
                "why": "coupon c15 (the real finger, 2.0 x 7.14, 0.33 %, printed roof-down like the body: it bends across the layers) went on twice, held 2 kg and 10 N (fits.SNAP_CAL)"},
               *_LID],
-    "gears": {"torque": ST.Value(_N20.STALL_TORQUE, "assumed", _N20.TORQUE_SOURCE), "driver": "pinion", "ratio": _D.RATIO,
-              "module": _D.M, "normal_torque": ST.Value(_N20.WALK_TORQUE, "assumed", "datasheet robot «Motor»")},
+    # the gears are not here: Lewis's table starts at 10 teeth, these have 8 and 9 and roots cut by their partners (drive_verify.tooth_safety asserts them)
     "hand": True,
     "orient": _LEG_ORIENT,
     "fea": [{"part": LEGS[i], "step": f"out/{LEGS[i]}.step", "origin": SECTION_MIN[2 * i]["origin"], "axis": SECTION_MIN[2 * i]["axis"],
@@ -407,8 +412,12 @@ STRENGTH = {
 
 # ---- check 21 «walk» (rh walk, MuJoCo; the model is rh mjcf's): the mechanism and the estimates
 import drive as _DR
+import power as _PW
 from cad.cots import ag13 as _ag13, jst_xh as _jst, led5 as _led5, m3 as _m3, n20 as _n20, ss12d00 as _ss
 _STEEL = (_m3.DENSITY, "estimated: modelled volume x steel 7.85 g/cm³ (cad/cots/m3.py)")
+# the motor on the holder's cells, not on a firm 3 V: 3 V behind the cells' resistance. The walk takes the hungry motor
+# (0.67 A stalled: the least torque left), the teeth the frugal one (0.17 A: the most)
+_STALL, _RPM = _n20.line(_PW.SUPPLY_V, _PW.SUPPLY_OHMS, _n20.STALL_AMPS[1])
 WALK = {
     # the walking turn: about +x, i.e. motion.py's crank angle FALLS (pose 23, 22, ...): the other way the robot walks
     # backwards (+Y), 26 mm a turn (walk.py --reverse, 2026-12-18). Seen from the robot's right side the cranks turn
@@ -417,24 +426,24 @@ WALK = {
     "axis": [1.0, 0.0, 0.0],
     "forward": [0.0, -1.0, 0.0],           # cad/README.md: forward = -Y
     "cranks": {f"crank-{i + 1}": {"centre": _DR.CENTRE[f"crank-{i + 1}"]} for i in range(4)},
-    "gears": {**{n: {"centre": _DR.CENTRE[n], "ratio": _DR.RATIO[n]} for n in ("idler-1", "idler-2", "idler-3", "transfer")},
+    "gears": {**{n: {"centre": _DR.CENTRE[n], "ratio": _DR.RATIO[n]} for n in ("idler-1", "idler-2", "idler-3", *(f"crank-gear-{i + 1}" for i in range(4)))},
               "pinion": {"centre": _DR.CENTRE["pinion"], "ratio": _DR.RATIO["pinion"], "with": ["n20-shaft"]}},
     "legs": {n: {"pivot": SH.FE.PIV[k], "pin": SH.FE.A_ALL[k, 0], "crank": f"crank-{k % 4 + 1}", "pose0": SH.leg_frame(k, 0)}
              for k, n in enumerate(LEGS)},
-    "motor": {"part": "pinion", "stall": _n20.STALL_TORQUE, "free_rpm": _n20.FREE_RPM, "rotor": _n20.ROTOR_INERTIA,
-              "gearbox": _n20.GEARBOX, "source": f"{_n20.TORQUE_SOURCE}; free speed {_n20.FREE_RPM:g} rpm (listings)"},
-    "mass": {"n20-motor": (_n20.MASS, _n20.MASS_SOURCE), "ag13-cells": (6 * _ag13.MASS, "6 x " + _ag13.MASS_SOURCE),
+    "motor": {"part": "pinion", "stall": _STALL, "free_rpm": _RPM, "rotor": _n20.ROTOR_INERTIA,
+              "gearbox": _n20.GEARBOX, "source": f"{_n20.TORQUE_SOURCE}; free speed {_n20.FREE_RPM:g} rpm at 3 V (listings); on {_PW.SUPPLY_V:g} V behind {_PW.SUPPLY_OHMS:g} ohm, motor {_n20.STALL_AMPS[1]:g} A stalled"},
+    "mass": {"n20-motor": (_n20.MASS, _n20.MASS_SOURCE), "ag13-cells": (_PW.N_CELLS * _ag13.MASS, f"{_PW.N_CELLS} x " + _ag13.MASS_SOURCE),
              "ss12d00-switch": (_ss.MASS, _ss.MASS_SOURCE), "leds": (2 * _led5.MASS, "2 x " + _led5.MASS_SOURCE),
              "jst-xh": (_jst.MASS, _jst.MASS_SOURCE)},
-    "density": {"post-screw": _STEEL, "axle-": _STEEL, "transfer-pin": _STEEL, "strap-screw": _STEEL, "keel-": _STEEL,
+    "density": {"post-screw": _STEEL, "axle-": _STEEL, "motor-screw-": _STEEL, "front-screw-": _STEEL, "keel-": _STEEL,
                 "holder-screw": _STEEL, "n20-shaft": _STEEL, "cell-springs": _STEEL,
                 "nickel-strip": (8.9e-3, "estimated: modelled volume x nickel 8.9 g/cm³")},
-    "sliced": ["print/robot/robot-red-1.3mf", "print/robot/robot-red-2.3mf", "print/robot/robot-yellow.3mf",
-               "print/robot/robot-blue.3mf"],      # printed parts weigh what the slicer lays down (rh mjcf: mjcf.sliced)
+    "sliced": ["print/robot/robot-red-1.3mf", "print/robot/robot-red-2.3mf", "print/robot/robot-yellow.3mf", "print/robot/robot-blue.3mf"],   # printed parts
+    # weigh what the slicer lays down (rh mjcf: mjcf.sliced); the yellow plate is the new train's (2026-12-28)
     "extra_mass": {"wires": (2.0, "estimated: ~30 cm of thin leads and solder, not weighed")},
     "extra_at": [0.0, 0.0, 30.0],          # the leads lie round the cell holder (robot frame, mm)
     "friction": 0.35,                      # mjcf.MU_TABLE: PLA on a table, estimated
-    "train_efficiency": 0.7,               # printed spur train, 4 meshes to the far crank (estimated 0.9 a mesh); not modelled in the sim
+    "train_efficiency": 0.7,               # printed train, 4 meshes to the far crank (estimated 0.9 a mesh, greased); not modelled in the sim
     "seconds": 4.0, "settle": 0.4,         # simulated time; the motor starts after `settle` s on the floor
     "scale": SH.FE.S,                      # robot scale vs jenscolt (sim/toy_leg_3d.py works at 1.2)
     # the walk's yardstick: sim/toy_leg_3d.py measure() on its CAD geometry (toy_leg_3d_rows_cad.json[0]), 2 x stride x
@@ -446,15 +455,22 @@ WALK = {
 # and they spun about their crank pins, while check 21's ideal pivot held them; here each leg keeps only its crank pin
 # and what touches it. The front screws are rigid in the model: how their thread grips the plastic is c15's (thread).
 _BODY_GROUND = ["base", *FSCREWS]
+# each leg tilts on its crank pin as it walks (its bore is a cone, shells.CONE_FLARE): free tilt from the cone's axis measured on the exported
+# STLs, the least of 12 directions (cad/train/probes/pin_tilt.py, 2026-12-28)
+_FREE_TILT = [12.0, 11.0, 11.0, 13.5]
+_TILT = {n: {"axis": (np.asarray(WALK["legs"][n]["pose0"], float)[:3, :3] @ (np.asarray(SH.CONE_AXIS[k % 4], float) * [1.0 if k < 4 else -1.0, 1.0, 1.0])).tolist(),
+             "deg": _FREE_TILT[k % 4]} for k, n in enumerate(LEGS)}
 SIM = {"scenarios": [
     {"name": "legs guided while walking", "why": "each leg's post holds its line through the pivot (g5 test 3)",
-     "walk": {"release": LEGS, "guides": {n: [POSTS[k]] for k, n in enumerate(LEGS)}, "pin_mm": 3.0},
-     "seconds": 2.0, "limit": {"turn_deg": 10},
-     "accepted": {"leg-3": "Morante, 2026-12-21: the 10° limit stays, judged at the first walk"}},
+     "walk": {"release": LEGS, "guides": {n: [POSTS[k]] for k, n in enumerate(LEGS)}, "pin_tilt": _TILT},
+     "seconds": 1.4, "budget_s": 3000.0, "limit": {"turn_deg": 10},      # one crank turn after the 0.4 s of settling
+     "accepted": {"leg-3": "Morante, 2026-12-21: the 10° limit stays, judged at the first walk",
+                  "leg-7": "Morante, 2026-12-28: as leg 3, its twin, judged at the first walk"}},
     {"name": "corner legs as built", "why": "legs 0 and 3 held by their post, the body and the base together",
      "walk": {"release": ["leg-0", "leg-3"],
-              "guides": {"leg-0": ["leg-post-0", "body", "base"], "leg-3": ["leg-post-3", "body", "base"]}},
-     "seconds": 2.0, "limit": {"turn_deg": 10},
+              "guides": {"leg-0": ["leg-post-0", "body", "base"], "leg-3": ["leg-post-3", "body", "base"]},
+              "pin_tilt": {n: _TILT[n] for n in ("leg-0", "leg-3")}},
+     "seconds": 1.4, "budget_s": 3000.0, "limit": {"turn_deg": 10},      # one crank turn after the 0.4 s of settling
      "accepted": {"leg-3": "Morante, 2026-12-21: the 10° limit stays, judged at the first walk"}},
     {"name": "body on the base, upside down", "why": "pins, hooks and front screws keep it on (c14, c15)",
      "free": ["body"], "ground": _BODY_GROUND, "gravity": [0, 0, 1], "seconds": 0.6,

@@ -39,7 +39,12 @@
    "source": "S 1.0, layout from the retired fit check, now cad/robot/layout.py: legs 1-2 and 5-6 overlap 0.93 mm; concept approved at 0.70 (Morante, 2026-11-21: «Ok»)"
   },
   "back_sheet_pocket": {
-   "value": [3.0, 17.2, 10.0, 23.7],
+   "value": [
+    3.0,
+    17.2,
+    10.0,
+    23.7
+   ],
    "unit": "mm outward (radial), |x| <=, z0, z1 (robot mm), cup with fits.WALL_MIN walls",
    "source": "S 1.0 n1: legs 3/7 overlap the base's back sheet 0.62 mm over 24 poses; the leg sweep (coarse STL, 24 poses) comes within MOVING_PATH of the sheet's inner face by at most 2.95 mm at |x| 7.0-16.7, z 10.5-23.2 (crank 4: 0.85); depth 2.95 rounded up to 3.0, extents + MOVING_PATH; pocket concept approved at 0.70 (Morante, 2026-11-21: «Tu recomendación»)"
   },
@@ -121,7 +126,29 @@
   {
    "name": "cad_verify",
    "kind": "cad_verify",
-   "spec": "verify.py"
+   "spec": "verify.py",
+   "timeout": 7200
+  },
+  {
+   "name": "facts",
+   "kind": "command",
+   "cmd": "{root}/.venv/bin/python {ws}/facts.py",
+   "fail_regex": "^FAIL",
+   "timeout": 600
+  },
+  {
+   "name": "gears-first",
+   "kind": "command",
+   "cmd": "{root}/.venv/bin/python -B {root}/cad/train/probes/random_trains.py",
+   "fail_regex": "^B random trains: FAIL",
+   "timeout": 1500
+  },
+  {
+   "name": "gears-spare",
+   "kind": "command",
+   "cmd": "GEARS=spare {root}/.venv/bin/python -B {root}/cad/train/probes/random_trains.py",
+   "fail_regex": "^B random trains: FAIL",
+   "timeout": 1500
   }
  ],
  "views": {

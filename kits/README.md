@@ -6,6 +6,8 @@
 **[open it](https://morante-robotics.github.io/spider-bot-replica/kits/assembly-manual/manual.html)**. What to print
 (the plates of [`print/robot/`](../print/robot/)), every part and screw, one picture per assembly step with what to do
 and how to know it is right, when to solder, the wiring and the first run.
+It is for the drive train of 2026-12-28 (not printed yet): with the old robot, print only the yellow plate and take it
+apart only after the new train passes its bench tests.
 
 `notes.json` holds the text, written by hand; the page and its pictures are made from the CAD by:
 
@@ -35,3 +37,4 @@ A new step kit (a coupon or a test the manual does not cover) goes in `kits/<NN-
 |---|---|
 | [05-c14-joint](https://morante-robotics.github.io/spider-bot-replica/kits/05-c14-joint/kit.html) | Coupon c14: body-base joint (5 tests on the real joint cut as rings; the coupon is retired, the page stays as printed) |
 | [06-c15-g5](https://morante-robotics.github.io/spider-bot-replica/kits/06-c15-g5/kit.html) | Coupons c15 + g5: joint front (7 tests) and leg guide (8 tests), plus motor, spring and screw-head measures |
+| [07-jam-diagnosis](https://morante-robotics.github.io/spider-bot-replica/kits/07-jam-diagnosis/kit.html) | Nothing to print: tests to find why the robot jerks and jams (supply, motor clamp, leg posts, gear train, cells and springs) |

@@ -14,7 +14,6 @@ engraved (or edge notches where a face is too thin), flat, no support. Print tab
   c9-leg-window   leg neck in an open-top window, 3 widths (fits.LEG_OPEN / MOVING_PATH)
   c10-dshaft      pinion D-bore on the motor's D-shaft (fits.DSHAFT), 3 bores
   c11-snap        body <-> base front snap: finger + hook on the base's rib (fits.PRESS), 3 rib depths
-  c12-cell-lid    cell lid lip bump in the holder's groove (power.py, fits.PRESS), 3 bump heights
 
 Frame: each part in its print position, z = 0 is the bed.
     uv run python build.py [--part c1-leg-snap] [--fine]
@@ -33,7 +32,8 @@ from robotics_harness.cad import build as B  # noqa: E402
 from robotics_harness.core import timebudget  # noqa: E402
 from cad import fits as F  # noqa: E402
 import shells as SH  # noqa: E402   (the robot's numbers: read, never copied)
-import drive as D  # noqa: E402
+sys.path.append(os.path.join(HERE, "..", "train"))
+import old_drive as D  # noqa: E402   (the train the printed coupons were cut from, frozen 2026-12-28)
 
 OUT = os.path.join(HERE, "out")
 
@@ -354,68 +354,10 @@ def c11_snap():
     return compound(wall, Pos(0, -(fl + GRIP_LEN) - PIECE_GAP, 0) * finger)
 
 
-# ---------------------------------------------------------------- c12: cell lid <-> cell-holder front wall (power.py lips)
-import power as PW  # noqa: E402
-
-LIP_STEPS = [PW.BUMP - 0.1, PW.BUMP, PW.BUMP + 0.1]    # bump proud of the lip: engagement 0.1 / 0.2 / 0.3 past the LOCATOR gap
-WALL_V = PW.LIP_L + 4.0
-
-
 def _prism_x(pts, x0, x1):
     """polygon in (print y, print z) extruded along x from x0 to x1."""
-    # dir given: a clockwise polygon flips the face normal and the prism went to x0 - (x1 - x0) .. x0 (c12's bump stood
-    # beside the lip, 2026-11-28)
+    # dir given: a clockwise polygon flips the face normal and the prism went to x0 - (x1 - x0) .. x0 (2026-11-28)
     return extrude(Plane(origin=(x0, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0)) * Polygon(*pts, align=None), amount=x1 - x0, dir=(1, 0, 0))
-
-
-# v3: a thin x-slice of the real holder and lid (power.py), y measured from the front wall's outer face YF. BOTH lips OUTSIDE their
-# wall (grooves on the outer faces, each behind its local pad), bumps opposing (front +y, back -y): the lid is clamped between them,
-# a 0.2 shift frees at most one. Nothing between the walls. The wall piece prints STANDING (grooves on vertical faces); lids flat.
-Y_FI = PW.YFI - PW.YF                                  # front wall's inner face (= PW.W)
-Y_BI, Y_B = PW.YBI - PW.YF, PW.YB - PW.YF              # back wall's inner / outer face
-Y_FP, Y_BP = PW.YFP - PW.YF, PW.YBP - PW.YF            # outer faces at the pads (front -PAD, back Y_B + PAD)
-WALL_H = PW.LIP_L + 3.0                                # wall height above the base plate (the robot's wall is taller)
-SLICE_W = PW.LIP_W + 2 * F.LOCATOR.side + 2 * PW.PAD_M + 8.0   # x width of the wall piece
-LID_W = PW.LIP_W + 4.0
-YS = -Y_FP + PW.LIP_T + F.LOCATOR.side                 # shift of all y so the front lip's outer face is at 0 (print y >= 0)
-
-
-def _lid_piece(bump, label):
-    lw, lt = PW.LIP_W, PW.LIDT
-    yf = YS + Y_FP - F.LOCATOR.side                        # front lip's wall-side face (lip spans yf - LIP_T .. yf, bump +y)
-    yb = YS + Y_BP + F.LOCATOR.side                        # back lip's wall-side face (lip spans yb .. yb + LIP_T, bump -y)
-    plate = box(-LID_W / 2, yf - PW.LIP_T, 0, LID_W / 2, yb + PW.LIP_T, lt)
-    zc = lt + PW.LIP_L - 0.4 - PW.BUMP_H / 2           # bump centre: 0.4 + half under the lip's tip (power.zc, mirrored)
-    hh = PW.BUMP_H / 2
-    out = plate
-    for y0, sgn, ylo in ((yf, +1, yf - PW.LIP_T), (yb, -1, yb)):
-        out = out + box(-lw / 2, ylo, lt - 0.01, lw / 2, ylo + PW.LIP_T, lt + PW.LIP_L)
-        yo = y0 - sgn * 0.1
-        out = out + _prism_x([(yo, zc - hh), (y0, zc - hh), (y0 + sgn * bump, zc - hh + bump), (y0 + sgn * bump, zc + hh - bump), (y0, zc + hh), (yo, zc + hh)],
-                             -lw / 2, lw / 2)
-    return out - digits(label, 0, 0.5 * (yf + yb), lt, depth=0.4)
-
-
-def c12_cell_lid():
-    lw = PW.LIP_W + 2 * F.LOCATOR.side
-    hw = SLICE_W / 2
-    ztop = PW.W + WALL_H                                # wall top = lid underside when seated; base plate PW.W thick
-    yf0, yfi, yb0, ybi = YS, YS + Y_FI, YS + Y_B, YS + Y_BI    # front outer / inner, back outer / inner (no pad)
-    base = box(-hw, yf0 - PW.PAD, 0, hw, yb0 + PW.PAD, PW.W)
-    front = box(-hw, yf0, 0, hw, yfi, ztop)
-    back = box(-hw, ybi, 0, hw, yb0, ztop)
-    zc = ztop - PW.LIP_L + 0.4 + PW.BUMP_H / 2
-    g0, g1 = zc - PW.BUMP_H / 2 - F.LOCATOR.side, zc + PW.BUMP_H / 2 + F.LOCATOR.side
-    pw_ = lw / 2 + PW.PAD_M
-    wall = base + front + back
-    wall = wall + box(-pw_, yf0 - PW.PAD, g0 - PW.PAD_M, pw_, yf0 + 0.01, ztop)          # front pad, outer face
-    wall = wall + box(-pw_, yb0 - 0.01, g0 - PW.PAD_M, pw_, yb0 + PW.PAD, ztop)           # back pad, outer face
-    wall = wall - box(-lw / 2, yf0 - PW.PAD, g0, lw / 2, yf0 - PW.PAD + PW.GROOVE, g1)    # front groove, on the pad's outer face
-    wall = wall - box(-lw / 2, yb0 + PW.PAD - PW.GROOVE, g0, lw / 2, yb0 + PW.PAD + 0.01, g1)   # back groove
-    y_lid = yb0 + PW.PAD + PIECE_GAP + 0.5               # lid pieces start (their local y 0 = front lip's outer face) behind the wall piece
-    pw = LID_W + PIECE_GAP
-    pieces = [wall] + [Pos((i - 1) * pw, y_lid, 0) * _lid_piece(b, str(i + 1)) for i, b in enumerate(LIP_STEPS)]
-    return compound(*pieces)
 
 
 # ---------------------------------------------------------------- the robot's own parts, cut (c15 reads them)
@@ -628,7 +570,7 @@ def g5_stub():
 PARTS = {"c1-leg-snap": c1_leg_snap, "c2-motor-seat": c2_motor_seat, "c3-gear-tip": c3_gear_tip, "c4-pilots": c4_pilots,
          "c5-seats": c5_seats, "c6-marks": c6_marks, "c7-leg-turn": c7_leg_turn, "c8-neighbour": c8_neighbour,
          "c9-leg-window": c9_leg_window, "c10-dshaft": c10_dshaft,
-         "c11-snap": c11_snap, "c12-cell-lid": c12_cell_lid,
+         "c11-snap": c11_snap,
          "c15-front": c15_front, "g5-guide": g5_guide, "g5-stub": g5_stub}
 
 

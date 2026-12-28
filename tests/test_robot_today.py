@@ -30,7 +30,7 @@ def test_robot_strength_today():
     rep = CV.Report()
     S.check(spec, meshes, rep, fea=False, spec_dir=os.path.dirname(spec_path))
     assert rep.fails == 0, "\n".join(ln for ln in rep.lines if "FAIL" in ln)
-    assert any("snap leg tube" in ln for ln in rep.lines) and any("gear crank-1" in ln for ln in rep.lines)
+    assert any("snap leg tube" in ln for ln in rep.lines)
 
 
 def test_drive_bed_chamfer_today():

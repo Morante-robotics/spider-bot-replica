@@ -18,7 +18,7 @@ if os.environ.get("COUPON_PARTS"):      # e.g. COUPON_PARTS=c15-front,g5-guide: 
     NAMES = [n for n in NAMES if n in os.environ["COUPON_PARTS"].split(",")]
 # loose pieces per coupon (a pin plate + 3 tubes, a stand-in + 3 U's, one gear pair + the plate...): bodies is that count, on purpose
 BODIES = {"c1-leg-snap": 5, "c2-motor-seat": 4, "c3-gear-tip": 3, "c4-pilots": 2, "c5-seats": 2, "c6-marks": 3,
-          "c7-leg-turn": 4, "c8-neighbour": 6, "c9-leg-window": 2, "c10-dshaft": 3, "c11-snap": 2, "c12-cell-lid": 4,
+          "c7-leg-turn": 4, "c8-neighbour": 6, "c9-leg-window": 2, "c10-dshaft": 3, "c11-snap": 2,
           "c15-front": 2, "g5-guide": 6, "g5-stub": 1}   # c15: body piece, base piece; g5: right cup, left cup, 2 posts, leg stub, number tag
 PARTS = {n: {"stl": f"out/{n}.stl", "bench": True, "bodies": BODIES[n]} for n in NAMES}
 PARTS[NAMES[0]]["fixed"] = True
@@ -41,7 +41,6 @@ LABELS = {"en": {"c1-leg-snap": "leg snap coupon", "c2-motor-seat": "motor seat 
                  "c5-seats": "head seat coupon", "c6-marks": "engraved numbers coupon",
                  "c7-leg-turn": "leg-on-pin turning coupon", "c8-neighbour": "neighbour gap coupon",
                  "c9-leg-window": "leg window coupon", "c10-dshaft": "D-shaft coupon", "c11-snap": "body-on-base snap coupon",
-                 "c12-cell-lid": "cell lid coupon",
                  "c15-front": "front joint coupon (hooks and screws)", "g5-guide": "leg guide coupon (post, cup, slot)",
                  "g5-stub": "leg stub with its slot (alone)"}}
 MEASURE = []

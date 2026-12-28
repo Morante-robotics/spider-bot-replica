@@ -1,0 +1,114 @@
+{
+ "design": "train",
+ "level": "N2",
+ "purpose": "New gear train of the Spider-Bot, same envelope: the N20 drives idler 2 directly (no double gear), bigger teeth that cannot wedge, legs that come off without breaking a crank. Replaces the drive parts of cad/robot/drive.py (spine, cranks, idlers, pinion, journal cap, motor holder, motor clamp) and moves the unprinted cell holder's fixing (cad/robot/power.py).",
+ "pass_criterion": "With no leg on, the assembled train turns by hand with a fingertip on a gear, 3 full crank turns each way, with no hard stretch and no sanding of shafts; then the motor turns it at 3 V in the air without a jerk; only then the legs go on",
+ "must_have": [
+  "the printed legs, leg posts, body and base stay as they are (red and blue parts are not reprinted): crank centres, crank pins' place, throw and phases, keel seats and the legs' motion unchanged",
+  "no gear pair wedges at the worst case together: both axes' full play towards each other, teeth printed fatter (state the value and its source) and centre error; and none loses contact with the play the other way (contact ratio stays above 1)",
+  "every moving part clears every fixed part by more than the sum of the plays of its joints, not by MIN_GAP only (cranks 1-3 passed 0.20 from motor-u with 0.25 of journal play)",
+  "no support and no bed face on gear teeth, the cranks' included (now printed lying down, support under the teeth)",
+  "a leg goes on and comes off its crank by hand without breaking the crank or the leg, at least 5 times",
+  "the motor drives the train without the double gear (Morante, 2026-12-28); the motor held in all 6 directions, its shaft or pinion supported so that it cannot tilt",
+  "the train is assembled and tried by hand on the bench as one unit, motor out, before any leg goes on; every part comes apart again with a hex key",
+  "crank torque at 3 V not below today's; stalled teeth checked on the holder's cells (n20.line)",
+  "the cell holder (9 AG13, designed and not printed) keeps its size, lid and switch; only its fixing and place may change"
+ ],
+ "must_not": [
+  "cranks meshing each other (neighbours would turn opposite ways and the robot does not walk)",
+  "tests that ask to take the legs off the present cranks: they do not come off without breaking"
+ ],
+ "dims": {
+  "crank_centres": {
+   "value": [
+    [
+     -27.83,
+     17.0
+    ],
+    [
+     -10.85,
+     17.0
+    ],
+    [
+     6.37,
+     17.0
+    ],
+    [
+     24.92,
+     17.0
+    ]
+   ],
+   "unit": "mm (y, z), axes along x",
+   "source": "Morante's printed parts stay; read it from cad/robot/drive.py / shells.py, never copy"
+  },
+  "crank_pin": {
+   "value": "A_ALL poses, PINR, snap groove",
+   "unit": "as drive.crank and shells.snap_groove",
+   "source": "Morante's printed parts stay; read it from cad/robot/drive.py / shells.py, never copy. The legs' bore and bead are printed; the crank side may change"
+  },
+  "module": {
+   "value": 1.25,
+   "unit": "mm",
+   "source": "study 2026-12-28 (cad/robot/datasheet.md §0 (6)): starting value, the plan may change it with its reason"
+  },
+  "teeth": {
+   "value": {
+    "crank": 11,
+    "idler": 9,
+    "pinion": 9
+   },
+   "unit": "teeth",
+   "source": "study 2026-12-28 (cad/robot/datasheet.md §0 (6)): starting value, the plan may change it with its reason; 9 T needs profile shift"
+  },
+  "motor_axis": {
+   "value": [
+    -2.24,
+    37.55
+   ],
+   "unit": "mm (y, z)",
+   "source": "study 2026-12-28 (cad/robot/datasheet.md §0 (6)): starting value, the plan may change it with its reason; now 48.6 high"
+  },
+  "motor_face_x": {
+   "value": -4.4,
+   "unit": "mm, body towards -x, 24 + 6 of wire room",
+   "source": "study 2026-12-28 (cad/robot/datasheet.md §0 (6)): starting value, the plan may change it with its reason; N20 of cad/cots/n20.py"
+  },
+  "axis_play": {
+   "value": {
+    "journal": 0.25,
+    "idler_on_M3": 0.15
+   },
+   "unit": "mm a side",
+   "source": "cad/fits.py TURN, STEEL (measured)"
+  },
+  "wedge_today": {
+   "value": 0.4,
+   "unit": "mm closer",
+   "source": "built STLs, 2026-12-28: crank x idler wedge at 0.4; with teeth 0.05 fatter a side at 0.2, with 0.1 at any distance"
+  },
+  "leg_clearance_motor": {
+   "value": 5.5,
+   "unit": "mm, whole turn",
+   "source": "sampled leg STLs over the 24 poses, 2026-12-28"
+  }
+ },
+ "references": [],
+ "src": [
+  "build.py",
+  "verify.py"
+ ],
+ "gates": [
+  {
+   "name": "cad_verify",
+   "kind": "cad_verify",
+   "spec": "verify.py"
+  }
+ ],
+ "views": {},
+ "judge": {
+  "enabled": false,
+  "rubric": "looks"
+ },
+ "refine_rounds": 0,
+ "asked": "Morante, 2026-12-28"
+}

@@ -26,7 +26,7 @@ so [CC BY-NC-SA](../carcass-jenscolt/LICENSE.txt); the drive and power parts are
 | `transfer`, `pinion` | The compound gear from the pinion to the idlers, and the gear on the motor's shaft | 11.4 × 18.9 × 19.0, 4.3 × 16.0 × 15.9 | yellow |
 | `motor-u`, `transfer-cheek` | The N20's U and its clamp (roof, sleeve round the motor's tail, arm at the transfer gear) | 10.8 × 32.3 × 35.1, 35.0 × 21.0 × 29.0 | yellow |
 | `journal-cap` | Holds the four crank journals down in the spine's slots | 10.8 × 61.5 × 13.5 | yellow |
-| `cell-holder`, `cell-lid` | The six AG13 cells (2S3P), with a snap lid | 42.0 × 27.6 × 19.4, 42.0 × 20.9 × 7.0 | yellow |
+| `cell-holder`, `cell-lid` | Six AG13 cells (2S3P, 3 V), with a snap lid | 43.5 × 27.2 × 21.4, 50.3 × 14.5 × 18.9 | yellow |
 
 Hardware (N20 motor, cells, springs, nickel strip, switch, JST-XH, LEDs, M3 screws): [`../../hardware.md`](../../hardware.md).
 `out/` is not in git: `build.py` writes it. The STLs to print go on the [print plates](../../print/README.md#robot-plates).

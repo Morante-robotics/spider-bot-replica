@@ -57,6 +57,7 @@ def test_legs_and_gears_move_as_the_sweep(spec, bare):
     d = mujoco.MjData(m)
     sign = float(np.dot(spec.WALK["axis"], [1.0, 0.0, 0.0]))
     parts = list(spec.WALK["legs"]) + list(spec.WALK["cranks"]) + list(spec.WALK["gears"]) + ["n20-shaft"]
+    assert {f"crank-gear-{i + 1}" for i in range(4)} <= set(parts)
     for k in range(24):
         d.qpos[:] = MX.qpos_at(m, spec, sign * drive.crank_angle(k))
         mujoco.mj_fwdPosition(m, d)
@@ -67,15 +68,18 @@ def test_legs_and_gears_move_as_the_sweep(spec, bare):
 
 
 def test_motor_is_the_n20_line(spec, bare):
-    """Stall torque at standstill, none at the free speed (cad/cots/n20.py)."""
+    """Stall torque at standstill, none at the free speed (cad/cots/n20.py), on the holder's cells: less torque than on a
+    firm supply of the same voltage."""
     from cad.cots import n20
+    mot = spec.WALK["motor"]
+    assert mot["stall"] < n20.line(4.5, 0.0, n20.STALL_AMPS[1])[0] == pytest.approx(1.5 * n20.STALL_TORQUE)
     _, m = bare
     d = mujoco.MjData(m)
     d.ctrl[0] = 1.0
     jm = m.jnt_dofadr[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, "pinion")]
     mujoco.mj_forward(m, d)
-    assert d.actuator_force[0] * 1e3 == pytest.approx(n20.STALL_TORQUE, rel=1e-6)
-    d.qvel[jm] = n20.FREE_RPM * 2 * np.pi / 60
+    assert d.actuator_force[0] * 1e3 == pytest.approx(mot["stall"], rel=1e-6)
+    d.qvel[jm] = mot["free_rpm"] * 2 * np.pi / 60
     mujoco.mj_forward(m, d)
     assert abs(d.actuator_force[0]) < 1e-6                           # N m (the XML keeps 6-7 digits)
 
@@ -146,4 +150,4 @@ def test_printed_parts_weigh_what_the_slicer_lays_down(spec):
     assert g["base.stl"] == pytest.approx(24.7, abs=0.1) and g["leg-post-0.stl"] == pytest.approx(0.48, abs=0.02)
     sl = MX.sliced(spec.WALK["sliced"], spec.PARTS)
     assert {"base"} | {f"leg-post-{i}" for i in range(8)} <= set(sl)
-    assert {f"leg-{i}" for i in range(8)} <= set(sl) and "crank-2" in sl and "body" in sl
+    assert {f"leg-{i}" for i in range(8)} <= set(sl) and {"crank-2", "crank-gear-2", "body"} <= set(sl)
