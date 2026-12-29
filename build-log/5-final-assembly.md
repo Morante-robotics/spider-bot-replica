@@ -144,13 +144,9 @@ https://github.com/user-attachments/assets/b13e85ac-4c13-4cab-9756-4449ba1bb659
 > finger. The front hooks are too thin and their catch face prints rounded. The fix is thicker hooks with a 45° catch (A) plus
 > two M3×6 screws from below (C); it is not modelled yet. Test 5, the pin without play, was not reported.
 
-Kit [05](https://morante-robotics.github.io/spider-bot-replica/kits/05-c14-joint/kit.html) has five tests: put on tilted with
+The coupon has five tests: put on tilted with
 two clicks, no rocking, three stops, off by hand ten times, and the pin in the socket bar (rows 20 and 25 = 0.20 and 0.25 mm a
-side). The pieces: a body ring, a base ring, a socket bar and a loose Ø4 pin (Fig. 1).
-
-<img src="../kits/05-c14-joint/pieces.png" alt="The four pieces of coupon c14">
-
-*Fig. 1 · The four c14 pieces: body ring (red), base ring (blue), socket bar with a loose Ø4 pin.*
+side). The pieces: a body ring, a base ring, a socket bar and a loose Ø4 pin.
 
 #### Result
 
@@ -257,12 +253,12 @@ base's front rib is detached from the wall over a stretch.
 
 > **In short.** One plate, c15 (the new front of the body-on-base joint: 2.0 mm hooks with a 45° catch and two M3×6
 > screws from below) and g5 (the leg guide: a screwed post and a sliding leg stub), printed in 58 min (18.0 g). Morante
-> ran [kit 06](https://morante-robotics.github.io/spider-bot-replica/kits/06-c15-g5/kit.html): «Las pruebas salen bien».
+> ran its 15 tests: «Las pruebas salen bien».
 > Every test passes its criterion. He wrote down no readings and took no photos or video, so the log has only
 > pass. The joint and the leg guide can go into the new body and base.
 
 Coupon c14 came off with one finger ([c14](#coupon-c14-the-body-base-joint)); [datasheet §0](../cad/robot/datasheet.md)
-holds the redesign and its numbers. c15 is cut from the real body and base, g5 from the real post, cup and leg. Kit 06
+holds the redesign and its numbers. c15 is cut from the real body and base, g5 from the real post, cup and leg. The kit
 also asked for a caliper step (the motor, a spring and a screw head), which was not done (Decisions).
 
 #### Result
@@ -282,7 +278,7 @@ left cup's roof, or the number of cycles.
 - **The motor, spring and screw-head readings are the design values** (Morante: «Cerramos el paso sin ellos y damos las medidas por buenas»):
   N20 12 × 10 with a Ø3 D-shaft 10 long, conical spring Ø7 → Ø4 flat at 2.0, ISO 7380 M3 head Ø5.7 × 1.65. The first
   assembled robot is the check. He has all the hardware ([hardware.md](../hardware.md)).
-- **Lesson, the pieces picture:** the first kit 06 drew the pieces top-down in robot orientation under «as printed», and
+- **Lesson, the pieces picture:** the first version of the kit drew the pieces top-down in robot orientation under «as printed», and
   Morante could not match them to his parts. `pieces()` in `make_figures.py` now renders them from the plate's 3MF in bed
   orientation; the kit was rebuilt in both languages.
 

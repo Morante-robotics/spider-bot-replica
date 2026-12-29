@@ -49,7 +49,7 @@ The walk and the gear teeth are now checked on the cells (`n20.line`), not on a 
 **Design review 2026-12-27: CHANGES** (after the cloud session, by the harness's reviewer): lid opened by pulling its leg ends
 outward, never up (20 N up puts 29-67 MPa on the tab root, allow 39); holder printed floor down, lid on its front edge
 (`@90,0,0`); ribs cut so the cells come out. Close 10-27 N, hold 20-54 N (FEA, E 3 GPa assumed). Spring room = 19.7 less the
-stack of 3 (3.5-4.7): kit 07 A6 measures it. Stalled teeth: SF 1.02 on three AAA, so jam tests run on 3 V only.
+stack of 3 (3.5-4.7): to measure. Stalled teeth: SF 1.02 on three AAA, so jam tests run on 3 V only.
 Applied the same day: leg ends 3.0 under the floor, ribs cut to 3.0 over the cells' axis between their ends, bed chamfer 0.4 on
 the lid; snap unchanged. Full check after it: 1 FAIL (the legs, below), 91 WARN; new ones: the ribs' four thin ends (2.8-3.6 mm²,
 2.4 tall), which only stop a turned-round lid. To do before printing: plate, pre-print review.
@@ -61,9 +61,9 @@ contacts it is worse. Per leg alone it turns. In the air at 3 V: all posts 111 N
 line, but a corner leg touches when turned 1° about its pin at some poses. Not proved on the robot: the contact patches
 are within 0.19 mm of the surface and the clearance is 0.25; `rh sim` also gives leg-post contacts MuJoCo's default friction
 (1.0), not the robot's 0.35 (0.3 still jammed). The new motor clamp is a suspect too: on 2026-12-22, before it, the motor held
-by a finger ran well. **Next: kit [`07-jam-diagnosis`](../../kits/07-jam-diagnosis/kit.html)** (supply, clamp, corner posts,
+by a finger ran well. **Next: jam tests** (supply, clamp, corner posts,
 middle posts, train by hand); its result decides what is redesigned and when the holder is printed.
-**Kit 07, first round (Morante, 2026-12-28).** 3 V outside: 2.5-3.0 V at the motor while it jerks, worst in one stretch of the
+**Jam tests, first round (Morante, 2026-12-28).** 3 V outside: 2.5-3.0 V at the motor while it jerks, worst in one stretch of the
 turn: friction, not supply. Clamp loose: the same. Without the corner or the middle posts the legs catch each other: A3 and A4
 say nothing (a bad test, the legs need their posts). By hand, motor out: a stretch blocks, and a crank seems to rub (photo).
 Columns of 3 AG13: 4.4-4.6 V. Not done: A5 without posts, A5b, the caliper readings of A6 (still needed for the spring room).
@@ -80,7 +80,7 @@ journals adds play, so it makes it worse. Cranks and idlers have 10 teeth each: 
 tooth is one hard stretch per turn. The cranks print lying down, with support on the teeth of one side (`print/README.md`), and
 check 19's bed chamfer does not reach those teeth. Moving the axes apart is not enough (contact ratio 1.27 now, about 1.0 at + 0.3): thinner teeth or less play.
 **Morante, 2026-12-28: the jam is in the train.** While it is jammed every leg moves freely and the cranks are hard; and the legs
-cannot come off the crank pins without breaking the cranks, so kit 07's round 2 (C1-C7) is dropped: no more dismantling. The
+cannot come off the crank pins without breaking the cranks, so the second round of jam tests is dropped: no more dismantling. The
 simulation's leg-post jam is not what the robot shows. Asked to study, in the same envelope: stronger gears, fewer stages, the motor straight onto the train.
 **Approved by Morante, 2026-12-28: prepare the plan** (3D design and independent review, shown before the final parts): [`cad/train`](../train/). Study behind it (numbers only): the double gear gives 0.93 turns of pinion per crank turn: it only carries the motion. Without it:
 module 1.25, cranks 11 T, idlers 9 T, pinion 9 T on idler 2, motor at y -2.24, z 37.55 (now 48.6), gearbox face at the -x wall, shaft held in both walls.
@@ -139,6 +139,11 @@ step or a gentler landing did not cure it. On the final parts, chassis -5 to +5 
 Full check on the final parts with that fix: **PASS, 0 FAIL, 96 WARN**, nothing «not evaluated»; legs 3 and 7 leave their line by 10.2° and 10.3° (limit 10°,
 accepted, judged at the first walk). The trap (posts 0.63 mm fatter a side) stops at 0.03 turns, as it must.
 
+(8) Morante, 2026-12-29, whole robot (greased, no body): **it walks, straight and without stopping, on 6 LR44 in the new holder with its lid.** Crank speed from the
+videos: 79 rpm on the external AAA holder, steady; 28-29 on the LR44 with one column not in contact; 38 falling to 32 in 17 s with it repaired (cells used: 1.42-1.55 V loose,
+about 2.8 V in the holder). **Decided: «Me quedo con las lr44 como están ahora»** (offered: new cells and a 1 m walk, then a 2 x AAA box if they still sag). Follows: 6 LR44 in
+2S3P stay, no AAA box; next, the electronics (switch, eyes, plug) and the body.
+
 **Modelled 2026-12-18 (plan.json, PLAN gate passed; `joint.py`; full check PASS, 0 FAIL, 93 WARN): body-on-base joint A + C** (Morante, 2026-12-16; c14 came off with
 one finger). **A** front hooks 2.0 thick (grown backward), catch face at 45° on hook and rib, overlap cut to 0.50 over the
 rib (0.33 % strain, ≈ 4.9 N per hook; the screws carry the load); the base's front ribs rooted to the wall at every x.
@@ -173,7 +178,7 @@ u −7.5 (`NOTCH_U`). Grams (PLA 1.24 g/cm³): base 30.6, body 126.5, posts 4.8.
 
 **Leg guide after its review (2026-12-18, CHANGES, fixed in code):** post pilot Ø2.8 (`m3.PILOT_R`; was Ø2.6, c4) 9.0 deep, teardrop cut flat at u 1.7 (wall ≥ 1.10 above the cone); sockets of legs 0–3 get a 45° roof toward print-up +x (`ROOF_UP`); SECTION_MIN planes on the posts and leg rails; cup grown 0.75 toward the roof on legs 0–3 (`ROOF_LOBE`, wall 2.00); an island of bowl wall between leg windows 4 and 5 cut away (`WEB_LO`/`WEB_HI`). Body-pin sockets r PIN_R + 0.20 (`fits.PIN_SOCKET`, c14 test 5). Hook WARNs until c15: strain 0.33 % vs c11 derated 0.21 %, finger sections SF 1.4 across the layers. Cold builds over 60 s (base 162 s, body 89 s): run with `CAD_BUDGET=300` until fixed.
 
-**Step state (2026-12-20: c15 + g5 printed and passed all 15 tests, [entry](../../build-log/5-final-assembly.md#coupons-c15-and-g5-the-joint-front-and-the-leg-guide)):** coupons `c15-front`, `g5-guide`, `g5-stub` built (`cad/coupons`, check 0 FAIL); plate `print/coupons/coupons-c15-g5.3mf` 18.0 g, 58 min, support 0.08 g (stub and left cup without support, c15 base piece threshold 20°); pre-print review APPROVE (risk: the bridges over the stub's slot and the left cup's socket roof may sag a little; the tests show it); kit 06 (`kits/06-c15-g5`, Spanish copy in Montaje) sent with «imprime». `rounds.py ready`: only m14 FAILs (the reference views, a code behaviour the blind judge cannot see; unverified since r00, holds in `views.py`). Next: the new body and base, robot batch 2.
+**Step state (2026-12-20: c15 + g5 printed and passed all 15 tests, [entry](../../build-log/5-final-assembly.md#coupons-c15-and-g5-the-joint-front-and-the-leg-guide)):** coupons `c15-front`, `g5-guide`, `g5-stub` built (`cad/coupons`, check 0 FAIL); plate `print/coupons/coupons-c15-g5.3mf` 18.0 g, 58 min, support 0.08 g (stub and left cup without support, c15 base piece threshold 20°); pre-print review APPROVE (risk: the bridges over the stub's slot and the left cup's socket roof may sag a little; the tests show it); its kit sent with «imprime». `rounds.py ready`: only m14 FAILs (the reference views, a code behaviour the blind judge cannot see; unverified since r00, holds in `views.py`). Next: the new body and base, robot batch 2.
 
 **Open.** Harness lessons (for step-close): (i) `rh rounds ready` took r00 (2026-11-23, a design that no longer
 exists: before joint A + C and the leg guide) as the best round over r01 (the printed design, 0.65 vs 0.66, judge

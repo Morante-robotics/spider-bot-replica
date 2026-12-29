@@ -28,12 +28,3 @@ One page per print-and-assemble step, used before the manual existed; each is ke
 | [02-s1-coupons-and-plates](https://github.com/Morante-robotics/spider-bot-replica/tree/kits-archive-2026-12-13/kits/02-s1-coupons-and-plates) | Coupons batch 1 at S 1.0 | `kits-archive-2026-12-13` |
 | [03-s1-coupons-batch-2](https://github.com/Morante-robotics/spider-bot-replica/tree/kits-archive-2026-12-13/kits/03-s1-coupons-batch-2) | Coupons batch 2: leg snap and body snap | `kits-archive-2026-12-13` |
 | [04-s1-robot-batch-1](https://github.com/Morante-robotics/spider-bot-replica/tree/kits-archive-2026-12-13/kits/04-s1-robot-batch-1) | Robot batch 1 at S 1.0: base, mechanism, leg 0 | `kits-archive-2026-12-13` |
-
-A new step kit (a coupon or a test the manual does not cover) goes in `kits/<NN-step>/`:
-`uv run rh kit cad/robot/verify.py kits/<NN-step> --notes kits/<NN-step>/notes.json`.
-
-| Kit | Step |
-|---|---|
-| [05-c14-joint](https://morante-robotics.github.io/spider-bot-replica/kits/05-c14-joint/kit.html) | Coupon c14: body-base joint (5 tests on the real joint cut as rings; the coupon is retired, the page stays as printed) |
-| [06-c15-g5](https://morante-robotics.github.io/spider-bot-replica/kits/06-c15-g5/kit.html) | Coupons c15 + g5: joint front (7 tests) and leg guide (8 tests), plus motor, spring and screw-head measures |
-| [07-jam-diagnosis](https://morante-robotics.github.io/spider-bot-replica/kits/07-jam-diagnosis/kit.html) | Nothing to print: tests to find why the robot jerks and jams (supply, motor clamp, leg posts, gear train, cells and springs) |

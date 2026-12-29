@@ -75,3 +75,7 @@ date,part,feature,nominal_mm,measured_mm,tool,result,entry
 2026-12-29,N20 motor out of the train (pinion on),speed on 6 LR44 (2S3P) in the old holder,,87 rpm,video 24 fps,turns evenly (10.6 s filmed); in the train the same motor does 48 rpm (crank 38); volts not measured,cad/robot/datasheet.md#0-where-we-stopped
 2026-12-29,new train on the bench (no legs),crank speed on 6 LR44 with petroleum jelly: one way,,62 rpm,video 24 fps,steady over 14 s (dry: 38),cad/robot/datasheet.md#0-where-we-stopped
 2026-12-29,new train on the bench (no legs),crank speed on 6 LR44 with petroleum jelly: the other way,,58 rpm,video 24 fps,steady over 8.8 s,cad/robot/datasheet.md#0-where-we-stopped
+2026-12-29,6 LR44 used (loose; no load),volts of each cell,1.5,1.42 / 1.55 / 1.44 / 1.42 / 1.44 / 1.47,multimeter,one column of the holder had a bad contact; repaired: about 2.8 V with the six in,cad/robot/datasheet.md#0-where-we-stopped
+2026-12-29,whole robot walking (greased; no body),crank speed on the external AAA holder,,79 rpm,video 24 fps,steady over 12 s,cad/robot/datasheet.md#0-where-we-stopped
+2026-12-29,whole robot walking (greased; no body),crank speed on 6 LR44 with one column not in contact,,28-29 rpm,video 24 fps,hardly advances,cad/robot/datasheet.md#0-where-we-stopped
+2026-12-29,whole robot walking (greased; no body),crank speed on the same 6 LR44 with the contact repaired,,38 falling to 32 rpm,video 24 fps,walks straight without stopping; slows down over 17 s: 38 / 35 / 32 rpm by thirds,cad/robot/datasheet.md#0-where-we-stopped
