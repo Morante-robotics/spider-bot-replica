@@ -306,7 +306,7 @@ def c9_leg_window():
 
 
 # ---------------------------------------------------------------- c10: pinion D-bore on the D-shaft
-DSHAFT_STEPS = [-0.10, F.DSHAFT.side, 0.10]
+DSHAFT_STEPS = [-0.10, 0.0, 0.10]        # on the shaft's own size: what was printed, whatever fits.DSHAFT says since
 
 
 def c10_dshaft():
@@ -314,7 +314,7 @@ def c10_dshaft():
     for j, ds in enumerate(DSHAFT_STEPS):
         cx = j * (2 * D.rt(D.ZP) + 3)
         g = _gear_solid(D.ZP, 0.0, cx, 0, 0, D.GW, 0.1)
-        r = D.SHAFT_R + F.DSHAFT.side + ds
+        r = D.SHAFT_R + ds
         bore = cylz(cx, 0, r, -0.01, D.GW + 0.01) - box(cx - r - 1, r - D.SHAFT_FLAT, -0.02, cx + r + 1, r + 1, D.GW + 0.02)
         g = g - bore - digits(str(j + 1), cx, -D.rp(D.ZP) * 0.45, D.GW, depth=0.4, fs=LABEL_FS * 0.8)
         out.append(g)

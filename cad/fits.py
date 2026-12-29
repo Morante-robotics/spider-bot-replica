@@ -74,13 +74,13 @@ GEAR_THRUST_IDLER = Fit("idler face to a spine wall, a side (idler on a steel pi
 DSHAFT = Fit("printed D-bore pressed on a steel D-shaft (gear motor's Ø3, flat 0.5 deep), modelled at the shaft's "
              "size plus this a side", 0.1, "measured",
              "coupon c10, 2026-12-10, on the N20 (Ø3.0, 2.5 over the flat): -0.10 and 0 did not go on; +0.10 went on "
-             "with a firm press and stayed fixed")
+             "with a firm press and stayed fixed. That press is 4.29 long at 15 % infill, by hand; 6.05 long at 100 % it needed a "
+             "hammer (2026-12-29). The robot's pinion now presses only 2.5 long: chosen, not printed yet")
 MOTOR_SEAT = Fit("bought metal motor (gearbox and can) against its printed seat faces and clamp", 0.1, "measured",
                  "coupon c2, 2026-12-10, on the N20 (12.0 x 10.0 measured): 0.10 a side dropped in with almost no "
                  "rattle; 0.20 and 0.30 rattled")
-KEY = Fit("gear slid on its crank's key (a stadium, flat below), a side; crush ribs on the key take the play up", 0.10, "assumed",
-          "cad/train plan, 2026-12-28: between the printed D-bore's press (DSHAFT 0.10, coupon c10) and a part that slides on "
-          "(LOCATOR 0.20). Not printed: Morante skipped coupon k1, so crank 1 with its gear is the first trial")
+KEY = Fit("gear slid on its crank's key (a stadium, flat below), a side; crush ribs on the key take the play up", 0.10, "measured",
+          "new train, 2026-12-29: all four gears went on by hand, hard to push, and the train turns (crush ribs on the keys)")
 TONGUE_SHORT = Fit("short cap tongue (≤ 12 mm of slot) in a journal slot, a side", 0.15, "measured",
                    "test cap v2.1, 2026-11-12: went on and the train turned with the tongues 4.2 in a 4.5 slot "
                    "(CAP_CLR 0.3 on the width); see measurements.csv. A long tongue (70 mm, base v1) did not go in at "

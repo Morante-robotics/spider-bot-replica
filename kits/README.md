@@ -4,12 +4,11 @@
 
 [`assembly-manual/`](assembly-manual/) is the whole robot's build, for the public and for the bench:
 **[open it](https://morante-robotics.github.io/spider-bot-replica/kits/assembly-manual/manual.html)**. What to print
-(the plates of [`print/robot/`](../print/robot/)), every part and screw, one picture per assembly step with what to do
-and how to know it is right, when to solder, the wiring and the first run.
-It is for the drive train of 2026-12-28 (not printed yet): with the old robot, print only the yellow plate and take it
-apart only after the new train passes its bench tests.
+(the plates of [`print/robot/`](../print/robot/)), what to have on the table, the electronics joint by joint with a
+picture of each, one picture per assembly step with «Right if…», and the first run.
 
-`notes.json` holds the text, written by hand; the page and its pictures are made from the CAD by:
+`notes.json` holds the text, written by hand; the electronics pictures (`elec-*.png`) come from
+`uv run python kits/assembly-manual/pictures.py`; the page and the other pictures are made from the CAD by:
 
     uv run rh kit cad/robot/verify.py kits/assembly-manual --manual --notes kits/assembly-manual/notes.json
 

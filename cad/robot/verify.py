@@ -439,7 +439,7 @@ WALK = {
                 "holder-screw": _STEEL, "n20-shaft": _STEEL, "cell-springs": _STEEL,
                 "nickel-strip": (8.9e-3, "estimated: modelled volume x nickel 8.9 g/cm³")},
     "sliced": ["print/robot/robot-red-1.3mf", "print/robot/robot-red-2.3mf", "print/robot/robot-yellow.3mf", "print/robot/robot-blue.3mf"],   # printed parts
-    # weigh what the slicer lays down (rh mjcf: mjcf.sliced); the yellow plate is the new train's (2026-12-28)
+    # weigh what the slicer lays down (rh mjcf: mjcf.sliced)
     "extra_mass": {"wires": (2.0, "estimated: ~30 cm of thin leads and solder, not weighed")},
     "extra_at": [0.0, 0.0, 30.0],          # the leads lie round the cell holder (robot frame, mm)
     "friction": 0.35,                      # mjcf.MU_TABLE: PLA on a table, estimated

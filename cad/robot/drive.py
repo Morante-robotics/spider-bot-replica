@@ -289,12 +289,15 @@ def idler(i, which="first"):
     return g - spare_mark(c, 0, RING_R, -1) if which == "spare" else g
 
 
+PIN_LAND = 2.5                                      # the press: only this long, at the +x hub end; the rest turns free round, the D's flat drives all along
+
+
 def pinion(which="first"):
-    c, t = MC, SETS[which]["teeth"]["pinion"]; r = n20.SHAFT_R + F.DSHAFT.side
+    c, t = MC, SETS[which]["teeth"]["pinion"]; r = n20.SHAFT_R + F.DSHAFT.side; rb = n20.SHAFT_R + F.STEEL.side
     g = helix(profile("pinion", which), PH["pinion"], *CT, twist("pinion"), c) + cylx(*c, hub_r("pinion", which), CT[1] - 0.2, GC - BOSS) + cylx(*c, RING_R, CT[1] - 0.2, GC)
     zf, ch = c[1] + r - n20.SHAFT_FLAT, dfm.BED_CHAMFER                     # the D's flat, up; its lead follows it at 45 deg
-    bore = cylx(*c, r, -9, 9) - box((-9, c[0] - 5, zf), (9, c[0] + 5, c[1] + 5))
-    lead = round_lead(c, r, -1) - _prism_y([(-GD - 0.2, zf + ch + 0.2), (-GD + ch, zf), (-GD + ch, zf + 9), (-GD - 0.2, zf + 9)], c[0] - 9, c[0] + 9)
+    bore = cylx(*c, rb, -9, GC - PIN_LAND) + cylx(*c, r, GC - PIN_LAND, 9) - box((-9, c[0] - 5, zf), (9, c[0] + 5, c[1] + 5))
+    lead = round_lead(c, rb, -1) - _prism_y([(-GD - 0.2, zf + ch + 0.2), (-GD + ch, zf), (-GD + ch, zf + 9), (-GD - 0.2, zf + 9)], c[0] - 9, c[0] + 9)
     g = g + disc(c, t["ra"] - 0.1, -1) - bore - lead
     return g - spare_mark(c, 0, RING_R, 1) if which == "spare" else g
 
@@ -341,7 +344,15 @@ def spine():
 
 # ---------------- journal caps: two rails and two cross bars each, tongues in the slots, a lug each side on the idler's screw
 CAP_H = 3.0; CAP_TOP = YTOP + CAP_H; CAP_IN = F.NEIGHBOUR.side + 0.05
-LUGX = WX1 + W + F.NEIGHBOUR.side; LUGR = M3_HOLE_R + W
+# the cap's ears, down the walls' outer faces on idlers 1 and 3's screws (one broke on the bench, 2.0 x 7.3, across a layer: Morante 2026-12-29)
+AXLE_SEAT = WX1 + F.NEIGHBOUR.side + W               # |x| of the screw head's bearing face on the -x ear, W of ear under it
+EAR_T = m3.M3X16 - (AXLE_SEAT + WX1 + F.NEIGHBOUR.side)   # 2.9: the M3x16's tip ends flush with the +x ear's outer face
+LUGX = WX1 + F.NEIGHBOUR.side + EAR_T                # ears' outer faces; the -x one is counterbored down to AXLE_SEAT
+EAR_HW, EAR_FLARE = 6.0, 1.0                         # half-width in y; 45 deg flare each side into the rail: the root is 2 (EAR_HW + EAR_FLARE)
+EAR_CB_R = BTN_R + F.STEEL.side                      # the button head's counterbore
+EAR_END, EAR_CH = EAR_CB_R + 1.0, 2.5                # the ear's end this far under its axis; its corners cut at 45 deg
+EAR_ROOT = YTOP + 0.2                                # under this z the ear stands free
+TIP_LEAD = 0.5                                       # lead cone where the screw's tip enters the +x ear
 TG = SLW - F.TURN.side; ZTG = Oz + JR + F.TURN.side                      # tongue half-width; its foot over the journal
 FOOT_Y = (Oy[3] - TG + 0.1, Oy[3] - TG + 4.1)                            # cell holder's foot, on the rear cap's last bar
 FOOT_RIB = (2.0, 0.8)                                                    # its rib: half-width, depth; the groove leaves W of cap under it
@@ -355,15 +366,19 @@ def cap(k):
         a, b = (WX0, WX1) if s > 0 else (-WX1, -WX0); la, lb = (WX1 + F.NEIGHBOUR.side, LUGX) if s > 0 else (-LUGX, -WX1 - F.NEIGHBOUR.side)
         q.append(box((a, y0, YTOP), (b, y1, CAP_TOP)))
         q += [box((a, Oy[n] - TG, ZTG), (b, Oy[n] + TG, YTOP + 0.01)) for n in (i, j)]
-        q += [cylx(*c, LUGR, la, lb), box((la, c[0] - LUGR, c[1]), (lb, c[0] + LUGR, CAP_TOP)),
-              box((min(la, s * WX1 - 0.01), c[0] - LUGR, YTOP + 0.2), (max(lb, s * WX1 + 0.01), c[0] + LUGR, CAP_TOP))]
+        y, z, hw, rw = c[0], c[1] - EAR_END, EAR_HW, EAR_HW + EAR_FLARE
+        q += [_prism_x([(y - hw + EAR_CH, z), (y + hw - EAR_CH, z), (y + hw, z + EAR_CH), (y + hw, EAR_ROOT - EAR_FLARE), (y + rw, EAR_ROOT), (y + rw, CAP_TOP),
+                        (y - rw, CAP_TOP), (y - rw, EAR_ROOT), (y - hw, EAR_ROOT - EAR_FLARE), (y - hw, z + EAR_CH)], la, lb),
+              box((min(la, s * WX1 - 0.01), y - rw, EAR_ROOT), (max(lb, s * WX1 + 0.01), y + rw, CAP_TOP))]
     bars = [(Oy[n] - TG, min(Oy[n] + TG, y1)) for n in (i, j)]
     if k == 0: bars[0] = (y0, bars[0][1])
     else: bars[1] = (bars[1][0], y1)
     q += [box((-WX0 - 0.01, a, YTOP), (WX0 + 0.01, b, CAP_TOP)) for a, b in bars]
     m = fuse(q)
     for e in I: m = m - cylx(*e, TEETH["idler"]["ra"] + F.STEEL.side + F.GEAR_TIP.side, -WX0, WX0)
-    m = m - cylx(*MC, TEETH["pinion"]["ra"] + PLAY_PI + 0.2, -9, WX0) - cylx(*c, M3_HOLE_R, -9, 9)
+    m = m - cylx(*MC, TEETH["pinion"]["ra"] + PLAY_PI + 0.2, -9, WX0) - cylx(*c, M3_HOLE_R, -LUGX - 1, LUGX + 1)
+    xi = WX1 + F.NEIGHBOUR.side
+    m = m - cylx(*c, EAR_CB_R, -LUGX - 1, -AXLE_SEAT) - conex(*c, M3_HOLE_R + TIP_LEAD, M3_HOLE_R, xi - 0.01, xi + TIP_LEAD)
     m = m - box((-9, MC[0] - 9, MC[1] - 7.6), (-WX1 + F.LOCATOR.side + 0.1, MC[0] + 9, CAP_TOP + 1))      # clear of the motor holder: it bears on the spine only
     # the cap floats NEIGHBOUR along x: beside the turning hubs its inner faces stand back CAP_IN, so that a hub's ring runs on the wall and never on the cap
     for n in (i, j): m = m - cylx(Oy[n], Oz, RING_K + J_PLAY + KEY + F.LOCATOR.side, -WX0 - CAP_IN, WX0 + CAP_IN)

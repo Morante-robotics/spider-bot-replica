@@ -72,7 +72,7 @@ def inside(q):
 
 # ---- CL: the printed layout numbers, from the retired fit check (its LAYOUT and E() defaults), at S 0.70
 _RAW = dict(SPF=3.2, SPB=3.2, KY=5.0, KEELFIX=1.0, TI=1.0, TANG=107.5, MANG=78.0, N20_L=24.0, DSY=8.0, DZT=26.0, DBH=2.45,
-            HSINK2=0.3, DSCREW=0.0, EARH2=1.0, PY=14.4, PZ=31.0, SPR=3.2, LIDT=1.2, HNOTCH=1.0, HNS=1.2, HOPEN=1.0, HSY=0.0,
+            HSINK2=0.3, DSCREW=0.0, EARH2=1.0, PY=14.4, PZ=31.0, SPR=2.5, LIDT=1.2, HNOTCH=1.0, HNS=1.2, HOPEN=1.0, HSY=0.0,
             HSZ=1.0, POSTSPINE=0.0, TABHW=2.6, HSL=8.0, PHW=4.0, BOSSR=3.0, BOSSD=1.6, BSA=44.0, SNX=6.0, SNW=5.0, SNT=0.8,
             SNZ=9.0, RIBD=1.04, SNG=0.3, LEDB=1.5, RYO=1.3, SWY=0.0, SWZ=22.0, JX=0.0, JY=12.0, JZ=43.5, PINX=3.0, WEBW=0.55,
             LEGLEG=1.0, WR=0.9, RN=8.0, LEGSONLY=0.0, LIFTC=0.05, LIFTD=8.0, PSOLID=1.0, NRW=5.4, RNEAR=16.0, LWR=0.85,

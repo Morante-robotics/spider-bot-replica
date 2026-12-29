@@ -38,6 +38,12 @@ def test_wall_ends_hold_a_hand():
     assert min(DV.finger_safety().values()) >= 1.2
 
 
+def test_cap_ears_three_times_the_broken_one(monkeypatch):
+    assert min(DV.ear_safety().values()) >= 3.0
+    monkeypatch.setattr(D, "EAR_T", D.W)
+    assert min(DV.ear_safety().values()) < 3.0
+
+
 def test_no_tooth_breaks_at_the_stall():
     """the whole stall torque on the tip of one tooth, both sets; three times the motor breaks one"""
     for s in D.SETS:

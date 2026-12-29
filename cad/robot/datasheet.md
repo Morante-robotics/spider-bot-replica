@@ -113,6 +113,32 @@ two parts; motor + holder + pinion one unit on 2 M3 × 6. Reviewed (CHANGES, six
 coordinator). First print: coupon k1, the front half of the train (9.1 g). Ruled out: cranks meshing each other (neighbours turn opposite ways, the robot does not walk);
 no idler 2 (pinion on cranks 2, 3: 40 % less torque).
 
+(7) Morante, 2026-12-29, new train on the bench: **it turns without a jam** on 3 AAA (crank 86 rpm) and, slower, on 6 LR44 in the old holder
+(38 rpm; 2.3-2.4 V at the motor while it turns), both from the videos, 6-7 s each, no legs. Three faults and one measurement:
+**a. front cap, right ear broken** straight across a layer at its root («una pieza muy delicada y habría que hacerla más robusta»). The cap prints top
+down, so the ears stand up, 2.0 thick and 7.3 wide; the right one only takes the axle screw's tip, which pushes it aside if it comes in off centre
+(inferred). Follows: ears thicker and wider at the root on both caps, a lead cone where the tip enters.
+**b. pinion almost impossible to press on** (sanded, opened with screws, hammered). Same bore as coupon c10 (Ø3.2 in the CAD and in both plates'
+toolpaths) but 6.05 long against 4.29 and 100 % infill against 15 %: longer and it cannot give (inferred). Follows: Ø3.3 (an M3 turns free in it in the
+same solid parts) with a short Ø3.2 land. The pinion on the motor stays where it is.
+**c. crank gears hard to push on their keys**, all four on: `fits.KEY` measured. The parts that work are not changed.
+**d. two LR44 stacked: 11.0**, not 10.8. The springs cannot be measured (soldered) and were trimmed to go in the old holder, whose room for them is 1.8 in the model with
+these cells. The new one had 3.3: a trimmed spring might not reach. It was cut to 2.0, then Morante: the old one «va muy justo con muelles y
+pilas. Tengo que usar calzadores para meter las pilas». Follows: room 2.8, and the cells slide 1.1 into the springs before the step. A weak spring is pulled longer by hand.
+**The train brakes, the motor is sound** (Morante, 2026-12-29, motor out of the train on the same cells, filmed): 87 rpm alone, 48 in the train (crank 38),
+the train assembled **without grease**. On `n20.line` (stall about 62 N mm on the cells, sellers' figure) the train takes about 24 N mm at the motor
+before any leg; walking asks 21.5 at its peak (check 21): together with the motor's own 8, about 54 of 62, margin 1.15 (estimate). In MuJoCo friction
+0.35 -> 0.2 halved the train's peak (90 -> 43). **Greased with petroleum jelly (same day, same cells, filmed): 62 rpm
+one way and 58 the other, steady**: the motor at 78 and 73 of its 87. The train now takes about 6-9 N mm, a third of what it took dry; with the
+walk's peak about 38 of 62 N mm, margin 1.6 (same estimate, legs not tried). The train passes its bench test; next, the legs.
+**Cell holder's tab** (review 2026-12-29): its stem was the next weakest part (about 1.5 times the broken ear); now 3.0 thick with a gusset under the tab.
+**«legs guided while walking» failed (0.07 turns, leg 3 in its post) and it was the simulator, not the robot** (2026-12-29): with a contact as shallow as
+0.03 mm, MuJoCo's native collision gave its normal the wrong way round at some steps, so the force pulled the leg into the post, before the motor. Half the time
+step or a gentler landing did not cure it. On the final parts, chassis -5 to +5 g: native collision lost leg 3 in 6 of 7 runs, the older one (libccd) in none of
+14 (time steps 0.25 and 0.125 ms, 1.13-1.14 turns). Fixed in the harness (`mjcf.CCD`), not in this repo; it needs the next harness release.
+Full check on the final parts with that fix: **PASS, 0 FAIL, 96 WARN**, nothing «not evaluated»; legs 3 and 7 leave their line by 10.2° and 10.3° (limit 10°,
+accepted, judged at the first walk). The trap (posts 0.63 mm fatter a side) stops at 0.03 turns, as it must.
+
 **Modelled 2026-12-18 (plan.json, PLAN gate passed; `joint.py`; full check PASS, 0 FAIL, 93 WARN): body-on-base joint A + C** (Morante, 2026-12-16; c14 came off with
 one finger). **A** front hooks 2.0 thick (grown backward), catch face at 45° on hook and rib, overlap cut to 0.50 over the
 rib (0.33 % strain, ≈ 4.9 N per hook; the screws carry the load); the base's front ribs rooted to the wall at every x.

@@ -16,44 +16,26 @@ select them in Bambu Studio and slice that selection.
 
 ## Robot plates
 
-Sliced 2026-12-20 (robot batch 2) from `cad/robot/out/*.stl`, standard settings, as many parts of one colour on a plate
-as the bed takes. Orientations chosen by slicing the candidates and keeping the least support (support in % of the
-part's own grams). The 2026-12-13 plates (batch 1) are in the
-[history](https://github.com/Morante-robotics/spider-bot-replica/tree/0900d34/print/robot). On 2026-12-21 the 8 leg
-posts moved from the yellow plate to the blue one (Morante's choice: he wants them blue); yellow and blue were re-sliced
-that day; the only geometry change is the transfer's bed chamfer, now on its other face («Bed-side faces» below).
-On 2026-12-22 the yellow plate was re-sliced for the redesigned motor clamp (`transfer-cheek`); to print only that part,
-select it (alone: 16 min, 4.0 g, 0.42 g of it support).
+Sliced from `cad/robot/out/*.stl`, standard settings, as many parts of one colour on a plate as the bed takes; every part of
+the robot is on, ready to print. Orientations chosen by slicing the candidates and keeping the least support (support in %
+of the part's own grams).
 
 | Plate | Parts (orientation `@rx,ry,rz`) | Time | PLA | Support |
 |---|---|---|---|---|
 | [`robot-red-1.3mf`](robot/robot-red-1.3mf) | body, roof on the bed (`@180,0,0`); legs 0, 4, 3, 7 (`@-130,0,0`), tilted on their side; brim 5 mm set | 6 h 30 min | 136.3 g | 15.4 g (13 %): body 10 %, legs 0, 4 11-12 %, legs 3, 7 20 % |
 | [`robot-red-2.3mf`](robot/robot-red-2.3mf) | legs 1, 2, 5, 6 (`@-130,0,0`); brim 5 mm set | 3 h 14 min | 61.4 g | 7.9 g (15 %): each leg 14-16 % |
-| [`robot-yellow.3mf`](robot/robot-yellow.3mf) | spine (as modelled), cranks 1-4 (lying on their flat: 1, 3 `@180,0,0`, 2, 4 as modelled; brim 4 mm), crank gears 1-4, pinion (`@0,-90,0`), idlers 1-3 (`@0,90,0`), front and rear caps (`@180,0,0`), motor holder (`@0,90,0`), cell holder (as modelled), cell lid (`@90,0,0`); and in the front row the **spares**: 4 crank gears, 3 idlers, 1 pinion: 26 parts | 2 h 16 min | 38.6 g | 2.5 g (7 %): holder 20 %, spine 16 %, the rest 0 |
+| [`robot-yellow.3mf`](robot/robot-yellow.3mf) | spine (as modelled), cranks 1-4 (lying on their flat: 1, 3 `@180,0,0`, 2, 4 as modelled; brim 4 mm), crank gears 1-4, pinion (`@0,-90,0`), idlers 1-3 (`@0,90,0`), front and rear caps (`@180,0,0`), motor holder (`@0,90,0`), cell holder (as modelled), cell lid (`@90,0,0`); and in the front row the **spares**: 4 crank gears, 3 idlers, 1 pinion: 26 parts | 2 h 19 min | 39.5 g | 2.4 g (6 %): holder 19 %, spine 16 %, the rest 0 |
 | [`robot-blue.3mf`](robot/robot-blue.3mf) | base tilted 50° about Y (`@0,50,0`), brim 5 mm set; **8 leg posts** lying on their flat, in a row beside it, no brim (set per object): 9 parts | 1 h 36 min | 32.2 g | 3.5 g (12 %): base 14 %, posts 0 |
 
-Total: 13 h 36 min, 268 g (30 g support). The red parts need more than the P2S's 65 000 mm² of bed, so red is two
+Total with every part: 13 h 39 min, 269 g (29 g support). The red parts need more than the P2S's 65 000 mm² of bed, so red is two
 plates; their parts are placed by hand (`:x,y`).
 
-**Changed on 2026-12-28:** the yellow plate holds the new drive train (crank gears on keyed cranks, two caps, motor
-holder) and a spare set of its gears, with the new cell holder and lid. Gone: transfer, motor U, transfer cheek and
-journal cap. Red and blue were not re-sliced for this.
-
-**Before printing the yellow plate:** turn «Printable» off for `cell-holder` and `cell-lid`; they wait for two measurements (two LR44 stacked; one spring free and squashed).
-
 **Yellow plate settings.** 100 % infill on every part but the cell holder and lid; 4 mm outer brim on the cranks only
-(three small first-layer islands each); no support on the rear cap (its 1 mm groove bridges instead of holding a chip of
-support). All of it is saved per object in the `.3mf`: open, slice, print. **Without the spares:** select the eight
-objects named `spare-…` (front row), untick «Printable», slice. Support: between the spine's two walls under the keel,
-under the bridge of its tower, and under the cell holder; none on a tooth, key, journal or pin, none inside the keel pilots.
-
-**Changed since the 2026-12-13 plates** (volume, area and inertia compared with the meshes in the old `.3mf`):
-new: `leg-post-0..7`. Changed: `base` (+69 % volume: leg cups, wedges, front boss counterbores), `body` (+1 %),
-`leg-0..7` (slot and lands, 0.1-0.4 %), `transfer`, `pinion`, `idler-1..3` (bed chamfer / teeth, 0.5-2.5 %), `crank-1..4`
-(area +0.3 %, bed chamfer). Unchanged: `spine`, `cell-holder`, `cell-lid`, `motor-u`, `transfer-cheek`, `journal-cap`.
-
-**Changed on 2026-12-22:** `transfer-cheek`, redesigned (tail sleeve round the motor, roof over the whole U with two
-one-layer ribs, arm clear of the shaft): 1.1 g → 3.5 g. Every other part is unchanged.
+(three small first-layer islands each), no brim elsewhere; no support on the rear cap (its 1 mm groove bridges instead
+of holding a chip of support). All of it is saved per object in the `.3mf`. Support: between the spine's two walls under
+the keel, under the bridge of its tower, and on the cell holder: a 2.6 mm mat under its floor (only the peg under the
+floor touches the bed, so watch the first layers) and a tree from the bed up to the tab, outside the part, pulled off by
+hand. None in the caps, the pinion or the lid; none inside the tab's screw hole.
 
 **Orientations.** Legs: `@-130,0,0` beats ±110° (11.6-15.5 % against 14-27 %). Legs 3 and 7 at `@130,0,0` cost only 11.6 %
 but bend their snap ring across the layers (check 20: limits ×0.54, WARN); at `@-130,0,0` the ring bends along the
@@ -90,10 +72,11 @@ uv run rh plate $R/robot-yellow.3mf \
   $O/spare-pinion.stl@0,-90,0:204,45 \
   $O/crank-gear-1.stl@0,-90,0:36,100 $O/crank-gear-2.stl@0,-90,0:60,100 $O/crank-gear-3.stl@0,-90,0:84,100 \
   $O/crank-gear-4.stl@0,-90,0:108,100 $O/idler-1.stl@0,90,0:132,100 $O/idler-2.stl@0,90,0:156,100 \
-  $O/idler-3.stl@0,90,0:180,100 $O/pinion.stl@0,-90,0:204,100 \
+  $O/idler-3.stl@0,90,0:180,100 \
   $O/crank-1.stl@180,0,0:48,132 $O/crank-2.stl:90,132 $O/crank-3.stl@180,0,0:132,132 $O/crank-4.stl:174,132 \
-  $O/spine.stl:36,158 $O/front-cap.stl@180,0,0:64,158 $O/rear-cap.stl@180,0,0:94,158 \
-  $O/motor-holder.stl@0,90,0:124,158 $O/cell-holder.stl:166,158 $O/cell-lid.stl@90,0,0:80,200 --standard
+  $O/spine.stl:36,158 $O/motor-holder.stl@0,90,0:184,158 \
+  $O/front-cap.stl@180,0,0:64,160 $O/rear-cap.stl@180,0,0:87,160 $O/pinion.stl@0,-90,0:110,160 \
+  $O/cell-holder.stl:131,160 $O/cell-lid.stl@90,0,0:66,192 --standard --set brim_type=no_brim
 uv run rh plate $R/robot-blue.3mf $O/base.stl@0,50,0:90,85 \
   $O/leg-post-0.stl@90,-82.192,180:59,40 $O/leg-post-1.stl@90,-84.450,180:77,40 \
   $O/leg-post-2.stl@-90,-88.429,0:95,40 $O/leg-post-3.stl@90,-80.326,180:113,40 \

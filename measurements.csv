@@ -66,3 +66,12 @@ date,part,feature,nominal_mm,measured_mm,tool,result,entry
 2026-12-20,g5 leg guide coupon,leg stub slides on the post,,,by hand,pass: slides free (Morante; no readings),build-log/5-final-assembly.md#coupons-c15-and-g5-the-joint-front-and-the-leg-guide
 2026-12-20,g5 leg guide coupon,gap under the post cap 0.6 to 1.0,,,by hand,pass: in range (Morante; no readings),build-log/5-final-assembly.md#coupons-c15-and-g5-the-joint-front-and-the-leg-guide
 2026-12-20,g5 leg guide coupon,2 kg on the cap for 1 minute,,,by hand,"pass: no crack, no give (Morante; no readings)",build-log/5-final-assembly.md#coupons-c15-and-g5-the-joint-front-and-the-leg-guide
+2026-12-29,two AG13 / LR44 stacked,height of the stack,10.8,11.0,caliper,5.5 a cell (ag13.H was 5.4),cad/robot/datasheet.md#0-where-we-stopped
+2026-12-29,pinion (robot-yellow 2026-12-28; bore Ø3.2; 6.05 long; 100 % infill),D-bore on the N20 shaft: +0.10 a side,0.10,,by hand,almost impossible: sanded / opened with screws / hammered on (coupon c10 went on by hand: same bore but 4.29 long at 15 % infill),cad/robot/datasheet.md#0-where-we-stopped
+2026-12-29,crank gears on their keys (robot-yellow 2026-12-28),fits.KEY 0.10 a side with crush ribs 0.07,0.10,,by hand,all four went on; hard to push,cad/robot/datasheet.md#0-where-we-stopped
+2026-12-29,new train on the bench (no legs),crank speed on 3 AAA,,86 rpm,video 24 fps,turns without a jam (6.8 s filmed),cad/robot/datasheet.md#0-where-we-stopped
+2026-12-29,new train on the bench (no legs),crank speed on 6 LR44 (2S3P) in the old holder,,38 rpm,video 24 fps,turns without a jam (6.0 s filmed),cad/robot/datasheet.md#0-where-we-stopped
+2026-12-29,new train on the bench (no legs),volts at the motor while it turns on 6 LR44,3.0,2.3-2.4,multimeter,under load,cad/robot/datasheet.md#0-where-we-stopped
+2026-12-29,N20 motor out of the train (pinion on),speed on 6 LR44 (2S3P) in the old holder,,87 rpm,video 24 fps,turns evenly (10.6 s filmed); in the train the same motor does 48 rpm (crank 38); volts not measured,cad/robot/datasheet.md#0-where-we-stopped
+2026-12-29,new train on the bench (no legs),crank speed on 6 LR44 with petroleum jelly: one way,,62 rpm,video 24 fps,steady over 14 s (dry: 38),cad/robot/datasheet.md#0-where-we-stopped
+2026-12-29,new train on the bench (no legs),crank speed on 6 LR44 with petroleum jelly: the other way,,58 rpm,video 24 fps,steady over 8.8 s,cad/robot/datasheet.md#0-where-we-stopped

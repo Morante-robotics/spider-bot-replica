@@ -42,7 +42,7 @@ def shaft():
     return sh
 
 
-SCREWS = {**{f"axle-{k+1}": (D.m3.M3X10 if k == 1 else D.m3.M3X16, [-D.WX1 if k == 1 else -D.LUGX, *D.I[k]], [1, 0, 0]) for k in range(3)},      # 1 and 3 reach both lugs of their cap
+SCREWS = {**{f"axle-{k+1}": (D.m3.M3X10 if k == 1 else D.m3.M3X16, [-D.WX1 if k == 1 else -D.AXLE_SEAT, *D.I[k]], [1, 0, 0]) for k in range(3)},      # 1 and 3 reach both lugs of their cap
           **{f"motor-screw-{k+1}": (D.m3.M3X6, [D.FL[0], *D.SCREW_M[k]], [1, 0, 0]) for k in range(2)},
           **{f"keel-{k+1}": (L, [x, y, zh], [0, 0, 1]) for k, (x, y, zh, L) in enumerate(D.KEEL_SCREWS)}}
 BUTTON = ("axle-1", "axle-2", "axle-3", "motor-screw-1", "motor-screw-2")      # ISO 7380 button heads, 2 mm hex key
@@ -229,6 +229,27 @@ def finger_safety():
 assert min(finger_safety().values()) >= 1.2, finger_safety()
 
 
+# ---------------- the caps' ears, pushed sideways (along x) at their end: bent across the layers. Against the ear that broke: W thick, 2 (M3_HOLE_R + W) wide
+def _section(w, t, c, d):
+    """least section modulus of a w x t strip with a c wide, d deep notch out of one face"""
+    a, n = w * t, c * d; y = (a * t / 2 - n * (t - d / 2)) / (a - n)
+    i = w * t ** 3 / 12 + a * (t / 2 - y) ** 2 - (c * d ** 3 / 12 + n * (t - d / 2 - y) ** 2)
+    return i / max(y, t - y)
+
+
+def ear_safety():
+    """{cap: times the old ear's force at break}: the weakest section of every height from the screw's axis to the root, the counterbore out of it"""
+    out = {}
+    for n, c in (("front", D.I[0]), ("rear", D.I[2])):
+        r0 = D.M3_HOLE_R + D.W; old = (2 * r0 * D.W ** 2 / 6) / (D.EAR_ROOT - (c[1] - r0)); new = []
+        for z in np.arange(c[1], D.EAR_ROOT + 1e-6, 0.05):
+            w = 2 * (D.EAR_HW + max(0.0, z - (D.EAR_ROOT - D.EAR_FLARE))); h = 2 * math.sqrt(max(0.0, D.EAR_CB_R ** 2 - (z - c[1]) ** 2))
+            new.append(min(_section(w, D.EAR_T, h, D.LUGX - D.AXLE_SEAT), w * D.EAR_T ** 2 / 6) / (z - (c[1] - D.EAR_END)))
+        out[n] = min(new) / old
+    return out
+assert min(ear_safety().values()) >= 3.0, ear_safety()
+
+
 # ---------------- teeth: rh strength's Lewis table starts at 10 teeth and these are cut by their partners, so each is worked out on its real outline
 def tooth_safety(torque, which="first"):
     """{gear: safety} with the whole force of the pinion's mesh on the tip of one tooth (N mm at the motor): bending on the weakest chord of the
@@ -281,5 +302,6 @@ def play_clearance(poses=range(24)):
 
 if __name__ == "__main__":
     for s in D.SETS: print(f"teeth, {s} set, safety at the stall ({STALL_3V:.0f} N mm):", {k: round(v, 2) for k, v in tooth_safety(STALL_3V, s).items()})
+    print("cap ears against a sideways force, times the old ear:", {k: round(v, 2) for k, v in ear_safety().items()})
     print("end fingers against a 10 N hand, safety:", {k: round(v, 2) for k, v in finger_safety().items()})
     for r in play_clearance(): print("%7.3f left past the plays: %s x %s (pose %d)%s" % (*r, "  <- FAIL" if r[0] <= 0 else ""))

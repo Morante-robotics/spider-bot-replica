@@ -1,318 +1,845 @@
 {
  "title": "Spider-Bot Replica: assembly manual",
- "what": "A 3D-printed walking spider robot, 225 mm across the legs: a red body and eight red legs, a blue base with eight blue leg posts, and a yellow drive train inside. One N20 motor turns four cranks through helical gears; each leg snaps onto a crank pin and walks as the cranks turn. Six AG13 button cells (3 V) feed two LED eyes and the motor through a slide switch. No nuts, no steel pins: every screw is M3 and cuts its own thread in the plastic. This manual is for the drive train of 2026-12-28: checked in CAD and simulation, not printed or assembled yet. If you already have the robot with the old train, you keep the body, base, 8 legs and 8 posts, print only the yellow plate, and take the old robot apart only after the new train passes its two bench tests (steps 17 and 21). The robot's looks are based on «Spidey-Bot» by jenscolt (https://www.thingiverse.com/thing:5196618), licensed CC BY-NC-SA. This manual and the parts derived from that design are also licensed CC BY-NC-SA 4.0: share and adapt them with credit and under the same licence, not for commercial use.",
+ "what": [
+  "A walking spider robot, 225 mm across. One small motor turns four cranks, and the cranks move eight legs. Two red or yellow lights are its eyes.",
+  "Looks based on «Spidey-Bot» by jenscolt (credit and licence in the appendix)."
+ ],
  "print": [
   {
    "plate": "robot-yellow.3mf",
-   "what_for": "Yellow, the new drive train. BEFORE SLICING: in Objects, turn «Printable» off for cell-holder and cell-lid: they wait for two measurements (see «Measure first»). The only plate to print if you already have the old robot. The front row is a SPARE set of 8 gears (4 crank gears, 3 idlers, 1 pinion) with finer teeth, each with a straight groove across the end of its hub: bag them apart from the first set. 100 % infill on the train (saved in the file). Grams and hours are for the whole plate; without holder and lid it is about 28 g.",
-   "grams": 38.6,
-   "hours": "2 h 16"
+   "what_for": "Yellow: gears, frame, motor sleeve, cell holder and lid (26 parts). The front row is a spare set of gears with a groove on each: bag it apart. Watch the first layers: the cell holder touches the bed only on a 4 × 4 mm peg, the rest stands on support.",
+   "grams": 39.5,
+   "hours": "2 h 19"
   },
   {
    "plate": "robot-blue.3mf",
-   "what_for": "Blue: the base and the 8 leg-guide posts. Only for a new build; with the old robot you already have them. Watch layers 1-30 (the base stands on an edge).",
+   "what_for": "Blue: the base and 8 leg posts.",
    "grams": 32.2,
    "hours": "1 h 36"
   },
   {
    "plate": "robot-red-1.3mf",
-   "what_for": "Red: the body and legs 0, 3, 4 and 7. Only for a new build.",
+   "what_for": "Red: the body and 4 legs.",
    "grams": 136.3,
    "hours": "6 h 30"
   },
   {
    "plate": "robot-red-2.3mf",
-   "what_for": "Red: legs 1, 2, 5 and 6. Only for a new build.",
+   "what_for": "Red: the other 4 legs.",
    "grams": 61.4,
    "hours": "3 h 14"
   }
  ],
- "extra": [
-  {
-   "title": "Order, with its stops",
+ "table_head": "What to have on the table",
+ "parts_list": false,
+ "hardware_note": [
+  "Do not use a longer screw than the list says.",
+  "Button cells are AG13 (also sold as LR44). Lights: red or yellow only (blue ones stay dark on 3 V). Resistors: 100 to 220 Ω."
+ ],
+ "hardware_extra": [
+  "thin wire, and heat-shrink tube or insulating tape",
+  "petroleum jelly (Vaseline), as grease"
+ ],
+ "tools": [
+  "hex keys 1.5, 2 and 2.5 mm",
+  "craft knife and pliers",
+  "tweezers and a toothpick",
+  "soldering iron, solder, wire stripper",
+  "multimeter",
+  "2 AAA cells in a holder (only for tests)",
+  "a drop of glue"
+ ],
+ "how_to_read": [
+  "Do the steps in order. In each picture the coloured part is the new one. Grey parts are already there.",
+  "The green arrow is its way in. The green shape is where it ends.",
+  "Faded parts are only faded so you can see behind them.",
+  "Under each picture, three arrows show the robot's FRONT, RIGHT and UP. Left and right are the robot's own.",
+  "Each step ends with a green «Right if…» line. If it is not right, stop there.",
+  "A red box is a stop: read it before you go on.",
+  "Position A of the cranks: all pins level, cranks 1 and 3 have their right pin to the front, cranks 2 and 4 to the back. Position B: half a turn later, the other way round."
+ ],
+ "parts_sheet": [
+  [
+   "spine",
+   "frame",
+   [
+    25,
+    -60
+   ]
+  ],
+  [
+   "crank-1",
+   "crank (1 to 4: count the dots)"
+  ],
+  [
+   "crank-gear-1",
+   "crank gear (with dots)",
+   [
+    20,
+    -20
+   ]
+  ],
+  [
+   "idler-1",
+   "small gear",
+   [
+    20,
+    30
+   ]
+  ],
+  [
+   "pinion",
+   "motor gear",
+   [
+    20,
+    -20
+   ]
+  ],
+  [
+   "front-cap",
+   "front cap (no groove)",
+   [
+    35,
+    -45
+   ]
+  ],
+  [
+   "rear-cap",
+   "rear cap (with a groove)",
+   [
+    45,
+    -45
+   ]
+  ],
+  [
+   "motor-holder",
+   "motor sleeve",
+   [
+    25,
+    -20
+   ]
+  ],
+  [
+   [
+    "n20-motor",
+    "n20-shaft"
+   ],
+   "motor",
+   [
+    25,
+    -40
+   ]
+  ],
+  [
+   "axle-1",
+   "screw (M3)",
+   [
+    20,
+    -60
+   ]
+  ],
+  [
+   "cell-holder",
+   "cell holder",
+   [
+    45,
+    -60
+   ]
+  ],
+  [
+   "cell-lid",
+   "cell lid",
+   [
+    25,
+    -60
+   ]
+  ],
+  [
+   "base",
+   "blue base",
+   [
+    40,
+    -60
+   ]
+  ],
+  [
+   "leg-0",
+   "red leg (0 to 7)"
+  ],
+  [
+   "leg-post-0",
+   "blue post"
+  ],
+  [
+   "body",
+   "red body"
+  ]
+ ],
+ "names": {
+  "base": "blue base",
+  "spine": "frame",
+  "body": "red body",
+  "front-cap": "front cap",
+  "rear-cap": "rear cap",
+  "motor-holder": "motor sleeve",
+  "n20-motor": "motor",
+  "n20-shaft": "motor shaft",
+  "pinion": "motor gear",
+  "cell-holder": "cell holder",
+  "cell-lid": "cell lid",
+  "ag13-cells": "button cells",
+  "cell-springs": "spring strip (−)",
+  "nickel-strip": "flat strip (+)",
+  "holder-screw": "holder screw",
+  "ss12d00-switch": "slide switch",
+  "leds": "2 LEDs",
+  "jst-xh": "plug half A",
+  "crank-1": "crank 1",
+  "crank-gear-1": "crank gear 1",
+  "crank-2": "crank 2",
+  "crank-gear-2": "crank gear 2",
+  "crank-3": "crank 3",
+  "crank-gear-3": "crank gear 3",
+  "crank-4": "crank 4",
+  "crank-gear-4": "crank gear 4",
+  "idler-1": "small gear 1",
+  "axle-1": "gear screw 1",
+  "idler-2": "small gear 2",
+  "axle-2": "gear screw 2",
+  "idler-3": "small gear 3",
+  "axle-3": "gear screw 3",
+  "keel-1": "bottom screw 1",
+  "motor-screw-1": "motor screw 1",
+  "keel-2": "bottom screw 2",
+  "motor-screw-2": "motor screw 2",
+  "leg-0": "leg 0",
+  "leg-post-0": "post 0",
+  "post-screw-0": "post screw 0",
+  "leg-1": "leg 1",
+  "leg-post-1": "post 1",
+  "post-screw-1": "post screw 1",
+  "leg-2": "leg 2",
+  "leg-post-2": "post 2",
+  "post-screw-2": "post screw 2",
+  "leg-3": "leg 3",
+  "leg-post-3": "post 3",
+  "post-screw-3": "post screw 3",
+  "leg-4": "leg 4",
+  "leg-post-4": "post 4",
+  "post-screw-4": "post screw 4",
+  "leg-5": "leg 5",
+  "leg-post-5": "post 5",
+  "post-screw-5": "post screw 5",
+  "leg-6": "leg 6",
+  "leg-post-6": "post 6",
+  "post-screw-6": "post screw 6",
+  "leg-7": "leg 7",
+  "leg-post-7": "post 7",
+  "post-screw-7": "post screw 7",
+  "front-screw-0": "front screw 1",
+  "front-screw-1": "front screw 2"
+ },
+ "marks": {},
+ "titles": {
+  "base": "The blue base",
+  "crank-gear-1": "Crank gear 1 onto crank 1",
+  "crank-gear-2": "Crank gear 2 onto crank 2",
+  "crank-gear-3": "Crank gear 3 onto crank 3",
+  "crank-gear-4": "Crank gear 4 onto crank 4",
+  "crank-1 + crank-gear-1": "Crank 1 into the front slot of the frame",
+  "crank-2 + crank-gear-2": "Crank 2 into the second slot",
+  "crank-3 + crank-gear-3": "Crank 3 into the third slot",
+  "crank-4 + crank-gear-4": "Crank 4 into the back slot",
+  "idler-2": "Small gear 2, between cranks 2 and 3",
+  "axle-2": "Gear screw 2 (M3×10)",
+  "idler-1": "Small gear 1, between cranks 1 and 2",
+  "front-cap": "Front cap over cranks 1 and 2",
+  "axle-1": "Gear screw 1 (M3×16)",
+  "idler-3": "Small gear 3, between cranks 3 and 4",
+  "rear-cap": "Rear cap over cranks 3 and 4",
+  "axle-3": "Gear screw 3 (M3×16), then TEST 1",
+  "n20-motor + n20-shaft": "The motor into its sleeve",
+  "pinion": "Motor gear onto the shaft",
+  "pinion + n20-shaft + n20-motor + motor-holder": "Motor sleeve onto the frame, for TEST 2",
+  "motor-screw-1 + motor-screw-2": "2 motor screws, then TEST 2",
+  "spine + crank-1 + crank-gear-1 + crank-2 + crank-gear-2 + crank-3 + crank-gear-3 + crank-4 + crank-gear-4 + idler-2 + axle-2 + idler-1 + front-cap + axle-1 + idler-3 + rear-cap + axle-3": "The gear frame into the blue base",
+  "keel-1": "Bottom screw 1 (M3×5)",
+  "keel-2": "Bottom screw 2 (M3×5)",
+  "leg-2": "Leg 2 onto crank 3, right side",
+  "leg-4": "Leg 4 onto crank 1, left side",
+  "leg-5": "Leg 5 onto crank 2, left side",
+  "leg-7": "Leg 7 onto crank 4, left side",
+  "leg-0": "Leg 0 onto crank 1, right side",
+  "leg-1": "Leg 1 onto crank 2, right side",
+  "leg-3": "Leg 3 onto crank 4, right side",
+  "leg-6": "Leg 6 onto crank 3, left side",
+  "leg-post-0": "Blue post 0 through leg 0",
+  "post-screw-0": "Screw under post 0 (M3×10)",
+  "leg-post-1": "Blue post 1 through leg 1",
+  "post-screw-1": "Screw under post 1 (M3×10)",
+  "leg-post-2": "Blue post 2 through leg 2",
+  "post-screw-2": "Screw under post 2 (M3×10)",
+  "leg-post-3": "Blue post 3 through leg 3",
+  "post-screw-3": "Screw under post 3 (M3×10)",
+  "leg-post-4": "Blue post 4 through leg 4",
+  "post-screw-4": "Screw under post 4 (M3×10)",
+  "leg-post-5": "Blue post 5 through leg 5",
+  "post-screw-5": "Screw under post 5 (M3×10)",
+  "leg-post-6": "Blue post 6 through leg 6",
+  "post-screw-6": "Screw under post 6 (M3×10)",
+  "leg-post-7": "Blue post 7 through leg 7",
+  "post-screw-7": "Screw under post 7 (M3×10)",
+  "motor-holder + n20-motor + n20-shaft + pinion": "Motor sleeve back on",
+  "motor-screw-1": "Motor screw 1 (M3×6)",
+  "motor-screw-2": "Motor screw 2 (M3×6)",
+  "cell-holder": "Cell holder behind the motor",
+  "holder-screw": "Holder screw (M3×6)",
+  "nickel-strip": "Check the flat strip (+)",
+  "cell-springs": "Check the spring strip (−)",
+  "ag13-cells": "6 button cells",
+  "cell-lid": "Cell lid",
+  "jst-xh": "Glue plug half A on the lid",
+  "leds": "The two LED eyes into the body",
+  "ss12d00-switch": "Slide switch into the body",
+  "body + ss12d00-switch + leds": "Red body onto the base",
+  "front-screw-0": "Front screw 1 (M3×6)",
+  "front-screw-1": "Front screw 2 (M3×6)"
+ },
+ "steps": {
+  "base": [
+   "Put the blue base to one side.",
+   "You need it again in step 22.",
+   "Steps 2 to 21 use only yellow parts."
+  ],
+  "crank-gear-1": [
+   "Take the rod and the gear that have 1 dot each.",
+   "Face both sets of dots the same way.",
+   "Push the gear over the pin, onto the flat-sided part. It is tight."
+  ],
+  "crank-gear-2": [
+   "Take the rod and the gear that have 2 dots each.",
+   "Face both sets of dots the same way.",
+   "Push the gear over the pin, onto the flat-sided part. It is tight."
+  ],
+  "crank-gear-3": [
+   "Take the rod and the gear that have 3 dots each.",
+   "Face both sets of dots the same way.",
+   "Push the gear over the pin, onto the flat-sided part. It is tight."
+  ],
+  "crank-gear-4": [
+   "Take the rod and the gear that have 4 dots each.",
+   "Face both sets of dots the same way.",
+   "Push the gear over the pin, onto the flat-sided part. It is tight."
+  ],
+  "crank-1 + crank-gear-1": [
+   "Dots to the right.",
+   "Lower it into the front slot.",
+   "Turn it so the pins are level, right pin to the front."
+  ],
+  "crank-2 + crank-gear-2": [
+   "Dots to the right.",
+   "Bring it in from the front, under the tower, pushed to the left.",
+   "Lower it in. Right pin to the BACK."
+  ],
+  "crank-3 + crank-gear-3": [
+   "Dots to the right.",
+   "Bring it in from the back, under the tower, pushed to the left.",
+   "Lower it in. Right pin to the FRONT."
+  ],
+  "crank-4 + crank-gear-4": [
+   "Dots to the right.",
+   "Lower it into the back slot. Right pin to the BACK."
+  ],
+  "idler-2": [
+   "Cranks in position A.",
+   "The raised ring on the gear faces left.",
+   "Bring it in from the front, under the tower, then down."
+  ],
+  "axle-2": [
+   "From the left, screw it through the small gear.",
+   "Stop when the head touches."
+  ],
+  "idler-1": [
+   "Cranks in position A.",
+   "The raised ring faces left.",
+   "Drop it in from above."
+  ],
+  "front-cap": [
+   "Take the cap with NO groove on top.",
+   "Lower it straight down, its thin legs into the slots.",
+   "Press on the thick top only."
+  ],
+  "axle-1": [
+   "Screw it in from the left, straight: a crooked tip can break the far ear.",
+   "Stop when the head sits in the hollow."
+  ],
+  "idler-3": [
+   "Cranks in position A.",
+   "The raised ring faces left.",
+   "Drop it in from above."
+  ],
+  "rear-cap": [
+   "Take the cap WITH a groove on top.",
+   "Lower it straight down, groove at the back."
+  ],
+  "axle-3": [
+   "Screw it in from the left, straight, until the head sits.",
+   "Check position A. A pin out of line: lift that crank and set it again.",
+   "TEST 1: with a fingertip, turn the cranks 3 turns each way."
+  ],
+  "n20-motor + n20-shaft": [
+   "Do joint 1 first.",
+   "Push the motor into the sleeve, wires first.",
+   "Push on the gear case, never on the shaft."
+  ],
+  "pinion": [
+   "Flat of the hole on flat of the shaft, gear's flat disc towards the motor.",
+   "Hold the 1.5 mm hex key between them.",
+   "It slides, then needs a firm push. Push until it touches the key. Never hammer."
+  ],
+  "pinion + n20-shaft + n20-motor + motor-holder": [
+   "Bring it down just left of its place, then slide it right.",
+   "Turn crank 1 a little until the teeth slip in."
+  ],
+  "motor-screw-1 + motor-screw-2": [
+   "Screw in 2 M3×6 from the left.",
+   "TEST 2: in the air, touch the motor wires to 2 AAA cells, briefly, then longer.",
+   "Never turn the cranks by hand with the motor on.",
+   "Afterwards, take the screws and motor sleeve off again."
+  ],
+  "spine + crank-1 + crank-gear-1 + crank-2 + crank-gear-2 + crank-3 + crank-gear-3 + crank-4 + crank-gear-4 + idler-2 + axle-2 + idler-1 + front-cap + axle-1 + idler-3 + rear-cap + axle-3": [
+   "Motor sleeve off.",
+   "Lower the gears into the base a little forward, slide back, set down on the two floor bumps."
+  ],
+  "keel-1": [
+   "Base on its side. Hold the frame.",
+   "From below, screw in an M3×5 (2.5 mm key)."
+  ],
+  "keel-2": [
+   "The same way.",
+   "Turn crank 1, then leave position A."
+  ],
+  "leg-2": [
+   "Position A.",
+   "Do this leg first: it shows if the fit is too tight.",
+   "Lower the leg through its opening, beside the pin.",
+   "Hold the crank by its flat arm.",
+   "Push the leg's end straight onto the pin, never sideways."
+  ],
+  "leg-4": [
+   "Position A.",
+   "Lower the leg through its opening, beside the pin.",
+   "Hold the crank by its flat arm.",
+   "Push the leg's end straight onto the pin, never sideways."
+  ],
+  "leg-5": [
+   "Position A.",
+   "Lower the leg through its opening, beside the pin.",
+   "Hold the crank by its flat arm.",
+   "Push the leg's end straight onto the pin, never sideways."
+  ],
+  "leg-7": [
+   "Position A.",
+   "Lower the leg through its opening, beside the pin.",
+   "Hold the crank by its flat arm.",
+   "Push the leg's end straight onto the pin, never sideways."
+  ],
+  "leg-0": [
+   "Turn crank 1 half a turn, to position B.",
+   "Lower the leg through its opening, beside the pin.",
+   "Hold the crank by its flat arm.",
+   "Push the leg's end straight onto the pin, never sideways."
+  ],
+  "leg-1": [
+   "Position B.",
+   "Lower the leg through its opening, beside the pin.",
+   "Hold the crank by its flat arm.",
+   "Push the leg's end straight onto the pin, never sideways."
+  ],
+  "leg-3": [
+   "Position B.",
+   "Lower the leg through its opening, beside the pin.",
+   "Hold the crank by its flat arm.",
+   "Push the leg's end straight onto the pin, never sideways."
+  ],
+  "leg-6": [
+   "Position B.",
+   "Lower the leg through its opening, beside the pin.",
+   "Hold the crank by its flat arm.",
+   "Push the leg's end straight onto the pin, never sideways."
+  ],
+  "leg-post-0": [
+   "Base upright.",
+   "Drop post 0 through the slot in leg 0, into the hole below. No force."
+  ],
+  "post-screw-0": [
+   "Base on its side. Thumb on the post's top.",
+   "From below, screw in an M3×10 button head."
+  ],
+  "leg-post-1": [
+   "Base upright.",
+   "Drop post 1 through the slot in leg 1, into the hole below. No force."
+  ],
+  "post-screw-1": [
+   "Base on its side. Thumb on the post's top.",
+   "From below, screw in an M3×10 button head."
+  ],
+  "leg-post-2": [
+   "Base upright.",
+   "Drop post 2 through the slot in leg 2, into the hole below. No force."
+  ],
+  "post-screw-2": [
+   "Base on its side. Thumb on the post's top.",
+   "From below, screw in an M3×10 button head."
+  ],
+  "leg-post-3": [
+   "Base upright.",
+   "Drop post 3 through the slot in leg 3, into the hole below. No force."
+  ],
+  "post-screw-3": [
+   "Base on its side. Thumb on the post's top.",
+   "From below, screw in an M3×10 button head."
+  ],
+  "leg-post-4": [
+   "Base upright.",
+   "Drop post 4 through the slot in leg 4, into the hole below. No force."
+  ],
+  "post-screw-4": [
+   "Base on its side. Thumb on the post's top.",
+   "From below, screw in an M3×10 button head."
+  ],
+  "leg-post-5": [
+   "Base upright.",
+   "Drop post 5 through the slot in leg 5, into the hole below. No force."
+  ],
+  "post-screw-5": [
+   "Base on its side. Thumb on the post's top.",
+   "From below, screw in an M3×10 button head."
+  ],
+  "leg-post-6": [
+   "Base upright.",
+   "Drop post 6 through the slot in leg 6, into the hole below. No force."
+  ],
+  "post-screw-6": [
+   "Base on its side. Thumb on the post's top.",
+   "From below, screw in an M3×10 button head."
+  ],
+  "leg-post-7": [
+   "Base upright.",
+   "Drop post 7 through the slot in leg 7, into the hole below. No force."
+  ],
+  "post-screw-7": [
+   "Base on its side. Thumb on the post's top.",
+   "From below, screw in an M3×10 button head.",
+   "Turn crank gear 1 once: all legs move freely.",
+   "Leave position B."
+  ],
+  "motor-holder + n20-motor + n20-shaft + pinion": [
+   "As in step 20: down, then right.",
+   "Position B. Turn crank 1 only until the teeth slip in."
+  ],
+  "motor-screw-1": [
+   "From the left, between the legs.",
+   "Snug, not hard."
+  ],
+  "motor-screw-2": [
+   "Screw in the second M3×6 the same way.",
+   "From now on, NEVER turn the cranks or legs by hand: only the motor turns them."
+  ],
+  "cell-holder": [
+   "Strips and wires in, cells out.",
+   "Lower it behind the motor: its foot into the rear cap's groove, its tab on the tower."
+  ],
+  "holder-screw": [
+   "Screw it through the tab from above. Snug."
+  ],
+  "nickel-strip": [
+   "It stands at the BACK wall, its wire in the back notch."
+  ],
+  "cell-springs": [
+   "It lies at the FRONT wall, a spring at each groove, its wire in the front notch.",
+   "A weak spring: pull it a little longer."
+  ],
+  "ag13-cells": [
+   "3 pairs, every + face to the back.",
+   "Push each pair against its spring and lower it in."
+  ],
+  "cell-lid": [
+   "Legs and small tabs to the front. Press down until it clicks.",
+   "To open: pull the two leg ends outward, never lift."
+  ],
+  "jst-xh": [
+   "Stand it on the lid, opening up. A drop of glue, none in the opening."
+  ],
+  "leds": [
+   "Seen from below: put each LED, with its resistor, into the channel behind an eye.",
+   "Push forward until its rim stops. Add glue."
+  ],
+  "ss12d00-switch": [
+   "From inside, push it back, lever out through the slot.",
+   "Glue, away from the lever."
+  ],
+  "body + ss12d00-switch + leds": [
+   "Cranks in position B (short motor pulses, never by hand).",
+   "Plug B into A.",
+   "Hook the back under the base's rim, tip the front down, press the roof."
+  ],
+  "front-screw-0": [
+   "Robot on its back, on a cloth.",
+   "From below, screw an M3×6 button head into the body."
+  ],
+  "front-screw-1": [
+   "The same way.",
+   "To take the body off, remove these two first."
+  ]
+ },
+ "check": {
+  "base": "Right if your table is clear and the yellow parts are cleaned.",
+  "crank-gear-1": "Right if it cannot turn on the rod.",
+  "crank-gear-2": "Right if it cannot turn on the rod.",
+  "crank-gear-3": "Right if it cannot turn on the rod.",
+  "crank-gear-4": "Right if it cannot turn on the rod.",
+  "crank-1 + crank-gear-1": "Right if it turns freely.",
+  "crank-2 + crank-gear-2": "Right if it turns freely.",
+  "crank-3 + crank-gear-3": "Right if it turns freely.",
+  "crank-4 + crank-gear-4": "Right if the cranks are in position A.",
+  "idler-2": "Right if the pins stay level.",
+  "axle-2": "Right if the small gear spins freely.",
+  "idler-1": "Right if the pins stay level.",
+  "front-cap": "Right if it lies flat.",
+  "axle-1": "Right if small gear 1 spins freely.",
+  "idler-3": "Right if all four cranks now turn together.",
+  "rear-cap": "Right if it lies flat.",
+  "axle-3": "Right if there is no hard spot and no click. If there is one, see «If a test fails».",
+  "n20-motor + n20-shaft": "Right if the wires come out at the back.",
+  "pinion": "Right if about 2.5 mm of shaft shows beyond the gear.",
+  "pinion + n20-shaft + n20-motor + motor-holder": "Right if its flat plate touches the frame.",
+  "motor-screw-1 + motor-screw-2": "Right if it turns evenly. Stops, hums or warm: cut the power at once.",
+  "spine + crank-1 + crank-gear-1 + crank-2 + crank-gear-2 + crank-3 + crank-gear-3 + crank-4 + crank-gear-4 + idler-2 + axle-2 + idler-1 + front-cap + axle-1 + idler-3 + rear-cap + axle-3": "Right if it does not rock.",
+  "keel-1": "Right if the head is inside its hollow.",
+  "keel-2": "Right if all four cranks turn smoothly.",
+  "leg-2": "Right if it clicks and swings freely.",
+  "leg-4": "Right if it clicks and swings freely.",
+  "leg-5": "Right if it clicks and swings freely.",
+  "leg-7": "Right if it clicks and swings freely.",
+  "leg-0": "Right if it clicks and swings freely.",
+  "leg-1": "Right if it clicks and swings freely.",
+  "leg-3": "Right if it clicks and swings freely.",
+  "leg-6": "Right if it clicks and swings freely.",
+  "leg-post-0": "Right if its top lies flat over the slot.",
+  "post-screw-0": "Right if the post is firm and the leg still moves.",
+  "leg-post-1": "Right if its top lies flat over the slot.",
+  "post-screw-1": "Right if the post is firm and the leg still moves.",
+  "leg-post-2": "Right if its top lies flat over the slot.",
+  "post-screw-2": "Right if the post is firm and the leg still moves.",
+  "leg-post-3": "Right if its top lies flat over the slot.",
+  "post-screw-3": "Right if the post is firm and the leg still moves.",
+  "leg-post-4": "Right if its top lies flat over the slot.",
+  "post-screw-4": "Right if the post is firm and the leg still moves.",
+  "leg-post-5": "Right if its top lies flat over the slot.",
+  "post-screw-5": "Right if the post is firm and the leg still moves.",
+  "leg-post-6": "Right if its top lies flat over the slot.",
+  "post-screw-6": "Right if the post is firm and the leg still moves.",
+  "leg-post-7": "Right if its top lies flat over the slot.",
+  "post-screw-7": "Right if the post is firm and the leg still moves.",
+  "motor-holder + n20-motor + n20-shaft + pinion": "Right if its flat plate touches the frame.",
+  "motor-screw-1": "Right if the head touches the plate.",
+  "motor-screw-2": "Right if the motor sleeve does not move when you push it.",
+  "cell-holder": "Right if it does not rock.",
+  "holder-screw": "Right if the holder cannot be lifted.",
+  "nickel-strip": "Right if it is upright.",
+  "cell-springs": "Right if each spring springs back.",
+  "ag13-cells": "Right if the multimeter reads about 3 V.",
+  "cell-lid": "Right if shaking it, it still reads 3 V.",
+  "jst-xh": "Right if it holds and half B still plugs in.",
+  "leds": "Right if each tip shows in its eye.",
+  "ss12d00-switch": "Right if the lever slides freely.",
+  "body + ss12d00-switch + leds": "Right if two clicks, and the legs are free.",
+  "front-screw-0": "Right if the head sits.",
+  "front-screw-1": "Right if the front cannot lift."
+ },
+ "bench_line": false,
+ "see_through": {
+  "ss12d00-switch": [
+   "body"
+  ],
+  "leds": [
+   "body"
+  ]
+ },
+ "views": {},
+ "before": {
+  "crank-gear-1": {
+   "title": "Before step 2: clean the yellow parts",
    "items": [
-    "1. Print the yellow plate, clean it (below). Do not touch the old robot.",
-    "2. Steps 1-17: the train on the table, turned by hand, 3 turns each way, with the gears as printed (no sanding). Hard spot = stop: swap all 8 gears for the spare set. Never sand journals.",
-    "3. Grease it (below).",
-    "4. Steps 18-21: motor on, 3 V (2 AAA), short pulses. Then motor unit off. Jerks or stops = cut the power at once and report; the old robot stays whole.",
-    "5. ONLY NOW take the old robot apart (below).",
-    "6. Steps 22-63: base, train, legs, posts, motor back, cell holder, cells, body."
+    "Cut the thin skirt off the 4 cranks: the middle and both pin tips. Hold a crank by its flat arm, never by a pin.",
+    "Pull the support out from inside the frame and from under the cell holder.",
+    "Do not sand anything. Do not pull against the thin legs or ears of the caps."
    ]
   },
-  {
-   "title": "Measure first, before printing the cell holder and lid",
+  "n20-motor + n20-shaft": {
+   "title": "Before step 18: grease",
    "items": [
-    "With the calipers: the height of two LR44 cells stacked, and one conical spring free and squashed flat. Send both and wait for the go-ahead: the holder may change by some tenths."
-   ]
+    "Petroleum jelly (Vaseline) works: a thin film with a toothpick. Never oil spray or WD-40.",
+    "Grease the teeth, the small raised rings beside the gears, and the round parts of the cranks and small gears.",
+    "For the round parts take out one screw or cap at a time, grease, put it back. Then repeat TEST 1.",
+    "A screw that goes back into plastic: turn it backwards until it drops into its thread, then tighten."
+   ],
+   "stop": "Do not go on until TEST 1 passed."
   },
-  {
-   "title": "Have at hand before step 1",
+  "spine + crank-1 + crank-gear-1 + crank-2 + crank-gear-2 + crank-3 + crank-gear-3 + crank-4 + crank-gear-4 + idler-2 + axle-2 + idler-1 + front-cap + axle-1 + idler-3 + rear-cap + axle-3": {
+   "title": "Before step 22: finish the electronics",
    "items": [
-    "Screws for the bench train that do not come out of the old robot: 2 M3×16, 1 M3×10 and 2 M3×6 (button head or socket head). Do not strip the old robot for them.",
-    "A motor for the bench test: your spare N20 (they are sold in pairs). If you have only one, take just the motor out of the old robot (body off, clamp screw, clamp, motor) and pull its old pinion off with pliers, holding the gearbox; the rest of the old robot stays as it is."
-   ]
-  },
+    "Make the remaining joints and the test on the table (section 5)."
+   ],
+   "stop": "Go on only if TEST 2 (step 21) and the test on the table passed."
+  }
+ },
+ "parts": [
   {
-   "title": "Clean the parts before step 1",
-   "items": [
-    "Trim the brim off the 4 cranks with a craft knife: the middle and the two pin tips. Hold a crank by its web (the flat arm), never by a pin.",
-    "Spine: pull out the support between its two walls (under the keel) and under the bridge (the top of the tower). Cell holder: the support under it.",
-    "Nothing to clean on a tooth, key, journal or pin: the plate puts no support there. The rear cap's groove is a bridge: leave it.",
-    "No sanding. Gears and idlers have a small chamfer on the bed face against the first layer's flare.",
-    "Front cap, rear cap and spine have thin tongues and walls: hold them by their thickest part and never pull brim or support against a tongue."
-   ]
-  },
-  {
-   "title": "Grease (after step 17, before the motor)",
-   "items": [
-    "Silicone or PTFE grease, safe for plastic. Never WD-40 or any oil spray.",
-    "A thin film, put on with a toothpick: on the crank journals (the smooth round parts that turn in the slots), inside the idler bores, on the thrust rings (the small raised rings beside each gear hub) and on the teeth.",
-    "Teeth and rings are reachable as assembled. For journals and bores, take out one axle or cap at a time, grease, put it back, then do the phase check of step 17 again.",
-    "Dry, the motor has little to spare (in simulation); greased it turns easier. The friction with grease is an assumption, not a measurement."
-   ]
-  },
-  {
-   "title": "Take the old robot apart (only after step 21)",
-   "items": [
-    "Think before you cut: how a leg fits the new crank's pin has been calculated, not tried. Cut only the old crank 1 first (the front one), free leg 0, and try it on the new crank 1 (see «A leg on a new crank»). Only if it clicks on and comes off do you cut the other three.",
-    "Switch off, take the cells out. Body off: the two front screws from below, tip the front up, slide it 1.4 mm back, lift, unplug.",
-    "Keep every screw: the 2 keel, 2 front and 8 post screws go back into the new build.",
-    "Stick a tape with its number on each leg before anything moves: the number is on the cap of the post in its slot (0-3 on the robot's right, front to back; 4-7 on the left).",
-    "Stand the base on its side and take out the 8 post screws, then lift the posts out. Take out the motor's clamp and motor, the cell holder and the 2 keel screws.",
-    "Lift the old mechanism out of the base with the legs still on it: the leg windows are open at the top. If it catches, move it about 1 mm forward first. No force.",
-    "The legs do not come off the old cranks: cut the cranks. Rest the crank on the table next to one leg. With flush cutters or pliers cut the crank's flat arm (web), leaving a stub of arm on the pin to grip. Do not cut or squeeze the leg's split tube.",
-    "Then hold the leg's tube in your fingers (no pliers on it, nothing into its slit), grip the stub with pliers and pull the pin straight out along its own axis, turning it a little if it helps. It comes out the side it went in; never pry sideways."
-   ]
-  },
-  {
-   "title": "A leg on a new crank",
-   "items": [
-    "Hold the crank by its web and push or pull the leg straight along the pin, never sideways (the picture of step 25 shows the direction).",
-    "Try one leg first, before step 22: take out idler axle 1 and the front cap, lift crank 1 with its gear, click a leg on and pull it off. Put it all back and repeat the phase check of step 17. If the leg will not come off with a firm straight pull, stop and report."
-   ]
-  },
-  {
-   "title": "Soldering: what and when",
-   "items": [
-    "Use thin hook-up wire and leave leads long (about 150 mm) so they reach the JST connector. Each lead is soldered before the step that closes it in.",
-    "Before step 18: one lead on each of the motor's two terminals, pointing straight back; they leave through the open back of the holder. The motor leads are the ones to swap if the cranks turn the wrong way.",
-    "Before step 54: a lead on the + nickel strip; it leaves through the back wire slot of the cell holder.",
-    "Before step 55: the − strip, made on the table: a nickel strip with the 3 conical springs soldered on it, one opposite each of the 3 grooves in the holder's front wall (wide end on the strip), and a lead that leaves through the front wire slot.",
-    "Before step 58: leads to both halves of the JST-XH connector. Pin 1 = battery + (strip), pin 2 = battery − (springs), pin 3 = switched +. The switch goes between pins 1 and 3; each LED with its resistor, and the motor, between pins 3 and 2 (wiring diagram, Section 5).",
-    "Before step 59: each LED (red or yellow, never blue at 3 V) to its 100-220 Ω resistor on the long leg (+), and a lead on the short leg (−). Mark which wire is which.",
-    "Before step 60: a lead on each of the two switch pins that the lever connects (find them with the multimeter)."
-   ]
-  },
-  {
-   "title": "Continuity test, before the first cells (after step 55)",
-   "items": [
-    "No cells in. Multimeter on continuity (beep).",
-    "Each strip's lead beeps to its own strip, and all 3 springs beep to the − lead.",
-    "Once the connector is in (step 58), switch off: between the + strip and the − strip it must NOT beep. A beep is a short: find it before any cell goes in.",
-    "Switch on: a beep or a few ohms between them is the motor's winding, which is normal; switch off again."
-   ]
-  },
-  {
-   "title": "Measure and report",
-   "items": [
-    "With the calipers: the height of two LR44 stacked, and one conical spring free and squashed flat.",
-    "Hard spot yes or no at step 17 (and with which gear set), at step 21, and at the whole-robot turn (First run).",
-    "A video of the motor test of step 21, filmed from the side with the gears in view."
-   ]
-  },
-  {
-   "title": "Calibrating (optional)",
-   "items": [
-    "Weigh the finished robot with its cells, in grams.",
-    "Film a walk over a measured 50 cm and note the seconds.",
-    "Mark how far it moves in one turn of a crank. Send all three; the simulation is compared with them."
+   "title": "Electronics",
+   "blocks": [
+    {
+     "text": [
+      "Make all joints on the table. Make joint 1 before step 18. Make the rest after TEST 2 (step 21) and before step 22.",
+      "You solder wire to wire. Cover every joint with heat-shrink or tape.",
+      "The plug lets the red body come off. Half A stays on the cell lid. Half B stays in the body.",
+      "Before each joint, slide the heat-shrink onto the wire. Solder with the cells out."
+     ]
+    },
+    {
+     "title": "The real parts",
+     "image": "elec-00-parts.png"
+    },
+    {
+     "steps": [
+      "Plug half A into half B.",
+      "Tape «1» on the two wires at one edge, «2» on the middle ones, «3» on the other edge.",
+      "Unplug."
+     ],
+     "check": "Right if, still plugged, the multimeter beeps from 1 to 1, 2 to 2 and 3 to 3 (check before you unplug).",
+     "title": "First: number the plug wires",
+     "image": "elec-01-numbers.png"
+    },
+    {
+     "check": "Right if it beeps (or reads a few ohms) between the two free ends.",
+     "title": "Joint 1: the two motor wires (before step 18)",
+     "image": "elec-02-motor.png"
+    },
+    {
+     "text": [
+      "Cut the strips no longer than 37.8 mm and no wider than 5.5 mm."
+     ],
+     "check": "Right if it beeps from the strip to the wire's end.",
+     "title": "Joint 2: a wire on the flat strip",
+     "image": "elec-03-plus.png"
+    },
+    {
+     "text": [
+      "Solder the 3 springs on their strip, wide end down, one at each groove of the holder's front wall.",
+      "Solder the wire between the middle spring and the end spring, on the side of the holder's front notch."
+     ],
+     "check": "Right if it beeps from each of the 3 springs to the wire's end.",
+     "title": "Joint 3: a wire on the spring strip",
+     "image": "elec-04-minus.png"
+    },
+    {
+     "text": [
+      "Use the middle pin and one end pin."
+     ],
+     "check": "Right if the two wires beep with the lever one way and are silent the other way.",
+     "title": "Joint 4: two wires on the switch",
+     "image": "elec-05-switch.png"
+    },
+    {
+     "steps": [
+      "Cut both LED legs short, but remember which was long.",
+      "Solder a resistor to the long leg.",
+      "Solder a wire to the resistor and a wire to the short leg.",
+      "Cover the bare metal."
+     ],
+     "check": "Right if each LED lights on 2 AAA.",
+     "title": "Joint 5: the two eyes",
+     "image": "elec-06-eyes.png"
+    },
+    {
+     "check": "Right if it beeps from the flat strip to joint A1.",
+     "title": "Half A, joint A1: plug wire 1",
+     "image": "elec-10-a1.png"
+    },
+    {
+     "check": "Right if joint A2 beeps to all 3 springs and to one motor tab.",
+     "title": "Half A, joint A2: plug wire 2",
+     "image": "elec-11-a2.png"
+    },
+    {
+     "check": "Right if joint A3 beeps to the other motor tab, and NOT to the flat strip.",
+     "title": "Half A, joint A3: plug wire 3",
+     "image": "elec-12-a3.png"
+    },
+    {
+     "check": "Right if it beeps from plug wire 1 to the switch's end pin.",
+     "title": "Half B, joint B1: plug wire 1",
+     "image": "elec-13-b1.png"
+    },
+    {
+     "check": "Right if plug wire 3 beeps to the switch's middle pin and to both resistors.",
+     "title": "Half B, joint B2: plug wire 3",
+     "image": "elec-14-b2.png"
+    },
+    {
+     "check": "Right if plug wire 2 beeps to both short legs.",
+     "title": "Half B, joint B3: plug wire 2",
+     "image": "elec-15-b3.png"
+    },
+    {
+     "steps": [
+      "Lay the strips in the cell holder, each wire in its notch.",
+      "With the cells out and the switch off, check: no beep between the flat strip and the springs.",
+      "Plug the halves. Put the cells in (+ to the flat strip) and the lid on.",
+      "Hold the motor by its metal case. Switch on for a few seconds.",
+      "Switch off, unplug, take the cells out."
+     ],
+     "check": "Right if the motor turns and both LEDs light, and everything stops with the switch off.",
+     "stop": "If anything gets warm or smells, unplug at once. A LED stays dark: its resistor is not on the long leg, or not on plug wire 3.",
+     "title": "Test everything on the table",
+     "image": "elec-20-test.png"
+    },
+    {
+     "title": "Where each thing ends up in the robot",
+     "image": "elec-21-place.png"
+    }
    ]
   }
  ],
- "tools": [
-  "2 mm hex key (button head screws; a 2 mm hex screwdriver reaches the front screws best)",
-  "2.5 mm hex key (socket head screws)",
-  "craft knife or flush cutter, and pliers",
-  "tweezers and toothpicks",
-  "plastic-safe silicone or PTFE grease",
-  "soldering iron and solder, wire stripper",
-  "multimeter",
-  "caliper",
-  "a drop of glue (JST, LEDs, switch)"
- ],
- "hardware_note": [
-  "In six places a socket head screw fits as well as the button head: the 2 M3×16, the 1 M3×10 (idler axle 2), the 2 motor screws and the holder screw (M3×6). The 2 keel screws are M3×5 socket head. The 8 post screws and the 2 front screws must be button head (ISO 7380).",
-  "Do not swap any screw for a longer one.",
-  "AG13 / LR44: 6 cells, 3 columns of 2, the three columns in parallel: 3 V. LEDs red or yellow (blue ones need about 3.2 V).",
-  "The LEDs, resistors and hook-up wire come from any Arduino starter kit."
- ],
- "steps": {
-  "base": "Start here, but do not touch the old robot: steps 2-21 use only the yellow parts. Set the base aside until step 22 (with the old robot, you free it at that point)",
-  "crank-gear-1": "Gear of crank 1 onto crank 1: the same number of dots (1) on both, on the same side. Pass it over the pin, then push it along the key (the flat-sided part) by its hub until it is snug. The crush ribs make it tight",
-  "crank-gear-2": "Gear of crank 2 onto crank 2: the same number of dots (2) on both, on the same side. Pass it over the pin, then push it along the key (the flat-sided part) by its hub until it is snug. The crush ribs make it tight",
-  "crank-gear-3": "Gear of crank 3 onto crank 3: the same number of dots (3) on both, on the same side. Pass it over the pin, then push it along the key (the flat-sided part) by its hub until it is snug. The crush ribs make it tight",
-  "crank-gear-4": "Gear of crank 4 onto crank 4: the same number of dots (4) on both, on the same side. Pass it over the pin, then push it along the key (the flat-sided part) by its hub until it is snug. The crush ribs make it tight",
-  "crank-1 + crank-gear-1": "Lower it into its slot with the dots to the robot's right and its two pins one above the other, then turn it until the pins are level: the right-hand pin to the front. The front of the spine is the end of crank 1; the groove-less cap goes there later",
-  "crank-2 + crank-gear-2": "From the front, pass it under the bridge (the top of the tower) and down into its slot, keeping it pushed to the left: to the right its gear catches the ring on the wall. Dots to the right, pins one above the other, then turn the pins level: right-hand pin to the BACK",
-  "crank-3 + crank-gear-3": "From the back, under the bridge, the same way: pushed to the left, dots to the right. Turn the pins level: right-hand pin to the FRONT",
-  "crank-4 + crank-gear-4": "Lower it into its slot with the dots to the robot's right and its two pins one above the other, then turn it until the pins are level: right-hand pin to the BACK",
-  "idler-2": "From the front, under the bridge, then down between crank 2 and crank 3, ring side to the left. Cranks level before it goes in: right-hand pins of cranks 1 and 3 to the front, 2 and 4 to the back",
-  "axle-2": "From the left, an M3×10 (button or socket head) through the spine wall, idler 2 and into the far wall. It is a shaft in plastic: stop when the head touches",
-  "idler-1": "Drop idler 1 between crank 1 and crank 2, ring side to the left. Cranks level before it goes in: right-hand pins of cranks 1 and 3 to the front, 2 and 4 to the back",
-  "front-cap": "Lower the front cap (no groove on top) with its rails flat on the wall tops; its tongues go into the slots over the journals",
-  "axle-1": "From the left, an M3×16 through the cap's lug, the wall, idler 1 and the far wall. Head touches, no more",
-  "idler-3": "Drop idler 3 between crank 3 and crank 4, ring side to the left. Cranks level before it goes in: right-hand pins of cranks 1 and 3 to the front, 2 and 4 to the back",
-  "rear-cap": "Lower the rear cap, groove on top and to the back, rails flat on the wall tops",
-  "axle-3": "From the left, an M3×16 through the rear cap's lug and idler 3: head touches, no more. PHASE CHECK: all pins level, cranks 1 and 3 right-hand pin to the front, 2 and 4 to the back (one tooth wrong puts a pin about 2 mm out: lift that crank and set it again). TEST 1: turn the train 3 turns each way with a fingertip",
-  "n20-motor + n20-shaft": "On the table, leads already soldered: leads first into the motor holder's tube, then push the motor in by its gearbox from the flange side until the can touches the two lips at the back. Never push on the shaft",
-  "pinion": "Press the pinion on the D-shaft, flat on flat, its disc towards the gearbox, a finger behind the motor's can. Stop with a 1.5 mm gap between gearbox face and pinion (a 1.5 mm hex key as gauge); about 2.5 mm of shaft shows beyond it. With the spare set, use the spare pinion",
-  "pinion + n20-shaft + n20-motor + motor-holder": "Hold the unit by its tube. Bring it down from above, held 14 mm to the left of its place, then slide it in to the right. Turn crank 1 a little until the teeth enter",
-  "motor-screw-1 + motor-screw-2": "From the left, 2 M3×6 through the flange into the spine. TEST 2: hold the train in the air, connect 2 AAA cells (3 V) to the motor leads in short pulses of a second or two, then longer. Cut at once if it stops or hums. After the test, take both screws out and the motor unit off",
-  "spine + crank-1 + crank-gear-1 + crank-2 + crank-gear-2 + crank-3 + crank-gear-3 + crank-4 + crank-gear-4 + idler-2 + axle-2 + idler-1 + front-cap + axle-1 + idler-3 + rear-cap + axle-3": "With the motor unit off. Lower the whole train into the base 3.5 mm forward of its place, slide it back, then down onto the two bosses on the floor (the keel)",
-  "keel-1": "Base on its flank, holding the train so it does not slide. From below, an M3×5 socket head into the counterbore; 2.5 mm hex key, stop when the head sits",
-  "keel-2": "The second keel screw the same way. Turn crank 1: all four turn together. Leave the pins level (pose 0)",
-  "leg-2": "Leg 2 on crank 3's pin on the right side. Hold the leg by its arm, lower it through its window in the base beside the pin, then push its end tube straight along the pin until the bead clicks. Hold the crank by its web and never push sideways. Cranks at pose 0 (step 24). Do this leg first: it tells you if the fit is too tight",
-  "leg-4": "Leg 4 on crank 1's pin on the left side. Hold the leg by its arm, lower it through its window in the base beside the pin, then push its end tube straight along the pin until the bead clicks. Hold the crank by its web and never push sideways. Cranks at pose 0; it may sit at an angle to the pin: follow the pin, expect a firmer push",
-  "leg-5": "Leg 5 on crank 2's pin on the left side. Hold the leg by its arm, lower it through its window in the base beside the pin, then push its end tube straight along the pin until the bead clicks. Hold the crank by its web and never push sideways. Cranks at pose 0; it starts farther out (see the arrow)",
-  "leg-7": "Leg 7 on crank 4's pin on the left side. Hold the leg by its arm, lower it through its window in the base beside the pin, then push its end tube straight along the pin until the bead clicks. Hold the crank by its web and never push sideways. Cranks at pose 0",
-  "leg-0": "Leg 0 on crank 1's pin on the right side. Hold the leg by its arm, lower it through its window in the base beside the pin, then push its end tube straight along the pin until the bead clicks. Hold the crank by its web and never push sideways. First turn crank 1 half a turn by hand, to pose 12 (motor still off): right-hand pins of cranks 1 and 3 to the back. It may sit at an angle to the pin: follow the pin",
-  "leg-1": "Leg 1 on crank 2's pin on the right side. Hold the leg by its arm, lower it through its window in the base beside the pin, then push its end tube straight along the pin until the bead clicks. Hold the crank by its web and never push sideways. Cranks stay at pose 12",
-  "leg-3": "Leg 3 on crank 4's pin on the right side. Hold the leg by its arm, lower it through its window in the base beside the pin, then push its end tube straight along the pin until the bead clicks. Hold the crank by its web and never push sideways. Cranks stay at pose 12",
-  "leg-6": "Leg 6 on crank 3's pin on the left side. Hold the leg by its arm, lower it through its window in the base beside the pin, then push its end tube straight along the pin until the bead clicks. Hold the crank by its web and never push sideways. Cranks stay at pose 12; it starts farther out (see the arrow)",
-  "leg-post-0": "Base upright, leg 0 on its crank: drop post 0 (number on its cap) through the leg's slot into its socket. The two flats key it across the slot. No force",
-  "post-screw-0": "Base on its side: from below, an M3×10 button head through the cup floor into post 0, a thumb on the cap. Stop when the head sits",
-  "leg-post-1": "Base upright, leg 1 on its crank: drop post 1 (number on its cap) through the leg's slot into its socket. The two flats key it across the slot. No force",
-  "post-screw-1": "Base on its side: from below, an M3×10 button head through the cup floor into post 1, a thumb on the cap. Stop when the head sits",
-  "leg-post-2": "Base upright, leg 2 on its crank: drop post 2 (number on its cap) through the leg's slot into its socket. The two flats key it across the slot. No force",
-  "post-screw-2": "Base on its side: from below, an M3×10 button head through the cup floor into post 2, a thumb on the cap. Stop when the head sits",
-  "leg-post-3": "Base upright, leg 3 on its crank: drop post 3 (number on its cap) through the leg's slot into its socket. The two flats key it across the slot. No force",
-  "post-screw-3": "Base on its side: from below, an M3×10 button head through the cup floor into post 3, a thumb on the cap. Stop when the head sits",
-  "leg-post-4": "Base upright, leg 4 on its crank: drop post 4 (number on its cap) through the leg's slot into its socket. The two flats key it across the slot. No force",
-  "post-screw-4": "Base on its side: from below, an M3×10 button head through the cup floor into post 4, a thumb on the cap. Stop when the head sits",
-  "leg-post-5": "Base upright, leg 5 on its crank: drop post 5 (number on its cap) through the leg's slot into its socket. The two flats key it across the slot. No force",
-  "post-screw-5": "Base on its side: from below, an M3×10 button head through the cup floor into post 5, a thumb on the cap. Stop when the head sits",
-  "leg-post-6": "Base upright, leg 6 on its crank: drop post 6 (number on its cap) through the leg's slot into its socket. The two flats key it across the slot. No force",
-  "post-screw-6": "Base on its side: from below, an M3×10 button head through the cup floor into post 6, a thumb on the cap. Stop when the head sits",
-  "leg-post-7": "Base upright, leg 7 on its crank: drop post 7 (number on its cap) through the leg's slot into its socket. The two flats key it across the slot. No force",
-  "post-screw-7": "Base on its side: from below, an M3×10 button head through the cup floor into post 7, a thumb on the cap. Stop when the head sits. Then turn crank 1's gear a whole turn with a fingertip (First run, stage 3) and leave the cranks at pose 12",
-  "motor-holder + n20-motor + n20-shaft + pinion": "Motor unit back, as in step 20: from above, 14 mm to the left of its place, then in to the right. Cranks at pose 12; turn crank 1 only as much as the teeth need to enter",
-  "motor-screw-1": "From the left, between the legs, an M3×6 through the flange: snug. 2 mm hex key (2.5 mm if socket head)",
-  "motor-screw-2": "The second motor screw the same way. From now on the train is turned only by the motor",
-  "cell-holder": "Lower the cell holder straight down behind the motor: the rib under its foot goes into the groove of the rear cap, its tab lies on the bridge",
-  "holder-screw": "From above, an M3×6 through the tab into the bridge. Snug, it is plastic (2 mm hex key, 2.5 mm if socket head)",
-  "nickel-strip": "With tweezers, push the + strip (lead already on it) into its slot in the back wall, lead out through the back wire slot",
-  "cell-springs": "Drop the − strip with its 3 springs into the cradles, then slide it 1.8 mm forward against the front wall, a spring under each groove, lead out through the front slot",
-  "ag13-cells": "Only after the continuity test (above). 6 AG13 as 3 columns of 2; every cell with its + face towards the back strip (a + is engraved on the back wall)",
-  "cell-lid": "Press the lid down from above with its two legs and the two stays to the front, over the springs. To open, pull the two leg ends outward; never lift the lid",
-  "jst-xh": "Glue one half of the JST-XH standing on the lid (leads already soldered); its mate goes to the body. Plug them",
-  "leds": "Body upside down on the table: drop each LED with its resistor into the open underside of the eye bore behind the eye, then push it forward until the flange stops. A drop of glue",
-  "ss12d00-switch": "Push the switch into its pocket from the front, lever out of the back, against the keeper. A drop of glue",
-  "body + ss12d00-switch + leds": "Cranks at pose 12 (if the motor has turned since, pulse it to pose 12, never turn by hand). Plug the JST pair. Hook the back under the rib, tip the front down and press on the roof",
-  "front-screw-0": "Robot on its back on a folded cloth, legs up: from below, an M3×6 button head through the base's front boss into the body's foot, snug (2 mm hex screwdriver). Take these two out first to remove the body",
-  "front-screw-1": "Robot on its back on a folded cloth, legs up: from below, an M3×6 button head through the base's front boss into the body's foot, snug (2 mm hex screwdriver). Take these two out first to remove the body"
- },
- "check": {
-  "base": "The bench is clear and the yellow parts are cleaned",
-  "crank-gear-1": "Snug on the key, does not turn on the crank; 1 dot on both, same side",
-  "crank-gear-2": "Snug on the key, does not turn on the crank; 2 dots on both, same side",
-  "crank-gear-3": "Snug on the key, does not turn on the crank; 3 dots on both, same side",
-  "crank-gear-4": "Snug on the key, does not turn on the crank; 4 dots on both, same side",
-  "crank-1 + crank-gear-1": "The journals sit at the bottom of their slots and the crank turns freely",
-  "crank-2 + crank-gear-2": "In its slot, turns freely",
-  "crank-3 + crank-gear-3": "In its slot, turns freely",
-  "crank-4 + crank-gear-4": "Pins level, seen from the side: cranks 1 and 3 have the right pin to the front, 2 and 4 to the back",
-  "idler-2": "Meshes with both gears, the pins are still level",
-  "axle-2": "Idler 2 spins freely on it",
-  "idler-1": "Meshes with both gears, pins still level",
-  "front-cap": "Flat, no gap; cranks 1 and 2 still turn",
-  "axle-1": "Idler 1 spins freely, the cap is held",
-  "idler-3": "All four cranks are linked",
-  "rear-cap": "Flat, no gap",
-  "axle-3": "No hard spot and no click in 6 turns. If there is one: swap all 8 gears for the spare set (the grooved ones) and repeat steps 2-17; never sand a journal. Then grease (see Grease)",
-  "n20-motor + n20-shaft": "The motor is against both lips and the leads come out of the open back",
-  "pinion": "Outer face 7.5 mm from the gearbox face; the pinion does not turn on the shaft and the motor no longer slides out",
-  "pinion + n20-shaft + n20-motor + motor-holder": "The flange is flat on the spine's left wall and the feet straddle idler 2's screw head",
-  "motor-screw-1 + motor-screw-2": "It runs with no jerk and no stop. Only then take the old robot apart (see above)",
-  "spine + crank-1 + crank-gear-1 + crank-2 + crank-gear-2 + crank-3 + crank-gear-3 + crank-4 + crank-gear-4 + idler-2 + axle-2 + idler-1 + front-cap + axle-1 + idler-3 + rear-cap + axle-3": "It sits on the bosses without rocking",
-  "keel-1": "The head is inside the counterbore",
-  "keel-2": "The train does not move on the base and still turns smoothly by hand",
-  "leg-2": "It clicks, turns freely on the pin and does not come off by itself",
-  "leg-4": "It clicks, turns freely on the pin and does not come off by itself",
-  "leg-5": "It clicks, turns freely on the pin and does not come off by itself",
-  "leg-7": "It clicks, turns freely on the pin and does not come off by itself",
-  "leg-0": "It clicks, turns freely on the pin and does not come off by itself",
-  "leg-1": "It clicks, turns freely on the pin and does not come off by itself",
-  "leg-3": "It clicks, turns freely on the pin and does not come off by itself",
-  "leg-6": "It clicks, turns freely on the pin and does not come off by itself",
-  "leg-post-0": "The cap lies flat over the slot and the leg slides along the post",
-  "post-screw-0": "The post does not wobble and the leg still moves",
-  "leg-post-1": "The cap lies flat over the slot and the leg slides along the post",
-  "post-screw-1": "The post does not wobble and the leg still moves",
-  "leg-post-2": "The cap lies flat over the slot and the leg slides along the post",
-  "post-screw-2": "The post does not wobble and the leg still moves",
-  "leg-post-3": "The cap lies flat over the slot and the leg slides along the post",
-  "post-screw-3": "The post does not wobble and the leg still moves",
-  "leg-post-4": "The cap lies flat over the slot and the leg slides along the post",
-  "post-screw-4": "The post does not wobble and the leg still moves",
-  "leg-post-5": "The cap lies flat over the slot and the leg slides along the post",
-  "post-screw-5": "The post does not wobble and the leg still moves",
-  "leg-post-6": "The cap lies flat over the slot and the leg slides along the post",
-  "post-screw-6": "The post does not wobble and the leg still moves",
-  "leg-post-7": "The cap lies flat over the slot and the leg slides along the post",
-  "post-screw-7": "The post does not wobble and the leg still moves",
-  "motor-holder + n20-motor + n20-shaft + pinion": "Flange flat on the wall",
-  "motor-screw-1": "Head on the flange",
-  "motor-screw-2": "The unit does not move when pushed; do not turn the cranks by hand",
-  "cell-holder": "Seated on both, no rocking, nothing touches a gear",
-  "holder-screw": "The holder is held",
-  "nickel-strip": "The strip stands upright in its slot",
-  "cell-springs": "A spring stands under each groove and gives when pressed. Do the continuity test before any cell",
-  "ag13-cells": "The multimeter reads about 3 V, + on the strip's lead, − on the springs' lead",
-  "cell-lid": "It clicks and holds",
-  "jst-xh": "The halves plug one way only; pin 1 = +, 2 = −, 3 = switched",
-  "leds": "Each dome shows in its eye",
-  "ss12d00-switch": "The lever slides freely; the multimeter shows it connects pins 1 and 3",
-  "body + ss12d00-switch + leds": "Two clicks at the front, it does not rock and the legs are free",
-  "front-screw-0": "The front of the body does not lift",
-  "front-screw-1": "The front of the body does not lift"
- },
- "wiring": "wiring.png",
+ "exploded": false,
  "first_run": [
-  "Stage 1, train on the table (step 17): 3 turns each way by hand. Look: all four cranks move together. Stop if: a hard spot or a click; swap all 8 gears for the spare set.",
-  "Stage 2, motor on the table (step 21): 3 V from 2 AAA, short pulses. Look: steady turning, no jerk. Stop if: it stops, hums or gets warm; cut at once, do not take the old robot apart.",
-  "Stage 3, whole robot by hand, legs and posts on, motor off (after step 48): one whole turn of crank 1, by its gear. Look: all eight legs move, none touches its post, window or the base. Stop if: anything binds or clicks; find the part that rubs.",
-  "Stage 4, first power (body on), legs in the air (robot on a cup): switch on for a few seconds. Look from the right side with the front to your left: the cranks turn counter-clockwise (each pin goes down at the front and up at the back). Stop if: the motor stalls, a leg catches, or something smells hot. Wrong way: swap the two motor wires. If a LED stays dark, check its long leg goes to the resistor and pin 3.",
-  "Stage 5, first walk on a flat table, about 50 cm, filmed from the side and from above. Stop if: it stops, a leg comes off or the body lifts at the front.",
-  "Never turn the legs or cranks by hand while the motor is mounted."
+  "Put the robot on a cup, legs in the air. Switch on for a few seconds.",
+  "Look from its right side with the front to your left. Each pin must go down at the front and come up at the back.",
+  "Turning the other way? Swap the two motor wires (joints A2 and A3).",
+  "Stop at once if the motor stalls, a leg catches or something smells hot.",
+  "Then walk it on a flat table, about 50 cm. Stop if a leg comes off or the body lifts at the front.",
+  "Never turn legs or cranks by hand while the motor is mounted."
  ],
+ "appendix": [
+  {
+   "title": "If a test fails",
+   "items": [
+    "Hard spot in TEST 1: change all gears for the spare set. Never sand a round part.",
+    "TEST 2 stops or hums: cut the power, take the motor sleeve off and repeat TEST 1. Add grease where it turns hard, then repeat TEST 2."
+   ]
+  },
+  {
+   "title": "Credit and licence",
+   "text": [
+    "The robot's looks are based on «Spidey-Bot» by jenscolt (https://www.thingiverse.com/thing:5196618), licensed CC BY-NC-SA. This manual and the parts derived from that design are licensed CC BY-NC-SA 4.0: share and adapt them with credit and under the same licence, not for commercial use."
+   ]
+  }
+ ],
+ "builtin_glossary": false,
  "glossary": {
-  "spine": "The narrow frame with slots that carries the cranks, idlers and motor.",
-  "crank": "A shaft with a pin off its axis at each end; a leg rides on each pin.",
-  "gear of crank": "The gear that slides onto one crank's key; each one has its own number of dots.",
-  "idler": "A gear between two other gears, only there to pass the turning on.",
-  "idler axle": "The M3 screw an idler spins on.",
-  "pinion": "The small gear pressed on the motor's shaft.",
-  "spare set": "A second set of the 8 gears with finer teeth, marked with a groove across the hub.",
-  "journal": "The smooth round part of a shaft that turns inside a slot.",
-  "bore": "A round hole through a part.",
-  "thrust ring": "A small raised ring on a gear hub or wall that takes the sideways rubbing.",
-  "key": "The flat-sided part of a crank that fits the matching hole of its gear.",
-  "web": "The flat arm between a crank's journal and its pin.",
-  "front cap / rear cap": "The two frames that hold the cranks down in their slots; the rear one has a groove for the cell holder.",
-  "bridge": "The top of the spine's tower, where the motor holder and cell holder rest.",
-  "motor holder": "The square tube on a flange that carries the motor.",
-  "keel": "The bosses on the base floor where the spine is screwed from below.",
-  "brim": "A thin skirt printed around a part to hold it to the bed; cut it off.",
-  "hard spot": "A point in a turn where the train resists or clicks.",
-  "pose 0": "Pins level: right-hand pin of cranks 1 and 3 to the front, of 2 and 4 to the back.",
-  "pose 12": "Half a turn from pose 0: cranks 1 and 3 right pin to the back, 2 and 4 to the front.",
-  "bead": "The small ridge inside a leg's end tube that clicks into the groove of the pin.",
-  "continuity": "A multimeter mode that beeps when two points are connected.",
-  "AG13 (LR44)": "A 1.5 V button cell, 11.6 mm wide.",
-  "series / parallel": "Cells in series add their voltage (2 × 1.5 V = 3 V); columns in parallel add capacity at the same voltage."
- },
- "hardware_extra": [
-  "hook-up wire, thin",
-  "silicone or PTFE grease"
- ]
+  "multimeter beep": "Its continuity mode: it beeps when two points are connected.",
+  "snug": "Turned or pushed until it stops, without force.",
+  "heat-shrink": "A thin tube that shrinks with heat and covers a joint."
+ }
 }

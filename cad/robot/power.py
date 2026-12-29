@@ -29,16 +29,16 @@ D = _DRV.POWER_IFACE          # bridge top and TAB (its screw), the rear cap's t
 K = SH.FE.K                                           # printed sizes set at S 0.70 grow with S
 W = CL.W                                              # wall fits.WALL_MIN (loaded, rules 3.2)
 # ---------------------------------------------------------------- cells, contacts (datasheets) and holder box (probe)
-CELL_D, CELL_H = ag13.D, ag13.H                            # AG13 / LR44: Ø11.6 x 5.4 (IEC LR44 datasheet)
+CELL_D, CELL_H = ag13.D, ag13.H                            # AG13 / LR44: Ø11.6 (IEC LR44 datasheet) x 5.5 (measured)
 N_STACK = 2                                           # cells in series per column: 2 = 3 V, three columns in parallel (Morante 2026-12-28; 2026-12-27 to 28 it was 3 = 4.5 V)
 CZ = CL.PZ                                            # cells' axis height (PZ 31)
 PD = CELL_D + 2 * F.STEEL.side + 0.03                 # cradle Ø: cell + STEEL a side (bought part in printed seat); 0.03: the coarse mesh's facets cut 0.012 into it
 PITCH = PD + 0.8 * K                                      # 3 stacks side by side, 0.8 rib (two lines) between cradles
-SPR = CL.SPR                                          # spring room with the tallest cells and both strips STEEL off their walls, 3.2: at 2.0 it was crushed flat (Morante 2026-12-27); to measure
+SPR = CL.SPR                                          # spring between strips STEEL off their walls, 2.5: real room 2.8 (the old holder's 1.8 needs a shoehorn for the cells: Morante, 2026-12-29)
 SPR_R0, SPR_R1 = 3.5, 2.0                             # conical spring Ø7 base on the wall -> Ø4 on the cell (to buy)
 STRIP_T = 0.3                                         # nickel strip 0.3 thick (to buy, probe)
 L_IN = N_STACK * CELL_H + SPR + 2 * STRIP_T + 2 * F.STEEL.side  # inner length along y: a strip at each end
-SPR_ROOM = tuple(L_IN - 2 * STRIP_T - N_STACK * h for h in (ag13.H, ag13.H_MIN))  # real room, strips flat on their walls, tallest / shortest cells: 3.5 to 4.3
+SPR_ROOM = tuple(L_IN - 2 * STRIP_T - N_STACK * h for h in (ag13.H, ag13.H_MIN))  # real room, strips flat on their walls, tallest / shortest cells: 2.8 to 3.8
 HX = 1.5 * PITCH - 0.4 * K + W; HY = L_IN / 2 + W         # outer half sizes (probe hx, hy)
 Z0 = CZ - PD / 2 - W                                  # floor underside
 ZT = CZ + PD / 2                                      # wall top = lid underside (cells' top + STEEL)
@@ -57,6 +57,8 @@ TX, TY = D["TAB"]; ZTB = D["BRIDGE_TOP"]; TABZ1 = ZTB + W                       
 M3_D, M3_HEAD_D, M3_HEAD_H = m3.D, m3.BUTTON_HEAD_D, m3.BUTTON_HEAD_H           # ISO 7380 button head, 2 mm key
 M3_L = m3.M3X6; HOLE_R = m3.HOLE_R
 TAB_X = (-D["HALF_X"] + 0.3, TX + HOLE_R + W); TAB_Y0 = TY - HOLE_R - W
+STEM_T = 1.0                                          # the stem up to the tab bends across the layers: 3.0 thick (2.0 was 1.5 times the cap's ear that broke; review 2026-12-29),
+STEM_G = YF - D["HOLDER_Y1"] - F.WINDOW.side           # and a gusset under the tab, as deep as the motor holder leaves room
 MARK_W, MARK_D = 1.6, 0.8                             # a groove in the front wall over each spring's place: a mark, nothing stands proud (Morante 2026-12-27: the
 MARK_Z0 = CZ + 3.1                                    # springs are soldered on the strip, the rings were in the way); seen above the strip, up to the wall top
 STOP_D = F.STEEL.side + STRIP_T + 1.4                 # step at the bottom of each cradle, under strip and spring: a cell's rim (+) stays 1.4 off the - bus
@@ -104,6 +106,9 @@ def fixing(b):
     x0, x1 = TAB_X; rw, rd = D["FOOT_RIB"]; f0, f1 = D["FOOT_Y"]; hx, zc = D["HALF_X"], D["CAP_TOP"]
     b += Pos(x0, YF, ZT - 1) * Box(x1 - x0, W, TABZ1 - ZT + 1, align=MIN)                       # front wall up
     b += Pos(x0, TAB_Y0, ZTB) * Box(x1 - x0, YF + W - TAB_Y0, W, align=MIN)                     # tab
+    g = extrude(Plane(origin=(x0, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0)) * Polygon((YF + 0.01, ZT - 5), (YF - STEM_T, ZT - 5 + STEM_T), (YF - STEM_T, ZTB - STEM_G + STEM_T),
+                                                                                       (YF - STEM_G, ZTB), (YF - STEM_G, ZTB + 0.01), (YF + 0.01, ZTB + 0.01), align=None), amount=x1 - x0, dir=(1, 0, 0))
+    b += g                                                                                      # stem thicker in front, 45 deg gusset under the tab
     b -= Pos(TX, TY, ZTB - 1) * Cylinder(HOLE_R, W + 2, align=(Align.CENTER, Align.CENTER, Align.MIN))
     b += Pos(-hx, f0, zc) * Box(2 * hx, f1 - f0, Z0 - zc + 0.01, align=MIN) + Pos(-rw, f0, zc - rd) * Box(2 * rw, f1 - f0, rd + 0.01, align=MIN)
     return b

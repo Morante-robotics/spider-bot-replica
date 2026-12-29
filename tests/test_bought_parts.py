@@ -37,7 +37,7 @@ def test_numbers_are_todays():
     assert (m3.SHANK_R, m3.SOCKET_HEAD_R, m3.SOCKET_HEAD_H, m3.PILOT_R) == (1.5, 2.75, 3.0, 1.4)
     assert (m3.BUTTON_HEAD_R, m3.BUTTON_HEAD_H, m3.M3X5, m3.M3X10, m3.M3X16) == (2.85, 1.65, 5.0, 10.0, 16.0)
     assert m3.HOLE_R == m3.SHANK_R + fits.STEEL.side and abs(m3.HOLE_D - fits.bore(3, fits.STEEL)) < 1e-12
-    assert (cots.ag13.D, cots.ag13.H) == (11.6, 5.4)
+    assert (cots.ag13.D, cots.ag13.H) == (11.6, 5.5)
     assert cots.ss12d00.BODY == (8.6, 3.5, 3.6) and cots.ss12d00.LEVER == (1.5, 3.0, 1.5) and cots.ss12d00.THROW == 1.5
     assert cots.jst_xh.SIZE == (9.9, 5.8, 11.5)
     led = cots.led5

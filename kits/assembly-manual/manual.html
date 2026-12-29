@@ -4,408 +4,469 @@ img{width:100%;height:auto;border:1px solid #ddd;border-radius:6px}table{border-
 td,th{border-bottom:1px solid #ddd;padding:6px 4px;text-align:left;vertical-align:top}.missing{color:#c0392b;
 font-weight:bold}.step{border:1px solid #ccc;border-radius:8px;padding:10px;margin:14px 0}.n{display:inline-block;
 background:#1a1a1a;color:#fff;border-radius:50%;width:1.8em;height:1.8em;text-align:center;line-height:1.8em;
-font-weight:bold;margin-right:.4em}.ok{color:#1e7e34}.mark{background:#fff3cd;padding:2px 6px;border-radius:4px}</style>
+font-weight:bold;margin-right:.4em}.ok{color:#1e7e34}.mark{background:#fff3cd;padding:2px 6px;border-radius:4px}.stop{background:#fdecea;border-left:5px solid #c0392b;
+padding:6px 10px;font-weight:bold}li{margin:.25em 0}</style>
 <h1>Spider-Bot Replica: assembly manual</h1>
 <h2>1 · What you build</h2>
-<p>A 3D-printed walking spider robot, 225 mm across the legs: a red body and eight red legs, a blue base with eight blue leg posts, and a yellow drive train inside. One N20 motor turns four cranks through helical gears; each leg snaps onto a crank pin and walks as the cranks turn. Six AG13 button cells (3 V) feed two LED eyes and the motor through a slide switch. No nuts, no steel pins: every screw is M3 and cuts its own thread in the plastic. This manual is for the drive train of 2026-12-28: checked in CAD and simulation, not printed or assembled yet. If you already have the robot with the old train, you keep the body, base, 8 legs and 8 posts, print only the yellow plate, and take the old robot apart only after the new train passes its two bench tests (steps 17 and 21). The robot&#x27;s looks are based on «Spidey-Bot» by jenscolt (https://www.thingiverse.com/thing:5196618), licensed CC BY-NC-SA. This manual and the parts derived from that design are also licensed CC BY-NC-SA 4.0: share and adapt them with credit and under the same licence, not for commercial use.</p>
+<p>A walking spider robot, 225 mm across. One small motor turns four cranks, and the cranks move eight legs. Two red or yellow lights are its eyes.</p>
+<p>Looks based on «Spidey-Bot» by jenscolt (credit and licence in the appendix).</p>
 <img src="robot.png" alt="the finished robot" loading="lazy">
 <h2>2 · What to print</h2>
 <div class="step"><p><b>robot-blue.3mf</b></p>
 <img src="plates/robot-blue.png" alt="plate robot-blue" loading="lazy">
-<p>Blue: the base and the 8 leg-guide posts. Only for a new build; with the old robot you already have them. Watch layers 1-30 (the base stands on an edge).</p>
+<p>Blue: the base and 8 leg posts.</p>
 <p>32.2 g · 1 h 36</p>
 </div>
 <div class="step"><p><b>robot-red-1.3mf</b></p>
 <img src="plates/robot-red-1.png" alt="plate robot-red-1" loading="lazy">
-<p>Red: the body and legs 0, 3, 4 and 7. Only for a new build.</p>
+<p>Red: the body and 4 legs.</p>
 <p>136.3 g · 6 h 30</p>
 </div>
 <div class="step"><p><b>robot-red-2.3mf</b></p>
 <img src="plates/robot-red-2.png" alt="plate robot-red-2" loading="lazy">
-<p>Red: legs 1, 2, 5 and 6. Only for a new build.</p>
+<p>Red: the other 4 legs.</p>
 <p>61.4 g · 3 h 14</p>
 </div>
 <div class="step"><p><b>robot-yellow.3mf</b></p>
 <img src="plates/robot-yellow.png" alt="plate robot-yellow" loading="lazy">
-<p>Yellow, the new drive train. BEFORE SLICING: in Objects, turn «Printable» off for cell-holder and cell-lid: they wait for two measurements (see «Measure first»). The only plate to print if you already have the old robot. The front row is a SPARE set of 8 gears (4 crank gears, 3 idlers, 1 pinion) with finer teeth, each with a straight groove across the end of its hub: bag them apart from the first set. 100 % infill on the train (saved in the file). Grams and hours are for the whole plate; without holder and lid it is about 28 g.</p>
-<p>38.6 g · 2 h 16</p>
+<p>Yellow: gears, frame, motor sleeve, cell holder and lid (26 parts). The front row is a spare set of gears with a groove on each: bag it apart. Watch the first layers: the cell holder touches the bed only on a 4 × 4 mm peg, the rest stands on support.</p>
+<p>39.5 g · 2 h 19</p>
 </div>
-<p><b>Order, with its stops</b></p><ul><li>1. Print the yellow plate, clean it (below). Do not touch the old robot.</li><li>2. Steps 1-17: the train on the table, turned by hand, 3 turns each way, with the gears as printed (no sanding). Hard spot = stop: swap all 8 gears for the spare set. Never sand journals.</li><li>3. Grease it (below).</li><li>4. Steps 18-21: motor on, 3 V (2 AAA), short pulses. Then motor unit off. Jerks or stops = cut the power at once and report; the old robot stays whole.</li><li>5. ONLY NOW take the old robot apart (below).</li><li>6. Steps 22-63: base, train, legs, posts, motor back, cell holder, cells, body.</li></ul>
-<p><b>Measure first, before printing the cell holder and lid</b></p><ul><li>With the calipers: the height of two LR44 cells stacked, and one conical spring free and squashed flat. Send both and wait for the go-ahead: the holder may change by some tenths.</li></ul>
-<p><b>Have at hand before step 1</b></p><ul><li>Screws for the bench train that do not come out of the old robot: 2 M3×16, 1 M3×10 and 2 M3×6 (button head or socket head). Do not strip the old robot for them.</li><li>A motor for the bench test: your spare N20 (they are sold in pairs). If you have only one, take just the motor out of the old robot (body off, clamp screw, clamp, motor) and pull its old pinion off with pliers, holding the gearbox; the rest of the old robot stays as it is.</li></ul>
-<p><b>Clean the parts before step 1</b></p><ul><li>Trim the brim off the 4 cranks with a craft knife: the middle and the two pin tips. Hold a crank by its web (the flat arm), never by a pin.</li><li>Spine: pull out the support between its two walls (under the keel) and under the bridge (the top of the tower). Cell holder: the support under it.</li><li>Nothing to clean on a tooth, key, journal or pin: the plate puts no support there. The rear cap&#x27;s groove is a bridge: leave it.</li><li>No sanding. Gears and idlers have a small chamfer on the bed face against the first layer&#x27;s flare.</li><li>Front cap, rear cap and spine have thin tongues and walls: hold them by their thickest part and never pull brim or support against a tongue.</li></ul>
-<p><b>Grease (after step 17, before the motor)</b></p><ul><li>Silicone or PTFE grease, safe for plastic. Never WD-40 or any oil spray.</li><li>A thin film, put on with a toothpick: on the crank journals (the smooth round parts that turn in the slots), inside the idler bores, on the thrust rings (the small raised rings beside each gear hub) and on the teeth.</li><li>Teeth and rings are reachable as assembled. For journals and bores, take out one axle or cap at a time, grease, put it back, then do the phase check of step 17 again.</li><li>Dry, the motor has little to spare (in simulation); greased it turns easier. The friction with grease is an assumption, not a measurement.</li></ul>
-<p><b>Take the old robot apart (only after step 21)</b></p><ul><li>Think before you cut: how a leg fits the new crank&#x27;s pin has been calculated, not tried. Cut only the old crank 1 first (the front one), free leg 0, and try it on the new crank 1 (see «A leg on a new crank»). Only if it clicks on and comes off do you cut the other three.</li><li>Switch off, take the cells out. Body off: the two front screws from below, tip the front up, slide it 1.4 mm back, lift, unplug.</li><li>Keep every screw: the 2 keel, 2 front and 8 post screws go back into the new build.</li><li>Stick a tape with its number on each leg before anything moves: the number is on the cap of the post in its slot (0-3 on the robot&#x27;s right, front to back; 4-7 on the left).</li><li>Stand the base on its side and take out the 8 post screws, then lift the posts out. Take out the motor&#x27;s clamp and motor, the cell holder and the 2 keel screws.</li><li>Lift the old mechanism out of the base with the legs still on it: the leg windows are open at the top. If it catches, move it about 1 mm forward first. No force.</li><li>The legs do not come off the old cranks: cut the cranks. Rest the crank on the table next to one leg. With flush cutters or pliers cut the crank&#x27;s flat arm (web), leaving a stub of arm on the pin to grip. Do not cut or squeeze the leg&#x27;s split tube.</li><li>Then hold the leg&#x27;s tube in your fingers (no pliers on it, nothing into its slit), grip the stub with pliers and pull the pin straight out along its own axis, turning it a little if it helps. It comes out the side it went in; never pry sideways.</li></ul>
-<p><b>A leg on a new crank</b></p><ul><li>Hold the crank by its web and push or pull the leg straight along the pin, never sideways (the picture of step 25 shows the direction).</li><li>Try one leg first, before step 22: take out idler axle 1 and the front cap, lift crank 1 with its gear, click a leg on and pull it off. Put it all back and repeat the phase check of step 17. If the leg will not come off with a firm straight pull, stop and report.</li></ul>
-<p><b>Soldering: what and when</b></p><ul><li>Use thin hook-up wire and leave leads long (about 150 mm) so they reach the JST connector. Each lead is soldered before the step that closes it in.</li><li>Before step 18: one lead on each of the motor&#x27;s two terminals, pointing straight back; they leave through the open back of the holder. The motor leads are the ones to swap if the cranks turn the wrong way.</li><li>Before step 54: a lead on the + nickel strip; it leaves through the back wire slot of the cell holder.</li><li>Before step 55: the − strip, made on the table: a nickel strip with the 3 conical springs soldered on it, one opposite each of the 3 grooves in the holder&#x27;s front wall (wide end on the strip), and a lead that leaves through the front wire slot.</li><li>Before step 58: leads to both halves of the JST-XH connector. Pin 1 = battery + (strip), pin 2 = battery − (springs), pin 3 = switched +. The switch goes between pins 1 and 3; each LED with its resistor, and the motor, between pins 3 and 2 (wiring diagram, Section 5).</li><li>Before step 59: each LED (red or yellow, never blue at 3 V) to its 100-220 Ω resistor on the long leg (+), and a lead on the short leg (−). Mark which wire is which.</li><li>Before step 60: a lead on each of the two switch pins that the lever connects (find them with the multimeter).</li></ul>
-<p><b>Continuity test, before the first cells (after step 55)</b></p><ul><li>No cells in. Multimeter on continuity (beep).</li><li>Each strip&#x27;s lead beeps to its own strip, and all 3 springs beep to the − lead.</li><li>Once the connector is in (step 58), switch off: between the + strip and the − strip it must NOT beep. A beep is a short: find it before any cell goes in.</li><li>Switch on: a beep or a few ohms between them is the motor&#x27;s winding, which is normal; switch off again.</li></ul>
-<p><b>Measure and report</b></p><ul><li>With the calipers: the height of two LR44 stacked, and one conical spring free and squashed flat.</li><li>Hard spot yes or no at step 17 (and with which gear set), at step 21, and at the whole-robot turn (First run).</li><li>A video of the motor test of step 21, filmed from the side with the gears in view.</li></ul>
-<p><b>Calibrating (optional)</b></p><ul><li>Weigh the finished robot with its cells, in grams.</li><li>Film a walk over a measured 50 cm and note the seconds.</li><li>Mark how far it moves in one turn of a crank. Send all three; the simulation is compared with them.</li></ul>
-<h2>3 · What you need</h2>
-<p><b>Printed parts</b></p><ul><li>base</li><li>body</li><li>leg 0</li><li>leg 1</li><li>leg 2</li><li>leg 3</li><li>leg 4</li><li>leg 5</li><li>leg 6</li><li>leg 7</li><li>leg-guide post 0</li><li>leg-guide post 1</li><li>leg-guide post 2</li><li>leg-guide post 3</li><li>leg-guide post 4</li><li>leg-guide post 5</li><li>leg-guide post 6</li><li>leg-guide post 7</li><li>spine</li><li>crank 1</li><li>crank 2</li><li>crank 3</li><li>crank 4</li><li>gear of crank 1</li><li>gear of crank 2</li><li>gear of crank 3</li><li>gear of crank 4</li><li>idler 1</li><li>idler 2</li><li>idler 3</li><li>pinion</li><li>front cap</li><li>rear cap</li><li>motor holder</li><li>cell holder</li><li>cell lid</li></ul>
-<p><b>Hardware</b> (where to buy each: <a href='https://github.com/Morante-robotics/spider-bot-replica/blob/main/hardware.md'>hardware.md</a>)</p><table><tr><td>9 ×</td><td>M3×10 button head screw (ISO 7380)</td></tr><tr><td>5 ×</td><td>M3×6 button head screw (ISO 7380)</td></tr><tr><td>1 ×</td><td>N20 gear motor, 3 V, 100 rpm, metal gearbox, Ø3 D-shaft</td></tr><tr><td>2 ×</td><td>M3×16 button head screw (ISO 7380)</td></tr><tr><td>2 ×</td><td>M3×5 socket head screw (ISO 4762)</td></tr><tr><td>6 ×</td><td>AG13 / LR44 cell</td></tr><tr><td>3 ×</td><td>conical spring 7 mm</td></tr><tr><td>2 ×</td><td>nickel strip 0.3 × 5 × 37 mm</td></tr><tr><td>1 ×</td><td>slide switch SS12D00 (SPDT, 3 mm lever)</td></tr><tr><td>2 ×</td><td>5 mm LED</td></tr><tr><td>2 ×</td><td>resistor 100–220 Ω, ¼ W</td></tr><tr><td>1 ×</td><td>JST-XH 3-pin pair with leads</td></tr><tr><td></td><td>hook-up wire, thin</td></tr><tr><td></td><td>silicone or PTFE grease</td></tr></table>
-<ul><li>In six places a socket head screw fits as well as the button head: the 2 M3×16, the 1 M3×10 (idler axle 2), the 2 motor screws and the holder screw (M3×6). The 2 keel screws are M3×5 socket head. The 8 post screws and the 2 front screws must be button head (ISO 7380).</li><li>Do not swap any screw for a longer one.</li><li>AG13 / LR44: 6 cells, 3 columns of 2, the three columns in parallel: 3 V. LEDs red or yellow (blue ones need about 3.2 V).</li><li>The LEDs, resistors and hook-up wire come from any Arduino starter kit.</li></ul>
-<p><b>Tools:</b> 2 mm hex key (button head screws; a 2 mm hex screwdriver reaches the front screws best), 2.5 mm hex key (socket head screws), craft knife or flush cutter, and pliers, tweezers and toothpicks, plastic-safe silicone or PTFE grease, soldering iron and solder, wire stripper, multimeter, caliper, a drop of glue (JST, LEDs, switch)</p>
-<h2>4 · Assembly</h2>
-<p>Every part, with its step number:</p><img src="exploded.png" alt="exploded view" loading="lazy">
-<div class="step"><p><span class="n">1</span><b>base: start here</b></p>
+<h2>3 · What to have on the table</h2>
+<p><b>Hardware</b> (where to buy each: <a href='https://github.com/Morante-robotics/spider-bot-replica/blob/main/hardware.md'>hardware.md</a>)</p><table><tr><td>9 ×</td><td>M3×10 button head screw (ISO 7380)</td></tr><tr><td>5 ×</td><td>M3×6 button head screw (ISO 7380)</td></tr><tr><td>1 ×</td><td>N20 gear motor, 3 V, 100 rpm, metal gearbox, Ø3 D-shaft</td></tr><tr><td>2 ×</td><td>M3×16 button head screw (ISO 7380)</td></tr><tr><td>2 ×</td><td>M3×5 socket head screw (ISO 4762)</td></tr><tr><td>6 ×</td><td>AG13 / LR44 cell</td></tr><tr><td>3 ×</td><td>conical spring 7 mm</td></tr><tr><td>2 ×</td><td>nickel strip 0.3 × 5 × 37 mm</td></tr><tr><td>1 ×</td><td>slide switch SS12D00 (SPDT, 3 mm lever)</td></tr><tr><td>2 ×</td><td>5 mm LED</td></tr><tr><td>2 ×</td><td>resistor 100–220 Ω, ¼ W</td></tr><tr><td>1 ×</td><td>JST-XH 3-pin pair with leads</td></tr><tr><td></td><td>thin wire, and heat-shrink tube or insulating tape</td></tr><tr><td></td><td>petroleum jelly (Vaseline), as grease</td></tr></table>
+<ul><li>Do not use a longer screw than the list says.</li><li>Button cells are AG13 (also sold as LR44). Lights: red or yellow only (blue ones stay dark on 3 V). Resistors: 100 to 220 Ω.</li></ul>
+<p><b>Tools:</b> hex keys 1.5, 2 and 2.5 mm, craft knife and pliers, tweezers and a toothpick, soldering iron, solder, wire stripper, multimeter, 2 AAA cells in a holder (only for tests), a drop of glue</p>
+<h2>4 · How to read a step</h2>
+<ul><li>Do the steps in order. In each picture the coloured part is the new one. Grey parts are already there.</li><li>The green arrow is its way in. The green shape is where it ends.</li><li>Faded parts are only faded so you can see behind them.</li><li>Under each picture, three arrows show the robot&#x27;s FRONT, RIGHT and UP. Left and right are the robot&#x27;s own.</li><li>Each step ends with a green «Right if…» line. If it is not right, stop there.</li><li>A red box is a stop: read it before you go on.</li><li>Position A of the cranks: all pins level, cranks 1 and 3 have their right pin to the front, cranks 2 and 4 to the back. Position B: half a turn later, the other way round.</li></ul>
+<p><b>The names of the parts</b></p>
+<img src="parts.png" alt="The names of the parts" loading="lazy">
+<h2>5 · Electronics</h2>
+<div>
+<p>Make all joints on the table. Make joint 1 before step 18. Make the rest after TEST 2 (step 21) and before step 22.</p>
+<p>You solder wire to wire. Cover every joint with heat-shrink or tape.</p>
+<p>The plug lets the red body come off. Half A stays on the cell lid. Half B stays in the body.</p>
+<p>Before each joint, slide the heat-shrink onto the wire. Solder with the cells out.</p>
+</div>
+<div class="step">
+<p><b>The real parts</b></p>
+<img src="elec-00-parts.png" alt="The real parts" loading="lazy">
+</div>
+<div class="step">
+<p><b>First: number the plug wires</b></p>
+<img src="elec-01-numbers.png" alt="First: number the plug wires" loading="lazy">
+<ol><li>Plug half A into half B.</li><li>Tape «1» on the two wires at one edge, «2» on the middle ones, «3» on the other edge.</li><li>Unplug.</li></ol>
+<p class="ok">✓ Right if, still plugged, the multimeter beeps from 1 to 1, 2 to 2 and 3 to 3 (check before you unplug).</p>
+</div>
+<div class="step">
+<p><b>Joint 1: the two motor wires (before step 18)</b></p>
+<img src="elec-02-motor.png" alt="Joint 1: the two motor wires (before step 18)" loading="lazy">
+<p class="ok">✓ Right if it beeps (or reads a few ohms) between the two free ends.</p>
+</div>
+<div class="step">
+<p><b>Joint 2: a wire on the flat strip</b></p>
+<p>Cut the strips no longer than 37.8 mm and no wider than 5.5 mm.</p>
+<img src="elec-03-plus.png" alt="Joint 2: a wire on the flat strip" loading="lazy">
+<p class="ok">✓ Right if it beeps from the strip to the wire&#x27;s end.</p>
+</div>
+<div class="step">
+<p><b>Joint 3: a wire on the spring strip</b></p>
+<p>Solder the 3 springs on their strip, wide end down, one at each groove of the holder&#x27;s front wall.</p>
+<p>Solder the wire between the middle spring and the end spring, on the side of the holder&#x27;s front notch.</p>
+<img src="elec-04-minus.png" alt="Joint 3: a wire on the spring strip" loading="lazy">
+<p class="ok">✓ Right if it beeps from each of the 3 springs to the wire&#x27;s end.</p>
+</div>
+<div class="step">
+<p><b>Joint 4: two wires on the switch</b></p>
+<p>Use the middle pin and one end pin.</p>
+<img src="elec-05-switch.png" alt="Joint 4: two wires on the switch" loading="lazy">
+<p class="ok">✓ Right if the two wires beep with the lever one way and are silent the other way.</p>
+</div>
+<div class="step">
+<p><b>Joint 5: the two eyes</b></p>
+<img src="elec-06-eyes.png" alt="Joint 5: the two eyes" loading="lazy">
+<ol><li>Cut both LED legs short, but remember which was long.</li><li>Solder a resistor to the long leg.</li><li>Solder a wire to the resistor and a wire to the short leg.</li><li>Cover the bare metal.</li></ol>
+<p class="ok">✓ Right if each LED lights on 2 AAA.</p>
+</div>
+<div class="step">
+<p><b>Half A, joint A1: plug wire 1</b></p>
+<img src="elec-10-a1.png" alt="Half A, joint A1: plug wire 1" loading="lazy">
+<p class="ok">✓ Right if it beeps from the flat strip to joint A1.</p>
+</div>
+<div class="step">
+<p><b>Half A, joint A2: plug wire 2</b></p>
+<img src="elec-11-a2.png" alt="Half A, joint A2: plug wire 2" loading="lazy">
+<p class="ok">✓ Right if joint A2 beeps to all 3 springs and to one motor tab.</p>
+</div>
+<div class="step">
+<p><b>Half A, joint A3: plug wire 3</b></p>
+<img src="elec-12-a3.png" alt="Half A, joint A3: plug wire 3" loading="lazy">
+<p class="ok">✓ Right if joint A3 beeps to the other motor tab, and NOT to the flat strip.</p>
+</div>
+<div class="step">
+<p><b>Half B, joint B1: plug wire 1</b></p>
+<img src="elec-13-b1.png" alt="Half B, joint B1: plug wire 1" loading="lazy">
+<p class="ok">✓ Right if it beeps from plug wire 1 to the switch&#x27;s end pin.</p>
+</div>
+<div class="step">
+<p><b>Half B, joint B2: plug wire 3</b></p>
+<img src="elec-14-b2.png" alt="Half B, joint B2: plug wire 3" loading="lazy">
+<p class="ok">✓ Right if plug wire 3 beeps to the switch&#x27;s middle pin and to both resistors.</p>
+</div>
+<div class="step">
+<p><b>Half B, joint B3: plug wire 2</b></p>
+<img src="elec-15-b3.png" alt="Half B, joint B3: plug wire 2" loading="lazy">
+<p class="ok">✓ Right if plug wire 2 beeps to both short legs.</p>
+</div>
+<div class="step">
+<p><b>Test everything on the table</b></p>
+<img src="elec-20-test.png" alt="Test everything on the table" loading="lazy">
+<ol><li>Lay the strips in the cell holder, each wire in its notch.</li><li>With the cells out and the switch off, check: no beep between the flat strip and the springs.</li><li>Plug the halves. Put the cells in (+ to the flat strip) and the lid on.</li><li>Hold the motor by its metal case. Switch on for a few seconds.</li><li>Switch off, unplug, take the cells out.</li></ol>
+<p class="ok">✓ Right if the motor turns and both LEDs light, and everything stops with the switch off.</p>
+<p class="stop">If anything gets warm or smells, unplug at once. A LED stays dark: its resistor is not on the long leg, or not on plug wire 3.</p>
+</div>
+<div class="step">
+<p><b>Where each thing ends up in the robot</b></p>
+<img src="elec-21-place.png" alt="Where each thing ends up in the robot" loading="lazy">
+</div>
+<h2>6 · Assembly</h2>
+<div class="step" id="step-1"><p><span class="n">1</span><b>The blue base</b></p>
 <img src="step-01.png" alt="step 1" loading="lazy">
-<p>Start here, but do not touch the old robot: steps 2-21 use only the yellow parts. Set the base aside until step 22 (with the old robot, you free it at that point).</p>
-<p class="ok">✓ The bench is clear and the yellow parts are cleaned</p>
+<ul><li>Put the blue base to one side.</li><li>You need it again in step 22.</li><li>Steps 2 to 21 use only yellow parts.</li></ul>
+<p class="ok">✓ Right if your table is clear and the yellow parts are cleaned.</p>
 </div>
-<div class="step"><p><span class="n">2</span><b>gear of crank 1: from the right side, then slide 1.7 mm back, then slide 2.5 mm to the left</b></p>
+<div>
+<p><b>Before step 2: clean the yellow parts</b></p>
+<ul><li>Cut the thin skirt off the 4 cranks: the middle and both pin tips. Hold a crank by its flat arm, never by a pin.</li><li>Pull the support out from inside the frame and from under the cell holder.</li><li>Do not sand anything. Do not pull against the thin legs or ears of the caps.</li></ul>
+</div>
+<div class="step" id="step-2"><p><span class="n">2</span><b>Crank gear 1 onto crank 1</b></p>
 <img src="step-02.png" alt="step 2" loading="lazy">
-<p><i>Do this step on the table, away from the robot.</i></p>
-<p>Gear of crank 1 onto crank 1: the same number of dots (1) on both, on the same side. Pass it over the pin, then push it along the key (the flat-sided part) by its hub until it is snug. The crush ribs make it tight.</p>
-<p><span class="mark">Mark: 1 dot beside the key: it goes on crank 1 only, dots on the same side as the crank&#x27;s</span></p>
-<p class="ok">✓ Snug on the key, does not turn on the crank; 1 dot on both, same side</p>
+<ul><li>Take the rod and the gear that have 1 dot each.</li><li>Face both sets of dots the same way.</li><li>Push the gear over the pin, onto the flat-sided part. It is tight.</li></ul>
+<p class="ok">✓ Right if it cannot turn on the rod.</p>
 </div>
-<div class="step"><p><span class="n">3</span><b>gear of crank 2: from the right side, then slide 1.7 mm forward, then slide 2.5 mm to the left</b></p>
+<div class="step" id="step-3"><p><span class="n">3</span><b>Crank gear 2 onto crank 2</b></p>
 <img src="step-03.png" alt="step 3" loading="lazy">
-<p><i>Do this step on the table, away from the robot.</i></p>
-<p>Gear of crank 2 onto crank 2: the same number of dots (2) on both, on the same side. Pass it over the pin, then push it along the key (the flat-sided part) by its hub until it is snug. The crush ribs make it tight.</p>
-<p><span class="mark">Mark: 2 dots beside the key: it goes on crank 2 only, dots on the same side as the crank&#x27;s</span></p>
-<p class="ok">✓ Snug on the key, does not turn on the crank; 2 dots on both, same side</p>
+<ul><li>Take the rod and the gear that have 2 dots each.</li><li>Face both sets of dots the same way.</li><li>Push the gear over the pin, onto the flat-sided part. It is tight.</li></ul>
+<p class="ok">✓ Right if it cannot turn on the rod.</p>
 </div>
-<div class="step"><p><span class="n">4</span><b>gear of crank 3: from the right side, then slide 1.7 mm back, then slide 2.5 mm to the left</b></p>
+<div class="step" id="step-4"><p><span class="n">4</span><b>Crank gear 3 onto crank 3</b></p>
 <img src="step-04.png" alt="step 4" loading="lazy">
-<p><i>Do this step on the table, away from the robot.</i></p>
-<p>Gear of crank 3 onto crank 3: the same number of dots (3) on both, on the same side. Pass it over the pin, then push it along the key (the flat-sided part) by its hub until it is snug. The crush ribs make it tight.</p>
-<p><span class="mark">Mark: 3 dots beside the key: it goes on crank 3 only, dots on the same side as the crank&#x27;s</span></p>
-<p class="ok">✓ Snug on the key, does not turn on the crank; 3 dots on both, same side</p>
+<ul><li>Take the rod and the gear that have 3 dots each.</li><li>Face both sets of dots the same way.</li><li>Push the gear over the pin, onto the flat-sided part. It is tight.</li></ul>
+<p class="ok">✓ Right if it cannot turn on the rod.</p>
 </div>
-<div class="step"><p><span class="n">5</span><b>gear of crank 4: from the right side, then slide 1.7 mm forward, then slide 2.5 mm to the left</b></p>
+<div class="step" id="step-5"><p><span class="n">5</span><b>Crank gear 4 onto crank 4</b></p>
 <img src="step-05.png" alt="step 5" loading="lazy">
-<p><i>Do this step on the table, away from the robot.</i></p>
-<p>Gear of crank 4 onto crank 4: the same number of dots (4) on both, on the same side. Pass it over the pin, then push it along the key (the flat-sided part) by its hub until it is snug. The crush ribs make it tight.</p>
-<p><span class="mark">Mark: 4 dots beside the key: it goes on crank 4 only, dots on the same side as the crank&#x27;s</span></p>
-<p class="ok">✓ Snug on the key, does not turn on the crank; 4 dots on both, same side</p>
+<ul><li>Take the rod and the gear that have 4 dots each.</li><li>Face both sets of dots the same way.</li><li>Push the gear over the pin, onto the flat-sided part. It is tight.</li></ul>
+<p class="ok">✓ Right if it cannot turn on the rod.</p>
 </div>
-<div class="step"><p><span class="n">6</span><b>crank 1 with its gear: from above</b></p>
+<div class="step" id="step-6"><p><span class="n">6</span><b>Crank 1 into the front slot of the frame</b></p>
 <img src="step-06.png" alt="step 6" loading="lazy">
-<p><i>Do this step on the table, away from the robot.</i></p>
-<p>Lower it into its slot with the dots to the robot&#x27;s right and its two pins one above the other, then turn it until the pins are level: the right-hand pin to the front. The front of the spine is the end of crank 1; the groove-less cap goes there later.</p>
-<p><span class="mark">Mark: 1 dot on the web on the robot&#x27;s right side: it is crank 1</span></p>
-<p class="ok">✓ The journals sit at the bottom of their slots and the crank turns freely</p>
+<ul><li>Dots to the right.</li><li>Lower it into the front slot.</li><li>Turn it so the pins are level, right pin to the front.</li></ul>
+<p class="ok">✓ Right if it turns freely.</p>
 </div>
-<div class="step"><p><span class="n">7</span><b>crank 2 with its gear: from the front, then slide 17.5 mm down</b></p>
+<div class="step" id="step-7"><p><span class="n">7</span><b>Crank 2 into the second slot</b></p>
 <img src="step-07.png" alt="step 7" loading="lazy">
-<p><i>Do this step on the table, away from the robot.</i></p>
-<p>From the front, pass it under the bridge (the top of the tower) and down into its slot, keeping it pushed to the left: to the right its gear catches the ring on the wall. Dots to the right, pins one above the other, then turn the pins level: right-hand pin to the BACK.</p>
-<p><span class="mark">Mark: 2 dots on the web on the robot&#x27;s right side: it is crank 2</span></p>
-<p class="ok">✓ In its slot, turns freely</p>
+<ul><li>Dots to the right.</li><li>Bring it in from the front, under the tower, pushed to the left.</li><li>Lower it in. Right pin to the BACK.</li></ul>
+<p class="ok">✓ Right if it turns freely.</p>
 </div>
-<div class="step"><p><span class="n">8</span><b>crank 3 with its gear: from the back, then slide 17.5 mm down</b></p>
+<div class="step" id="step-8"><p><span class="n">8</span><b>Crank 3 into the third slot</b></p>
 <img src="step-08.png" alt="step 8" loading="lazy">
-<p><i>Do this step on the table, away from the robot.</i></p>
-<p>From the back, under the bridge, the same way: pushed to the left, dots to the right. Turn the pins level: right-hand pin to the FRONT.</p>
-<p><span class="mark">Mark: 3 dots on the web on the robot&#x27;s right side: it is crank 3</span></p>
-<p class="ok">✓ In its slot, turns freely</p>
+<ul><li>Dots to the right.</li><li>Bring it in from the back, under the tower, pushed to the left.</li><li>Lower it in. Right pin to the FRONT.</li></ul>
+<p class="ok">✓ Right if it turns freely.</p>
 </div>
-<div class="step"><p><span class="n">9</span><b>crank 4 with its gear: from above</b></p>
+<div class="step" id="step-9"><p><span class="n">9</span><b>Crank 4 into the back slot</b></p>
 <img src="step-09.png" alt="step 9" loading="lazy">
-<p><i>Do this step on the table, away from the robot.</i></p>
-<p>Lower it into its slot with the dots to the robot&#x27;s right and its two pins one above the other, then turn it until the pins are level: right-hand pin to the BACK.</p>
-<p><span class="mark">Mark: 4 dots on the web on the robot&#x27;s right side: it is crank 4</span></p>
-<p class="ok">✓ Pins level, seen from the side: cranks 1 and 3 have the right pin to the front, 2 and 4 to the back</p>
+<ul><li>Dots to the right.</li><li>Lower it into the back slot. Right pin to the BACK.</li></ul>
+<p class="ok">✓ Right if the cranks are in position A.</p>
 </div>
-<div class="step"><p><span class="n">10</span><b>idler 2: from the front, then slide 8 mm down</b></p>
+<div class="step" id="step-10"><p><span class="n">10</span><b>Small gear 2, between cranks 2 and 3</b></p>
 <img src="step-10.png" alt="step 10" loading="lazy">
-<p><i>Do this step on the table, away from the robot.</i></p>
-<p>From the front, under the bridge, then down between crank 2 and crank 3, ring side to the left. Cranks level before it goes in: right-hand pins of cranks 1 and 3 to the front, 2 and 4 to the back.</p>
-<p><span class="mark">Mark: any tooth: it drops in with the pins of its two cranks level; its ring side to the left</span></p>
-<p class="ok">✓ Meshes with both gears, the pins are still level</p>
+<ul><li>Cranks in position A.</li><li>The raised ring on the gear faces left.</li><li>Bring it in from the front, under the tower, then down.</li></ul>
+<p class="ok">✓ Right if the pins stay level.</p>
 </div>
-<div class="step"><p><span class="n">11</span><b>idler axle 2 (M3×10 button head): from the left side (2 mm hex key)</b></p>
+<div class="step" id="step-11"><p><span class="n">11</span><b>Gear screw 2 (M3×10)</b></p>
 <img src="step-11.png" alt="step 11" loading="lazy">
-<p><i>Do this step on the table, away from the robot.</i></p>
-<p>From the left, an M3×10 (button or socket head) through the spine wall, idler 2 and into the far wall. It is a shaft in plastic: stop when the head touches.</p>
-<p class="ok">✓ Idler 2 spins freely on it</p>
+<ul><li>From the left, screw it through the small gear.</li><li>Stop when the head touches.</li></ul>
+<p class="ok">✓ Right if the small gear spins freely.</p>
 </div>
-<div class="step"><p><span class="n">12</span><b>idler 1: from above</b></p>
+<div class="step" id="step-12"><p><span class="n">12</span><b>Small gear 1, between cranks 1 and 2</b></p>
 <img src="step-12.png" alt="step 12" loading="lazy">
-<p><i>Do this step on the table, away from the robot.</i></p>
-<p>Drop idler 1 between crank 1 and crank 2, ring side to the left. Cranks level before it goes in: right-hand pins of cranks 1 and 3 to the front, 2 and 4 to the back.</p>
-<p><span class="mark">Mark: any tooth: it drops in with the pins of its two cranks level; its ring side to the left</span></p>
-<p class="ok">✓ Meshes with both gears, pins still level</p>
+<ul><li>Cranks in position A.</li><li>The raised ring faces left.</li><li>Drop it in from above.</li></ul>
+<p class="ok">✓ Right if the pins stay level.</p>
 </div>
-<div class="step"><p><span class="n">13</span><b>front cap: from above</b></p>
+<div class="step" id="step-13"><p><span class="n">13</span><b>Front cap over cranks 1 and 2</b></p>
 <img src="step-13.png" alt="step 13" loading="lazy">
-<p><i>Do this step on the table, away from the robot.</i></p>
-<p>Lower the front cap (no groove on top) with its rails flat on the wall tops; its tongues go into the slots over the journals.</p>
-<p><span class="mark">Mark: the cap with no groove on top</span></p>
-<p class="ok">✓ Flat, no gap; cranks 1 and 2 still turn</p>
+<ul><li>Take the cap with NO groove on top.</li><li>Lower it straight down, its thin legs into the slots.</li><li>Press on the thick top only.</li></ul>
+<p class="ok">✓ Right if it lies flat.</p>
 </div>
-<div class="step"><p><span class="n">14</span><b>idler axle 1 (M3×16 button head): from the left side (2 mm hex key)</b></p>
+<div class="step" id="step-14"><p><span class="n">14</span><b>Gear screw 1 (M3×16)</b></p>
 <img src="step-14.png" alt="step 14" loading="lazy">
-<p><i>Do this step on the table, away from the robot.</i></p>
-<p>From the left, an M3×16 through the cap&#x27;s lug, the wall, idler 1 and the far wall. Head touches, no more.</p>
-<p class="ok">✓ Idler 1 spins freely, the cap is held</p>
+<ul><li>Screw it in from the left, straight: a crooked tip can break the far ear.</li><li>Stop when the head sits in the hollow.</li></ul>
+<p class="ok">✓ Right if small gear 1 spins freely.</p>
 </div>
-<div class="step"><p><span class="n">15</span><b>idler 3: from above</b></p>
+<div class="step" id="step-15"><p><span class="n">15</span><b>Small gear 3, between cranks 3 and 4</b></p>
 <img src="step-15.png" alt="step 15" loading="lazy">
-<p><i>Do this step on the table, away from the robot.</i></p>
-<p>Drop idler 3 between crank 3 and crank 4, ring side to the left. Cranks level before it goes in: right-hand pins of cranks 1 and 3 to the front, 2 and 4 to the back.</p>
-<p><span class="mark">Mark: any tooth: it drops in with the pins of its two cranks level; its ring side to the left</span></p>
-<p class="ok">✓ All four cranks are linked</p>
+<ul><li>Cranks in position A.</li><li>The raised ring faces left.</li><li>Drop it in from above.</li></ul>
+<p class="ok">✓ Right if all four cranks now turn together.</p>
 </div>
-<div class="step"><p><span class="n">16</span><b>rear cap: from above</b></p>
+<div class="step" id="step-16"><p><span class="n">16</span><b>Rear cap over cranks 3 and 4</b></p>
 <img src="step-16.png" alt="step 16" loading="lazy">
-<p><i>Do this step on the table, away from the robot.</i></p>
-<p>Lower the rear cap, groove on top and to the back, rails flat on the wall tops.</p>
-<p><span class="mark">Mark: the cap with a groove on top; the groove goes to the back</span></p>
-<p class="ok">✓ Flat, no gap</p>
+<ul><li>Take the cap WITH a groove on top.</li><li>Lower it straight down, groove at the back.</li></ul>
+<p class="ok">✓ Right if it lies flat.</p>
 </div>
-<div class="step"><p><span class="n">17</span><b>idler axle 3 (M3×16 button head): from the left side (2 mm hex key)</b></p>
+<div class="step" id="step-17"><p><span class="n">17</span><b>Gear screw 3 (M3×16), then TEST 1</b></p>
 <img src="step-17.png" alt="step 17" loading="lazy">
-<p><i>Do this step on the table, away from the robot.</i></p>
-<p>From the left, an M3×16 through the rear cap&#x27;s lug and idler 3: head touches, no more. PHASE CHECK: all pins level, cranks 1 and 3 right-hand pin to the front, 2 and 4 to the back (one tooth wrong puts a pin about 2 mm out: lift that crank and set it again). TEST 1: turn the train 3 turns each way with a fingertip.</p>
-<p class="ok">✓ No hard spot and no click in 6 turns. If there is one: swap all 8 gears for the spare set (the grooved ones) and repeat steps 2-17; never sand a journal. Then grease (see Grease)</p>
+<ul><li>Screw it in from the left, straight, until the head sits.</li><li>Check position A. A pin out of line: lift that crank and set it again.</li><li>TEST 1: with a fingertip, turn the cranks 3 turns each way.</li></ul>
+<p class="ok">✓ Right if there is no hard spot and no click. If there is one, see «If a test fails».</p>
 </div>
-<div class="step"><p><span class="n">18</span><b>N20 motor: from the right side</b></p>
+<div>
+<p><b>Before step 18: grease</b></p>
+<ul><li>Petroleum jelly (Vaseline) works: a thin film with a toothpick. Never oil spray or WD-40.</li><li>Grease the teeth, the small raised rings beside the gears, and the round parts of the cranks and small gears.</li><li>For the round parts take out one screw or cap at a time, grease, put it back. Then repeat TEST 1.</li><li>A screw that goes back into plastic: turn it backwards until it drops into its thread, then tighten.</li></ul>
+<p class="stop">Do not go on until TEST 1 passed.</p>
+</div>
+<div class="step" id="step-18"><p><span class="n">18</span><b>The motor into its sleeve</b></p>
 <img src="step-18.png" alt="step 18" loading="lazy">
-<p><i>Do this step on the table, away from the robot.</i></p>
-<p>On the table, leads already soldered: leads first into the motor holder&#x27;s tube, then push the motor in by its gearbox from the flange side until the can touches the two lips at the back. Never push on the shaft.</p>
-<p class="ok">✓ The motor is against both lips and the leads come out of the open back</p>
+<ul><li>Do joint 1 first.</li><li>Push the motor into the sleeve, wires first.</li><li>Push on the gear case, never on the shaft.</li></ul>
+<p class="ok">✓ Right if the wires come out at the back.</p>
 </div>
-<div class="step"><p><span class="n">19</span><b>pinion: from the right side</b></p>
+<div class="step" id="step-19"><p><span class="n">19</span><b>Motor gear onto the shaft</b></p>
 <img src="step-19.png" alt="step 19" loading="lazy">
-<p><i>Do this step on the table, away from the robot.</i></p>
-<p>Press the pinion on the D-shaft, flat on flat, its disc towards the gearbox, a finger behind the motor&#x27;s can. Stop with a 1.5 mm gap between gearbox face and pinion (a 1.5 mm hex key as gauge); about 2.5 mm of shaft shows beyond it. With the spare set, use the spare pinion.</p>
-<p><span class="mark">Mark: any tooth; its disc towards the gearbox</span></p>
-<p class="ok">✓ Outer face 7.5 mm from the gearbox face; the pinion does not turn on the shaft and the motor no longer slides out</p>
+<ul><li>Flat of the hole on flat of the shaft, gear&#x27;s flat disc towards the motor.</li><li>Hold the 1.5 mm hex key between them.</li><li>It slides, then needs a firm push. Push until it touches the key. Never hammer.</li></ul>
+<p class="ok">✓ Right if about 2.5 mm of shaft shows beyond the gear.</p>
 </div>
-<div class="step"><p><span class="n">20</span><b>motor unit (holder, motor and pinion), for the bench test: from above, then slide 14 mm to the right</b></p>
+<div class="step" id="step-20"><p><span class="n">20</span><b>Motor sleeve onto the frame, for TEST 2</b></p>
 <img src="step-20.png" alt="step 20" loading="lazy">
-<p><i>Do this step on the table, away from the robot.</i></p>
-<p>Hold the unit by its tube. Bring it down from above, held 14 mm to the left of its place, then slide it in to the right. Turn crank 1 a little until the teeth enter.</p>
-<p><span class="mark">Mark: any tooth; its disc towards the gearbox</span></p>
-<p class="ok">✓ The flange is flat on the spine&#x27;s left wall and the feet straddle idler 2&#x27;s screw head</p>
+<ul><li>Bring it down just left of its place, then slide it right.</li><li>Turn crank 1 a little until the teeth slip in.</li></ul>
+<p class="ok">✓ Right if its flat plate touches the frame.</p>
 </div>
-<div class="step"><p><span class="n">21</span><b>both motor screws: from the left side (2 mm hex key)</b></p>
+<div class="step" id="step-21"><p><span class="n">21</span><b>2 motor screws, then TEST 2</b></p>
 <img src="step-21.png" alt="step 21" loading="lazy">
-<p><i>Do this step on the table, away from the robot.</i></p>
-<p>From the left, 2 M3×6 through the flange into the spine. TEST 2: hold the train in the air, connect 2 AAA cells (3 V) to the motor leads in short pulses of a second or two, then longer. Cut at once if it stops or hums. After the test, take both screws out and the motor unit off.</p>
-<p class="ok">✓ It runs with no jerk and no stop. Only then take the old robot apart (see above)</p>
+<ul><li>Screw in 2 M3×6 from the left.</li><li>TEST 2: in the air, touch the motor wires to 2 AAA cells, briefly, then longer.</li><li>Never turn the cranks by hand with the motor on.</li><li>Afterwards, take the screws and motor sleeve off again.</li></ul>
+<p class="ok">✓ Right if it turns evenly. Stops, hums or warm: cut the power at once.</p>
 </div>
-<div class="step"><p><span class="n">22</span><b>train without its motor: lower it into the base, then slide 3.5 mm back, then slide 1 mm down</b></p>
+<div>
+<p><b>Before step 22: finish the electronics</b></p>
+<ul><li>Make the remaining joints and the test on the table (section 5).</li></ul>
+<p class="stop">Go on only if TEST 2 (step 21) and the test on the table passed.</p>
+</div>
+<div class="step" id="step-22"><p><span class="n">22</span><b>The gear frame into the blue base</b></p>
 <img src="step-22.png" alt="step 22" loading="lazy">
-<p>With the motor unit off. Lower the whole train into the base 3.5 mm forward of its place, slide it back, then down onto the two bosses on the floor (the keel).</p>
-<p class="ok">✓ It sits on the bosses without rocking</p>
+<ul><li>Motor sleeve off.</li><li>Lower the gears into the base a little forward, slide back, set down on the two floor bumps.</li></ul>
+<p class="ok">✓ Right if it does not rock.</p>
 </div>
-<div class="step"><p><span class="n">23</span><b>keel screw 1 (M3×5 socket head): from below (2.5 mm hex key)</b></p>
+<div class="step" id="step-23"><p><span class="n">23</span><b>Bottom screw 1 (M3×5)</b></p>
 <img src="step-23.png" alt="step 23" loading="lazy">
-<p>Base on its flank, holding the train so it does not slide. From below, an M3×5 socket head into the counterbore; 2.5 mm hex key, stop when the head sits.</p>
-<p class="ok">✓ The head is inside the counterbore</p>
+<ul><li>Base on its side. Hold the frame.</li><li>From below, screw in an M3×5 (2.5 mm key).</li></ul>
+<p class="ok">✓ Right if the head is inside its hollow.</p>
 </div>
-<div class="step"><p><span class="n">24</span><b>keel screw 2 (M3×5 socket head): from below (2.5 mm hex key)</b></p>
+<div class="step" id="step-24"><p><span class="n">24</span><b>Bottom screw 2 (M3×5)</b></p>
 <img src="step-24.png" alt="step 24" loading="lazy">
-<p>The second keel screw the same way. Turn crank 1: all four turn together. Leave the pins level (pose 0).</p>
-<p class="ok">✓ The train does not move on the base and still turns smoothly by hand</p>
+<ul><li>The same way.</li><li>Turn crank 1, then leave position A.</li></ul>
+<p class="ok">✓ Right if all four cranks turn smoothly.</p>
 </div>
-<div class="step"><p><span class="n">25</span><b>leg 2: from above, then slide 6.6 mm to the left</b></p>
+<div class="step" id="step-25"><p><span class="n">25</span><b>Leg 2 onto crank 3, right side</b></p>
 <img src="step-25.png" alt="step 25" loading="lazy">
-<p>Leg 2 on crank 3&#x27;s pin on the right side. Hold the leg by its arm, lower it through its window in the base beside the pin, then push its end tube straight along the pin until the bead clicks. Hold the crank by its web and never push sideways. Cranks at pose 0 (step 24). Do this leg first: it tells you if the fit is too tight.</p>
-<p class="ok">✓ It clicks, turns freely on the pin and does not come off by itself</p>
+<ul><li>Position A.</li><li>Do this leg first: it shows if the fit is too tight.</li><li>Lower the leg through its opening, beside the pin.</li><li>Hold the crank by its flat arm.</li><li>Push the leg&#x27;s end straight onto the pin, never sideways.</li></ul>
+<p class="ok">✓ Right if it clicks and swings freely.</p>
 </div>
-<div class="step"><p><span class="n">26</span><b>leg 4: from above, then slide 6.6 mm to the right</b></p>
+<div class="step" id="step-26"><p><span class="n">26</span><b>Leg 4 onto crank 1, left side</b></p>
 <img src="step-26.png" alt="step 26" loading="lazy">
-<p>Leg 4 on crank 1&#x27;s pin on the left side. Hold the leg by its arm, lower it through its window in the base beside the pin, then push its end tube straight along the pin until the bead clicks. Hold the crank by its web and never push sideways. Cranks at pose 0; it may sit at an angle to the pin: follow the pin, expect a firmer push.</p>
-<p class="ok">✓ It clicks, turns freely on the pin and does not come off by itself</p>
+<ul><li>Position A.</li><li>Lower the leg through its opening, beside the pin.</li><li>Hold the crank by its flat arm.</li><li>Push the leg&#x27;s end straight onto the pin, never sideways.</li></ul>
+<p class="ok">✓ Right if it clicks and swings freely.</p>
 </div>
-<div class="step"><p><span class="n">27</span><b>leg 5: from above, then slide 10 mm to the right</b></p>
+<div class="step" id="step-27"><p><span class="n">27</span><b>Leg 5 onto crank 2, left side</b></p>
 <img src="step-27.png" alt="step 27" loading="lazy">
-<p>Leg 5 on crank 2&#x27;s pin on the left side. Hold the leg by its arm, lower it through its window in the base beside the pin, then push its end tube straight along the pin until the bead clicks. Hold the crank by its web and never push sideways. Cranks at pose 0; it starts farther out (see the arrow).</p>
-<p class="ok">✓ It clicks, turns freely on the pin and does not come off by itself</p>
+<ul><li>Position A.</li><li>Lower the leg through its opening, beside the pin.</li><li>Hold the crank by its flat arm.</li><li>Push the leg&#x27;s end straight onto the pin, never sideways.</li></ul>
+<p class="ok">✓ Right if it clicks and swings freely.</p>
 </div>
-<div class="step"><p><span class="n">28</span><b>leg 7: from above, then slide 6.6 mm to the right</b></p>
+<div class="step" id="step-28"><p><span class="n">28</span><b>Leg 7 onto crank 4, left side</b></p>
 <img src="step-28.png" alt="step 28" loading="lazy">
-<p>Leg 7 on crank 4&#x27;s pin on the left side. Hold the leg by its arm, lower it through its window in the base beside the pin, then push its end tube straight along the pin until the bead clicks. Hold the crank by its web and never push sideways. Cranks at pose 0.</p>
-<p class="ok">✓ It clicks, turns freely on the pin and does not come off by itself</p>
+<ul><li>Position A.</li><li>Lower the leg through its opening, beside the pin.</li><li>Hold the crank by its flat arm.</li><li>Push the leg&#x27;s end straight onto the pin, never sideways.</li></ul>
+<p class="ok">✓ Right if it clicks and swings freely.</p>
 </div>
-<div class="step"><p><span class="n">29</span><b>leg 0: from above, then slide 6.6 mm to the left</b></p>
+<div class="step" id="step-29"><p><span class="n">29</span><b>Leg 0 onto crank 1, right side</b></p>
 <img src="step-29.png" alt="step 29" loading="lazy">
-<p>Leg 0 on crank 1&#x27;s pin on the right side. Hold the leg by its arm, lower it through its window in the base beside the pin, then push its end tube straight along the pin until the bead clicks. Hold the crank by its web and never push sideways. First turn crank 1 half a turn by hand, to pose 12 (motor still off): right-hand pins of cranks 1 and 3 to the back. It may sit at an angle to the pin: follow the pin.</p>
-<p class="ok">✓ It clicks, turns freely on the pin and does not come off by itself</p>
+<ul><li>Turn crank 1 half a turn, to position B.</li><li>Lower the leg through its opening, beside the pin.</li><li>Hold the crank by its flat arm.</li><li>Push the leg&#x27;s end straight onto the pin, never sideways.</li></ul>
+<p class="ok">✓ Right if it clicks and swings freely.</p>
 </div>
-<div class="step"><p><span class="n">30</span><b>leg 1: from above, then slide 6.6 mm to the left</b></p>
+<div class="step" id="step-30"><p><span class="n">30</span><b>Leg 1 onto crank 2, right side</b></p>
 <img src="step-30.png" alt="step 30" loading="lazy">
-<p>Leg 1 on crank 2&#x27;s pin on the right side. Hold the leg by its arm, lower it through its window in the base beside the pin, then push its end tube straight along the pin until the bead clicks. Hold the crank by its web and never push sideways. Cranks stay at pose 12.</p>
-<p class="ok">✓ It clicks, turns freely on the pin and does not come off by itself</p>
+<ul><li>Position B.</li><li>Lower the leg through its opening, beside the pin.</li><li>Hold the crank by its flat arm.</li><li>Push the leg&#x27;s end straight onto the pin, never sideways.</li></ul>
+<p class="ok">✓ Right if it clicks and swings freely.</p>
 </div>
-<div class="step"><p><span class="n">31</span><b>leg 3: from above, then slide 6.6 mm to the left</b></p>
+<div class="step" id="step-31"><p><span class="n">31</span><b>Leg 3 onto crank 4, right side</b></p>
 <img src="step-31.png" alt="step 31" loading="lazy">
-<p>Leg 3 on crank 4&#x27;s pin on the right side. Hold the leg by its arm, lower it through its window in the base beside the pin, then push its end tube straight along the pin until the bead clicks. Hold the crank by its web and never push sideways. Cranks stay at pose 12.</p>
-<p class="ok">✓ It clicks, turns freely on the pin and does not come off by itself</p>
+<ul><li>Position B.</li><li>Lower the leg through its opening, beside the pin.</li><li>Hold the crank by its flat arm.</li><li>Push the leg&#x27;s end straight onto the pin, never sideways.</li></ul>
+<p class="ok">✓ Right if it clicks and swings freely.</p>
 </div>
-<div class="step"><p><span class="n">32</span><b>leg 6: from above, then slide 10 mm to the right</b></p>
+<div class="step" id="step-32"><p><span class="n">32</span><b>Leg 6 onto crank 3, left side</b></p>
 <img src="step-32.png" alt="step 32" loading="lazy">
-<p>Leg 6 on crank 3&#x27;s pin on the left side. Hold the leg by its arm, lower it through its window in the base beside the pin, then push its end tube straight along the pin until the bead clicks. Hold the crank by its web and never push sideways. Cranks stay at pose 12; it starts farther out (see the arrow).</p>
-<p class="ok">✓ It clicks, turns freely on the pin and does not come off by itself</p>
+<ul><li>Position B.</li><li>Lower the leg through its opening, beside the pin.</li><li>Hold the crank by its flat arm.</li><li>Push the leg&#x27;s end straight onto the pin, never sideways.</li></ul>
+<p class="ok">✓ Right if it clicks and swings freely.</p>
 </div>
-<div class="step"><p><span class="n">33</span><b>leg-guide post 0: from above</b></p>
+<div class="step" id="step-33"><p><span class="n">33</span><b>Blue post 0 through leg 0</b></p>
 <img src="step-33.png" alt="step 33" loading="lazy">
-<p>Base upright, leg 0 on its crank: drop post 0 (number on its cap) through the leg&#x27;s slot into its socket. The two flats key it across the slot. No force.</p>
-<p class="ok">✓ The cap lies flat over the slot and the leg slides along the post</p>
+<ul><li>Base upright.</li><li>Drop post 0 through the slot in leg 0, into the hole below. No force.</li></ul>
+<p class="ok">✓ Right if its top lies flat over the slot.</p>
 </div>
-<div class="step"><p><span class="n">34</span><b>leg-guide post 1: from above</b></p>
+<div class="step" id="step-34"><p><span class="n">34</span><b>Blue post 1 through leg 1</b></p>
 <img src="step-34.png" alt="step 34" loading="lazy">
-<p>Base upright, leg 1 on its crank: drop post 1 (number on its cap) through the leg&#x27;s slot into its socket. The two flats key it across the slot. No force.</p>
-<p class="ok">✓ The cap lies flat over the slot and the leg slides along the post</p>
+<ul><li>Base upright.</li><li>Drop post 1 through the slot in leg 1, into the hole below. No force.</li></ul>
+<p class="ok">✓ Right if its top lies flat over the slot.</p>
 </div>
-<div class="step"><p><span class="n">35</span><b>leg-guide post 2: from above</b></p>
+<div class="step" id="step-35"><p><span class="n">35</span><b>Blue post 2 through leg 2</b></p>
 <img src="step-35.png" alt="step 35" loading="lazy">
-<p>Base upright, leg 2 on its crank: drop post 2 (number on its cap) through the leg&#x27;s slot into its socket. The two flats key it across the slot. No force.</p>
-<p class="ok">✓ The cap lies flat over the slot and the leg slides along the post</p>
+<ul><li>Base upright.</li><li>Drop post 2 through the slot in leg 2, into the hole below. No force.</li></ul>
+<p class="ok">✓ Right if its top lies flat over the slot.</p>
 </div>
-<div class="step"><p><span class="n">36</span><b>leg-guide post 3: from above</b></p>
+<div class="step" id="step-36"><p><span class="n">36</span><b>Blue post 3 through leg 3</b></p>
 <img src="step-36.png" alt="step 36" loading="lazy">
-<p>Base upright, leg 3 on its crank: drop post 3 (number on its cap) through the leg&#x27;s slot into its socket. The two flats key it across the slot. No force.</p>
-<p class="ok">✓ The cap lies flat over the slot and the leg slides along the post</p>
+<ul><li>Base upright.</li><li>Drop post 3 through the slot in leg 3, into the hole below. No force.</li></ul>
+<p class="ok">✓ Right if its top lies flat over the slot.</p>
 </div>
-<div class="step"><p><span class="n">37</span><b>leg-guide post 4: from above</b></p>
+<div class="step" id="step-37"><p><span class="n">37</span><b>Blue post 4 through leg 4</b></p>
 <img src="step-37.png" alt="step 37" loading="lazy">
-<p>Base upright, leg 4 on its crank: drop post 4 (number on its cap) through the leg&#x27;s slot into its socket. The two flats key it across the slot. No force.</p>
-<p class="ok">✓ The cap lies flat over the slot and the leg slides along the post</p>
+<ul><li>Base upright.</li><li>Drop post 4 through the slot in leg 4, into the hole below. No force.</li></ul>
+<p class="ok">✓ Right if its top lies flat over the slot.</p>
 </div>
-<div class="step"><p><span class="n">38</span><b>leg-guide post 5: from above</b></p>
+<div class="step" id="step-38"><p><span class="n">38</span><b>Blue post 5 through leg 5</b></p>
 <img src="step-38.png" alt="step 38" loading="lazy">
-<p>Base upright, leg 5 on its crank: drop post 5 (number on its cap) through the leg&#x27;s slot into its socket. The two flats key it across the slot. No force.</p>
-<p class="ok">✓ The cap lies flat over the slot and the leg slides along the post</p>
+<ul><li>Base upright.</li><li>Drop post 5 through the slot in leg 5, into the hole below. No force.</li></ul>
+<p class="ok">✓ Right if its top lies flat over the slot.</p>
 </div>
-<div class="step"><p><span class="n">39</span><b>leg-guide post 6: from above</b></p>
+<div class="step" id="step-39"><p><span class="n">39</span><b>Blue post 6 through leg 6</b></p>
 <img src="step-39.png" alt="step 39" loading="lazy">
-<p>Base upright, leg 6 on its crank: drop post 6 (number on its cap) through the leg&#x27;s slot into its socket. The two flats key it across the slot. No force.</p>
-<p class="ok">✓ The cap lies flat over the slot and the leg slides along the post</p>
+<ul><li>Base upright.</li><li>Drop post 6 through the slot in leg 6, into the hole below. No force.</li></ul>
+<p class="ok">✓ Right if its top lies flat over the slot.</p>
 </div>
-<div class="step"><p><span class="n">40</span><b>leg-guide post 7: from above</b></p>
+<div class="step" id="step-40"><p><span class="n">40</span><b>Blue post 7 through leg 7</b></p>
 <img src="step-40.png" alt="step 40" loading="lazy">
-<p>Base upright, leg 7 on its crank: drop post 7 (number on its cap) through the leg&#x27;s slot into its socket. The two flats key it across the slot. No force.</p>
-<p class="ok">✓ The cap lies flat over the slot and the leg slides along the post</p>
+<ul><li>Base upright.</li><li>Drop post 7 through the slot in leg 7, into the hole below. No force.</li></ul>
+<p class="ok">✓ Right if its top lies flat over the slot.</p>
 </div>
-<div class="step"><p><span class="n">41</span><b>post screw 0 (M3×10 button head): from below (2 mm hex key)</b></p>
+<div class="step" id="step-41"><p><span class="n">41</span><b>Screw under post 0 (M3×10)</b></p>
 <img src="step-41.png" alt="step 41" loading="lazy">
-<p>Base on its side: from below, an M3×10 button head through the cup floor into post 0, a thumb on the cap. Stop when the head sits.</p>
-<p class="ok">✓ The post does not wobble and the leg still moves</p>
+<ul><li>Base on its side. Thumb on the post&#x27;s top.</li><li>From below, screw in an M3×10 button head.</li></ul>
+<p class="ok">✓ Right if the post is firm and the leg still moves.</p>
 </div>
-<div class="step"><p><span class="n">42</span><b>post screw 1 (M3×10 button head): from below (2 mm hex key)</b></p>
+<div class="step" id="step-42"><p><span class="n">42</span><b>Screw under post 1 (M3×10)</b></p>
 <img src="step-42.png" alt="step 42" loading="lazy">
-<p>Base on its side: from below, an M3×10 button head through the cup floor into post 1, a thumb on the cap. Stop when the head sits.</p>
-<p class="ok">✓ The post does not wobble and the leg still moves</p>
+<ul><li>Base on its side. Thumb on the post&#x27;s top.</li><li>From below, screw in an M3×10 button head.</li></ul>
+<p class="ok">✓ Right if the post is firm and the leg still moves.</p>
 </div>
-<div class="step"><p><span class="n">43</span><b>post screw 2 (M3×10 button head): from below (2 mm hex key)</b></p>
+<div class="step" id="step-43"><p><span class="n">43</span><b>Screw under post 2 (M3×10)</b></p>
 <img src="step-43.png" alt="step 43" loading="lazy">
-<p>Base on its side: from below, an M3×10 button head through the cup floor into post 2, a thumb on the cap. Stop when the head sits.</p>
-<p class="ok">✓ The post does not wobble and the leg still moves</p>
+<ul><li>Base on its side. Thumb on the post&#x27;s top.</li><li>From below, screw in an M3×10 button head.</li></ul>
+<p class="ok">✓ Right if the post is firm and the leg still moves.</p>
 </div>
-<div class="step"><p><span class="n">44</span><b>post screw 3 (M3×10 button head): from below (2 mm hex key)</b></p>
+<div class="step" id="step-44"><p><span class="n">44</span><b>Screw under post 3 (M3×10)</b></p>
 <img src="step-44.png" alt="step 44" loading="lazy">
-<p>Base on its side: from below, an M3×10 button head through the cup floor into post 3, a thumb on the cap. Stop when the head sits.</p>
-<p class="ok">✓ The post does not wobble and the leg still moves</p>
+<ul><li>Base on its side. Thumb on the post&#x27;s top.</li><li>From below, screw in an M3×10 button head.</li></ul>
+<p class="ok">✓ Right if the post is firm and the leg still moves.</p>
 </div>
-<div class="step"><p><span class="n">45</span><b>post screw 4 (M3×10 button head): from below (2 mm hex key)</b></p>
+<div class="step" id="step-45"><p><span class="n">45</span><b>Screw under post 4 (M3×10)</b></p>
 <img src="step-45.png" alt="step 45" loading="lazy">
-<p>Base on its side: from below, an M3×10 button head through the cup floor into post 4, a thumb on the cap. Stop when the head sits.</p>
-<p class="ok">✓ The post does not wobble and the leg still moves</p>
+<ul><li>Base on its side. Thumb on the post&#x27;s top.</li><li>From below, screw in an M3×10 button head.</li></ul>
+<p class="ok">✓ Right if the post is firm and the leg still moves.</p>
 </div>
-<div class="step"><p><span class="n">46</span><b>post screw 5 (M3×10 button head): from below (2 mm hex key)</b></p>
+<div class="step" id="step-46"><p><span class="n">46</span><b>Screw under post 5 (M3×10)</b></p>
 <img src="step-46.png" alt="step 46" loading="lazy">
-<p>Base on its side: from below, an M3×10 button head through the cup floor into post 5, a thumb on the cap. Stop when the head sits.</p>
-<p class="ok">✓ The post does not wobble and the leg still moves</p>
+<ul><li>Base on its side. Thumb on the post&#x27;s top.</li><li>From below, screw in an M3×10 button head.</li></ul>
+<p class="ok">✓ Right if the post is firm and the leg still moves.</p>
 </div>
-<div class="step"><p><span class="n">47</span><b>post screw 6 (M3×10 button head): from below (2 mm hex key)</b></p>
+<div class="step" id="step-47"><p><span class="n">47</span><b>Screw under post 6 (M3×10)</b></p>
 <img src="step-47.png" alt="step 47" loading="lazy">
-<p>Base on its side: from below, an M3×10 button head through the cup floor into post 6, a thumb on the cap. Stop when the head sits.</p>
-<p class="ok">✓ The post does not wobble and the leg still moves</p>
+<ul><li>Base on its side. Thumb on the post&#x27;s top.</li><li>From below, screw in an M3×10 button head.</li></ul>
+<p class="ok">✓ Right if the post is firm and the leg still moves.</p>
 </div>
-<div class="step"><p><span class="n">48</span><b>post screw 7 (M3×10 button head): from below (2 mm hex key)</b></p>
+<div class="step" id="step-48"><p><span class="n">48</span><b>Screw under post 7 (M3×10)</b></p>
 <img src="step-48.png" alt="step 48" loading="lazy">
-<p>Base on its side: from below, an M3×10 button head through the cup floor into post 7, a thumb on the cap. Stop when the head sits. Then turn crank 1&#x27;s gear a whole turn with a fingertip (First run, stage 3) and leave the cranks at pose 12.</p>
-<p class="ok">✓ The post does not wobble and the leg still moves</p>
+<ul><li>Base on its side. Thumb on the post&#x27;s top.</li><li>From below, screw in an M3×10 button head.</li><li>Turn crank gear 1 once: all legs move freely.</li><li>Leave position B.</li></ul>
+<p class="ok">✓ Right if the post is firm and the leg still moves.</p>
 </div>
-<div class="step"><p><span class="n">49</span><b>motor unit (holder, motor and pinion): from above, then slide 14 mm to the right</b></p>
+<div class="step" id="step-49"><p><span class="n">49</span><b>Motor sleeve back on</b></p>
 <img src="step-49.png" alt="step 49" loading="lazy">
-<p>Motor unit back, as in step 20: from above, 14 mm to the left of its place, then in to the right. Cranks at pose 12; turn crank 1 only as much as the teeth need to enter.</p>
-<p><span class="mark">Mark: it goes on one way: the flange towards the shaft, the feet down over idler 2&#x27;s screw head</span></p>
-<p class="ok">✓ Flange flat on the wall</p>
+<ul><li>As in step 20: down, then right.</li><li>Position B. Turn crank 1 only until the teeth slip in.</li></ul>
+<p class="ok">✓ Right if its flat plate touches the frame.</p>
 </div>
-<div class="step"><p><span class="n">50</span><b>motor screw 1 (M3×6 button head): from the left side (2 mm hex key)</b></p>
+<div class="step" id="step-50"><p><span class="n">50</span><b>Motor screw 1 (M3×6)</b></p>
 <img src="step-50.png" alt="step 50" loading="lazy">
-<p>From the left, between the legs, an M3×6 through the flange: snug. 2 mm hex key (2.5 mm if socket head).</p>
-<p class="ok">✓ Head on the flange</p>
+<ul><li>From the left, between the legs.</li><li>Snug, not hard.</li></ul>
+<p class="ok">✓ Right if the head touches the plate.</p>
 </div>
-<div class="step"><p><span class="n">51</span><b>motor screw 2 (M3×6 button head): from the left side (2 mm hex key)</b></p>
+<div class="step" id="step-51"><p><span class="n">51</span><b>Motor screw 2 (M3×6)</b></p>
 <img src="step-51.png" alt="step 51" loading="lazy">
-<p>The second motor screw the same way. From now on the train is turned only by the motor.</p>
-<p class="ok">✓ The unit does not move when pushed; do not turn the cranks by hand</p>
+<ul><li>Screw in the second M3×6 the same way.</li><li>From now on, NEVER turn the cranks or legs by hand: only the motor turns them.</li></ul>
+<p class="ok">✓ Right if the motor sleeve does not move when you push it.</p>
 </div>
-<div class="step"><p><span class="n">52</span><b>cell holder: from above</b></p>
+<div class="step" id="step-52"><p><span class="n">52</span><b>Cell holder behind the motor</b></p>
 <img src="step-52.png" alt="step 52" loading="lazy">
-<p>Lower the cell holder straight down behind the motor: the rib under its foot goes into the groove of the rear cap, its tab lies on the bridge.</p>
-<p class="ok">✓ Seated on both, no rocking, nothing touches a gear</p>
+<ul><li>Strips and wires in, cells out.</li><li>Lower it behind the motor: its foot into the rear cap&#x27;s groove, its tab on the tower.</li></ul>
+<p class="ok">✓ Right if it does not rock.</p>
 </div>
-<div class="step"><p><span class="n">53</span><b>holder screw (M3×6 button head): from above (2 mm hex key)</b></p>
+<div class="step" id="step-53"><p><span class="n">53</span><b>Holder screw (M3×6)</b></p>
 <img src="step-53.png" alt="step 53" loading="lazy">
-<p>From above, an M3×6 through the tab into the bridge. Snug, it is plastic (2 mm hex key, 2.5 mm if socket head).</p>
-<p class="ok">✓ The holder is held</p>
+<ul><li>Screw it through the tab from above. Snug.</li></ul>
+<p class="ok">✓ Right if the holder cannot be lifted.</p>
 </div>
-<div class="step"><p><span class="n">54</span><b>nickel strip: from above (tweezers)</b></p>
+<div class="step" id="step-54"><p><span class="n">54</span><b>Check the flat strip (+)</b></p>
 <img src="step-54.png" alt="step 54" loading="lazy">
-<p>With tweezers, push the + strip (lead already on it) into its slot in the back wall, lead out through the back wire slot.</p>
-<p class="ok">✓ The strip stands upright in its slot</p>
+<ul><li>It stands at the BACK wall, its wire in the back notch.</li></ul>
+<p class="ok">✓ Right if it is upright.</p>
 </div>
-<div class="step"><p><span class="n">55</span><b>3 conical springs on their nickel strip: from above, then slide 1.8 mm forward</b></p>
+<div class="step" id="step-55"><p><span class="n">55</span><b>Check the spring strip (−)</b></p>
 <img src="step-55.png" alt="step 55" loading="lazy">
-<p>Drop the − strip with its 3 springs into the cradles, then slide it 1.8 mm forward against the front wall, a spring under each groove, lead out through the front slot.</p>
-<p class="ok">✓ A spring stands under each groove and gives when pressed. Do the continuity test before any cell</p>
+<ul><li>It lies at the FRONT wall, a spring at each groove, its wire in the front notch.</li><li>A weak spring: pull it a little longer.</li></ul>
+<p class="ok">✓ Right if each spring springs back.</p>
 </div>
-<div class="step"><p><span class="n">56</span><b>6 AG13 button cells: from above</b></p>
+<div class="step" id="step-56"><p><span class="n">56</span><b>6 button cells</b></p>
 <img src="step-56.png" alt="step 56" loading="lazy">
-<p>Only after the continuity test (above). 6 AG13 as 3 columns of 2; every cell with its + face towards the back strip (a + is engraved on the back wall).</p>
-<p><span class="mark">Mark: the + face toward the nickel strip (the back); a + is engraved on the holder&#x27;s back wall</span></p>
-<p class="ok">✓ The multimeter reads about 3 V, + on the strip&#x27;s lead, − on the springs&#x27; lead</p>
+<ul><li>3 pairs, every + face to the back.</li><li>Push each pair against its spring and lower it in.</li></ul>
+<p class="ok">✓ Right if the multimeter reads about 3 V.</p>
 </div>
-<div class="step"><p><span class="n">57</span><b>cell lid: from above</b></p>
+<div class="step" id="step-57"><p><span class="n">57</span><b>Cell lid</b></p>
 <img src="step-57.png" alt="step 57" loading="lazy">
-<p>Press the lid down from above with its two legs and the two stays to the front, over the springs. To open, pull the two leg ends outward; never lift the lid.</p>
-<p><span class="mark">Mark: legs and the two stays under the lid go to the front, over the springs (turned round it does not shut); to open, pull the two leg ends outward, never lift the lid</span></p>
-<p class="ok">✓ It clicks and holds</p>
+<ul><li>Legs and small tabs to the front. Press down until it clicks.</li><li>To open: pull the two leg ends outward, never lift.</li></ul>
+<p class="ok">✓ Right if shaking it, it still reads 3 V.</p>
 </div>
-<div class="step"><p><span class="n">58</span><b>JST-XH connector: from above</b></p>
+<div class="step" id="step-58"><p><span class="n">58</span><b>Glue plug half A on the lid</b></p>
 <img src="step-58.png" alt="step 58" loading="lazy">
-<p>Glue one half of the JST-XH standing on the lid (leads already soldered); its mate goes to the body. Plug them.</p>
-<p class="ok">✓ The halves plug one way only; pin 1 = +, 2 = −, 3 = switched</p>
+<ul><li>Stand it on the lid, opening up. A drop of glue, none in the opening.</li></ul>
+<p class="ok">✓ Right if it holds and half B still plugs in.</p>
 </div>
-<div class="step"><p><span class="n">59</span><b>2 LEDs with resistors: from below, then slide 25.5 mm forward</b></p>
+<div class="step" id="step-59"><p><span class="n">59</span><b>The two LED eyes into the body</b></p>
 <img src="step-59.png" alt="step 59" loading="lazy">
-<p><i>Do this step on the table, away from the robot.</i></p>
-<p>Body upside down on the table: drop each LED with its resistor into the open underside of the eye bore behind the eye, then push it forward until the flange stops. A drop of glue.</p>
-<p class="ok">✓ Each dome shows in its eye</p>
+<ul><li>Seen from below: put each LED, with its resistor, into the channel behind an eye.</li><li>Push forward until its rim stops. Add glue.</li></ul>
+<p class="ok">✓ Right if each tip shows in its eye.</p>
 </div>
-<div class="step"><p><span class="n">60</span><b>slide switch: from the front</b></p>
+<div class="step" id="step-60"><p><span class="n">60</span><b>Slide switch into the body</b></p>
 <img src="step-60.png" alt="step 60" loading="lazy">
-<p><i>Do this step on the table, away from the robot.</i></p>
-<p>Push the switch into its pocket from the front, lever out of the back, against the keeper. A drop of glue.</p>
-<p class="ok">✓ The lever slides freely; the multimeter shows it connects pins 1 and 3</p>
+<ul><li>From inside, push it back, lever out through the slot.</li><li>Glue, away from the lever.</li></ul>
+<p class="ok">✓ Right if the lever slides freely.</p>
 </div>
-<div class="step"><p><span class="n">61</span><b>body with its switch and LEDs: from above</b></p>
+<div class="step" id="step-61"><p><span class="n">61</span><b>Red body onto the base</b></p>
 <img src="step-61.png" alt="step 61" loading="lazy">
-<p>Cranks at pose 12 (if the motor has turned since, pulse it to pose 12, never turn by hand). Plug the JST pair. Hook the back under the rib, tip the front down and press on the roof.</p>
-<p><span class="mark">Mark: put the body on with the cranks at pose 12</span></p>
-<p class="ok">✓ Two clicks at the front, it does not rock and the legs are free</p>
+<ul><li>Cranks in position B (short motor pulses, never by hand).</li><li>Plug B into A.</li><li>Hook the back under the base&#x27;s rim, tip the front down, press the roof.</li></ul>
+<p class="ok">✓ Right if two clicks, and the legs are free.</p>
 </div>
-<div class="step"><p><span class="n">62</span><b>front screw 0 (M3×6 button head): from below (2 mm hex screwdriver)</b></p>
+<div class="step" id="step-62"><p><span class="n">62</span><b>Front screw 1 (M3×6)</b></p>
 <img src="step-62.png" alt="step 62" loading="lazy">
-<p>Robot on its back on a folded cloth, legs up: from below, an M3×6 button head through the base&#x27;s front boss into the body&#x27;s foot, snug (2 mm hex screwdriver). Take these two out first to remove the body.</p>
-<p class="ok">✓ The front of the body does not lift</p>
+<ul><li>Robot on its back, on a cloth.</li><li>From below, screw an M3×6 button head into the body.</li></ul>
+<p class="ok">✓ Right if the head sits.</p>
 </div>
-<div class="step"><p><span class="n">63</span><b>front screw 1 (M3×6 button head): from below (2 mm hex screwdriver)</b></p>
+<div class="step" id="step-63"><p><span class="n">63</span><b>Front screw 2 (M3×6)</b></p>
 <img src="step-63.png" alt="step 63" loading="lazy">
-<p>Robot on its back on a folded cloth, legs up: from below, an M3×6 button head through the base&#x27;s front boss into the body&#x27;s foot, snug (2 mm hex screwdriver). Take these two out first to remove the body.</p>
-<p class="ok">✓ The front of the body does not lift</p>
+<ul><li>The same way.</li><li>To take the body off, remove these two first.</li></ul>
+<p class="ok">✓ Right if the front cannot lift.</p>
 </div>
-<h2>5 · Wiring</h2>
-<p><img src="wiring.png" alt="wiring diagram"></p>
-<h2>6 · First run</h2>
-<ol><li>Stage 1, train on the table (step 17): 3 turns each way by hand. Look: all four cranks move together. Stop if: a hard spot or a click; swap all 8 gears for the spare set.</li><li>Stage 2, motor on the table (step 21): 3 V from 2 AAA, short pulses. Look: steady turning, no jerk. Stop if: it stops, hums or gets warm; cut at once, do not take the old robot apart.</li><li>Stage 3, whole robot by hand, legs and posts on, motor off (after step 48): one whole turn of crank 1, by its gear. Look: all eight legs move, none touches its post, window or the base. Stop if: anything binds or clicks; find the part that rubs.</li><li>Stage 4, first power (body on), legs in the air (robot on a cup): switch on for a few seconds. Look from the right side with the front to your left: the cranks turn counter-clockwise (each pin goes down at the front and up at the back). Stop if: the motor stalls, a leg catches, or something smells hot. Wrong way: swap the two motor wires. If a LED stays dark, check its long leg goes to the resistor and pin 3.</li><li>Stage 5, first walk on a flat table, about 50 cm, filmed from the side and from above. Stop if: it stops, a leg comes off or the body lifts at the front.</li><li>Never turn the legs or cranks by hand while the motor is mounted.</li></ol>
-<h2>Glossary</h2><table><tr><td><b>idler</b></td><td>A gear between two other gears, only there to pass the turning on.</td></tr><tr><td><b>pinion</b></td><td>The small gear pressed on the motor&#x27;s shaft.</td></tr><tr><td><b>journal</b></td><td>The smooth round part of a shaft that turns inside a slot.</td></tr><tr><td><b>pilot hole</b></td><td>A hole printed a little smaller than a screw; a self-tapping screw cuts its own thread in it.</td></tr><tr><td><b>button head / socket head</b></td><td>Two screw head shapes: low and round (button) or cylindrical with a hex socket (socket head). Both need a hex key.</td></tr><tr><td><b>hex key</b></td><td>The L-shaped tool for a hex socket; its size is the distance across the flats (2 mm, 2.5 mm).</td></tr><tr><td><b>snap fit</b></td><td>A joint with a small flexible hook or bead that clicks into a groove; push until you hear the click.</td></tr><tr><td><b>support</b></td><td>Thin scaffolding the printer adds under overhangs; break it off and clean the part before assembly.</td></tr><tr><td><b>multimeter</b></td><td>A meter that reads voltage and continuity; use it to check polarity and wiring.</td></tr><tr><td><b>spine</b></td><td>The narrow frame with slots that carries the cranks, idlers and motor.</td></tr><tr><td><b>crank</b></td><td>A shaft with a pin off its axis at each end; a leg rides on each pin.</td></tr><tr><td><b>gear of crank</b></td><td>The gear that slides onto one crank&#x27;s key; each one has its own number of dots.</td></tr><tr><td><b>idler axle</b></td><td>The M3 screw an idler spins on.</td></tr><tr><td><b>spare set</b></td><td>A second set of the 8 gears with finer teeth, marked with a groove across the hub.</td></tr><tr><td><b>bore</b></td><td>A round hole through a part.</td></tr><tr><td><b>thrust ring</b></td><td>A small raised ring on a gear hub or wall that takes the sideways rubbing.</td></tr><tr><td><b>key</b></td><td>The flat-sided part of a crank that fits the matching hole of its gear.</td></tr><tr><td><b>web</b></td><td>The flat arm between a crank&#x27;s journal and its pin.</td></tr><tr><td><b>front cap / rear cap</b></td><td>The two frames that hold the cranks down in their slots; the rear one has a groove for the cell holder.</td></tr><tr><td><b>bridge</b></td><td>The top of the spine&#x27;s tower, where the motor holder and cell holder rest.</td></tr><tr><td><b>motor holder</b></td><td>The square tube on a flange that carries the motor.</td></tr><tr><td><b>keel</b></td><td>The bosses on the base floor where the spine is screwed from below.</td></tr><tr><td><b>brim</b></td><td>A thin skirt printed around a part to hold it to the bed; cut it off.</td></tr><tr><td><b>hard spot</b></td><td>A point in a turn where the train resists or clicks.</td></tr><tr><td><b>pose 0</b></td><td>Pins level: right-hand pin of cranks 1 and 3 to the front, of 2 and 4 to the back.</td></tr><tr><td><b>pose 12</b></td><td>Half a turn from pose 0: cranks 1 and 3 right pin to the back, 2 and 4 to the front.</td></tr><tr><td><b>bead</b></td><td>The small ridge inside a leg&#x27;s end tube that clicks into the groove of the pin.</td></tr><tr><td><b>continuity</b></td><td>A multimeter mode that beeps when two points are connected.</td></tr><tr><td><b>AG13 (LR44)</b></td><td>A 1.5 V button cell, 11.6 mm wide.</td></tr><tr><td><b>series / parallel</b></td><td>Cells in series add their voltage (2 × 1.5 V = 3 V); columns in parallel add capacity at the same voltage.</td></tr></table>
+<h2>7 · First run</h2>
+<ol><li>Put the robot on a cup, legs in the air. Switch on for a few seconds.</li><li>Look from its right side with the front to your left. Each pin must go down at the front and come up at the back.</li><li>Turning the other way? Swap the two motor wires (joints A2 and A3).</li><li>Stop at once if the motor stalls, a leg catches or something smells hot.</li><li>Then walk it on a flat table, about 50 cm. Stop if a leg comes off or the body lifts at the front.</li><li>Never turn legs or cranks by hand while the motor is mounted.</li></ol>
+<h2>8 · Appendix</h2>
+<div>
+<p><b>If a test fails</b></p>
+<ul><li>Hard spot in TEST 1: change all gears for the spare set. Never sand a round part.</li><li>TEST 2 stops or hums: cut the power, take the motor sleeve off and repeat TEST 1. Add grease where it turns hard, then repeat TEST 2.</li></ul>
+</div>
+<div>
+<p><b>Credit and licence</b></p>
+<p>The robot&#x27;s looks are based on «Spidey-Bot» by jenscolt (https://www.thingiverse.com/thing:5196618), licensed CC BY-NC-SA. This manual and the parts derived from that design are licensed CC BY-NC-SA 4.0: share and adapt them with credit and under the same licence, not for commercial use.</p>
+</div>
+<h2>Glossary</h2><table><tr><td><b>multimeter beep</b></td><td>Its continuity mode: it beeps when two points are connected.</td></tr><tr><td><b>snug</b></td><td>Turned or pushed until it stops, without force.</td></tr><tr><td><b>heat-shrink</b></td><td>A thin tube that shrinks with heat and covers a joint.</td></tr></table>
