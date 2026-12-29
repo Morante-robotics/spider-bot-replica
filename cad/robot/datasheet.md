@@ -97,11 +97,11 @@ trains, none wedged with teeth 0.05 fatter (at 0.10, 4 of 2000 at the limit in t
 (stall 118 N mm) **the present train stops within 0.3 turns at friction 0.35, as the robot does; the new one gives 10 turns each way**: peak 90 N mm
 dry (0.35: margin 1.3, over the limit of half the stall), 43 at 0.2, 56 at 0.25. So the train is to be greased (friction with
 grease assumed, not measured); dry it turns with little to spare. Teeth walking: safety 1.7 dry, 3.5 at 0.2; stalled 1.3.
-**Built and checked, 2026-12-28:** the train is in `drive.py`. Full check: 1 FAIL, 99 WARN (`verify-result.txt`); walk 32.5 mm/s, motor margin 2.99.
-**«legs guided while walking» failed (0.34 turns) for two errors of `rh sim` 0.9.0**, corrected in robotics-harness (branch `fix/released-leg-contacts`, not released):
+**Built and checked, 2026-12-28:** the train is in `drive.py`. Full check then: 1 FAIL, 99 WARN; walk 32.5 mm/s, motor margin 2.99.
+**«legs guided while walking» failed (0.34 turns) for two errors of `rh sim` 0.9.0**, corrected in 0.10.0:
 a released leg turned on its pin like a hinge, with no tilt; and its contact with the post took MuJoCo's own friction (1.0) and a far softer contact. Measured on the
 STLs (`cad/train/probes/pin_tilt.py`) the bores leave 11-13.5° of tilt free and walking takes 8.5° at most (`pin_tilt` in the spec). With both corrected the
-crank turns 1.13 times without stopping, and the trap, posts 0.63 mm fatter a side (`legs_ball.py 0.63`), stops at 0.13 (0.26 in the reviewer's repeat; under 0.5 fails). The project's pinned 0.9.0 still says FAIL.
+crank turns 1.13 times without stopping, and the trap, posts 0.63 mm fatter a side (`legs_ball.py 0.63`), stops at 0.13 (0.26 in the reviewer's repeat; under 0.5 fails).
 Hulls are within 0.20 mm of the parts, against 0.25 of clearance. Legs 3 and 7 leave their line by 10.2° and 10.3° (limit 10°): both accepted by Morante
 (2026-12-21 and 2026-12-28), judged at the first walk.
 **`plan.json` brought up to date** with the approved train; the eight musts the picture judge could not see are measured by `facts.py` or named checks, and the
@@ -135,7 +135,7 @@ walk's peak about 38 of 62 N mm, margin 1.6 (same estimate, legs not tried). The
 **«legs guided while walking» failed (0.07 turns, leg 3 in its post) and it was the simulator, not the robot** (2026-12-29): with a contact as shallow as
 0.03 mm, MuJoCo's native collision gave its normal the wrong way round at some steps, so the force pulled the leg into the post, before the motor. Half the time
 step or a gentler landing did not cure it. On the final parts, chassis -5 to +5 g: native collision lost leg 3 in 6 of 7 runs, the older one (libccd) in none of
-14 (time steps 0.25 and 0.125 ms, 1.13-1.14 turns). Fixed in the harness (`mjcf.CCD`), not in this repo; it needs the next harness release.
+14 (time steps 0.25 and 0.125 ms, 1.13-1.14 turns). Fixed in robotics-harness 0.10.0 (`mjcf.CCD`).
 Full check on the final parts with that fix: **PASS, 0 FAIL, 96 WARN**, nothing «not evaluated»; legs 3 and 7 leave their line by 10.2° and 10.3° (limit 10°,
 accepted, judged at the first walk). The trap (posts 0.63 mm fatter a side) stops at 0.03 turns, as it must.
 
