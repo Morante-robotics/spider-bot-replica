@@ -1,16 +1,16 @@
 cad_verify: PASS (0 failures, 96 warnings)
 
 == 1 integrity (printed parts)
-  WARN  base: closed solid, 25051 mm³, 75.2 × 86.5 × 81.5 mm; 1.5% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[-15.5, 38.0, 6.6], [-37.6, 17.9, 13.6], [-41.6, -14.9, 6.0]])
-  WARN  body: closed solid, 92478 mm³, 95.7 × 111.9 × 67.9 mm; 2.5% of the surface is thinner than 0.8 mm (thinnest 0.01 mm, e.g. at [[3.1, 37.3, 17.4], [-8.6, -50.5, 61.2], [26.4, -33.4, 24.7]])
-  WARN  leg-0: closed solid, 23415 mm³, 73.7 × 65.8 × 100.1 mm; 1.5% of the surface is thinner than 0.8 mm (thinnest 0.01 mm, e.g. at [[58.5, -48.3, 74.7], [47.1, -54.8, 79.1], [44.0, -25.3, 25.9]])
-  WARN  leg-1: closed solid, 23475 mm³, 101.5 × 36.2 × 100.1 mm; 1.2% of the surface is thinner than 0.8 mm (thinnest 0.02 mm, e.g. at [[70.3, -25.5, 75.5], [87.5, -35.2, 43.1], [72.7, -27.6, 71.4]])
+  WARN  base: closed solid, 25046 mm³, 75.2 × 86.5 × 81.5 mm; 1.8% of the surface is thinner than 0.8 mm (thinnest 0.03 mm, e.g. at [[-36.9, -20.7, 14.7], [-34.0, -32.8, 17.4], [-34.6, 16.2, 6.2]])
+  WARN  body: closed solid, 92465 mm³, 95.7 × 111.9 × 67.9 mm; 2.0% of the surface is thinner than 0.8 mm (thinnest 0.01 mm, e.g. at [[3.1, 37.3, 17.4], [43.0, -13.7, 30.1], [17.2, 39.2, 18.9]])
+  WARN  leg-0: closed solid, 23415 mm³, 73.7 × 65.8 × 100.1 mm; 1.4% of the surface is thinner than 0.8 mm (thinnest 0.01 mm, e.g. at [[44.0, -25.3, 25.9], [73.5, -57.4, 41.6], [58.4, -74.4, 42.7]])
+  WARN  leg-1: closed solid, 23485 mm³, 101.5 × 36.2 × 100.1 mm; 1.0% of the surface is thinner than 0.8 mm (thinnest 0.02 mm, e.g. at [[70.3, -25.5, 75.5], [84.3, -12.1, 59.4], [74.5, -15.0, 65.2]])
   WARN  leg-2: closed solid, 23528 mm³, 101.9 × 39.2 × 100.1 mm; 1.2% of the surface is thinner than 0.8 mm (thinnest 0.01 mm, e.g. at [[75.3, 14.7, 65.8], [51.6, 10.7, 19.7], [84.6, 34.1, 48.5]])
-  WARN  leg-3: closed solid, 23051 mm³, 74.0 × 66.2 × 100.1 mm; 1.6% of the surface is thinner than 0.8 mm (thinnest 0.01 mm, e.g. at [[68.4, 80.5, 31.2], [55.0, 47.1, 77.9], [9.8, 25.8, 19.3]])
-  WARN  leg-4: closed solid, 23415 mm³, 73.7 × 65.8 × 100.1 mm; 1.6% of the surface is thinner than 0.8 mm (thinnest 0.01 mm, e.g. at [[-66.1, -51.7, 60.1], [-47.2, -55.0, 79.3], [-43.8, -24.7, 20.0]])
-  WARN  leg-5: closed solid, 23475 mm³, 101.5 × 36.2 × 100.1 mm; 1.3% of the surface is thinner than 0.8 mm (thinnest 0.01 mm, e.g. at [[-71.2, -13.8, 74.5], [-75.0, -16.9, 46.9], [-92.0, -12.5, 44.1]])
-  WARN  leg-6: closed solid, 23528 mm³, 101.9 × 39.2 × 100.1 mm; 1.1% of the surface is thinner than 0.8 mm (thinnest 0.03 mm, e.g. at [[-72.7, 23.4, 45.4], [-51.7, 10.5, 19.5], [-82.8, 12.3, 61.2]])
-  WARN  leg-7: closed solid, 23051 mm³, 74.0 × 66.2 × 100.1 mm; 1.2% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[-54.8, 47.1, 78.1], [-54.7, 70.5, 50.7], [-49.1, 60.9, 70.2]])
+  WARN  leg-3: closed solid, 23054 mm³, 74.0 × 66.2 × 100.1 mm; 1.5% of the surface is thinner than 0.8 mm (thinnest 0.01 mm, e.g. at [[63.6, 51.0, 65.0], [9.8, 25.8, 19.3], [57.2, 73.1, 45.7]])
+  WARN  leg-4: closed solid, 23415 mm³, 73.7 × 65.8 × 100.1 mm; 1.9% of the surface is thinner than 0.8 mm (thinnest 0.01 mm, e.g. at [[-66.1, -51.7, 60.1], [-64.3, -50.7, 62.0], [-73.7, -57.2, 41.6]])
+  WARN  leg-5: closed solid, 23485 mm³, 101.5 × 36.2 × 100.1 mm; 1.3% of the surface is thinner than 0.8 mm (thinnest 0.01 mm, e.g. at [[-71.2, -13.8, 74.5], [-73.4, -14.6, 68.3], [-103.7, -18.5, 31.8]])
+  WARN  leg-6: closed solid, 23528 mm³, 101.9 × 39.2 × 100.1 mm; 1.2% of the surface is thinner than 0.8 mm (thinnest 0.03 mm, e.g. at [[-72.7, 23.4, 45.4], [-51.7, 10.5, 19.5], [-82.8, 12.3, 61.2]])
+  WARN  leg-7: closed solid, 23054 mm³, 74.0 × 66.2 × 100.1 mm; 1.2% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[-59.2, 76.1, 35.9], [-49.1, 60.9, 70.2], [-56.0, 72.3, 44.9]])
   ok    leg-post-0: closed solid, 466 mm³, 9.2 × 21.3 × 5.4 mm; walls ≥ 0.8 mm
   ok    leg-post-1: closed solid, 466 mm³, 9.2 × 21.3 × 5.4 mm; walls ≥ 0.8 mm
   ok    leg-post-2: closed solid, 466 mm³, 9.2 × 21.3 × 5.4 mm; walls ≥ 0.8 mm
@@ -21,17 +21,17 @@ cad_verify: PASS (0 failures, 96 warnings)
   ok    leg-post-7: closed solid, 466 mm³, 9.2 × 21.3 × 5.3 mm; walls ≥ 0.8 mm
   ok    spine: closed solid, 5831 mm³, 13.8 × 65.3 × 50.1 mm; walls ≥ 0.8 mm
   ok    crank-1: closed solid, 470 mm³, 27.6 × 10.9 × 4.1 mm; walls ≥ 0.8 mm
-  WARN  crank-2: closed solid, 471 mm³, 27.6 × 10.9 × 4.1 mm; 1.0% of the surface is thinner than 0.8 mm (thinnest 0.16 mm, e.g. at [[7.5, -11.9, 15.2], [7.4, -12.7, 16.0], [11.9, -8.6, 15.2]])
-  WARN  crank-3: closed solid, 471 mm³, 27.6 × 10.9 × 4.1 mm; 0.7% of the surface is thinner than 0.8 mm (thinnest 0.06 mm, e.g. at [[7.3, 8.3, 17.9], [-1.8, 7.9, 14.8], [-0.9, 2.5, 17.3]])
-  WARN  crank-4: closed solid, 466 mm³, 27.6 × 10.9 × 4.1 mm; 1.7% of the surface is thinner than 0.8 mm (thinnest 0.26 mm, e.g. at [[7.4, 25.0, 17.6], [7.3, 23.0, 17.8], [7.6, 23.6, 15.7]])
-  WARN  crank-gear-1: closed solid, 590 mm³, 15.8 × 15.8 × 6.1 mm; 17.3% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[-2.9, -33.2, 12.9], [-2.3, -22.9, 12.6], [-2.9, -23.1, 21.8]])
-  WARN  crank-gear-2: closed solid, 590 mm³, 15.8 × 15.8 × 6.1 mm; 17.1% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[-2.9, -10.2, 24.3], [-2.9, -15.6, 20.2], [-2.3, -12.4, 23.8]])
-  WARN  crank-gear-3: closed solid, 589 mm³, 15.8 × 15.8 × 6.1 mm; 18.0% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[-2.7, 13.0, 13.3], [1.7, 13.4, 20.1], [-2.9, 3.7, 23.1]])
-  WARN  crank-gear-4: closed solid, 589 mm³, 15.8 × 15.8 × 6.1 mm; 17.3% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[-2.9, 32.0, 14.9], [1.8, 27.7, 9.8], [-2.9, 30.8, 19.8]])
-  WARN  idler-1: closed solid, 560 mm³, 14.9 × 14.9 × 6.1 mm; 20.8% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[2.9, -12.5, 27.2], [-1.5, -14.8, 32.5], [2.7, -26.1, 29.8]])
-  WARN  idler-2: closed solid, 560 mm³, 14.9 × 14.9 × 6.1 mm; 20.1% of the surface is thinner than 0.8 mm (thinnest 0.01 mm, e.g. at [[-1.5, -5.3, 21.7], [2.3, 3.8, 25.6], [-1.1, -6.3, 21.5]])
-  WARN  idler-3: closed solid, 560 mm³, 14.9 × 14.9 × 6.1 mm; 20.1% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[-1.5, 18.0, 33.2], [2.7, 8.9, 29.1], [-1.1, 19.0, 33.5]])
-  WARN  pinion: closed solid, 568 mm³, 14.3 × 14.3 × 6.1 mm; 18.7% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[-2.5, 4.4, 42.5], [-2.3, 3.4, 36.9], [-2.9, 3.4, 41.9]])
+  WARN  crank-2: closed solid, 471 mm³, 27.6 × 10.9 × 4.1 mm; 0.9% of the surface is thinner than 0.8 mm (thinnest 0.16 mm, e.g. at [[7.5, -11.9, 15.2], [11.9, -8.6, 15.2], [7.3, -12.4, 16.5]])
+  WARN  crank-3: closed solid, 471 mm³, 27.6 × 10.9 × 4.1 mm; 0.7% of the surface is thinner than 0.8 mm (thinnest 0.04 mm, e.g. at [[7.3, 8.3, 17.9], [-1.8, 7.9, 14.8], [-0.9, 2.5, 17.3]])
+  WARN  crank-4: closed solid, 466 mm³, 27.6 × 10.9 × 4.1 mm; 1.6% of the surface is thinner than 0.8 mm (thinnest 0.26 mm, e.g. at [[7.3, 23.1, 15.8], [7.4, 25.0, 17.6], [7.6, 23.6, 15.7]])
+  WARN  crank-gear-1: closed solid, 590 mm³, 15.8 × 15.8 × 6.1 mm; 17.7% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[-2.9, -33.2, 12.9], [-2.3, -22.9, 12.6], [-2.9, -23.1, 21.8]])
+  WARN  crank-gear-2: closed solid, 590 mm³, 15.8 × 15.8 × 6.1 mm; 17.2% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[1.3, -3.6, 19.1], [-2.7, -3.3, 16.7], [-2.9, -10.2, 24.3]])
+  WARN  crank-gear-3: closed solid, 589 mm³, 15.8 × 15.8 × 6.1 mm; 17.6% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[-2.7, 13.0, 13.3], [1.7, 13.4, 20.1], [-2.6, 14.0, 17.9]])
+  WARN  crank-gear-4: closed solid, 589 mm³, 15.8 × 15.8 × 6.1 mm; 18.0% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[-2.9, 32.0, 14.9], [-2.9, 30.3, 21.0], [1.8, 27.7, 9.8]])
+  WARN  idler-1: closed solid, 560 mm³, 14.9 × 14.9 × 6.1 mm; 20.6% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[2.9, -12.5, 27.2], [-1.5, -14.8, 32.5], [2.7, -26.1, 29.8]])
+  WARN  idler-2: closed solid, 560 mm³, 14.9 × 14.9 × 6.1 mm; 20.0% of the surface is thinner than 0.8 mm (thinnest 0.01 mm, e.g. at [[2.9, 4.6, 27.1], [-1.5, -5.3, 21.7], [2.9, 3.0, 25.5]])
+  WARN  idler-3: closed solid, 560 mm³, 14.9 × 14.9 × 6.1 mm; 19.8% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[-1.5, 18.0, 33.2], [2.7, 8.9, 29.1], [-1.1, 19.0, 33.5]])
+  WARN  pinion: closed solid, 568 mm³, 14.3 × 14.3 × 6.1 mm; 18.6% of the surface is thinner than 0.8 mm (thinnest 0.00 mm, e.g. at [[-2.5, 4.4, 42.5], [-2.3, -5.0, 34.0], [-2.3, 3.4, 36.9]])
   ok    front-cap: closed solid, 1578 mm³, 16.9 × 23.6 × 14.9 mm; walls ≥ 0.8 mm
   ok    rear-cap: closed solid, 1622 mm³, 16.9 × 25.1 × 14.9 mm; walls ≥ 0.8 mm
   ok    motor-holder: closed solid, 3007 mm³, 27.6 × 16.2 × 25.1 mm; walls ≥ 0.8 mm
@@ -40,8 +40,8 @@ cad_verify: PASS (0 failures, 96 warnings)
 
 == 2 motion: overlaps and gaps at every step   3 gears: backlash
   ok    no undeclared overlaps over 24 steps
-        1829 pair positions computed, 4546 repeats reused
-        swept envelopes (still part × moving part): 112 pairs clear at every step in one query each, 2 closer (gaps step by step, no overlap); scanned step by step: 0 overlapping or touching, 40 close last time, 0 close at their first step; 698 never near, 9 declared contacts skipped; 96 envelope results from the cache
+        1781 pair positions computed, 2875 repeats reused
+        swept envelopes (still part × moving part): 114 pairs clear at every step in one query each, 2 closer (gaps step by step, no overlap); scanned step by step: 0 overlapping or touching, 0 close last time, 38 close at their first step; 698 never near, 9 declared contacts skipped; 0 envelope results from the cache
         n20-shaft × spine: gap 0.15 mm (closest at 8)
         axle-3 × idler-3: gap 0.15 mm (closest at 9)
         axle-1 × idler-1: gap 0.15 mm (closest at 0)
@@ -91,17 +91,16 @@ cad_verify: PASS (0 failures, 96 warnings)
         front-cap × idler-2: gap 0.50 mm (closest at 0)
         idler-2 × rear-cap: gap 0.50 mm (closest at 0)
         idler-3 × rear-cap: gap 0.50 mm (closest at 0)
-        body × leg-5: gap 0.66 mm (closest at 0)
-        body × leg-0: gap 0.80 mm (closest at 21)
+        body × leg-5: gap 0.59 mm (closest at 23)
         body × leg-post-0: gap 0.90 mm (closest at 0)
         body × leg-post-1: gap 0.90 mm (closest at 0)
         body × leg-post-2: gap 0.90 mm (closest at 0)
         body × leg-post-4: gap 0.90 mm (closest at 0)
         body × leg-post-5: gap 0.90 mm (closest at 0)
         body × leg-post-6: gap 0.90 mm (closest at 0)
-        body × leg-4: gap 0.95 mm (closest at 15)
         base × crank-gear-4: gap 0.96 mm (closest at 10)
-        body × leg-1: gap 0.96 mm (closest at 14)
+        body × leg-1: gap 0.97 mm (closest at 14)
+        body × leg-4: gap 0.97 mm (closest at 15)
         base × body: contact allowed (body rim seated on the base ledge; snap hooks under the front ribs (fits.PRESS, coupon c1))
         base × leg-post-0: contact allowed (the post's 0.8 cone seated on the socket's 90 deg cone (designed seat, plan post-in-bracket))
         base × post-screw-0: contact allowed (button head under the cup floor (its seat); shank through the Ø3.3 hole)
@@ -334,12 +333,12 @@ cad_verify: PASS (0 failures, 96 warnings)
   ok    front-screw-1 goes in from -Z
 
 == 6 print (overhangs over 45°, in print orientation)
-  WARN  base: upright feature thinner than Ø4 (0.1 mm² section) from z 33.7 to 37.3 at [-0.1, 37.2] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  base: upright feature thinner than Ø4 (0.2 mm² section) from z -21.5 to -19.1 at [46.5, -15.9] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  base: upright feature thinner than Ø4 (0.3 mm² section) from z 39.7 to 43.7 at [-4.7, -34.3] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  base: 2560 mm² of overhang needing support, 358 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [0.2, 34.5, 22.6] in print orientation): open it, split the part, or give the reason in the design review
-  WARN  body: upright feature thinner than Ø4 (0.0 mm² section) from z -28.5 to -24.5 at [38.8, 15.4] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  body: upright feature thinner than Ø4 (0.2 mm² section) from z -28.5 to -24.5 at [-38.7, 15.1] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
+  WARN  base: upright feature thinner than Ø4 (0.0 mm² section) from z 39.7 to 43.7 at [-4.7, -34.5] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
+  WARN  base: upright feature thinner than Ø4 (0.1 mm² section) from z 33.7 to 37.3 at [-0.1, 37.3] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
+  WARN  base: upright feature thinner than Ø4 (0.3 mm² section) from z -21.9 to -19.1 at [46.5, -16.0] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
+  WARN  base: 2561 mm² of overhang needing support, 357 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [0.2, 34.5, 22.6] in print orientation): open it, split the part, or give the reason in the design review
+  WARN  body: upright feature thinner than Ø4 (0.0 mm² section) from z -28.5 to -24.5 at [-38.9, 15.2] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
+  WARN  body: upright feature thinner than Ø4 (0.1 mm² section) from z -28.5 to -24.5 at [38.8, 15.4] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
   WARN  body: upright feature thinner than Ø4 (0.8 mm² section) from z -24.1 to -22.1 at [-22.2, 38.0] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
   WARN  body: 8517 mm² of overhang needing support, 1390 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [-2.3, -40.2, -26.9] in print orientation): open it, split the part, or give the reason in the design review
   WARN  leg-0: 396 mm² of overhang needing support, 70 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [58.3, -58.1, 68.0] in print orientation): open it, split the part, or give the reason in the design review
@@ -542,21 +541,21 @@ cad_verify: PASS (0 failures, 96 warnings)
   ok    leg-post-7: thinnest plane 18.3 mm2 at s 13.70 (>= 15.0; s 13.70..14.10): post at the socket mouth (pilot Ø2.8 in the D; hand 20 N sideways + 9.1 N up: hand estimate SF ~2 in-plane, see POST_LOAD)
   ok    leg-post-7: thinnest plane 24.8 mm2 at s 28.20 (>= 20.0; s 28.20..28.40): post under the cap (cap junction)
   ok    leg-7: thinnest plane 24.3 mm2 at s -1.00 (>= 15.0; s -1.00..1.00): the 2.0 rails beside the slot (RAIL_HW - SLOT_HW) between the lands, planes through the slot at P
-  ok    body: thinnest plane 14.3 mm2 at s 34.00 (>= 14.0; s 34.00..35.00): front finger +x at its root (z 35): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)
-  ok    body: thinnest plane 14.3 mm2 at s 19.10 (>= 14.0; s 18.60..19.60): front finger +x where it meets its foot (z 18.6): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)
+  ok    body: thinnest plane 14.3 mm2 at s 34.25 (>= 14.0; s 34.00..35.00): front finger +x at its root (z 35): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)
+  ok    body: thinnest plane 14.3 mm2 at s 19.60 (>= 14.0; s 18.60..19.60): front finger +x where it meets its foot (z 18.6): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)
   ok    base: thinnest plane 180.7 mm2 at s -0.25 (>= 8.0; s -0.25..0.25): front rib +x at the wall's face (8.1 x 1.0, rooted at every x)
   ok    body: thinnest plane 14.3 mm2 at s 34.75 (>= 14.0; s 34.00..35.00): front finger -x at its root (z 35): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)
-  ok    body: thinnest plane 14.3 mm2 at s 19.60 (>= 14.0; s 18.60..19.60): front finger -x where it meets its foot (z 18.6): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)
+  ok    body: thinnest plane 14.3 mm2 at s 19.10 (>= 14.0; s 18.60..19.60): front finger -x where it meets its foot (z 18.6): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)
   ok    base: thinnest plane 180.7 mm2 at s -0.25 (>= 8.0; s -0.25..0.25): front rib -x at the wall's face (8.1 x 1.0, rooted at every x)
   ok    base: thinnest plane 132.1 mm2 at s 4.50 (>= 8.0; s 3.00..4.50): the two keel screw bosses (x 0, y +-4.57; merged pair) between the floor's fillets and the keel block, printed at 50 deg
   ok    base: thinnest plane 37.4 mm2 at s 12.60 (>= 8.0; s 12.10..12.80): front screw boss +x (Ø8.4) above the wall, printed at 50 deg
   ok    base: thinnest plane 37.4 mm2 at s 12.60 (>= 8.0; s 12.10..12.80): front screw boss -x (Ø8.4) above the wall, printed at 50 deg
   ok    cell-holder: thinnest plane 31.6 mm2 at s 52.55 (>= 20.0; s 52.55..53.05): the holder's front wall raised to its tab (10.9 x 2.0)
   ok    cell-holder: thinnest plane 128.9 mm2 at s -0.05 (>= 20.0; s -0.05..0.05): the tab's root (10.9 x 2.0)
-  ok    crank-1: thinnest plane 8.5 mm2 at s 10.83 (>= 8.0; s 9.08..10.92): pin of leg 0 at its groove (neck r 1.65)
-  ok    crank-2: thinnest plane 8.5 mm2 at s 9.89 (>= 8.0; s 9.14..10.86): pin of leg 1 at its groove (neck r 1.65)
+  ok    crank-1: thinnest plane 8.5 mm2 at s 9.58 (>= 8.0; s 9.08..10.92): pin of leg 0 at its groove (neck r 1.65)
+  ok    crank-2: thinnest plane 8.5 mm2 at s 10.64 (>= 8.0; s 9.14..10.86): pin of leg 1 at its groove (neck r 1.65)
   ok    crank-3: thinnest plane 8.5 mm2 at s 10.39 (>= 8.0; s 9.14..10.86): pin of leg 2 at its groove (neck r 1.65)
-  ok    crank-4: thinnest plane 8.5 mm2 at s 9.94 (>= 8.0; s 8.94..11.06): pin of leg 3 at its groove (neck r 1.65)
+  ok    crank-4: thinnest plane 8.5 mm2 at s 9.44 (>= 8.0; s 8.94..11.06): pin of leg 3 at its groove (neck r 1.65)
   ok    crank-1: thinnest plane 8.5 mm2 at s 9.58 (>= 8.0; s 9.08..10.92): pin of leg 4 at its groove (neck r 1.65)
   ok    crank-2: thinnest plane 8.5 mm2 at s 9.39 (>= 8.0; s 9.14..10.86): pin of leg 5 at its groove (neck r 1.65)
   ok    crank-3: thinnest plane 8.5 mm2 at s 10.14 (>= 8.0; s 9.14..10.86): pin of leg 6 at its groove (neck r 1.65)
@@ -607,72 +606,72 @@ cad_verify: PASS (0 failures, 96 warnings)
         spine: 1.3% of its surface excepted from the wall minimum: thrust ring 0.25 proud of the 2.0 wall: its rim, not a wall
         spine: 0.9% of its surface excepted from the wall minimum: thrust ring 0.25 proud of the 2.0 wall: its rim, not a wall
         spine: 1.0% of its surface excepted from the wall minimum: thrust ring 0.25 proud of the 2.0 wall: its rim, not a wall
-        spine: 0.9% of its surface excepted from the wall minimum: thrust ring 0.25 proud of the 2.0 wall: its rim, not a wall
         spine: 0.8% of its surface excepted from the wall minimum: thrust ring 0.25 proud of the 2.0 wall: its rim, not a wall
-        spine: 0.9% of its surface excepted from the wall minimum: thrust ring 0.25 proud of the 2.0 wall: its rim, not a wall
-        spine: 1.2% of its surface excepted from the wall minimum: the walls' front ends beside slot 1: 2.0 x 4.58, only 3 tall over the slot's middle, 10 N by hand asserted in drive_verify.finger_safety
+        spine: 0.8% of its surface excepted from the wall minimum: thrust ring 0.25 proud of the 2.0 wall: its rim, not a wall
+        spine: 0.8% of its surface excepted from the wall minimum: thrust ring 0.25 proud of the 2.0 wall: its rim, not a wall
+        spine: 1.3% of its surface excepted from the wall minimum: the walls' front ends beside slot 1: 2.0 x 4.58, only 3 tall over the slot's middle, 10 N by hand asserted in drive_verify.finger_safety
         spine: 1.1% of its surface excepted from the wall minimum: the walls' rear ends beside slot 4: 2.0 x 3.18, only 3 tall over the slot's middle, 10 N by hand asserted in drive_verify.finger_safety
-  WARN  spine: 51.0% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  WARN  spine: 50.7% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
   WARN  spine: 0.9% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.17, e.g. at [0.1, 6.0, 7.1] (≤ 1%: edges or a few samples; look at it)
-        crank-1: 3.6% of its surface excepted from the wall minimum: the pin's tip: a lead cone over the bed flat, sharp edges, no wall
         crank-1: 3.5% of its surface excepted from the wall minimum: the pin's tip: a lead cone over the bed flat, sharp edges, no wall
+        crank-1: 3.6% of its surface excepted from the wall minimum: the pin's tip: a lead cone over the bed flat, sharp edges, no wall
   WARN  crank-1: 0.9% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
-  WARN  crank-1: 0.9% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 0.60, e.g. at [-2.4, -24.0, 17.3] (≤ 1%: edges or a few samples; look at it)
-        crank-2: 3.5% of its surface excepted from the wall minimum: the pin's tip: a lead cone over the bed flat, sharp edges, no wall
-        crank-2: 3.9% of its surface excepted from the wall minimum: the pin's tip: a lead cone over the bed flat, sharp edges, no wall
+  WARN  crank-1: 1.0% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 0.60, e.g. at [-2.4, -24.0, 17.3] (≤ 1%: edges or a few samples; look at it)
+        crank-2: 3.7% of its surface excepted from the wall minimum: the pin's tip: a lead cone over the bed flat, sharp edges, no wall
+        crank-2: 3.6% of its surface excepted from the wall minimum: the pin's tip: a lead cone over the bed flat, sharp edges, no wall
   WARN  crank-2: 0.7% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
   WARN  crank-2: 0.3% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 0.30, e.g. at [11.9, -8.6, 15.2] (≤ 1%: edges or a few samples; look at it)
-        crank-3: 3.4% of its surface excepted from the wall minimum: the pin's tip: a lead cone over the bed flat, sharp edges, no wall
-        crank-3: 3.6% of its surface excepted from the wall minimum: the pin's tip: a lead cone over the bed flat, sharp edges, no wall
+        crank-3: 3.5% of its surface excepted from the wall minimum: the pin's tip: a lead cone over the bed flat, sharp edges, no wall
+        crank-3: 3.5% of its surface excepted from the wall minimum: the pin's tip: a lead cone over the bed flat, sharp edges, no wall
   WARN  crank-3: 1.1% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
   WARN  crank-3: 0.5% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 0.17, e.g. at [11.9, 4.0, 18.9] (≤ 1%: edges or a few samples; look at it)
-        crank-4: 4.0% of its surface excepted from the wall minimum: the pin's tip: a lead cone over the bed flat, sharp edges, no wall
-        crank-4: 3.4% of its surface excepted from the wall minimum: the pin's tip: a lead cone over the bed flat, sharp edges, no wall
+        crank-4: 3.8% of its surface excepted from the wall minimum: the pin's tip: a lead cone over the bed flat, sharp edges, no wall
+        crank-4: 3.8% of its surface excepted from the wall minimum: the pin's tip: a lead cone over the bed flat, sharp edges, no wall
   WARN  crank-4: 0.7% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
   WARN  crank-4: 0.4% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 0.60, e.g. at [-1.4, 28.8, 17.3] (≤ 1%: edges or a few samples; look at it)
-        crank-gear-1: 28.5% of its surface excepted from the wall minimum: the disc under the teeth, 0.6 thick (three layers): it carries no load, it takes the bed so that no tooth does
-        crank-gear-1: 13.9% of its surface excepted from the wall minimum: hub: 1.5 between the key's ends and the tooth roots, safety 3.0 stalled (cad/train/probes/strength3v.py)
-        crank-gear-1: 14.2% of its surface excepted from the wall minimum: hub: 1.5 between the key's ends and the tooth roots, safety 3.0 stalled (cad/train/probes/strength3v.py)
-        crank-gear-1: 10.1% of its surface excepted from the wall minimum: the hub's end face with its dots, 0.5 deep: 0.9 from a dot to the key's bore
-  ok    crank-gear-1: walls ≥ 2.0 mm outside teeth and marks (thinnest 2.37)
-        crank-gear-2: 28.3% of its surface excepted from the wall minimum: the disc under the teeth, 0.6 thick (three layers): it carries no load, it takes the bed so that no tooth does
-        crank-gear-2: 14.2% of its surface excepted from the wall minimum: hub: 1.5 between the key's ends and the tooth roots, safety 3.0 stalled (cad/train/probes/strength3v.py)
-        crank-gear-2: 14.1% of its surface excepted from the wall minimum: hub: 1.5 between the key's ends and the tooth roots, safety 3.0 stalled (cad/train/probes/strength3v.py)
+        crank-gear-1: 28.7% of its surface excepted from the wall minimum: the disc under the teeth, 0.6 thick (three layers): it carries no load, it takes the bed so that no tooth does
+        crank-gear-1: 13.5% of its surface excepted from the wall minimum: hub: 1.5 between the key's ends and the tooth roots, safety 3.0 stalled (cad/train/probes/strength3v.py)
+        crank-gear-1: 14.1% of its surface excepted from the wall minimum: hub: 1.5 between the key's ends and the tooth roots, safety 3.0 stalled (cad/train/probes/strength3v.py)
+        crank-gear-1: 9.3% of its surface excepted from the wall minimum: the hub's end face with its dots, 0.5 deep: 0.9 from a dot to the key's bore
+  ok    crank-gear-1: walls ≥ 2.0 mm outside teeth and marks (thinnest 2.33)
+        crank-gear-2: 28.2% of its surface excepted from the wall minimum: the disc under the teeth, 0.6 thick (three layers): it carries no load, it takes the bed so that no tooth does
+        crank-gear-2: 13.9% of its surface excepted from the wall minimum: hub: 1.5 between the key's ends and the tooth roots, safety 3.0 stalled (cad/train/probes/strength3v.py)
+        crank-gear-2: 13.8% of its surface excepted from the wall minimum: hub: 1.5 between the key's ends and the tooth roots, safety 3.0 stalled (cad/train/probes/strength3v.py)
         crank-gear-2: 10.2% of its surface excepted from the wall minimum: the hub's end face with its dots, 0.5 deep: 0.9 from a dot to the key's bore
   ok    crank-gear-2: walls ≥ 2.0 mm outside teeth and marks (thinnest 2.46)
-        crank-gear-3: 27.8% of its surface excepted from the wall minimum: the disc under the teeth, 0.6 thick (three layers): it carries no load, it takes the bed so that no tooth does
-        crank-gear-3: 13.9% of its surface excepted from the wall minimum: hub: 1.5 between the key's ends and the tooth roots, safety 3.0 stalled (cad/train/probes/strength3v.py)
-        crank-gear-3: 14.3% of its surface excepted from the wall minimum: hub: 1.5 between the key's ends and the tooth roots, safety 3.0 stalled (cad/train/probes/strength3v.py)
-        crank-gear-3: 10.4% of its surface excepted from the wall minimum: the hub's end face with its dots, 0.5 deep: 0.9 from a dot to the key's bore
+        crank-gear-3: 28.2% of its surface excepted from the wall minimum: the disc under the teeth, 0.6 thick (three layers): it carries no load, it takes the bed so that no tooth does
+        crank-gear-3: 14.1% of its surface excepted from the wall minimum: hub: 1.5 between the key's ends and the tooth roots, safety 3.0 stalled (cad/train/probes/strength3v.py)
+        crank-gear-3: 14.4% of its surface excepted from the wall minimum: hub: 1.5 between the key's ends and the tooth roots, safety 3.0 stalled (cad/train/probes/strength3v.py)
+        crank-gear-3: 10.7% of its surface excepted from the wall minimum: the hub's end face with its dots, 0.5 deep: 0.9 from a dot to the key's bore
   ok    crank-gear-3: walls ≥ 2.0 mm outside teeth and marks (thinnest 2.37)
-        crank-gear-4: 28.2% of its surface excepted from the wall minimum: the disc under the teeth, 0.6 thick (three layers): it carries no load, it takes the bed so that no tooth does
-        crank-gear-4: 14.6% of its surface excepted from the wall minimum: hub: 1.5 between the key's ends and the tooth roots, safety 3.0 stalled (cad/train/probes/strength3v.py)
-        crank-gear-4: 13.7% of its surface excepted from the wall minimum: hub: 1.5 between the key's ends and the tooth roots, safety 3.0 stalled (cad/train/probes/strength3v.py)
-        crank-gear-4: 9.9% of its surface excepted from the wall minimum: the hub's end face with its dots, 0.5 deep: 0.9 from a dot to the key's bore
-  ok    crank-gear-4: walls ≥ 2.0 mm outside teeth and marks (thinnest 2.42)
-        idler-1: 31.5% of its surface excepted from the wall minimum: the disc under the teeth, 0.6 thick (three layers): it carries no load, it takes the bed so that no tooth does
-  WARN  idler-1: 23.6% of its surface reads 0.01 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+        crank-gear-4: 28.5% of its surface excepted from the wall minimum: the disc under the teeth, 0.6 thick (three layers): it carries no load, it takes the bed so that no tooth does
+        crank-gear-4: 14.9% of its surface excepted from the wall minimum: hub: 1.5 between the key's ends and the tooth roots, safety 3.0 stalled (cad/train/probes/strength3v.py)
+        crank-gear-4: 13.5% of its surface excepted from the wall minimum: hub: 1.5 between the key's ends and the tooth roots, safety 3.0 stalled (cad/train/probes/strength3v.py)
+        crank-gear-4: 10.2% of its surface excepted from the wall minimum: the hub's end face with its dots, 0.5 deep: 0.9 from a dot to the key's bore
+  ok    crank-gear-4: walls ≥ 2.0 mm outside teeth and marks (thinnest 2.41)
+        idler-1: 31.6% of its surface excepted from the wall minimum: the disc under the teeth, 0.6 thick (three layers): it carries no load, it takes the bed so that no tooth does
+  WARN  idler-1: 23.8% of its surface reads 0.01 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
   ok    idler-1: walls ≥ 2.0 mm outside teeth and marks (thinnest 1.99)
-        idler-2: 31.2% of its surface excepted from the wall minimum: the disc under the teeth, 0.6 thick (three layers): it carries no load, it takes the bed so that no tooth does
-  WARN  idler-2: 24.1% of its surface reads 0.01 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+        idler-2: 30.9% of its surface excepted from the wall minimum: the disc under the teeth, 0.6 thick (three layers): it carries no load, it takes the bed so that no tooth does
+  WARN  idler-2: 24.9% of its surface reads 0.01 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
   ok    idler-2: walls ≥ 2.0 mm outside teeth and marks (thinnest 1.99)
-        idler-3: 32.0% of its surface excepted from the wall minimum: the disc under the teeth, 0.6 thick (three layers): it carries no load, it takes the bed so that no tooth does
-  WARN  idler-3: 23.3% of its surface reads 0.01 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+        idler-3: 31.8% of its surface excepted from the wall minimum: the disc under the teeth, 0.6 thick (three layers): it carries no load, it takes the bed so that no tooth does
+  WARN  idler-3: 23.2% of its surface reads 0.01 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
   ok    idler-3: walls ≥ 2.0 mm outside teeth and marks (thinnest 1.99)
-        pinion: 31.2% of its surface excepted from the wall minimum: the disc under the teeth, 0.6 thick (three layers): it carries no load, it takes the bed so that no tooth does
+        pinion: 31.1% of its surface excepted from the wall minimum: the disc under the teeth, 0.6 thick (three layers): it carries no load, it takes the bed so that no tooth does
   ok    pinion: walls ≥ 2.0 mm outside teeth and marks (thinnest 2.04)
-        front-cap: 5.7% of its surface excepted from the wall minimum: a tongue's foot, 1.8 thick beside the gear's hub (CAP_IN): it stands in its slot between the walls and only keeps the journal down
         front-cap: 5.6% of its surface excepted from the wall minimum: a tongue's foot, 1.8 thick beside the gear's hub (CAP_IN): it stands in its slot between the walls and only keeps the journal down
-  WARN  front-cap: 19.6% of its surface reads 0.04 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+        front-cap: 5.6% of its surface excepted from the wall minimum: a tongue's foot, 1.8 thick beside the gear's hub (CAP_IN): it stands in its slot between the walls and only keeps the journal down
+  WARN  front-cap: 19.7% of its surface reads 0.04 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
   WARN  front-cap: 0.5% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.11, e.g. at [-7.6, -18.7, 24.7] (≤ 1%: edges or a few samples; look at it)
         rear-cap: 5.1% of its surface excepted from the wall minimum: a tongue's foot, 1.8 thick beside the gear's hub (CAP_IN): it stands in its slot between the walls and only keeps the journal down
         rear-cap: 5.1% of its surface excepted from the wall minimum: a tongue's foot, 1.8 thick beside the gear's hub (CAP_IN): it stands in its slot between the walls and only keeps the journal down
-  WARN  rear-cap: 22.7% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  WARN  rear-cap: 22.6% of its surface reads 0.00 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
   WARN  rear-cap: 0.4% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.03, e.g. at [-7.8, 15.3, 24.0] (≤ 1%: edges or a few samples; look at it)
-  WARN  motor-holder: 73.5% of its surface reads 0.03 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
-  WARN  motor-holder: 0.1% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.76, e.g. at [-6.8, -5.0, 55.1] (≤ 1%: edges or a few samples; look at it)
+  WARN  motor-holder: 73.4% of its surface reads 0.03 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  WARN  motor-holder: 0.2% of its surface (outside teeth and marks) thinner than 2.0 mm, thinnest 1.76, e.g. at [-6.8, -5.0, 55.1] (≤ 1%: edges or a few samples; look at it)
         leg-0: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
-        leg-0: 95.6% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
+        leg-0: 95.5% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-0: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-0: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-0: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
@@ -680,41 +679,41 @@ cad_verify: PASS (0 failures, 96 warnings)
         leg-0: 2.0% of its surface excepted from the wall minimum: tube mouth: the outer chamfer edge (rim 1.43 over 0.5 mm) and the neck blend's 0.27 step: sharp edges the inward ray reads as thin; bore-to-outer wall measured on the exact BREP (legs 0 and 3, x A0 + 1.4 .. 2.6, every 30 deg sector but the slit's): min 1.98 (>= WALL_MIN - 0.05)
         leg-0: 0.4% of its surface excepted from the wall minimum: the slit's outer chamfers (45 deg, SLIT_CHAMFER): inward rays leave through the slit's side face at 1.4-1.9 mm; the wall across is WALL_MIN (exact BREP sections at x A0 + 1.4 .. 2.6, legs 0 and 3: wall min 1.98 all round but the slit)
         leg-0: 0.3% of its surface excepted from the wall minimum: the snap bead: a deliberate ring SNAP_BW wide on the bore, flexing over the pin tip (fits.PRESS, coupon c1)
-  WARN  leg-0: 26.4% of its surface reads 0.02 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  WARN  leg-0: 28.0% of its surface reads 0.02 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
   ok    leg-0: walls ≥ 2.0 mm outside teeth and marks (thinnest 1.98)
         leg-1: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
-        leg-1: 95.8% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
+        leg-1: 95.9% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-1: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-1: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-1: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-1: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-1: 1.9% of its surface excepted from the wall minimum: tube mouth: the outer chamfer edge (rim 1.43 over 0.5 mm) and the neck blend's 0.27 step: sharp edges the inward ray reads as thin; bore-to-outer wall measured on the exact BREP (legs 0 and 3, x A0 + 1.4 .. 2.6, every 30 deg sector but the slit's): min 1.98 (>= WALL_MIN - 0.05)
         leg-1: 0.4% of its surface excepted from the wall minimum: the slit's outer chamfers (45 deg, SLIT_CHAMFER): inward rays leave through the slit's side face at 1.4-1.9 mm; the wall across is WALL_MIN (exact BREP sections at x A0 + 1.4 .. 2.6, legs 0 and 3: wall min 1.98 all round but the slit)
-        leg-1: 0.3% of its surface excepted from the wall minimum: the snap bead: a deliberate ring SNAP_BW wide on the bore, flexing over the pin tip (fits.PRESS, coupon c1)
-  WARN  leg-1: 23.5% of its surface reads 0.03 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+        leg-1: 0.4% of its surface excepted from the wall minimum: the snap bead: a deliberate ring SNAP_BW wide on the bore, flexing over the pin tip (fits.PRESS, coupon c1)
+  WARN  leg-1: 28.3% of its surface reads 0.03 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
   ok    leg-1: walls ≥ 2.0 mm outside teeth and marks (thinnest 1.97)
         leg-2: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
-        leg-2: 95.7% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
+        leg-2: 96.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-2: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-2: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-2: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-2: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
-        leg-2: 1.9% of its surface excepted from the wall minimum: tube mouth: the outer chamfer edge (rim 1.43 over 0.5 mm) and the neck blend's 0.27 step: sharp edges the inward ray reads as thin; bore-to-outer wall measured on the exact BREP (legs 0 and 3, x A0 + 1.4 .. 2.6, every 30 deg sector but the slit's): min 1.98 (>= WALL_MIN - 0.05)
-        leg-2: 0.4% of its surface excepted from the wall minimum: the slit's outer chamfers (45 deg, SLIT_CHAMFER): inward rays leave through the slit's side face at 1.4-1.9 mm; the wall across is WALL_MIN (exact BREP sections at x A0 + 1.4 .. 2.6, legs 0 and 3: wall min 1.98 all round but the slit)
+        leg-2: 1.8% of its surface excepted from the wall minimum: tube mouth: the outer chamfer edge (rim 1.43 over 0.5 mm) and the neck blend's 0.27 step: sharp edges the inward ray reads as thin; bore-to-outer wall measured on the exact BREP (legs 0 and 3, x A0 + 1.4 .. 2.6, every 30 deg sector but the slit's): min 1.98 (>= WALL_MIN - 0.05)
+        leg-2: 0.3% of its surface excepted from the wall minimum: the slit's outer chamfers (45 deg, SLIT_CHAMFER): inward rays leave through the slit's side face at 1.4-1.9 mm; the wall across is WALL_MIN (exact BREP sections at x A0 + 1.4 .. 2.6, legs 0 and 3: wall min 1.98 all round but the slit)
         leg-2: 0.4% of its surface excepted from the wall minimum: the snap bead: a deliberate ring SNAP_BW wide on the bore, flexing over the pin tip (fits.PRESS, coupon c1)
-  WARN  leg-2: 17.3% of its surface reads 0.03 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  WARN  leg-2: 18.0% of its surface reads 0.03 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
   ok    leg-2: walls ≥ 2.0 mm outside teeth and marks (thinnest 1.97)
         leg-3: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
-        leg-3: 95.3% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
+        leg-3: 95.2% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-3: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-3: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-3: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-3: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
-        leg-3: 1.9% of its surface excepted from the wall minimum: tube mouth: the outer chamfer edge (rim 1.43 over 0.5 mm) and the neck blend's 0.27 step: sharp edges the inward ray reads as thin; bore-to-outer wall measured on the exact BREP (legs 0 and 3, x A0 + 1.4 .. 2.6, every 30 deg sector but the slit's): min 1.98 (>= WALL_MIN - 0.05)
+        leg-3: 2.1% of its surface excepted from the wall minimum: tube mouth: the outer chamfer edge (rim 1.43 over 0.5 mm) and the neck blend's 0.27 step: sharp edges the inward ray reads as thin; bore-to-outer wall measured on the exact BREP (legs 0 and 3, x A0 + 1.4 .. 2.6, every 30 deg sector but the slit's): min 1.98 (>= WALL_MIN - 0.05)
         leg-3: 0.4% of its surface excepted from the wall minimum: the slit's outer chamfers (45 deg, SLIT_CHAMFER): inward rays leave through the slit's side face at 1.4-1.9 mm; the wall across is WALL_MIN (exact BREP sections at x A0 + 1.4 .. 2.6, legs 0 and 3: wall min 1.98 all round but the slit)
-        leg-3: 0.3% of its surface excepted from the wall minimum: the snap bead: a deliberate ring SNAP_BW wide on the bore, flexing over the pin tip (fits.PRESS, coupon c1)
-  WARN  leg-3: 22.8% of its surface reads 0.04 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
-  ok    leg-3: walls ≥ 2.0 mm outside teeth and marks (thinnest 1.96)
+        leg-3: 0.4% of its surface excepted from the wall minimum: the snap bead: a deliberate ring SNAP_BW wide on the bore, flexing over the pin tip (fits.PRESS, coupon c1)
+  WARN  leg-3: 13.6% of its surface reads 0.02 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  ok    leg-3: walls ≥ 2.0 mm outside teeth and marks (thinnest 1.98)
         leg-4: 95.7% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-4: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-4: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
@@ -724,29 +723,29 @@ cad_verify: PASS (0 failures, 96 warnings)
         leg-4: 1.9% of its surface excepted from the wall minimum: tube mouth: the outer chamfer edge (rim 1.43 over 0.5 mm) and the neck blend's 0.27 step: sharp edges the inward ray reads as thin; bore-to-outer wall measured on the exact BREP (legs 0 and 3, x A0 + 1.4 .. 2.6, every 30 deg sector but the slit's): min 1.98 (>= WALL_MIN - 0.05)
         leg-4: 0.4% of its surface excepted from the wall minimum: the slit's outer chamfers (45 deg, SLIT_CHAMFER): inward rays leave through the slit's side face at 1.4-1.9 mm; the wall across is WALL_MIN (exact BREP sections at x A0 + 1.4 .. 2.6, legs 0 and 3: wall min 1.98 all round but the slit)
         leg-4: 0.3% of its surface excepted from the wall minimum: the snap bead: a deliberate ring SNAP_BW wide on the bore, flexing over the pin tip (fits.PRESS, coupon c1)
-  WARN  leg-4: 21.6% of its surface reads 0.02 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  WARN  leg-4: 22.4% of its surface reads 0.02 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
   ok    leg-4: walls ≥ 2.0 mm outside teeth and marks (thinnest 1.98)
-        leg-5: 96.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
+        leg-5: 95.7% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-5: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-5: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-5: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-5: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-5: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
-        leg-5: 1.8% of its surface excepted from the wall minimum: tube mouth: the outer chamfer edge (rim 1.43 over 0.5 mm) and the neck blend's 0.27 step: sharp edges the inward ray reads as thin; bore-to-outer wall measured on the exact BREP (legs 0 and 3, x A0 + 1.4 .. 2.6, every 30 deg sector but the slit's): min 1.98 (>= WALL_MIN - 0.05)
+        leg-5: 2.0% of its surface excepted from the wall minimum: tube mouth: the outer chamfer edge (rim 1.43 over 0.5 mm) and the neck blend's 0.27 step: sharp edges the inward ray reads as thin; bore-to-outer wall measured on the exact BREP (legs 0 and 3, x A0 + 1.4 .. 2.6, every 30 deg sector but the slit's): min 1.98 (>= WALL_MIN - 0.05)
         leg-5: 0.4% of its surface excepted from the wall minimum: the slit's outer chamfers (45 deg, SLIT_CHAMFER): inward rays leave through the slit's side face at 1.4-1.9 mm; the wall across is WALL_MIN (exact BREP sections at x A0 + 1.4 .. 2.6, legs 0 and 3: wall min 1.98 all round but the slit)
         leg-5: 0.4% of its surface excepted from the wall minimum: the snap bead: a deliberate ring SNAP_BW wide on the bore, flexing over the pin tip (fits.PRESS, coupon c1)
-  WARN  leg-5: 23.7% of its surface reads 0.03 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
-  ok    leg-5: walls ≥ 2.0 mm outside teeth and marks (thinnest 1.97)
-        leg-6: 95.9% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
+  WARN  leg-5: 24.8% of its surface reads 0.04 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  ok    leg-5: walls ≥ 2.0 mm outside teeth and marks (thinnest 1.96)
+        leg-6: 95.8% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-6: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-6: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-6: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-6: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-6: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-6: 1.9% of its surface excepted from the wall minimum: tube mouth: the outer chamfer edge (rim 1.43 over 0.5 mm) and the neck blend's 0.27 step: sharp edges the inward ray reads as thin; bore-to-outer wall measured on the exact BREP (legs 0 and 3, x A0 + 1.4 .. 2.6, every 30 deg sector but the slit's): min 1.98 (>= WALL_MIN - 0.05)
-        leg-6: 0.4% of its surface excepted from the wall minimum: the slit's outer chamfers (45 deg, SLIT_CHAMFER): inward rays leave through the slit's side face at 1.4-1.9 mm; the wall across is WALL_MIN (exact BREP sections at x A0 + 1.4 .. 2.6, legs 0 and 3: wall min 1.98 all round but the slit)
+        leg-6: 0.3% of its surface excepted from the wall minimum: the slit's outer chamfers (45 deg, SLIT_CHAMFER): inward rays leave through the slit's side face at 1.4-1.9 mm; the wall across is WALL_MIN (exact BREP sections at x A0 + 1.4 .. 2.6, legs 0 and 3: wall min 1.98 all round but the slit)
         leg-6: 0.3% of its surface excepted from the wall minimum: the snap bead: a deliberate ring SNAP_BW wide on the bore, flexing over the pin tip (fits.PRESS, coupon c1)
-  WARN  leg-6: 19.2% of its surface reads 0.02 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  WARN  leg-6: 19.6% of its surface reads 0.02 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
   ok    leg-6: walls ≥ 2.0 mm outside teeth and marks (thinnest 1.98)
         leg-7: 95.1% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-7: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
@@ -754,10 +753,10 @@ cad_verify: PASS (0 failures, 96 warnings)
         leg-7: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-7: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
         leg-7: 0.0% of its surface excepted from the wall minimum: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
-        leg-7: 2.0% of its surface excepted from the wall minimum: tube mouth: the outer chamfer edge (rim 1.43 over 0.5 mm) and the neck blend's 0.27 step: sharp edges the inward ray reads as thin; bore-to-outer wall measured on the exact BREP (legs 0 and 3, x A0 + 1.4 .. 2.6, every 30 deg sector but the slit's): min 1.98 (>= WALL_MIN - 0.05)
-        leg-7: 0.4% of its surface excepted from the wall minimum: the slit's outer chamfers (45 deg, SLIT_CHAMFER): inward rays leave through the slit's side face at 1.4-1.9 mm; the wall across is WALL_MIN (exact BREP sections at x A0 + 1.4 .. 2.6, legs 0 and 3: wall min 1.98 all round but the slit)
+        leg-7: 2.2% of its surface excepted from the wall minimum: tube mouth: the outer chamfer edge (rim 1.43 over 0.5 mm) and the neck blend's 0.27 step: sharp edges the inward ray reads as thin; bore-to-outer wall measured on the exact BREP (legs 0 and 3, x A0 + 1.4 .. 2.6, every 30 deg sector but the slit's): min 1.98 (>= WALL_MIN - 0.05)
+        leg-7: 0.3% of its surface excepted from the wall minimum: the slit's outer chamfers (45 deg, SLIT_CHAMFER): inward rays leave through the slit's side face at 1.4-1.9 mm; the wall across is WALL_MIN (exact BREP sections at x A0 + 1.4 .. 2.6, legs 0 and 3: wall min 1.98 all round but the slit)
         leg-7: 0.3% of its surface excepted from the wall minimum: the snap bead: a deliberate ring SNAP_BW wide on the bore, flexing over the pin tip (fits.PRESS, coupon c1)
-  WARN  leg-7: 23.4% of its surface reads 0.03 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
+  WARN  leg-7: 17.5% of its surface reads 0.03 mm or less under 2.0 mm (within the mesh's chord deviation 0.05: coarse, not counted)
   ok    leg-7: walls ≥ 2.0 mm outside teeth and marks (thinnest 1.97)
 
 == 15 features: designed features present in the part's solid
@@ -814,7 +813,7 @@ cad_verify: PASS (0 failures, 96 warnings)
   ok    body × base: 0.002 mm³ shared outside the snap boxes (≤ 0.05; total 0.00 in them)
 
 == 17 openings: every opening has a function; LEDs are seen
-  ok    body + base + leg-post-0 + leg-post-1 + leg-post-2 + leg-post-3 + leg-post-4 + leg-post-5 + leg-post-6 + leg-post-7 + post-screw-0 + post-screw-1 + post-screw-2 + post-screw-3 + post-screw-4 + post-screw-5 + post-screw-6 + post-screw-7 + front-screw-0 + front-screw-1: 1184 grid points, 717 in cavities, 43164 escaping rays (758 through walls under 0.4): all inside the 23 declared openings of 23
+  ok    body + base + leg-post-0 + leg-post-1 + leg-post-2 + leg-post-3 + leg-post-4 + leg-post-5 + leg-post-6 + leg-post-7 + post-screw-0 + post-screw-1 + post-screw-2 + post-screw-3 + post-screw-4 + post-screw-5 + post-screw-6 + post-screw-7 + front-screw-0 + front-screw-1: 1185 grid points, 718 in cavities, 43306 escaping rays (780 through walls under 0.4): all inside the 23 declared openings of 23
   ok    leds: big-eye LED +x visible from the front: the ray from [13.3, -100.0, 54.8] along [0, 1, 0] hits it first (42.1 mm)
   ok    leds: big-eye LED -x visible from the front: the ray from [-13.3, -100.0, 54.8] along [0, 1, 0] hits it first (42.1 mm)
 
@@ -913,72 +912,72 @@ cad_verify: PASS (0 failures, 96 warnings)
   ok    section leg-post-7 at s 13.70 (post at the socket mouth (pilot Ø2.8 in the D; hand 20 N sideways + 9.1 N up: hand estimate SF ~2 in-plane, see POST_LOAD)): 18.3 mm2, Z 15.2 mm3, 3.8 MPa under the hand, allow 39, SF 10.2
   ok    section leg-post-7 at s 28.20 (post under the cap (cap junction)): 24.8 mm2, Z 16.5 mm3, 3.4 MPa under the hand, allow 39, SF 11.3
   ok    section leg-7 at s -1.00 (the 2.0 rails beside the slot (RAIL_HW - SLOT_HW) between the lands, planes through the slot at P): 24.3 mm2, Z 6.7 mm3, 7.9 MPa under the hand, allow 37, SF 4.6
-  WARN  section body at s 34.50 (front finger +x at its root (z 35): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)): 14.3 mm2, Z 3.9 mm3, 13.5 MPa under the hand, allow 20 (across layers), SF 1.4
-  WARN  section body at s 19.10 (front finger +x where it meets its foot (z 18.6): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)): 14.3 mm2, Z 3.9 mm3, 13.5 MPa under the hand, allow 20 (across layers), SF 1.4
+  WARN  section body at s 34.75 (front finger +x at its root (z 35): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)): 14.3 mm2, Z 3.9 mm3, 13.5 MPa under the hand, allow 20 (across layers), SF 1.4
+  WARN  section body at s 19.60 (front finger +x where it meets its foot (z 18.6): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)): 14.3 mm2, Z 3.9 mm3, 13.5 MPa under the hand, allow 20 (across layers), SF 1.4
   ok    section base at s -0.25 (front rib +x at the wall's face (8.1 x 1.0, rooted at every x)): 180.7 mm2, Z 238.8 mm3, 0.3 MPa under the hand, allow 39, SF 147.3
-  WARN  section body at s 34.75 (front finger -x at its root (z 35): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)): 14.3 mm2, Z 3.9 mm3, 13.5 MPa under the hand, allow 20 (across layers), SF 1.4
-  WARN  section body at s 19.35 (front finger -x where it meets its foot (z 18.6): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)): 14.3 mm2, Z 3.9 mm3, 13.5 MPa under the hand, allow 20 (across layers), SF 1.4
+  WARN  section body at s 34.50 (front finger -x at its root (z 35): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)): 14.3 mm2, Z 3.9 mm3, 13.5 MPa under the hand, allow 20 (across layers), SF 1.4
+  WARN  section body at s 18.85 (front finger -x where it meets its foot (z 18.6): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)): 14.3 mm2, Z 3.9 mm3, 13.5 MPa under the hand, allow 20 (across layers), SF 1.4
   ok    section base at s -0.25 (front rib -x at the wall's face (8.1 x 1.0, rooted at every x)): 180.7 mm2, Z 238.8 mm3, 0.3 MPa under the hand, allow 39, SF 147.3
   ok    section base at s 4.50 (the two keel screw bosses (x 0, y +-4.57; merged pair) between the floor's fillets and the keel block, printed at 50 deg): 132.1 mm2, Z 170.8 mm3, 0.4 MPa under the hand, allow 31, SF 84.0
   ok    section base at s 12.60 (front screw boss +x (Ø8.4) above the wall, printed at 50 deg): 37.4 mm2, Z 32.9 mm3, 1.8 MPa under the hand, allow 31, SF 17.3
   ok    section base at s 12.60 (front screw boss -x (Ø8.4) above the wall, printed at 50 deg): 37.4 mm2, Z 32.9 mm3, 1.8 MPa under the hand, allow 31, SF 17.3
-  ok    section cell-holder at s 53.05 (the holder's front wall raised to its tab (10.9 x 2.0)): 31.6 mm2, Z 12.5 mm3, 4.3 MPa under the hand, allow 20 (across layers), SF 4.5
+  ok    section cell-holder at s 52.80 (the holder's front wall raised to its tab (10.9 x 2.0)): 31.6 mm2, Z 12.5 mm3, 4.3 MPa under the hand, allow 20 (across layers), SF 4.5
   ok    section cell-holder at s -0.05 (the tab's root (10.9 x 2.0)): 128.9 mm2, Z 171.8 mm3, 0.4 MPa under the hand, allow 39, SF 105.8
-  ok    section crank-1 at s 10.83 (pin of leg 0 at its groove (neck r 1.65)): 8.5 mm2, Z 3.5 mm3, 15.5 MPa under the hand, allow 39, SF 2.5
-  ok    section crank-2 at s 9.64 (pin of leg 1 at its groove (neck r 1.65)): 8.5 mm2, Z 3.5 mm3, 15.5 MPa under the hand, allow 39, SF 2.5
-  ok    section crank-3 at s 9.89 (pin of leg 2 at its groove (neck r 1.65)): 8.5 mm2, Z 3.5 mm3, 15.5 MPa under the hand, allow 39, SF 2.5
-  ok    section crank-4 at s 9.69 (pin of leg 3 at its groove (neck r 1.65)): 8.5 mm2, Z 3.5 mm3, 15.5 MPa under the hand, allow 39, SF 2.5
+  ok    section crank-1 at s 9.08 (pin of leg 0 at its groove (neck r 1.65)): 8.5 mm2, Z 3.5 mm3, 15.5 MPa under the hand, allow 39, SF 2.5
+  ok    section crank-2 at s 10.64 (pin of leg 1 at its groove (neck r 1.65)): 8.5 mm2, Z 3.5 mm3, 15.5 MPa under the hand, allow 39, SF 2.5
+  ok    section crank-3 at s 10.64 (pin of leg 2 at its groove (neck r 1.65)): 8.5 mm2, Z 3.5 mm3, 15.5 MPa under the hand, allow 39, SF 2.5
+  ok    section crank-4 at s 9.44 (pin of leg 3 at its groove (neck r 1.65)): 8.5 mm2, Z 3.5 mm3, 15.5 MPa under the hand, allow 39, SF 2.5
   ok    section crank-1 at s 9.58 (pin of leg 4 at its groove (neck r 1.65)): 8.5 mm2, Z 3.5 mm3, 15.5 MPa under the hand, allow 39, SF 2.5
   ok    section crank-2 at s 9.14 (pin of leg 5 at its groove (neck r 1.65)): 8.5 mm2, Z 3.5 mm3, 15.5 MPa under the hand, allow 39, SF 2.5
-  ok    section crank-3 at s 9.14 (pin of leg 6 at its groove (neck r 1.65)): 8.5 mm2, Z 3.5 mm3, 15.5 MPa under the hand, allow 39, SF 2.5
+  ok    section crank-3 at s 10.39 (pin of leg 6 at its groove (neck r 1.65)): 8.5 mm2, Z 3.5 mm3, 15.5 MPa under the hand, allow 39, SF 2.5
   ok    section crank-4 at s 8.94 (pin of leg 7 at its groove (neck r 1.65)): 8.5 mm2, Z 3.5 mm3, 15.5 MPa under the hand, allow 39, SF 2.5
-  ok    FEA leg-0 (tube -> rod -> arm junction (leg 0, mirror leg 4)): 4.2 MPa max principal at s 12.8 under 10 N across the axis, allow 37 (cos 0.35 to the print's up), SF 8.7; 6075 nodes, 7 s
-  ok    FEA leg-1 (tube -> rod -> arm junction (leg 1, mirror leg 5)): 5.9 MPa max principal at s 3.7 under 10 N across the axis, allow 35 (cos 0.46 to the print's up), SF 5.9; 5849 nodes, 6 s
-  ok    FEA leg-2 (tube -> rod -> arm junction (leg 2, mirror leg 6)): 5.9 MPa max principal at s 3.9 under 10 N across the axis, allow 38 (cos 0.22 to the print's up), SF 6.5; 5986 nodes, 7 s
-  ok    FEA leg-3 (tube -> rod -> arm junction (leg 3, mirror leg 7)): 7.1 MPa max principal at s 3.3 under 10 N across the axis, allow 35 (cos 0.45 to the print's up), SF 4.9; 6071 nodes, 7 s
+  ok    FEA leg-0 (tube -> rod -> arm junction (leg 0, mirror leg 4)): 4.9 MPa max principal at s 3.5 under 10 N across the axis, allow 34 (cos 0.50 to the print's up), SF 7.0; 6068 nodes, 3 s
+  ok    FEA leg-1 (tube -> rod -> arm junction (leg 1, mirror leg 5)): 5.8 MPa max principal at s 3.7 under 10 N across the axis, allow 35 (cos 0.46 to the print's up), SF 6.0; 5858 nodes, 3 s
+  ok    FEA leg-2 (tube -> rod -> arm junction (leg 2, mirror leg 6)): 5.5 MPa max principal at s 3.9 under 10 N across the axis, allow 32 (cos 0.58 to the print's up), SF 5.8; 5983 nodes, 3 s
+  ok    FEA leg-3 (tube -> rod -> arm junction (leg 3, mirror leg 7)): 6.7 MPa max principal at s 3.3 under 10 N across the axis, allow 35 (cos 0.45 to the print's up), SF 5.3; 6104 nodes, 3 s
 
 == 21 walk: MuJoCo, a few seconds on a table (inputs computed: `sim/walk.py`)
-  inputs: robot 262 g (computed from the sliced plates and datasheets, not measured), foot friction 0.35 (spec WALK["friction"], not measured), motor stall 62 N mm and 100 rpm free (its sellers' figures), printed train 70% efficient (literature)
-  ok    walk: 32.6 mm/s forward (computed), 25.5 mm per crank turn at 77 rpm; the legs' quasi-static stride 28.4 mm/turn, reference 16.1 mm/turn; sideways drift 1.6 mm over 3.8 turns
+  inputs: robot 264 g (computed from the sliced plates and datasheets, not measured), foot friction 0.35 (spec WALK["friction"], not measured), motor stall 62 N mm and 103 rpm free (its sellers' figures), printed train 70% efficient (literature)
+  ok    walk: 33.4 mm/s forward (computed), 25.4 mm per crank turn at 79 rpm; the legs' quasi-static stride 28.4 mm/turn, reference 16.1 mm/turn; sideways drift 0.7 mm over 3.9 turns
   ok    walk: does not tip: largest body tilt 1.2° while walking (1.2° overall)
-  ok    walk: motor torque margin 3.09 (computed): motor stall 62 N mm over a peak of 14.1 N mm (mean 7.2) near crank pose 22.3, / 70% train efficiency = 20.1; slowest 77 of 100 rpm
+  ok    walk: motor torque margin 3.06 (computed): motor stall 62 N mm over a peak of 14.1 N mm (mean 7.5) near crank pose 22.3, / 70% train efficiency = 20.2; slowest 80 of 103 rpm
   ok    walk: only the feet touch the table
-  ok    walk: no part touches another between the sweep's poses (hulls over one crank turn every 1°, 5385 hull hits, settled on the meshes in 51 queries, 28 s)
-  sim 4.0 s simulated in 13 s; pin-to-leg error 0.015 mm (the joints' softness)
+  ok    walk: no part touches another between the sweep's poses (hulls over one crank turn every 1°, 5404 hull hits, settled on the meshes in 51 queries, 12 s)
+  sim 4.0 s simulated in 8 s; pin-to-leg error 0.015 mm (the joints' softness)
 
 == 22 scenarios: behaviour in MuJoCo, held by contact only (`sim/scenarios.py`)
   ok    legs guided while walking: leg-0 tilts 8.4° on its crank pin (its bore leaves 12.0° free)
   ok    legs guided while walking: leg-1 tilts 5.9° on its crank pin (its bore leaves 11.0° free)
-  ok    legs guided while walking: leg-2 tilts 5.9° on its crank pin (its bore leaves 11.0° free)
+  ok    legs guided while walking: leg-2 tilts 6.0° on its crank pin (its bore leaves 11.0° free)
   ok    legs guided while walking: leg-3 tilts 8.4° on its crank pin (its bore leaves 13.5° free)
-  ok    legs guided while walking: leg-4 tilts 8.2° on its crank pin (its bore leaves 12.0° free)
+  ok    legs guided while walking: leg-4 tilts 8.4° on its crank pin (its bore leaves 12.0° free)
   ok    legs guided while walking: leg-5 tilts 5.7° on its crank pin (its bore leaves 11.0° free)
   ok    legs guided while walking: leg-6 tilts 5.7° on its crank pin (its bore leaves 11.0° free)
-  ok    legs guided while walking: leg-7 tilts 8.5° on its crank pin (its bore leaves 13.5° free)
+  ok    legs guided while walking: leg-7 tilts 8.4° on its crank pin (its bore leaves 13.5° free)
   ok    legs guided while walking: leg-0's line leaves its pivot by 3.0° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
-  ok    legs guided while walking: leg-1's line leaves its pivot by 4.6° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
+  ok    legs guided while walking: leg-1's line leaves its pivot by 4.5° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
   ok    legs guided while walking: leg-2's line leaves its pivot by 6.3° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
   WARN  legs guided while walking: leg-3's line leaves its pivot by 10.2° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3)): accepted by the owner, Morante, 2026-12-21: the 10° limit stays, judged at the first walk
-  ok    legs guided while walking: leg-4's line leaves its pivot by 3.1° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
+  ok    legs guided while walking: leg-4's line leaves its pivot by 3.0° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
   ok    legs guided while walking: leg-5's line leaves its pivot by 4.6° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
-  ok    legs guided while walking: leg-6's line leaves its pivot by 6.3° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
+  ok    legs guided while walking: leg-6's line leaves its pivot by 6.2° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3))
   WARN  legs guided while walking: leg-7's line leaves its pivot by 10.3° walking (limit 10°) (each leg's post holds its line through the pivot (g5 test 3)): accepted by the owner, Morante, 2026-12-28: as leg 3, its twin, judged at the first walk
   ok    corner legs as built: leg-0 tilts 7.5° on its crank pin (its bore leaves 12.0° free)
   ok    corner legs as built: leg-3 tilts 8.4° on its crank pin (its bore leaves 13.5° free)
-  ok    corner legs as built: leg-0's line leaves its pivot by 1.4° walking (limit 10°) (legs 0 and 3 held by their post, the body and the base together)
-  ok    corner legs as built: leg-3's line leaves its pivot by 1.7° walking (limit 10°) (legs 0 and 3 held by their post, the body and the base together)
+  ok    corner legs as built: leg-0's line leaves its pivot by 1.3° walking (limit 10°) (legs 0 and 3 held by their post, the body and the base together)
+  ok    corner legs as built: leg-3's line leaves its pivot by 1.8° walking (limit 10°) (legs 0 and 3 held by their post, the body and the base together)
   body on the base, upside down: body × base fastened as designed (0.09 mm of designed interference: body rim seated on the base ledge; snap hooks under the front ribs (fits.PRESS, coupon c1)): rigid here, its grip is its coupon's (why_print thread or fit)
-  body on the base, upside down: body × front-screw-0 fastened as designed (0.18 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
-  body on the base, upside down: body × front-screw-1 fastened as designed (0.18 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
+  body on the base, upside down: body × front-screw-0 fastened as designed (0.20 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
+  body on the base, upside down: body × front-screw-1 fastened as designed (0.19 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
   ok    body on the base, upside down: body stays within 0.00 mm / 0.0° under gravity [0, 0, 1]; seated 0.00 mm from design (fastened by front-screw-1's designed interference) (pins, hooks and front screws keep it on (c14, c15))
   body on the base, pushed 10 N at the front: body × base fastened as designed (0.09 mm of designed interference: body rim seated on the base ledge; snap hooks under the front ribs (fits.PRESS, coupon c1)): rigid here, its grip is its coupon's (why_print thread or fit)
-  body on the base, pushed 10 N at the front: body × front-screw-0 fastened as designed (0.18 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
-  body on the base, pushed 10 N at the front: body × front-screw-1 fastened as designed (0.18 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
+  body on the base, pushed 10 N at the front: body × front-screw-0 fastened as designed (0.20 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
+  body on the base, pushed 10 N at the front: body × front-screw-1 fastened as designed (0.19 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
   ok    body on the base, pushed 10 N at the front: body stays within 0.18 mm / 0.1° under 10 N on body; seated 0.00 mm from design (fastened by front-screw-1's designed interference) (c15 test 7: the seam shifts 0.1 or less under 10 N)
-  legs guided while walking: 488 s; contacts within 0.20 mm, 4544 contact pairs; largest contact forces leg-6 × leg-post-6 4.8 N, leg-2 × leg-post-2 4.7 N, leg-5 × leg-post-5 3.4 N
-  corner legs as built: 614 s; contacts within 0.18 mm, 23454 contact pairs; largest contact forces leg-3 × leg-post-3 4.0 N, floor × leg-4 3.7 N, floor × leg-2 2.9 N
-  body on the base, upside down: 449 s; contacts within 0.11 mm, 3168 contact pairs
-  body on the base, pushed 10 N at the front: 18 s; contacts within 0.11 mm, 3168 contact pairs
+  legs guided while walking: 165 s; contacts within 0.19 mm, 7672 contact pairs; largest contact forces leg-6 × leg-post-6 4.8 N, leg-2 × leg-post-2 4.5 N, leg-1 × leg-post-1 3.6 N
+  corner legs as built: 199 s; contacts within 0.13 mm, 26405 contact pairs; largest contact forces floor × leg-2 3.6 N, leg-3 × leg-post-3 3.0 N, floor × leg-5 2.6 N
+  body on the base, upside down: 8 s; contacts within 0.10 mm, 3014 contact pairs
+  body on the base, pushed 10 N at the front: 9 s; contacts within 0.10 mm, 3014 contact pairs
 
 == 23 operate: is what a person works reached from outside, with everything closed?
   ok    ss12d00-switch: worked from outside (nail and fingertip beside the lever's +x end of throw)

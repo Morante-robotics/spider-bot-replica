@@ -18,7 +18,7 @@
   },
   {
    "plate": "robot-red-1.3mf",
-   "what_for": "Red: the body and 4 legs.",
+   "what_for": "Red: the body and 4 legs. This body has not been printed yet. It passes every check on the computer. It is a lighter copy of the one that walks, with a wider switch opening.",
    "grams": 119.1,
    "hours": "5 h 57"
   },
@@ -33,7 +33,7 @@
  "parts_list": false,
  "hardware_note": [
   "Do not use a longer screw than the list says.",
-  "Button cells are AG13 (also sold as LR44). Lights: red or yellow only (blue ones stay dark on 3 V). Resistors: 100 to 220 Ω."
+  "Button cells are SR44W (also sold as 357), silver oxide. Not LR44 or AG13: they fit, but the robot stops on the floor. Lights: red or yellow only (blue ones stay dark on 3 V). Resistors: 100 to 220 Ω."
  ],
  "hardware_extra": [
   "thin wire, and heat-shrink tube or insulating tape",
@@ -185,7 +185,7 @@
   "pinion": "motor gear",
   "cell-holder": "cell holder",
   "cell-lid": "cell lid",
-  "ag13-cells": "button cells",
+  "ag13-cells": "SR44W button cells",
   "cell-springs": "spring strip (−)",
   "nickel-strip": "flat strip (+)",
   "holder-screw": "holder screw",
@@ -294,7 +294,7 @@
   "holder-screw": "Holder screw (M3×6)",
   "nickel-strip": "Check the flat strip (+)",
   "cell-springs": "Check the spring strip (−)",
-  "ag13-cells": "6 button cells",
+  "ag13-cells": "6 SR44W button cells",
   "cell-lid": "Cell lid",
   "jst-xh": "Glue plug half A on the lid",
   "leds": "The two LED eyes into the body",
