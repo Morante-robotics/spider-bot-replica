@@ -350,7 +350,7 @@ OPENINGS = {"parts": ["body", "base", *POSTS, *PSCREWS, *FSCREWS], "known": [
     # 175 of the 177 rays waisted there crossed a window sphere first (m4/op4.py), so the radius is 16 (was 11)
     *[{"name": f"leg window {k} seen under the bowl", "centre": (float(SH.PIV[k][0]), float(SH.PIV[k][1]), 4.0), "radius": 16.0,
        "function": _WIN + "; the rays leave it downward past the cup and wedge support hanging under the bowl (legguide.wedge_add)"} for k in range(8)],
-    {"name": "switch lever slot", "centre": (0.0, 53.0, 31.4), "radius": 7.0, "function": "SS12D00 lever slot through the back wall (shells.SW_SLOT_Y)"}]}
+    {"name": "switch lever slot", "centre": (0.0, 54.0, 33.0), "radius": 10.0, "function": "SS12D00 lever opening through the back wall, flared for a finger from outside (shells.SW_OPEN_W, SW_MOUTH)"}]}
 # LED_VISIBLE (check 17): each big eye's LED seen from the front (-y) along the eye's axis (shells.led_pos, axis along y)
 LED_VISIBLE = [{"part": "leds", "before": ["body"], "from": [float(SH.led_pos(sx)[0]), -100.0, float(SH.led_pos(sx)[2])], "dir": [0, 1, 0],
                 "why": f"big-eye LED {'+x' if sx > 0 else '-x'} visible from the front"} for sx in (1, -1)]

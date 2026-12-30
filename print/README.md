@@ -30,6 +30,10 @@ of the part's own grams).
 Total with every part: 13 h 12 min, 264 g (29 g support). The red parts need more than the P2S's 65 000 mm² of bed, so red is two
 plates; their parts are placed by hand (`:x,y`).
 
+**Red plate 1, the switch opening.** `max_bridge_length` 12 (preset 0): without it a tree support comes in through the switch
+opening to hold the 9 mm bridge over the switch's pocket (as printed, roof down). With it the bridge prints free: look that it
+has not sagged into the pocket before fitting the switch.
+
 **Yellow plate settings.** 100 % infill on every part but the cell holder and lid; 4 mm outer brim on the cranks only
 (three small first-layer islands each), no brim elsewhere; no support on the rear cap (its 1 mm groove bridges instead
 of holding a chip of support). All of it is saved per object in the `.3mf`. Support: between the spine's two walls under
@@ -62,7 +66,7 @@ crank gears and pinion on their -x disc, idlers on their +x disc, teeth up. `tes
 ```bash
 O=cad/robot/out; R=print/robot; B="--standard --set brim_type=outer_only brim_width=5"
 uv run rh plate $R/robot-red-1.3mf $O/body.stl@180,0,0:8,8 $O/leg-0.stl@-130,0,0:115,8 \
-  $O/leg-4.stl@-130,0,0:8,130 $O/leg-3.stl@-130,0,0:90,130 $O/leg-7.stl@-130,0,0:172,130 $B
+  $O/leg-4.stl@-130,0,0:8,130 $O/leg-3.stl@-130,0,0:90,130 $O/leg-7.stl@-130,0,0:172,130 $B max_bridge_length=12
 uv run rh plate $R/robot-red-2.3mf $O/leg-1.stl@-130,0,0:8,8 $O/leg-2.stl@-130,0,0:135,8 \
   $O/leg-5.stl@-130,0,0:8,115 $O/leg-6.stl@-130,0,0:135,115 $B
 uv run rh plate $R/robot-yellow.3mf \

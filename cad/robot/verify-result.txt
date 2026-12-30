@@ -2,7 +2,7 @@ cad_verify: PASS (0 failures, 96 warnings)
 
 == 1 integrity (printed parts)
   WARN  base: closed solid, 25049 mm³, 75.2 × 86.5 × 81.5 mm; 1.6% of the surface is thinner than 0.8 mm (thinnest 0.01 mm, e.g. at [[-37.6, 17.9, 13.6], [-41.6, -14.9, 6.0], [33.9, -33.4, 6.0]])
-  WARN  body: closed solid, 102939 mm³, 95.7 × 111.9 × 67.9 mm; 2.5% of the surface is thinner than 0.8 mm (thinnest 0.11 mm, e.g. at [[6.0, -52.3, 57.6], [-4.9, -50.8, 53.2], [-20.0, -53.6, 53.3]])
+  WARN  body: closed solid, 102851 mm³, 95.7 × 111.9 × 67.9 mm; 2.1% of the surface is thinner than 0.8 mm (thinnest 0.01 mm, e.g. at [[7.5, -54.4, 55.7], [-8.4, -54.3, 51.3], [-20.0, -53.7, 54.2]])
   WARN  leg-0: closed solid, 23415 mm³, 73.7 × 65.8 × 100.1 mm; 1.5% of the surface is thinner than 0.8 mm (thinnest 0.01 mm, e.g. at [[58.5, -48.3, 74.7], [47.1, -54.8, 79.1], [44.0, -25.3, 25.9]])
   WARN  leg-1: closed solid, 23475 mm³, 101.5 × 36.2 × 100.1 mm; 1.2% of the surface is thinner than 0.8 mm (thinnest 0.02 mm, e.g. at [[70.3, -25.5, 75.5], [87.5, -35.2, 43.1], [72.7, -27.6, 71.4]])
   WARN  leg-2: closed solid, 23528 mm³, 101.9 × 39.2 × 100.1 mm; 1.2% of the surface is thinner than 0.8 mm (thinnest 0.01 mm, e.g. at [[75.3, 14.7, 65.8], [51.6, 10.7, 19.7], [84.6, 34.1, 48.5]])
@@ -40,8 +40,8 @@ cad_verify: PASS (0 failures, 96 warnings)
 
 == 2 motion: overlaps and gaps at every step   3 gears: backlash
   ok    no undeclared overlaps over 24 steps
-        1805 pair positions computed, 4680 repeats reused
-        swept envelopes (still part × moving part): 113 pairs clear at every step in one query each, 0 closer (gaps step by step, no overlap); scanned step by step: 0 overlapping or touching, 41 close last time, 0 close at their first step; 698 never near, 9 declared contacts skipped; 113 envelope results from the cache
+        1781 pair positions computed, 4656 repeats reused
+        swept envelopes (still part × moving part): 114 pairs clear at every step in one query each, 0 closer (gaps step by step, no overlap); scanned step by step: 0 overlapping or touching, 40 close last time, 0 close at their first step; 698 never near, 9 declared contacts skipped; 113 envelope results from the cache
         n20-shaft × spine: gap 0.15 mm (closest at 8)
         axle-3 × idler-3: gap 0.15 mm (closest at 9)
         axle-1 × idler-1: gap 0.15 mm (closest at 0)
@@ -92,7 +92,6 @@ cad_verify: PASS (0 failures, 96 warnings)
         idler-2 × rear-cap: gap 0.50 mm (closest at 0)
         idler-3 × rear-cap: gap 0.50 mm (closest at 0)
         body × leg-5: gap 0.62 mm (closest at 23)
-        body × leg-0: gap 0.89 mm (closest at 21)
         body × leg-post-0: gap 0.90 mm (closest at 0)
         body × leg-post-1: gap 0.90 mm (closest at 0)
         body × leg-post-2: gap 0.90 mm (closest at 0)
@@ -100,7 +99,7 @@ cad_verify: PASS (0 failures, 96 warnings)
         body × leg-post-5: gap 0.90 mm (closest at 0)
         body × leg-post-6: gap 0.90 mm (closest at 0)
         base × crank-gear-4: gap 0.96 mm (closest at 10)
-        body × leg-1: gap 0.96 mm (closest at 14)
+        body × leg-1: gap 0.97 mm (closest at 14)
         body × leg-4: gap 0.99 mm (closest at 15)
         base × body: contact allowed (body rim seated on the base ledge; snap hooks under the front ribs (fits.PRESS, coupon c1))
         base × leg-post-0: contact allowed (the post's 0.8 cone seated on the socket's 90 deg cone (designed seat, plan post-in-bracket))
@@ -339,9 +338,9 @@ cad_verify: PASS (0 failures, 96 warnings)
   WARN  base: upright feature thinner than Ø4 (0.3 mm² section) from z 39.7 to 43.7 at [-4.7, -34.3] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
   WARN  base: 2560 mm² of overhang needing support, 358 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [0.2, 34.5, 22.6] in print orientation): open it, split the part, or give the reason in the design review
   WARN  body: upright feature thinner than Ø4 (0.1 mm² section) from z -26.9 to -24.9 at [25.1, 29.3] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  body: upright feature thinner than Ø4 (0.3 mm² section) from z -28.1 to -24.5 at [38.5, 15.4] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
+  WARN  body: upright feature thinner than Ø4 (0.6 mm² section) from z -28.5 to -24.5 at [38.3, 15.5] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
   WARN  body: upright feature thinner than Ø4 (0.8 mm² section) from z -24.1 to -22.1 at [-22.2, 38.0] in print orientation: it breaks along the layers; make it Ø4 or more, lay it down, or use a steel pin
-  WARN  body: 9395 mm² of overhang needing support, 2260 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [0.3, 22.8, -67.0] in print orientation): open it, split the part, or give the reason in the design review
+  WARN  body: 9392 mm² of overhang needing support, 2257 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [0.3, 22.8, -67.0] in print orientation): open it, split the part, or give the reason in the design review
   WARN  leg-0: 396 mm² of overhang needing support, 70 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [58.3, -58.1, 68.0] in print orientation): open it, split the part, or give the reason in the design review
         leg-1: upright feature 1.8 mm² at [26.1, -11.9] excepted: leg looks outside the joint (jenscolt's shape, printed at 0.70): only the end tube is asked
   WARN  leg-1: 395 mm² of overhang needing support, 66 mm² of it over the part itself (support standing in a pocket or under a bridge, or printed over air with «On build plate only»; largest near [80.0, -20.6, 68.1] in print orientation): open it, split the part, or give the reason in the design review
@@ -430,6 +429,8 @@ cad_verify: PASS (0 failures, 96 warnings)
   ok    cell-springs: reachable (fingertip (Ø3) on the middle spring, pressed against the front wall)
   ok    leds: reachable (fingertip on the LED's back, pushed forward into its bore)
   ok    ss12d00-switch: reachable (fingertip on the switch body, pushed back until the lever stands out)
+  ok    ss12d00-switch: reachable (from outside: nail and fingertip beside the lever's +x end of throw)
+  ok    ss12d00-switch: reachable (from outside: nail and fingertip beside the lever's -x end of throw)
   ok    ag13-cells: reachable (cells pressed down against the spring)
   ok    cell-lid: reachable (lid pressed shut; to open, pull the two leg ends outward (under the floor), never lift the lid)
   ok    jst-xh: reachable (latched by hand)
@@ -542,11 +543,11 @@ cad_verify: PASS (0 failures, 96 warnings)
   ok    leg-post-7: thinnest plane 18.3 mm2 at s 13.70 (>= 15.0; s 13.70..14.10): post at the socket mouth (pilot Ø2.8 in the D; hand 20 N sideways + 9.1 N up: hand estimate SF ~2 in-plane, see POST_LOAD)
   ok    leg-post-7: thinnest plane 24.8 mm2 at s 28.20 (>= 20.0; s 28.20..28.40): post under the cap (cap junction)
   ok    leg-7: thinnest plane 24.3 mm2 at s -1.00 (>= 15.0; s -1.00..1.00): the 2.0 rails beside the slot (RAIL_HW - SLOT_HW) between the lands, planes through the slot at P
-  ok    body: thinnest plane 14.3 mm2 at s 34.75 (>= 14.0; s 34.00..35.00): front finger +x at its root (z 35): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)
+  ok    body: thinnest plane 14.3 mm2 at s 34.00 (>= 14.0; s 34.00..35.00): front finger +x at its root (z 35): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)
   ok    body: thinnest plane 14.3 mm2 at s 18.85 (>= 14.0; s 18.60..19.60): front finger +x where it meets its foot (z 18.6): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)
   ok    base: thinnest plane 180.7 mm2 at s -0.25 (>= 8.0; s -0.25..0.25): front rib +x at the wall's face (8.1 x 1.0, rooted at every x)
   ok    body: thinnest plane 14.3 mm2 at s 34.00 (>= 14.0; s 34.00..35.00): front finger -x at its root (z 35): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)
-  ok    body: thinnest plane 14.3 mm2 at s 19.60 (>= 14.0; s 18.60..19.60): front finger -x where it meets its foot (z 18.6): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)
+  ok    body: thinnest plane 14.3 mm2 at s 19.10 (>= 14.0; s 18.60..19.60): front finger -x where it meets its foot (z 18.6): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)
   ok    base: thinnest plane 180.7 mm2 at s -0.25 (>= 8.0; s -0.25..0.25): front rib -x at the wall's face (8.1 x 1.0, rooted at every x)
   ok    base: thinnest plane 132.1 mm2 at s 4.50 (>= 8.0; s 3.00..4.50): the two keel screw bosses (x 0, y +-4.57; merged pair) between the floor's fillets and the keel block, printed at 50 deg
   ok    base: thinnest plane 37.4 mm2 at s 12.60 (>= 8.0; s 12.10..12.80): front screw boss +x (Ø8.4) above the wall, printed at 50 deg
@@ -814,7 +815,7 @@ cad_verify: PASS (0 failures, 96 warnings)
   ok    body × base: 0.002 mm³ shared outside the snap boxes (≤ 0.05; total 0.00 in them)
 
 == 17 openings: every opening has a function; LEDs are seen
-  ok    body + base + leg-post-0 + leg-post-1 + leg-post-2 + leg-post-3 + leg-post-4 + leg-post-5 + leg-post-6 + leg-post-7 + post-screw-0 + post-screw-1 + post-screw-2 + post-screw-3 + post-screw-4 + post-screw-5 + post-screw-6 + post-screw-7 + front-screw-0 + front-screw-1: 1164 grid points, 697 in cavities, 40996 escaping rays (777 through walls under 0.4): all inside the 23 declared openings of 23
+  ok    body + base + leg-post-0 + leg-post-1 + leg-post-2 + leg-post-3 + leg-post-4 + leg-post-5 + leg-post-6 + leg-post-7 + post-screw-0 + post-screw-1 + post-screw-2 + post-screw-3 + post-screw-4 + post-screw-5 + post-screw-6 + post-screw-7 + front-screw-0 + front-screw-1: 1166 grid points, 699 in cavities, 41192 escaping rays (757 through walls under 0.4): all inside the 23 declared openings of 23
   ok    leds: big-eye LED +x visible from the front: the ray from [13.3, -100.0, 54.8] along [0, 1, 0] hits it first (42.1 mm)
   ok    leds: big-eye LED -x visible from the front: the ray from [-13.3, -100.0, 54.8] along [0, 1, 0] hits it first (42.1 mm)
 
@@ -914,10 +915,10 @@ cad_verify: PASS (0 failures, 96 warnings)
   ok    section leg-post-7 at s 28.20 (post under the cap (cap junction)): 24.8 mm2, Z 16.5 mm3, 3.4 MPa under the hand, allow 39, SF 11.3
   ok    section leg-7 at s -1.00 (the 2.0 rails beside the slot (RAIL_HW - SLOT_HW) between the lands, planes through the slot at P): 24.3 mm2, Z 6.7 mm3, 7.9 MPa under the hand, allow 37, SF 4.6
   WARN  section body at s 34.00 (front finger +x at its root (z 35): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)): 14.3 mm2, Z 3.9 mm3, 13.5 MPa under the hand, allow 20 (across layers), SF 1.4
-  WARN  section body at s 18.85 (front finger +x where it meets its foot (z 18.6): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)): 14.3 mm2, Z 3.9 mm3, 13.5 MPa under the hand, allow 20 (across layers), SF 1.4
+  WARN  section body at s 19.10 (front finger +x where it meets its foot (z 18.6): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)): 14.3 mm2, Z 3.9 mm3, 13.5 MPa under the hand, allow 20 (across layers), SF 1.4
   ok    section base at s -0.25 (front rib +x at the wall's face (8.1 x 1.0, rooted at every x)): 180.7 mm2, Z 238.8 mm3, 0.3 MPa under the hand, allow 39, SF 147.3
-  WARN  section body at s 34.50 (front finger -x at its root (z 35): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)): 14.3 mm2, Z 3.9 mm3, 13.5 MPa under the hand, allow 20 (across layers), SF 1.4
-  WARN  section body at s 18.85 (front finger -x where it meets its foot (z 18.6): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)): 14.3 mm2, Z 3.9 mm3, 13.5 MPa under the hand, allow 20 (across layers), SF 1.4
+  WARN  section body at s 34.25 (front finger -x at its root (z 35): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)): 14.3 mm2, Z 3.9 mm3, 13.5 MPa under the hand, allow 20 (across layers), SF 1.4
+  WARN  section body at s 19.10 (front finger -x where it meets its foot (z 18.6): 2.0 x 7.14; the 10 N hand load is the load coupon c15 held (10 N on the seam in four directions, 2 kg at the rim, 2026-12-20)): 14.3 mm2, Z 3.9 mm3, 13.5 MPa under the hand, allow 20 (across layers), SF 1.4
   ok    section base at s -0.25 (front rib -x at the wall's face (8.1 x 1.0, rooted at every x)): 180.7 mm2, Z 238.8 mm3, 0.3 MPa under the hand, allow 39, SF 147.3
   ok    section base at s 4.50 (the two keel screw bosses (x 0, y +-4.57; merged pair) between the floor's fillets and the keel block, printed at 50 deg): 132.1 mm2, Z 170.8 mm3, 0.4 MPa under the hand, allow 31, SF 84.0
   ok    section base at s 12.60 (front screw boss +x (Ø8.4) above the wall, printed at 50 deg): 37.4 mm2, Z 32.9 mm3, 1.8 MPa under the hand, allow 31, SF 17.3
@@ -933,25 +934,25 @@ cad_verify: PASS (0 failures, 96 warnings)
   ok    section crank-3 at s 9.14 (pin of leg 6 at its groove (neck r 1.65)): 8.5 mm2, Z 3.5 mm3, 15.5 MPa under the hand, allow 39, SF 2.5
   ok    section crank-4 at s 8.94 (pin of leg 7 at its groove (neck r 1.65)): 8.5 mm2, Z 3.5 mm3, 15.5 MPa under the hand, allow 39, SF 2.5
   ok    FEA leg-0 (tube -> rod -> arm junction (leg 0, mirror leg 4)): 4.2 MPa max principal at s 12.8 under 10 N across the axis, allow 37 (cos 0.35 to the print's up), SF 8.7; 6075 nodes, 8 s
-  ok    FEA leg-1 (tube -> rod -> arm junction (leg 1, mirror leg 5)): 5.9 MPa max principal at s 3.7 under 10 N across the axis, allow 35 (cos 0.46 to the print's up), SF 5.9; 5849 nodes, 6 s
-  ok    FEA leg-2 (tube -> rod -> arm junction (leg 2, mirror leg 6)): 5.9 MPa max principal at s 3.9 under 10 N across the axis, allow 38 (cos 0.22 to the print's up), SF 6.5; 5986 nodes, 6 s
+  ok    FEA leg-1 (tube -> rod -> arm junction (leg 1, mirror leg 5)): 5.9 MPa max principal at s 3.7 under 10 N across the axis, allow 35 (cos 0.46 to the print's up), SF 5.9; 5849 nodes, 7 s
+  ok    FEA leg-2 (tube -> rod -> arm junction (leg 2, mirror leg 6)): 5.9 MPa max principal at s 3.9 under 10 N across the axis, allow 38 (cos 0.22 to the print's up), SF 6.5; 5986 nodes, 7 s
   ok    FEA leg-3 (tube -> rod -> arm junction (leg 3, mirror leg 7)): 7.1 MPa max principal at s 3.3 under 10 N across the axis, allow 35 (cos 0.45 to the print's up), SF 4.9; 6071 nodes, 7 s
 
 == 21 walk: MuJoCo, a few seconds on a table (inputs computed: `sim/walk.py`)
   inputs: robot 279 g (computed from the sliced plates and datasheets, not measured), foot friction 0.35 (spec WALK["friction"], not measured), motor stall 62 N mm and 100 rpm free (its sellers' figures), printed train 70% efficient (literature)
-  ok    walk: 32.5 mm/s forward (computed), 25.5 mm per crank turn at 76 rpm; the legs' quasi-static stride 28.4 mm/turn, reference 16.1 mm/turn; sideways drift 1.7 mm over 3.8 turns
+  ok    walk: 32.5 mm/s forward (computed), 25.5 mm per crank turn at 76 rpm; the legs' quasi-static stride 28.4 mm/turn, reference 16.1 mm/turn; sideways drift 1.6 mm over 3.8 turns
   ok    walk: does not tip: largest body tilt 1.2° while walking (1.2° overall)
   ok    walk: motor torque margin 2.89 (computed): motor stall 62 N mm over a peak of 15.1 N mm (mean 7.7) near crank pose 10.3, / 70% train efficiency = 21.5; slowest 76 of 100 rpm
   ok    walk: only the feet touch the table
-  ok    walk: no part touches another between the sweep's poses (hulls over one crank turn every 1°, 5507 hull hits, settled on the meshes in 52 queries, 25 s)
-  sim 4.0 s simulated in 12 s; pin-to-leg error 0.015 mm (the joints' softness)
+  ok    walk: no part touches another between the sweep's poses (hulls over one crank turn every 1°, 5501 hull hits, settled on the meshes in 52 queries, 30 s)
+  sim 4.0 s simulated in 13 s; pin-to-leg error 0.015 mm (the joints' softness)
 
 == 22 scenarios: behaviour in MuJoCo, held by contact only (`sim/scenarios.py`)
   ok    legs guided while walking: leg-0 tilts 8.3° on its crank pin (its bore leaves 12.0° free)
   ok    legs guided while walking: leg-1 tilts 5.9° on its crank pin (its bore leaves 11.0° free)
   ok    legs guided while walking: leg-2 tilts 5.9° on its crank pin (its bore leaves 11.0° free)
   ok    legs guided while walking: leg-3 tilts 8.4° on its crank pin (its bore leaves 13.5° free)
-  ok    legs guided while walking: leg-4 tilts 8.1° on its crank pin (its bore leaves 12.0° free)
+  ok    legs guided while walking: leg-4 tilts 8.2° on its crank pin (its bore leaves 12.0° free)
   ok    legs guided while walking: leg-5 tilts 5.7° on its crank pin (its bore leaves 11.0° free)
   ok    legs guided while walking: leg-6 tilts 5.7° on its crank pin (its bore leaves 11.0° free)
   ok    legs guided while walking: leg-7 tilts 8.5° on its crank pin (its bore leaves 13.5° free)
@@ -968,14 +969,14 @@ cad_verify: PASS (0 failures, 96 warnings)
   ok    corner legs as built: leg-0's line leaves its pivot by 1.3° walking (limit 10°) (legs 0 and 3 held by their post, the body and the base together)
   ok    corner legs as built: leg-3's line leaves its pivot by 1.7° walking (limit 10°) (legs 0 and 3 held by their post, the body and the base together)
   body on the base, upside down: body × base fastened as designed (0.14 mm of designed interference: body rim seated on the base ledge; snap hooks under the front ribs (fits.PRESS, coupon c1)): rigid here, its grip is its coupon's (why_print thread or fit)
-  body on the base, upside down: body × front-screw-0 fastened as designed (0.18 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
-  body on the base, upside down: body × front-screw-1 fastened as designed (0.20 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
+  body on the base, upside down: body × front-screw-0 fastened as designed (0.17 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
+  body on the base, upside down: body × front-screw-1 fastened as designed (0.18 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
   ok    body on the base, upside down: body stays within 0.00 mm / 0.0° under gravity [0, 0, 1]; seated 0.00 mm from design (fastened by front-screw-1's designed interference) (pins, hooks and front screws keep it on (c14, c15))
   body on the base, pushed 10 N at the front: body × base fastened as designed (0.14 mm of designed interference: body rim seated on the base ledge; snap hooks under the front ribs (fits.PRESS, coupon c1)): rigid here, its grip is its coupon's (why_print thread or fit)
-  body on the base, pushed 10 N at the front: body × front-screw-0 fastened as designed (0.18 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
-  body on the base, pushed 10 N at the front: body × front-screw-1 fastened as designed (0.20 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
+  body on the base, pushed 10 N at the front: body × front-screw-0 fastened as designed (0.17 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
+  body on the base, pushed 10 N at the front: body × front-screw-1 fastened as designed (0.18 mm of designed interference: self-tapping thread in the foot's Ø2.8 pilot (m3.PILOT_R)): rigid here, its grip is its coupon's (why_print thread or fit)
   ok    body on the base, pushed 10 N at the front: body stays within 0.15 mm / 0.1° under 10 N on body; seated 0.00 mm from design (fastened by front-screw-1's designed interference) (c15 test 7: the seam shifts 0.1 or less under 10 N)
-  legs guided while walking: 458 s; contacts within 0.20 mm, 4544 contact pairs; largest contact forces leg-2 × leg-post-2 5.1 N, leg-6 × leg-post-6 5.0 N, leg-1 × leg-post-1 3.8 N
-  corner legs as built: 512 s; contacts within 0.18 mm, 24359 contact pairs; largest contact forces leg-3 × leg-post-3 4.2 N, floor × leg-2 3.1 N, floor × leg-4 2.8 N
-  body on the base, upside down: 18 s; contacts within 0.10 mm, 3039 contact pairs
-  body on the base, pushed 10 N at the front: 18 s; contacts within 0.10 mm, 3039 contact pairs
+  legs guided while walking: 498 s; contacts within 0.20 mm, 4544 contact pairs; largest contact forces leg-2 × leg-post-2 5.1 N, leg-6 × leg-post-6 4.8 N, leg-1 × leg-post-1 3.8 N
+  corner legs as built: 511 s; contacts within 0.18 mm, 24150 contact pairs; largest contact forces leg-3 × leg-post-3 4.4 N, floor × leg-2 3.1 N, floor × leg-4 2.5 N
+  body on the base, upside down: 18 s; contacts within 0.11 mm, 3069 contact pairs
+  body on the base, pushed 10 N at the front: 18 s; contacts within 0.11 mm, 3069 contact pairs

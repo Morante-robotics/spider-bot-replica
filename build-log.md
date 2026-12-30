@@ -83,6 +83,7 @@ The robot's story in five parts, then what is left to do and a glossary.
    - [Process: the project moves to robotics-harness v0.5.0](build-log/5-final-assembly.md#process-the-project-moves-to-robotics-harness-v050) · 2026-12-20 · ✅ same numbers; stale STLs by content
    - [Process: the project moves to robotics-harness v0.6.0](build-log/5-final-assembly.md#process-the-project-moves-to-robotics-harness-v060) · 2026-12-21 · ✅ behaviour simulated; leg 3 judged at the first walk
    - [Process: the project moves to robotics-harness v0.7.1](build-log/5-final-assembly.md#process-the-project-moves-to-robotics-harness-v071) · 2026-12-21 · ✅ full verify passes (designed screw and rim overlaps fastened)
+   - [The jam, the new drive train and the whole robot closed](build-log/5-final-assembly.md#the-jam-the-new-drive-train-and-the-whole-robot-closed) · 2026-12-30 · 🔄 walks without its body; closed, it stops on the floor
 6. **[Open items](#open-items)**: everything still to do.
 7. **[Glossary](#glossary)**: the terms used in the entries.
 
@@ -100,12 +101,14 @@ printed and assembled ([Final assembly](build-log/5-final-assembly.md)); the fir
 
 | Pending | Came up in | Phase |
 |---|---|---|
-| Robot batch 2: the new body and base (joint A + C, leg guide), 8 posts, legs 0–7 and the chamfered gear train (check 19); re-slice the plates, then measure `FIRST_LAYER` | [c15 and g5](build-log/5-final-assembly.md#coupons-c15-and-g5-the-joint-front-and-the-leg-guide) | 5 |
 | Counterbores on the bed side came out filled with support in c5; the base's keel counterbores are open (screws bit). Pilots Ø2.8 hold for the 2 keel screws; the other screw seats are not reported | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
-| Write the entry of the new gear train: the jam is gone (greased, the whole robot walks without stopping, 2026-12-29), with the motor clamp, the stronger caps, the cell holder and its lid. To write when the robot is closed, with its eyes | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
-| Judge the play of legs 3 and 7 at the first walk: `rh sim` gives 10.2° and 10.3° about their crank pins against a 10° limit (accepted until then) | [Process](build-log/5-final-assembly.md#process-the-project-moves-to-robotics-harness-v060) | 5 |
-| Film the robot walking and compare its speed with check 21 (42.9 mm/s) | [Process](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) | 5 |
-| Coupons for the strength WARNs: legs 2, 3, 6, 7 and the body fingers bending across the layers, the cell-lid lips | [Process](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) | 5 |
+| Measure the first layer's flare on a printed part (`fits.FIRST_LAYER`, still assumed) | [c15 and g5](build-log/5-final-assembly.md#coupons-c15-and-g5-the-joint-front-and-the-leg-guide) | 5 |
+| Make it walk 1 m on the floor, closed and complete (closes phase 5) | [New train](build-log/5-final-assembly.md#the-jam-the-new-drive-train-and-the-whole-robot-closed) | 5 |
+| Cells: try SR44W / 357; if they fall short, 3 AAA inside in place of the LR44 holder, then a printable holder for them | [New train](build-log/5-final-assembly.md#the-jam-the-new-drive-train-and-the-whole-robot-closed) | 5 |
+| Switch: the wider outer opening is on the red plate, not printed yet; on the next body, try it with a finger, and see that the bridge over its pocket has not sagged and the glued switch does not creep inwards | [New train](build-log/5-final-assembly.md#the-jam-the-new-drive-train-and-the-whole-robot-closed) | 5 |
+| Judge the play of legs 3 and 7 at the first walk of the closed robot: `rh sim` gives 10.2° and 10.3° about their crank pins against a 10° limit (accepted until then) | [Process](build-log/5-final-assembly.md#process-the-project-moves-to-robotics-harness-v060) | 5 |
+| Measure the walking speed on the floor and compare it with check 21 (32.5 mm/s with the new train) | [Process](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) | 5 |
+| Coupons for the strength WARNs: legs 2, 3, 6, 7 and the body fingers bending across the layers | [Process](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) | 5 |
 | Body: the curved top panels and the chin grille, if Morante wants them later (a build takes 60–80 s) | [Meshes become parameters](build-log/4-looks-first.md#meshes-become-parameters) | 3 |
 | Calibrate X-Y hole and contour compensation and save the standard settings as a Bambu Studio preset | [Standard settings](print/README.md#standard-settings) | 2 |
 | Measure battery life | [Motor, battery holder…](build-log/2-carcass.md#motor-battery-holder-and-print-scale) | 4 |
@@ -162,5 +165,8 @@ Terms used in the entries, in the order they first appear, with a link to that e
 | **First-layer flare** | The first printed layers come out wider than the model, so faces and journals on the bed side bind until sanded or chamfered. | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) |
 | **Seat** | A flat face of one part that rests on a flat face of another, so the pair cannot rock. | [Robot batch 1b](build-log/5-final-assembly.md#robot-batch-1b-body-and-legs-on-the-base) |
 | **Leg post** | A printed post, screwed from below into the base, that a leg slides on so it cannot spin about its crank pin. | [Robot batch 1b](build-log/5-final-assembly.md#robot-batch-1b-body-and-legs-on-the-base) |
+| **LR44 (AG13)** | A 1.5 V alkaline button cell; the robot's six give 3 V. | [New train](build-log/5-final-assembly.md#the-jam-the-new-drive-train-and-the-whole-robot-closed) |
+| **Helical gear** | A gear with slanted teeth: they engage gradually, one after another. | [New train](build-log/5-final-assembly.md#the-jam-the-new-drive-train-and-the-whole-robot-closed) |
+| **SR44W (357)** | A 1.55 V silver-oxide button cell of the LR44's size, made for higher current. | [New train](build-log/5-final-assembly.md#the-jam-the-new-drive-train-and-the-whole-robot-closed) |
 
 [↑ Contents](#contents)

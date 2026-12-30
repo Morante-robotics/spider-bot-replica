@@ -9,7 +9,7 @@ Each step follows the public [assembly manual](https://morante-robotics.github.i
 which is made again with every design change, and the [3D viewer](https://morante-robotics.github.io/spider-bot-replica/)
 shows the robot as it stands. The first robot plates (base, mechanism and leg 0) printed and went together, but the gear
 train only turned after its bed-side faces were sanded by hand: the first layer prints wider than the model. Leg 0 snaps
-on and the N20 motor turns the train. The body and legs printed next did not hold: the body rocks on the base, the LED has no opening and the legs spin about their crank pins ([batch 1b](#robot-batch-1b-body-and-legs-on-the-base)). The joint and the leg guide were redesigned and tested on coupon c14, whose front was too weak ([c14](#coupon-c14-the-body-base-joint)); the fix, thicker hooks and two M3 screws, was modelled and, with the leg guide, passed all 15 tests of its coupons ([c15 and g5](#coupons-c15-and-g5-the-joint-front-and-the-leg-guide)). On 2026-12-18 the design checks were extended with strength and walking simulations ([Process](#process-lessons-from-a-physics-verified-robot)). On 2026-12-20 the project moved to robotics-harness v0.4.0 with the same check numbers, and coupon c14 was retired ([harness move](#process-the-project-moves-to-robotics-harness-v040)); the same day it moved on to v0.5.0 with the same numbers ([v0.5.0](#process-the-project-moves-to-robotics-harness-v050)). On 2026-12-21 it moved to v0.6.0, whose `rh sim` check shows the body seated and leg 3 at 10.2° ([v0.6.0](#process-the-project-moves-to-robotics-harness-v060)).
+on and the N20 motor turns the train. The body and legs printed next did not hold: the body rocks on the base, the LED has no opening and the legs spin about their crank pins ([batch 1b](#robot-batch-1b-body-and-legs-on-the-base)). The joint and the leg guide were redesigned and tested on coupon c14, whose front was too weak ([c14](#coupon-c14-the-body-base-joint)); the fix, thicker hooks and two M3 screws, was modelled and, with the leg guide, passed all 15 tests of its coupons ([c15 and g5](#coupons-c15-and-g5-the-joint-front-and-the-leg-guide)). On 2026-12-18 the design checks were extended with strength and walking simulations ([Process](#process-lessons-from-a-physics-verified-robot)). On 2026-12-20 the project moved to robotics-harness v0.4.0 with the same check numbers, and coupon c14 was retired ([harness move](#process-the-project-moves-to-robotics-harness-v040)); the same day it moved on to v0.5.0 with the same numbers ([v0.5.0](#process-the-project-moves-to-robotics-harness-v050)). On 2026-12-21 it moved to v0.6.0, whose `rh sim` check shows the body seated and leg 3 at 10.2° ([v0.6.0](#process-the-project-moves-to-robotics-harness-v060)), and to v0.7.1 so that the full check passes ([v0.7.1](#process-the-project-moves-to-robotics-harness-v071)). The whole robot then jammed: the gear train was redesigned, greased, and the robot walked without its body. Closed and complete (2026-12-30), its legs turn in the air but it stops on the floor on its six button cells; stronger cells are next ([the new train](#the-jam-the-new-drive-train-and-the-whole-robot-closed)).
 
 ### Robot batch 1: the train jams until it is sanded
 
@@ -455,5 +455,143 @@ A 10° turn is about 16 mm at the foot.
   those fits hold. Whether they hold depends on the print: coupons c1 and c15 answered that, and the robot will.
 - The body numbers in the [v0.6.0 entry](#process-the-project-moves-to-robotics-harness-v060) (seated 0.23 mm, moves
   0.14 mm) came from that preload; this entry replaces them.
+
+[↑ Contents](../build-log.md#contents)
+
+### The jam, the new drive train and the whole robot closed
+
+**Phase 5 · Final build · 2026-12-30** · Status: 🔄 closed and complete; the legs turn in the air, on the floor it stops
+
+> **In short.** With the whole mechanism in, the robot moved in jerks or not at all. A new motor clamp did not cure it;
+> tests on the bench put the jam in the gear train, which was redesigned: the motor straight onto the train, bigger
+> slanted teeth. Greased, it turns without a jam and the robot walked straight without its body. Closed and complete,
+> on its six LR44 cells the legs turn in the air, but **on the floor it stops and the red eyes go out**.
+
+**Words used here.** LR44 (also sold as AG13) is a 1.5 V button cell; the robot carries six, giving 3 V. The crank speed
+is how fast the legs cycle, counted in turns per minute (rpm) on video. AAA cells were used outside the robot, on leads,
+as a firmer supply for tests.
+
+#### Steps
+
+1. **Motor clamp (2026-12-24).** The N20 motor tilted in its U-shaped seat; held straight with a finger it ran well. One
+   part was redesigned to wrap the motor, with the same screw. With it, and three AAA cells outside (4.5 V), the robot
+   still jerked and jammed.
+2. **A second cell holder, never printed (2026-12-27).** The six cells gave 2.4 to 2.7 V and did not move the legs, so a
+   holder for nine was modelled. It waited for the jam and was dropped with the new train.
+3. **Jam tests (2026-12-28).** At 3 V outside, the motor saw 2.5 to 3.0 V while it jerked, worst in one stretch of each
+   turn: friction, not the supply. A loose clamp changed nothing. Without four of the leg posts the legs caught each
+   other, so those two tests said nothing. By hand, motor out, one stretch blocked. With the train jammed every leg moved
+   freely and the cranks were hard to turn: **the jam was in the train**. The simulation had
+   blamed the legs on their posts; that was an error of the simulator, fixed since (robotics-harness 0.10.0).
+4. **The cause in the design.** A crank gear and an idler wedge when their axes come 0.4 mm closer, which is as much as
+   their own play allows. Both had 10 teeth, so the same pair met every turn. The cranks printed lying down, with support
+   on their teeth.
+5. **New train.** The double gear is gone: a pinion on the motor drives the second idler directly (Fig. 1). Cranks have 10
+   teeth, the three idlers 9, the pinion 8, all slanted (helical) at 40° and larger (module 1.4, the usual measure of
+   tooth size). Each crank and its gear are two parts, so the teeth print upright without support. Motor, holder and
+   pinion go in as one unit. In the simulator at 3 V the old train stopped within 0.3 turns, the new one made 10 turns
+   each way.
+
+<img src="../cad/train/images/plan-exploded.png" alt="Exploded view of the new train: spine, cranks and their gears, idlers, screws, caps, and motor, holder and pinion as one unit">
+
+*Fig. 1 · The new train, numbered in assembly order. The motor's pinion (blue) meshes with an idler (green); there is no
+double gear. The caps are drawn as planned, before their ears were thickened.*
+
+<table>
+<tr>
+<td width="50%"><img src="images/train-crank-rub.jpg" width="400" alt="Close-up of the old train: axle screw heads next to the leg roots"></td>
+<td width="50%"><img src="images/front-cap-broken-ear.jpg" width="400" alt="Front cap of the new train with one ear broken off at its root, still on its screw"></td>
+</tr>
+<tr>
+<td><em>Fig. 2a · The hand test on the old train: a crank seemed to rub near the axle screws. After looking closer, the
+screws were ruled out and the gears taken as the cause.</em></td>
+<td><em>Fig. 2b · New train: the front cap's ear broke straight across a layer at its root and hangs on its screw.</em></td>
+</tr>
+<tr>
+<td width="50%"><img src="images/old-cell-holder.jpg" width="400" alt="Old cell holder with six LR44 cells, springs and soldered strips"></td>
+<td width="50%"></td>
+</tr>
+<tr>
+<td><em>Fig. 2c · The old holder used on the bench: six LR44 in three columns of two. The springs had to be trimmed and
+the cells pushed in with a lever.</em></td>
+<td></td>
+</tr>
+</table>
+
+6. **On the bench (2026-12-29).** The new train turned without a jam. Dry, it braked the motor hard; greased with
+   petroleum jelly it turned much faster, on the same cells and the old holder:
+
+   | Six LR44, no legs | Crank speed |
+   |---|---|
+   | Motor alone, out of the train (motor speed) | 87 rpm |
+   | Train dry (motor at 48 rpm) | 38 rpm |
+   | Train greased, one way / the other | 62 / 58 rpm |
+   | Train dry, three AAA outside (4.5 V) | 86 rpm |
+
+7. **Three fixes in the design.** The broken ear: both caps got thicker ears, wider at the root, with a lead-in for the
+   screw tip. The pinion was very hard to press onto the motor shaft: its bore is now 3.3 mm with a short 3.2 mm land.
+   The cell holder's tab was made thicker, its room for the springs 2.8 mm, and its lid now closes with two legs that
+   run along the print layers (the old thin lips broke twice). Lid ends are opened by pulling them outward, never up. The new caps, holder
+   and lid were printed and fitted; the pinion already on the motor stayed.
+8. **The robot without its body (2026-12-29),** greased, with the new holder and lid: it walks straight and does not stop.
+   One column of cells first made no contact; repaired, the six gave about 2.8 V in the holder.
+
+   | Whole robot, no body | Crank speed |
+   |---|---|
+   | Three AAA outside (4.5 V, not the same voltage as the cells) | 79 rpm, steady |
+   | Six LR44, one column without contact | 28 to 29 rpm, hardly advances |
+   | Six LR44, contact repaired | 38 falling to 32 rpm in 17 s |
+
+9. **Closed (2026-12-30):** electronics, eyes and body on.
+
+#### Result
+
+<table>
+<tr>
+<td width="50%"><img src="images/train-greased.gif" width="320" alt="The greased new train turning on the bench"></td>
+<td width="50%"><img src="images/walk-open-3aaa.gif" width="420" alt="Robot without body walking on an external AAA holder"></td>
+</tr>
+<tr>
+<td><em>Fig. 3a · The new train greased, on six LR44, no legs.</em></td>
+<td><em>Fig. 3b · Without the body, walking on three AAA outside (4.5 V).</em></td>
+</tr>
+<tr>
+<td width="50%"><img src="images/walk-open-lr44.gif" width="340" alt="Robot without body walking on its own six LR44 cells"></td>
+<td width="50%"><img src="images/closed-in-air.gif" width="320" alt="Closed robot held in the hand, legs turning and red eyes lit"></td>
+</tr>
+<tr>
+<td><em>Fig. 3c · Without the body, walking on its own six LR44.</em></td>
+<td><em>Fig. 3d · Closed, held in the hand: the legs turn and the eyes light.</em></td>
+</tr>
+<tr>
+<td width="50%"><img src="images/closed-on-floor.gif" width="320" alt="Closed robot on the floor: it stops and its eyes go out"></td>
+<td width="50%"></td>
+</tr>
+<tr>
+<td><em>Fig. 3e · Closed, on the floor. The eyes are lit while it is lifted; set down, the legs move for a moment, then it
+stops and the eyes are out.</em></td>
+<td></td>
+</tr>
+</table>
+
+| Expected | Got |
+|---|---|
+| The legs turn without jamming | yes, in the air and, without the body, on the floor |
+| It walks closed and complete | **no: on the floor it stops and the eyes go out** |
+| It walks 1 m (the goal of phase 5) | not reached: phase 5 stays open |
+
+The eyes going out shows that the cells' voltage sags under load. That this is the only cause is not proved: the motor's
+current has not been measured.
+
+The switch could also hardly be reached from outside: the pocket inside holds it well, but the opening in the body had to
+be scraped wider by hand. For the next print the opening is 6.6 mm wide at the switch and flares to between 12 and 16 mm at the
+skin, so a finger reaches the lever from either side; the pocket stays the same. The check only tried a finger from inside, so it
+had passed: now it also tries one from outside, and the old body fails it. Not printed yet.
+
+#### Decisions
+
+- **New drive train** in place of the double gear, and grease on it (petroleum jelly).
+- **Cells next:** SR44W (also sold as 357) in the same holder, a silver-oxide cell of the same size made for higher
+  current. If they fall short, three AAA cells inside the body in place of the LR44 holder.
 
 [↑ Contents](../build-log.md#contents)

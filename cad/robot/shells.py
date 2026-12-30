@@ -539,7 +539,13 @@ LED_STOP_Y = LED_H - LED_FL_H - LED_STICK - F.LOCATOR.side    # seat tube's back
 LED_FLOOR_R = LED_FL_D / 2 + F.TURN.side     # hole in the bore floor: the flange goes through from inside
 LED_R = led5.R                                  # 5 mm LED (datasheet: Ø5 body, flange Ø5.8 x 1): the bore is LED_R + TURN a side, the floor's back face stops the flange
 SW_THROW = ss12d00.THROW                               # SS12D00 lever travel between positions: 1.5 mm (the usual SS12D00 pitch; hardware.md gives no figure)
-SW_SLOT_Y = 12.0 * FE.K                             # lever slot length along y (through the back wall)
+# the switch worked from outside (Morante 2026-12-30: the 3.3 x 1.8 slot had to be scraped): a finger or nail beside the lever
+SW_OPEN_W = 6.6                              # clear opening width at the switch's face: a ledge 1.0 a side stops its body
+SW_OPEN_TOP = 1.3                            # its top edge over the lever's axis (the top ledge overlaps the switch's body by 0.5); at the bottom it runs down to the pocket floor, where the switch rests
+SW_LAND = 0.72                               # straight depth past the pocket face before the flare, = the ledge's thickness at the opening; over 0.72 the flare meets the nail (power_verify._nail)
+SW_FLARE = 75.0                              # flare, degrees from the lever's axis; 45 gave only 8.6 x 4.6 at the skin (0.4-2 mm of wall here). Roof down: 75 from the bed, no support
+SW_MOUTH = (16.0, 12.0)                      # (x, z) the flare stops growing at; straight outwards from there
+SW_TRIM = 0.1                                # over the switch body's underside: the ledges' lower ends, 0.25-0.4 thick, are cut away up to here
 SW_KEEP_REACH = 0.0                          # keeper ribs/top bar reach this far behind the switch's back face (the switch sits embedded in the wall: they end on that face, inside the skin)
 W_KEEP = F.WALL_MIN                                 # keeper wall (loaded, rules 3.2)
 def led_apex_y():
@@ -564,7 +570,7 @@ def body_static():
     cells and switch (their bounding boxes + LOCATOR) and the strip under the holder (one cut)."""
     import power as PW
     key = (_file_key("cad/body/build.py", "cad/eyes/build.py", "cad/robot/power.py"), S, srch(body_static, pocket_keepout, body_skin, eye_cups, snap_geometry, finger_root, front_panel, led_pos, to_robot),
-           PKT, SNX, SNW, SNT, SNZ, RIBD, SNG, PANEL_T, PANEL_XW, PANEL_M, PANEL_RAY, PANEL_BASE_TOP, PANEL_GAP, LEDB0, LEDB1, LED_R, LED_FLOOR_R, LED_STOP_Y, LED_SEAT_R, LED_HOLE_R, SW_THROW, SW_SLOT_Y, SW_KEEP_REACH, W_KEEP, STRIP_X, STRIP_X2, STRIP_Y0, STRIP_Y1, STRIP_Z0, STRIP_Z1, STRIP_Z2)
+           PKT, SNX, SNW, SNT, SNZ, RIBD, SNG, PANEL_T, PANEL_XW, PANEL_M, PANEL_RAY, PANEL_BASE_TOP, PANEL_GAP, LEDB0, LEDB1, LED_R, LED_FLOOR_R, LED_STOP_Y, LED_SEAT_R, LED_HOLE_R, SW_THROW, SW_OPEN_W, SW_OPEN_TOP, SW_LAND, SW_FLARE, SW_MOUTH, SW_TRIM, SW_KEEP_REACH, W_KEEP, STRIP_X, STRIP_X2, STRIP_Y0, STRIP_Y1, STRIP_Z0, STRIP_Z1, STRIP_Z2)
     p = os.path.join(CACHE, f"body_static_{khash(key)}.brep")
     if os.path.exists(p) and os.path.exists(p + ".npz"):
         import trimesh
@@ -584,8 +590,17 @@ def body_static():
     cuts = [Pos(0, ty - 1.0, z0 - 0.5) * Box(2 * hx + 1.0, dp + 1.0, z1 - z0 + 1.0, align=(Align.CENTER, Align.MIN, Align.MIN)), pocket_keepout()]
     for sx in (-1, 1):
         x, y, z = led_pos(sx); cuts.append(cylA((x, y - LEDB0, z), LED_FLOOR_R, LEDB1 + LEDB0))
-    cuts.append(Pos(-(lx / 2 + SW_THROW / 2 + st), y1 - 0.5, zs - lz / 2 - st) * Box(lx + SW_THROW + 2 * st, SW_SLOT_Y, lz + 2 * st, align=MIN))
     r = F.LOCATOR.side
+    # lever opening: straight land at the switch's face, then the flare out through the skin
+    ya = y1 + r + SW_LAND; yb = ya + (SW_MOUTH[0] - SW_OPEN_W) / 2 / np.tan(np.radians(SW_FLARE))
+    z0 = zs - bz / 2 - r; z1 = zs + SW_OPEN_TOP                      # pocket floor to the top ledge
+    rect = lambda y, w, lo, hi: Wire.make_polygon([(-w / 2, y, lo), (w / 2, y, lo), (w / 2, y, hi), (-w / 2, y, hi)], close=True)
+    cuts.append(Pos(-SW_OPEN_W / 2, y1 - 0.5, z0) * Box(SW_OPEN_W, ya - y1 + 0.5, z1 - z0, align=MIN))
+    cuts.append(Solid.make_loft([rect(ya, SW_OPEN_W, z0, z1), rect(yb, SW_MOUTH[0], zs - SW_MOUTH[1] / 2, zs + SW_MOUTH[1] / 2)], True))
+    cuts.append(Pos(-SW_MOUTH[0] / 2, yb, zs - SW_MOUTH[1] / 2) * Box(SW_MOUTH[0], 4.0, SW_MOUTH[1], align=MIN))
+    # the side ledges' lower ends (the skin leans in at the bottom): the pocket floor runs out to the skin there
+    cuts.append(Pos(-(bx / 2 + r), y1, zs - bz / 2 - r) * Box(bx + 2 * r, 3.0, r + SW_TRIM, align=MIN))
+    cuts.append(Pos(-(bx / 2 + r), y1 + r, z0 - 1.0) * Box(bx + 2 * r, 3.0, 1.01, align=MIN))      # and ends square there, about 0.5 tall: it ran out to a feather edge (review 2026-12-30)
     # switch pocket opened 2.5 forward into the cavity: the leaning back wall left a wedge in front of it (z 29.6-31.2)
     # that blocked the switch 0.25 out and met the fingertip (verify 2026-11-27)
     cuts.append(Pos(-(bx / 2 + r), y1 - by - r - 2.5, zs - bz / 2 - r) * Box(bx + 2 * r, 2.5, bz + 2 * r, align=MIN))

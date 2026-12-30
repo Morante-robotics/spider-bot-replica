@@ -35,10 +35,10 @@
  "cad/robot/layout.py": "63d1b6020b7b8db014a0a226741bfa502951e42c746343eb32ed400f49ca645b",
  "cad/robot/legguide.py": "39c151e97c48c1151443a8b7578fb037298146516ea3f9a7be2d4adb2096d847",
  "cad/robot/power.py": "a568d262af6ceca9c3a816a310aa07422fb2b1226a803fd08f18858784b40a3e",
- "cad/robot/power_verify.py": "9fdcc936f528da22b2fb3352a8d27d62c64905e6c33a2140eabde532f65ca63b",
- "cad/robot/shells.py": "2de90808432f14063bcc3b270ed1ecbf4e57244f0188e6ff4dc25c78f341836d",
+ "cad/robot/power_verify.py": "010bc266cb4e6c8bb47c3bab5c9787309f70b6b97846cb00b4d969d2de09f68a",
+ "cad/robot/shells.py": "0342cb570606c701cee2e1e337a4a5e12afa85d4722ad3cb19fd7e9d4a77cee1",
  "cad/robot/spec.json": "e52bf2f5b22b6f2f4b6e8ce186b71d4ad95bf6e4e8c11520709b124593ab26fb",
- "cad/robot/verify.py": "4cd6f1709583c44563cccd6b00f20eee58751ed8bff883d36702ad7a4ed953c6",
+ "cad/robot/verify.py": "a2aee144ca95a22063c326cc8a1ba0b45466e7709556759c1caeac7b1ca93820",
  "cad/robot/views.py": "9a02be4c35237c2cad79e1ba6c1c537067fd65e2931155ba9f4841ba61eae3ea",
  "cad/train/build.py": "a918cbe89a8a3ebd5dbcf997027ffe7fc33194eb070a910f7a02b2b024de63b4",
  "cad/train/layout3d.py": "00ddec407a3d31463f15008f470a6728227c36bd991723bc8de9e80568a7e329",
@@ -47,7 +47,7 @@
  "cad/train/verify.py": "d30c6a0b30db4af9cbf61946e0a3f7f7e5a6022c7acb3406279d180347cbe688",
  "kits/assembly-manual/notes.json": "300ae4f02f9c70f49e82b3267bfa5d564432c86b147180943cb0079bc0fd89db",
  "print/robot/robot-blue.3mf": "9250f06aa6f0f9a3893d390f7ec85d3917b05cd7bf6f0219271dc684db47e23a",
- "print/robot/robot-red-1.3mf": "c2c6dff6cd04fd9e4f981d0c1cb47f5a71de1d9e153ea59ef8eae72219605f93",
+ "print/robot/robot-red-1.3mf": "f9ac99e4d9a02fb84759f2d1400f9e86967d248479a4c29235fa9cb2eb399cb8",
  "print/robot/robot-red-2.3mf": "766eaf8015da9bd515e612c1af08e3e894824eda5f9990e841876210be03b5b2",
  "print/robot/robot-yellow.3mf": "1fb76ab5fbde3debf0bdb430a18ec669c8b570ae16f21fe8d3f16b6e0e8dff7a"
 }
