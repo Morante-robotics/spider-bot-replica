@@ -9,7 +9,6 @@ padding:6px 10px;font-weight:bold}li{margin:.25em 0}</style>
 <h1>Spider-Bot Replica: assembly manual</h1>
 <h2>1 · What you build</h2>
 <p>A walking spider robot, 225 mm across. One small motor turns four cranks, and the cranks move eight legs. Two red or yellow lights are its eyes.</p>
-<p>Looks based on «Spidey-Bot» by jenscolt (credit and licence in the appendix).</p>
 <img src="robot.png" alt="the finished robot" loading="lazy">
 <h2>2 · What to print</h2>
 <div class="step"><p><b>robot-blue.3mf</b></p>
@@ -29,63 +28,63 @@ padding:6px 10px;font-weight:bold}li{margin:.25em 0}</style>
 </div>
 <div class="step"><p><b>robot-yellow.3mf</b></p>
 <img src="plates/robot-yellow.png" alt="plate robot-yellow" loading="lazy">
-<p>Yellow: gears, frame, motor sleeve, cell holder and lid (26 parts). The front row is a spare set of gears with a groove on each: bag it apart. Watch the first layers: the cell holder touches the bed only on a 4 × 4 mm peg, the rest stands on support.</p>
-<p>39.5 g · 2 h 19</p>
+<p>Yellow: gears, frame, motor sleeve, cell holder and lid (18 parts). Watch the first layers: the cell holder touches the bed only on a 4 × 4 mm peg, the rest stands on support.</p>
+<p>34.1 g · 1 h 52</p>
 </div>
 <h2>3 · What to have on the table</h2>
 <p><b>Hardware</b> (where to buy each: <a href='https://github.com/Morante-robotics/spider-bot-replica/blob/main/hardware.md'>hardware.md</a>)</p><table><tr><td>9 ×</td><td>M3×10 button head screw (ISO 7380)</td></tr><tr><td>5 ×</td><td>M3×6 button head screw (ISO 7380)</td></tr><tr><td>1 ×</td><td>N20 gear motor, 3 V, 100 rpm, metal gearbox, Ø3 D-shaft</td></tr><tr><td>2 ×</td><td>M3×16 button head screw (ISO 7380)</td></tr><tr><td>2 ×</td><td>M3×5 socket head screw (ISO 4762)</td></tr><tr><td>6 ×</td><td>AG13 / LR44 cell</td></tr><tr><td>3 ×</td><td>conical spring 7 mm</td></tr><tr><td>2 ×</td><td>nickel strip 0.3 × 5 × 37 mm</td></tr><tr><td>1 ×</td><td>slide switch SS12D00 (SPDT, 3 mm lever)</td></tr><tr><td>2 ×</td><td>5 mm LED</td></tr><tr><td>2 ×</td><td>resistor 100–220 Ω, ¼ W</td></tr><tr><td>1 ×</td><td>JST-XH 3-pin pair with leads</td></tr><tr><td></td><td>thin wire, and heat-shrink tube or insulating tape</td></tr><tr><td></td><td>petroleum jelly (Vaseline), as grease</td></tr></table>
 <ul><li>Do not use a longer screw than the list says.</li><li>Button cells are AG13 (also sold as LR44). Lights: red or yellow only (blue ones stay dark on 3 V). Resistors: 100 to 220 Ω.</li></ul>
-<p><b>Tools:</b> hex keys 1.5, 2 and 2.5 mm, craft knife and pliers, tweezers and a toothpick, soldering iron, solder, wire stripper, multimeter, 2 AAA cells in a holder (only for tests), a drop of glue</p>
+<p><b>Tools:</b> hex keys 1.5, 2 and 2.5 mm, craft knife and pliers, tweezers and a toothpick, soldering iron, solder, wire stripper, multimeter, a drop of glue</p>
 <h2>4 · How to read a step</h2>
-<ul><li>Do the steps in order. In each picture the coloured part is the new one. Grey parts are already there.</li><li>The green arrow is its way in. The green shape is where it ends.</li><li>Faded parts are only faded so you can see behind them.</li><li>Under each picture, three arrows show the robot&#x27;s FRONT, RIGHT and UP. Left and right are the robot&#x27;s own.</li><li>Each step ends with a green «Right if…» line. If it is not right, stop there.</li><li>A red box is a stop: read it before you go on.</li><li>Position A of the cranks: all pins level, cranks 1 and 3 have their right pin to the front, cranks 2 and 4 to the back. Position B: half a turn later, the other way round.</li></ul>
+<ul><li>Do the steps in order. In each picture the coloured part is the new one. Grey parts are already there.</li><li>The green arrow is its way in. The green shape is where it ends.</li><li>Faded parts are only faded so you can see behind them.</li><li>Under each picture, three arrows show the robot&#x27;s FRONT, RIGHT and UP. Left and right are yours when the robot faces you.</li><li>Each step ends with a green «Right if…» line. If it is not right, stop there.</li><li>A red box is a stop: read it before you go on.</li><li>Position A of the cranks: all pins level, cranks 1 and 3 have their right pin to the front, cranks 2 and 4 to the back. Position B: half a turn later, the other way round.</li></ul>
 <p><b>The names of the parts</b></p>
 <img src="parts.png" alt="The names of the parts" loading="lazy">
-<h2>5 · Electronics</h2>
+<h2>5 · Electronics: prepare and test each piece</h2>
 <div>
-<p>Make all joints on the table. Make joint 1 before step 18. Make the rest after TEST 2 (step 21) and before step 22.</p>
-<p>You solder wire to wire. Cover every joint with heat-shrink or tape.</p>
-<p>The plug lets the red body come off. Half A stays on the cell lid. Half B stays in the body.</p>
-<p>Before each joint, slide the heat-shrink onto the wire. Solder with the cells out.</p>
+<p>Do this before step 18. Each piece gets its wires and a beep test. Nothing is joined together yet.</p>
+<p>Cut every wire 8 cm long. Cover each joint with heat-shrink or tape.</p>
 </div>
 <div class="step">
 <p><b>The real parts</b></p>
 <img src="elec-00-parts.png" alt="The real parts" loading="lazy">
 </div>
 <div class="step">
-<p><b>First: number the plug wires</b></p>
-<img src="elec-01-numbers.png" alt="First: number the plug wires" loading="lazy">
+<p><b>Plug: number the wires</b></p>
+<img src="elec-01-numbers.png" alt="Plug: number the wires" loading="lazy">
 <ol><li>Plug half A into half B.</li><li>Tape «1» on the two wires at one edge, «2» on the middle ones, «3» on the other edge.</li><li>Unplug.</li></ol>
 <p class="ok">✓ Right if, still plugged, the multimeter beeps from 1 to 1, 2 to 2 and 3 to 3 (check before you unplug).</p>
 </div>
 <div class="step">
-<p><b>Joint 1: the two motor wires (before step 18)</b></p>
-<img src="elec-02-motor.png" alt="Joint 1: the two motor wires (before step 18)" loading="lazy">
+<p><b>Motor: one wire on each tab</b></p>
+<p>TEST 2 (step 21) tells you which one is N.</p>
+<img src="elec-02-motor.png" alt="Motor: one wire on each tab" loading="lazy">
 <p class="ok">✓ Right if it beeps (or reads a few ohms) between the two free ends.</p>
 </div>
 <div class="step">
-<p><b>Joint 2: a wire on the flat strip</b></p>
+<p><b>Flat strip: one wire</b></p>
 <p>Cut the strips no longer than 37.8 mm and no wider than 5.5 mm.</p>
-<img src="elec-03-plus.png" alt="Joint 2: a wire on the flat strip" loading="lazy">
+<img src="elec-03-plus.png" alt="Flat strip: one wire" loading="lazy">
 <p class="ok">✓ Right if it beeps from the strip to the wire&#x27;s end.</p>
 </div>
 <div class="step">
-<p><b>Joint 3: a wire on the spring strip</b></p>
+<p><b>Spring strip: one wire</b></p>
 <p>Solder the 3 springs on their strip, wide end down, one at each groove of the holder&#x27;s front wall.</p>
 <p>Solder the wire between the middle spring and the end spring, on the side of the holder&#x27;s front notch.</p>
-<img src="elec-04-minus.png" alt="Joint 3: a wire on the spring strip" loading="lazy">
+<img src="elec-04-minus.png" alt="Spring strip: one wire" loading="lazy">
 <p class="ok">✓ Right if it beeps from each of the 3 springs to the wire&#x27;s end.</p>
 </div>
 <div class="step">
-<p><b>Joint 4: two wires on the switch</b></p>
+<p><b>Switch: two wires</b></p>
 <p>Use the middle pin and one end pin.</p>
-<img src="elec-05-switch.png" alt="Joint 4: two wires on the switch" loading="lazy">
+<img src="elec-05-switch.png" alt="Switch: two wires" loading="lazy">
 <p class="ok">✓ Right if the two wires beep with the lever one way and are silent the other way.</p>
 </div>
-<div class="step">
-<p><b>Joint 5: the two eyes</b></p>
-<img src="elec-06-eyes.png" alt="Joint 5: the two eyes" loading="lazy">
-<ol><li>Cut both LED legs short, but remember which was long.</li><li>Solder a resistor to the long leg.</li><li>Solder a wire to the resistor and a wire to the short leg.</li><li>Cover the bare metal.</li></ol>
-<p class="ok">✓ Right if each LED lights on 2 AAA.</p>
+<h2>6 · Electronics: solder the circuit</h2>
+<div>
+<p>Do this after TEST 2 (step 21) and before step 22, on the table, with the cells out.</p>
+<p>Slide heat-shrink onto the wire before each joint, and cover the joint with it.</p>
+<p>Half A stays on the cell lid. Half B stays in the red body.</p>
+<p>Wire colours, the same in every picture: red = 1, black = 2, yellow = 3.</p>
 </div>
 <div class="step">
 <p><b>Half A, joint A1: plug wire 1</b></p>
@@ -109,6 +108,8 @@ padding:6px 10px;font-weight:bold}li{margin:.25em 0}</style>
 </div>
 <div class="step">
 <p><b>Half B, joint B2: plug wire 3</b></p>
+<p>First solder a resistor to the long leg of each LED. Then cut both legs short.</p>
+<p>Use 12 cm wires for the LEDs.</p>
 <img src="elec-14-b2.png" alt="Half B, joint B2: plug wire 3" loading="lazy">
 <p class="ok">✓ Right if plug wire 3 beeps to the switch&#x27;s middle pin and to both resistors.</p>
 </div>
@@ -128,11 +129,11 @@ padding:6px 10px;font-weight:bold}li{margin:.25em 0}</style>
 <p><b>Where each thing ends up in the robot</b></p>
 <img src="elec-21-place.png" alt="Where each thing ends up in the robot" loading="lazy">
 </div>
-<h2>6 · Assembly</h2>
+<h2>7 · Assembly</h2>
 <div class="step" id="step-1"><p><span class="n">1</span><b>The blue base</b></p>
 <img src="step-01.png" alt="step 1" loading="lazy">
 <ul><li>Put the blue base to one side.</li><li>You need it again in step 22.</li><li>Steps 2 to 21 use only yellow parts.</li></ul>
-<p class="ok">✓ Right if your table is clear and the yellow parts are cleaned.</p>
+<p class="ok">✓ Right if your table is clear.</p>
 </div>
 <div>
 <p><b>Before step 2: clean the yellow parts</b></p>
@@ -165,7 +166,7 @@ padding:6px 10px;font-weight:bold}li{margin:.25em 0}</style>
 </div>
 <div class="step" id="step-7"><p><span class="n">7</span><b>Crank 2 into the second slot</b></p>
 <img src="step-07.png" alt="step 7" loading="lazy">
-<ul><li>Dots to the right.</li><li>Bring it in from the front, under the tower, pushed to the left.</li><li>Lower it in. Right pin to the BACK.</li></ul>
+<ul><li>Dots to the right.</li><li>Bring it in from the front, under the tower (the tall part of the frame), pushed to the left.</li><li>Lower it in. Right pin to the BACK.</li></ul>
 <p class="ok">✓ Right if it turns freely.</p>
 </div>
 <div class="step" id="step-8"><p><span class="n">8</span><b>Crank 3 into the third slot</b></p>
@@ -216,7 +217,7 @@ padding:6px 10px;font-weight:bold}li{margin:.25em 0}</style>
 <div class="step" id="step-17"><p><span class="n">17</span><b>Gear screw 3 (M3×16), then TEST 1</b></p>
 <img src="step-17.png" alt="step 17" loading="lazy">
 <ul><li>Screw it in from the left, straight, until the head sits.</li><li>Check position A. A pin out of line: lift that crank and set it again.</li><li>TEST 1: with a fingertip, turn the cranks 3 turns each way.</li></ul>
-<p class="ok">✓ Right if there is no hard spot and no click. If there is one, see «If a test fails».</p>
+<p class="ok">✓ Right if there is no hard spot and no click. If there is one: check position A, that every raised ring faces left and that no plastic hairs are left in the teeth. Never sand a round part.</p>
 </div>
 <div>
 <p><b>Before step 18: grease</b></p>
@@ -225,7 +226,7 @@ padding:6px 10px;font-weight:bold}li{margin:.25em 0}</style>
 </div>
 <div class="step" id="step-18"><p><span class="n">18</span><b>The motor into its sleeve</b></p>
 <img src="step-18.png" alt="step 18" loading="lazy">
-<ul><li>Do joint 1 first.</li><li>Push the motor into the sleeve, wires first.</li><li>Push on the gear case, never on the shaft.</li></ul>
+<ul><li>Its two wires are already on (section 5).</li><li>Push the motor into the sleeve, wires first.</li><li>Push on the gear case, never on the shaft.</li></ul>
 <p class="ok">✓ Right if the wires come out at the back.</p>
 </div>
 <div class="step" id="step-19"><p><span class="n">19</span><b>Motor gear onto the shaft</b></p>
@@ -240,12 +241,12 @@ padding:6px 10px;font-weight:bold}li{margin:.25em 0}</style>
 </div>
 <div class="step" id="step-21"><p><span class="n">21</span><b>2 motor screws, then TEST 2</b></p>
 <img src="step-21.png" alt="step 21" loading="lazy">
-<ul><li>Screw in 2 M3×6 from the left.</li><li>TEST 2: in the air, touch the motor wires to 2 AAA cells, briefly, then longer.</li><li>Never turn the cranks by hand with the motor on.</li><li>Afterwards, take the screws and motor sleeve off again.</li></ul>
-<p class="ok">✓ Right if it turns evenly. Stops, hums or warm: cut the power at once.</p>
+<ul><li>Screw in 2 M3×6 from the left.</li><li>Get the cell holder ready: strips, cells and lid, as in steps 54 to 57.</li><li>TEST 2: hold the frame in the air. Touch the motor wires to the holder&#x27;s two wires, briefly, then longer.</li><li>Each pin must go down at the front and come up at the back. If not, swap the two wires.</li><li>Mark the motor wire that is now on the holder&#x27;s + wire: it is motor wire N.</li><li>Never turn the cranks by hand with the motor on.</li><li>Afterwards, take the cells out and the screws and motor sleeve off again.</li></ul>
+<p class="ok">✓ Right if it turns evenly. Stops, hums or warm: cut the power at once, take the motor sleeve off, repeat TEST 1 and add grease where it turns hard.</p>
 </div>
 <div>
 <p><b>Before step 22: finish the electronics</b></p>
-<ul><li>Make the remaining joints and the test on the table (section 5).</li></ul>
+<ul><li>Solder the circuit and test it on the table (section 6).</li></ul>
 <p class="stop">Go on only if TEST 2 (step 21) and the test on the table passed.</p>
 </div>
 <div class="step" id="step-22"><p><span class="n">22</span><b>The gear frame into the blue base</b></p>
@@ -260,7 +261,7 @@ padding:6px 10px;font-weight:bold}li{margin:.25em 0}</style>
 </div>
 <div class="step" id="step-24"><p><span class="n">24</span><b>Bottom screw 2 (M3×5)</b></p>
 <img src="step-24.png" alt="step 24" loading="lazy">
-<ul><li>The same way.</li><li>Turn crank 1, then leave position A.</li></ul>
+<ul><li>The same way.</li><li>Turn crank 1 a few times. Finish in position A.</li></ul>
 <p class="ok">✓ Right if all four cranks turn smoothly.</p>
 </div>
 <div class="step" id="step-25"><p><span class="n">25</span><b>Leg 2 onto crank 3, right side</b></p>
@@ -380,7 +381,7 @@ padding:6px 10px;font-weight:bold}li{margin:.25em 0}</style>
 </div>
 <div class="step" id="step-48"><p><span class="n">48</span><b>Screw under post 7 (M3×10)</b></p>
 <img src="step-48.png" alt="step 48" loading="lazy">
-<ul><li>Base on its side. Thumb on the post&#x27;s top.</li><li>From below, screw in an M3×10 button head.</li><li>Turn crank gear 1 once: all legs move freely.</li><li>Leave position B.</li></ul>
+<ul><li>Base on its side. Thumb on the post&#x27;s top.</li><li>From below, screw in an M3×10 button head.</li><li>Turn crank gear 1 once: all legs move freely.</li><li>Finish in position B.</li></ul>
 <p class="ok">✓ Right if the post is firm and the leg still moves.</p>
 </div>
 <div class="step" id="step-49"><p><span class="n">49</span><b>Motor sleeve back on</b></p>
@@ -445,7 +446,7 @@ padding:6px 10px;font-weight:bold}li{margin:.25em 0}</style>
 </div>
 <div class="step" id="step-61"><p><span class="n">61</span><b>Red body onto the base</b></p>
 <img src="step-61.png" alt="step 61" loading="lazy">
-<ul><li>Cranks in position B (short motor pulses, never by hand).</li><li>Plug B into A.</li><li>Hook the back under the base&#x27;s rim, tip the front down, press the roof.</li></ul>
+<ul><li>Plug B into A. Switch on in short pulses until the cranks are in position B, then off. Never by hand.</li><li>Hook the back under the base&#x27;s rim, tip the front down, press the roof.</li></ul>
 <p class="ok">✓ Right if two clicks, and the legs are free.</p>
 </div>
 <div class="step" id="step-62"><p><span class="n">62</span><b>Front screw 1 (M3×6)</b></p>
@@ -458,15 +459,6 @@ padding:6px 10px;font-weight:bold}li{margin:.25em 0}</style>
 <ul><li>The same way.</li><li>To take the body off, remove these two first.</li></ul>
 <p class="ok">✓ Right if the front cannot lift.</p>
 </div>
-<h2>7 · First run</h2>
-<ol><li>Put the robot on a cup, legs in the air. Switch on for a few seconds.</li><li>Look from its right side with the front to your left. Each pin must go down at the front and come up at the back.</li><li>Turning the other way? Swap the two motor wires (joints A2 and A3).</li><li>Stop at once if the motor stalls, a leg catches or something smells hot.</li><li>Then walk it on a flat table, about 50 cm. Stop if a leg comes off or the body lifts at the front.</li><li>Never turn legs or cranks by hand while the motor is mounted.</li></ol>
-<h2>8 · Appendix</h2>
-<div>
-<p><b>If a test fails</b></p>
-<ul><li>Hard spot in TEST 1: change all gears for the spare set. Never sand a round part.</li><li>TEST 2 stops or hums: cut the power, take the motor sleeve off and repeat TEST 1. Add grease where it turns hard, then repeat TEST 2.</li></ul>
-</div>
-<div>
-<p><b>Credit and licence</b></p>
-<p>The robot&#x27;s looks are based on «Spidey-Bot» by jenscolt (https://www.thingiverse.com/thing:5196618), licensed CC BY-NC-SA. This manual and the parts derived from that design are licensed CC BY-NC-SA 4.0: share and adapt them with credit and under the same licence, not for commercial use.</p>
-</div>
+<h2>8 · First run</h2>
+<ol><li>Put the robot on a cup, legs in the air. Switch on for a few seconds.</li><li>Look from the side: each foot must move back while it is low and forward while it is high.</li><li>Turning the other way? Swap the two motor wires (joints A2 and A3).</li><li>Stop at once if the motor stalls, a leg catches or something smells hot.</li><li>Then walk it on a flat table, about 50 cm. Stop if a leg comes off or the body lifts at the front.</li><li>Never turn legs or cranks by hand while the motor is mounted.</li></ol>
 <h2>Glossary</h2><table><tr><td><b>multimeter beep</b></td><td>Its continuity mode: it beeps when two points are connected.</td></tr><tr><td><b>snug</b></td><td>Turned or pushed until it stops, without force.</td></tr><tr><td><b>heat-shrink</b></td><td>A thin tube that shrinks with heat and covers a joint.</td></tr></table>

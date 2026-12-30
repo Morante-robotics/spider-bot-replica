@@ -14,10 +14,7 @@ from cad import dfm  # noqa: E402
 
 PLATE = os.path.join(ROOT, "print", "robot", "robot-yellow.3mf")
 GEARS = [f"crank-gear-{i}" for i in range(1, 5)] + ["idler-1", "idler-2", "idler-3", "pinion"]
-SPARES = [f"spare-crank-gear-{i}" for i in range(1, 5)] + ["spare-idler", "spare-pinion"]
-FLAT_GEARS = GEARS + SPARES                      # spare-idler is on the plate three times, under one name
-PARTS = GEARS + SPARES + [f"crank-{i}" for i in range(1, 5)] + ["spine", "front-cap", "rear-cap", "motor-holder",
-                                                                 "cell-holder", "cell-lid"]
+PARTS = GEARS + [f"crank-{i}" for i in range(1, 5)] + ["spine", "front-cap", "rear-cap", "motor-holder", "cell-holder", "cell-lid"]
 
 def bed_inset(mesh):
     """section area just above the bed over the area just past the chamfer: under 1 when the bed edge is chamfered"""
@@ -44,11 +41,11 @@ def plate():
     return plate_meshes(PLATE)
 
 
-def test_the_plate_holds_the_train_the_spares_and_the_holder(plate):
+def test_the_plate_holds_the_train_and_the_holder_and_no_spares(plate):
     assert sorted(plate) == sorted(PARTS)
 
 
-@pytest.mark.parametrize("name", FLAT_GEARS)
+@pytest.mark.parametrize("name", GEARS)
 def test_the_chamfered_face_is_on_the_bed(plate, name):
     assert bed_inset(plate[name]) < 0.95
 
@@ -60,7 +57,7 @@ def disc_down(mesh):
     return a > 2 * b
 
 
-@pytest.mark.parametrize("name", FLAT_GEARS)
+@pytest.mark.parametrize("name", GEARS)
 def test_teeth_up_and_the_turned_over_gear_is_caught(plate, name):
     assert disc_down(plate[name])
     m = plate[name].copy()

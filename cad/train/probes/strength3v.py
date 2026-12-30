@@ -2,7 +2,7 @@
 Stalled = the motor's whole 117.7 N mm (n20.line, 3 V, no resistance) through one part; normal = the highest motor torque of train_sim.py
 (probe C) at friction 0.35 and 0.2. Hand = robotics_harness HAND, 10 N at up to 5 mm. PLA 39 MPa in the layers, half across them (assumed).
 FAIL: normal under 2, stalled or hand under 1.
-    uv run --no-sync python cad/train/probes/strength3v.py [peak at 0.35] [peak at 0.2]      (GEARS=spare: the second set)"""
+    uv run --no-sync python cad/train/probes/strength3v.py [peak at 0.35] [peak at 0.2]"""
 import math, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.dirname(HERE), HERE]
@@ -27,7 +27,7 @@ def modulus(p):
     return min((Y ** 2).sum() / np.abs(Y).max(), (X ** 2).sum() / np.abs(X).max()) * 4e-4
 
 
-print("gear set %s, stall %.1f N mm, highest torque walking %.0f (friction 0.35), %.0f (0.2)" % (L.SET, ST3, P35, P20))
+print("stall %.1f N mm, highest torque walking %.0f (friction 0.35), %.0f (0.2)" % (ST3, P35, P20))
 # teeth: the whole force of the pinion's mesh on the tip of one tooth; section on the cut outline
 for k in ("pinion", "idler", "crank"):
     t = L.TEETH[k]; g = L.PROFILE[k]; f = 1 / (L.A_PI * L.TEETH["pinion"]["z"] / (L.TEETH["pinion"]["z"] + 9)); best = 0        # N a N mm, at the real pitch circle; the crank's mesh carries less (idler 2 gives half to each side) unless one side is stuck

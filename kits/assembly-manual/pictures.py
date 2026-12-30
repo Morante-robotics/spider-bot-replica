@@ -17,8 +17,8 @@ from matplotlib.patches import Circle, FancyBboxPatch, Polygon, Rectangle, Wedge
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 
-W1, W2, W3 = "#d62828", "#222222", "#e8a800"      # the colour a wire is DRAWN with tells its connector number
-PLAIN = "#2f6fd0"                                 # a wire that reaches the connector only through a joint
+# A wire is drawn in the colour of the plug wire it ends up on, the same in every picture.
+W1, W2, W3 = "#d62828", "#222222", "#e8a800"      # 1 = always +, 2 = -, 3 = + after the switch
 INK = "#1a1a1a"
 FADE = 0.16
 FS = 15
@@ -182,8 +182,8 @@ def holder(ax, x, y, cells=False, alpha=1.0, wires=True, lid=False):
     text(ax, x + 4.5, y + 1.2, "−", size=FS + 4, bold=True, alpha=alpha)
     plus, minus = (x + 18, y + 30), (x + 27, y - 8)
     if wires:
-        wire(ax, [(x + 18, y + 18.3), plus], PLAIN, alpha)
-        wire(ax, [(x + 27, y + 3.4), minus], PLAIN, alpha)
+        wire(ax, [(x + 18, y + 18.3), plus], W1, alpha)
+        wire(ax, [(x + 27, y + 3.4), minus], W2, alpha)
     return plus, minus
 
 
@@ -195,16 +195,6 @@ def probes(ax, a, b, note, at):
     text(ax, *at, note, bold=True, color="#007a30", box=True)
 
 
-def battery(ax, x, y, note="2 AAA = 3 V"):
-    """Two AAA cells in a holder used only for tests: + and - wire ends. Returns (+, -)."""
-    for i in range(2):
-        yy = y + 5.4 * i
-        ax.add_patch(Rectangle((x, yy), 17, 4.8, fc="#4a7bd0", ec=INK, zorder=6))
-        ax.add_patch(Rectangle((x + (17 if i else -1.2), yy + 1.4), 1.2, 2, fc="#cfd3d8", ec=INK, zorder=6))
-    text(ax, x + 8.5, y - 2.6, note, size=FS - 1)
-    return (x + 19, y + 7.8), (x - 2, y + 2.4)
-
-
 # ---------------------------------------------------------------- the pictures
 
 def parts():
@@ -214,7 +204,7 @@ def parts():
     jst(ax, 84, 111, "B", out=-1)
     text(ax, 50, 111, "the two halves\nof one plug\n(JST, 3 wires each)")
     holder(ax, 8, 62)
-    text(ax, 26, 51.5, "1 cell holder (printed, yellow)\nwith a wire on each strip")
+    text(ax, 26, 49.5, "1 cell holder (printed, yellow)\nwith a wire on each strip")
     motor(ax, 72, 82)
     text(ax, 74, 71, "1 motor\n(2 small tabs at the back)")
     led(ax, 63, 52, labels=False)
@@ -223,18 +213,11 @@ def parts():
     resistor(ax, 90, 50)
     text(ax, 68, 38, "2 LEDs\nred or yellow")
     text(ax, 88, 39, "2 resistors\n100 to 220 Ω")
-    switch(ax, 20, 24, on=False)
-    text(ax, 20, 12.5, "1 slide switch (SS12D00)\nfrom your workshop box", bold=True)
-    for i, c in enumerate((PLAIN, PLAIN, PLAIN)):
-        wire(ax, [(44, 30 - 3 * i), (50, 31 - 3 * i), (58, 28 - 3 * i), (62, 30 - 3 * i)], c)
-    text(ax, 53, 12.5, "thin wire,\nheat-shrink\nor tape")
-    ax.add_patch(Rectangle((73, 20), 20, 13, fc="#2e8b57", ec=INK, zorder=3))
-    for i in range(8):
-        for j in range(5):
-            ax.add_patch(Circle((75 + 2.3 * i, 22 + 2.2 * j), 0.45, fc="white", zorder=4))
-    ax.plot([72, 94], [18, 35], color=W1, lw=6, zorder=9)
-    ax.plot([72, 94], [35, 18], color=W1, lw=6, zorder=9)
-    text(ax, 83, 12.5, "no perfboard:\nit has no place\nin the robot")
+    switch(ax, 28, 24, on=False)
+    text(ax, 28, 12.5, "1 slide switch\n(SS12D00)")
+    for i, c in enumerate((W1, W2, W3)):
+        wire(ax, [(65, 30 - 3 * i), (71, 31 - 3 * i), (79, 28 - 3 * i), (83, 30 - 3 * i)], c)
+    text(ax, 74, 12.5, "thin wire,\nheat-shrink\nor tape")
     save(fig, "elec-00-parts.png")
 
 
@@ -259,10 +242,10 @@ def numbers():
 def motor_wires():
     fig, ax = canvas(46)
     tabs = motor(ax, 30, 24)
-    for (tx, ty), up, name in zip(tabs, (1, -1), ("motor wire M", "motor wire N")):
-        wire(ax, [(tx - 1, ty), (56, ty), (62, ty + 7 * up), (80, ty + 7 * up)], PLAIN)
+    for (tx, ty), up, name, c in zip(tabs, (1, -1), ("motor wire M", "motor wire N"), (W2, W3)):
+        wire(ax, [(tx - 1, ty), (56, ty), (62, ty + 7 * up), (80, ty + 7 * up)], c)
         joint(ax, tx, ty)
-        text(ax, 80, ty + 11.5 * up, name, bold=True)
+        text(ax, 80 if up > 0 else 70, ty + 11.5 * up, name, bold=True)
     probes(ax, (80, 34), (80, 14), "beep: good", (59, 4.5))
     text(ax, 24, 40, "one wire on each tab,\npointing straight back")
     save(fig, "elec-02-motor.png")
@@ -271,7 +254,7 @@ def motor_wires():
 def plus_wire():
     fig, ax = canvas(36)
     flat_strip(ax, 14, 18)
-    wire(ax, [(39, 20), (58, 20), (66, 26), (82, 26)], PLAIN)
+    wire(ax, [(39, 20), (58, 20), (66, 26), (82, 26)], W1)
     joint(ax, 40, 20)
     text(ax, 27, 27, "flat strip\n(becomes holder +)", bold=True)
     text(ax, 82, 31, "+ wire", bold=True)
@@ -283,7 +266,7 @@ def minus_wire():
     fig, ax = canvas(46)
     xs = spring_strip(ax, 14, 18, w=46)
     x = 0.5 * (xs[1] + xs[2]) + 3
-    wire(ax, [(x, 19.5), (x, 13), (68, 13), (76, 24), (88, 24)], PLAIN)
+    wire(ax, [(x, 19.5), (x, 13), (68, 13), (76, 24), (88, 24)], W2)
     joint(ax, x, 18.6)
     text(ax, 88, 30, "− wire", bold=True)
     text(ax, 37, 39, "strip with 3 springs (becomes holder −)", bold=True)
@@ -295,36 +278,15 @@ def minus_wire():
 def switch_wires():
     fig, ax = canvas(56)
     pins = switch(ax, 34, 34, on=True, scale=1.4)
-    for p, to, name in ((pins[0], (66, 16), "switch wire S (end pin)"), (pins[1], (66, 26), "switch wire T (middle pin)")):
-        wire(ax, [p, (p[0], to[1]), to], PLAIN)
+    for p, to, name, c in ((pins[0], (66, 16), "switch wire S (end pin)", W1),
+                           (pins[1], (66, 26), "switch wire T (middle pin)", W3)):
+        wire(ax, [p, (p[0], to[1]), to], c)
         joint(ax, p[0], p[1] - 0.6)
         text(ax, to[0] + 1.5, to[1], name, ha="left", bold=True, size=FS - 1)
     text(ax, 72, 45, "third pin:\nleave it empty")
     ax.annotate("", xy=(pins[2][0] + 0.6, pins[2][1] + 1), xytext=(63, 43), zorder=10, arrowprops=dict(arrowstyle="->", color=INK, lw=1.5))
     probes(ax, (66, 25.5), (66, 15.5), "lever one way: beep\nother way: silent", (32, 6))
     save(fig, "elec-05-switch.png")
-
-
-def eyes():
-    fig, ax = canvas(66)
-    text(ax, 50, 62, "Make this twice (two eyes)", size=FS + 2, bold=True)
-    long_end, short_end = led(ax, 28, 48)
-    resistor(ax, long_end[0], long_end[1] - 6)
-    joint(ax, long_end[0], long_end[1] - 0.3)
-    text(ax, 22, 46, "long leg +", ha="right", size=FS - 1)
-    text(ax, 34, 46, "short leg −", ha="left", size=FS - 1)
-    text(ax, 22, 33, "resistor on the\nLONG leg", ha="right", bold=True)
-    wire(ax, [(long_end[0], long_end[1] - 11), (long_end[0], 16), (56, 16)], PLAIN)
-    joint(ax, long_end[0], long_end[1] - 11)
-    wire(ax, [short_end, (39, 38), (39, 28), (56, 28)], PLAIN)
-    joint(ax, short_end[0] + 0.5, short_end[1] - 0.2)
-    text(ax, 48, 31, "short-leg wire", size=FS - 2)
-    text(ax, 45, 19, "resistor wire", size=FS - 2)
-    plus, minus = battery(ax, 74, 42)
-    wire(ax, [(56, 16), (65, 16), (69, 36), (69, plus[1]), (73, plus[1])], W1)
-    wire(ax, [(56, 28), (62, 28), (66, 40), (minus[0], minus[1])], W2)
-    text(ax, 50, 6, "Resistor wire to +, short-leg wire to −: the LED lights.\nThe wrong way round it stays dark (no harm).", size=FS - 1, bold=True)
-    save(fig, "elec-06-eyes.png")
 
 
 def half_a(hot, name):
@@ -339,26 +301,45 @@ def half_a(hot, name):
     j1, j2, j3 = (40, 70), (40, 42), (40, 27)
     # wire 1: to the holder's + wire (the flat strip)
     wire(ax, [a[1], (30, a[1][1]), (31, j1[1]), j1], W1, al(1))
-    wire(ax, [j1, (48, 80), (70, 80), (70, 70.3)], PLAIN, al(1))
+    wire(ax, [j1, (47.5, 70), (47.5, 80), (70, 80), (70, 70.3)], W1, al(1))
     # wire 2: to the holder's - wire (springs) and motor wire M
     wire(ax, [a[2], j2], W2, al(2))
-    wire(ax, [j2, (46, 48), (79, 48), (79, 55.4)], PLAIN, al(2))
-    wire(ax, [j2, (50, 36), (88, 36), (88, 22), (tabs[0][0], tabs[0][1])], PLAIN, al(2))
+    wire(ax, [j2, (46, 48), (79, 48), (79, 55.4)], W2, al(2))
+    wire(ax, [j2, (50, 36), (88, 36), (88, 22), (tabs[0][0], tabs[0][1])], W2, al(2))
     # wire 3: to motor wire N
     wire(ax, [a[3], (30, a[3][1]), (32, j3[1]), j3], W3, al(3))
-    wire(ax, [j3, (44, 27), (48, 32), (84, 32), (90, 26), (90, 14), (tabs[1][0], tabs[1][1])], PLAIN, al(3))
+    wire(ax, [j3, (47, 27), (47, 2.5), (88, 2.5), (88, tabs[1][1]), tabs[1]], W3, al(3))
     for n, j, label in ((1, j1, "joint A1"), (2, j2, "joint A2"), (3, j3, "joint A3")):
         joint(ax, *j, name=label, alpha=al(n), hot=(n == hot), dy=-5.5 if n == 3 else 5.5)
     text(ax, 61, 77.5, "+ wire", size=FS - 2, alpha=al(1))
     text(ax, 60, 51, "− wire", size=FS - 2, alpha=al(2))
     text(ax, 62, 39, "motor wire M", size=FS - 2, alpha=al(2))
-    text(ax, 56, 29.3, "motor wire N", size=FS - 2, alpha=al(3))
-    note = {1: "A1: plug wire 1 + holder's + wire",
-            2: "A2: plug wire 2 + holder's − wire + motor wire M",
-            3: "A3: plug wire 3 + motor wire N",
+    text(ax, 78, 5, "motor wire N", size=FS - 2, alpha=al(3))
+    note = {1: "A1: plug wire 1\n+ holder's + wire",
+            2: "A2: plug wire 2\n+ holder's − wire\n+ motor wire M",
+            3: "A3: plug wire 3\n+ motor wire N",
             0: "Half A finished"}[hot]
-    text(ax, 3, 80, note.replace(" + ", "\n+ "), ha="left", va="top", size=FS + 1, bold=True, box=True)
+    text(ax, 3, 80, note, ha="left", va="top", size=FS + 1, bold=True, box=True)
     save(fig, name)
+
+
+def eyes_and_switch(ax, x0, y, sw, eye, al, lit=False, start=None):
+    """The body's half: the switch above, the two eyes below; no wire crosses another. `start` = where each plug
+    wire's own run ends ({1: ..., 2: ..., 3: ...}); al(n) = how strong net n is drawn. x0 = the left eye's centre."""
+    pins = switch(ax, x0 + 16, y + 40, alpha=sw, on=True)
+    right = x0 + 34
+    wire(ax, [start[1], (pins[0][0], start[1][1]), pins[0]], W1, al(1))
+    top, low = start[2][1], start[3][1]
+    wire(ax, [start[2], (x0 + 26, top), (x0 + 26, y - 6), (x0 + 19.5, y - 6)], W2, al(2))      # over the eyes, down
+    wire(ax, [(x0 + 8, top - 0.6), (x0 + 8, y - 6), (x0 + 1.5, y - 6)], W2, al(2))             # to each short leg
+    wire(ax, [start[3], (right, low), (right, pins[1][1] - 8), (pins[1][0], pins[1][1] - 8), pins[1]], W3, al(3))
+    for x in (x0, x0 + 18):
+        long_end, short_end = led(ax, x, y, lit=lit, alpha=eye)
+        resistor(ax, long_end[0], long_end[1] - 4, alpha=eye)
+        wire(ax, [(long_end[0], low + 0.6), (long_end[0], long_end[1] - 9)], W3, al(3))        # up into the resistor
+        joint(ax, long_end[0] - 0.6, long_end[1] - 0.2, alpha=eye if al(3) == 1.0 else 0.35)
+        joint(ax, short_end[0] + 1.6, short_end[1], alpha=al(2))
+    return pins
 
 
 def half_b(hot, name):
@@ -367,70 +348,52 @@ def half_b(hot, name):
     b = jst(ax, 14, 46, "B", out=1)
     al = lambda n: 1.0 if n == hot or hot == 0 else FADE  # noqa: E731
     sw = 1.0 if hot in (1, 3) else 0.35
-    pins = switch(ax, 62, 72, alpha=sw, on=True)
     eye = 1.0 if hot in (2, 3) else 0.35
-    ends = []
-    for x in (64, 84):
-        long_end, short_end = led(ax, x, 36, alpha=eye)
-        resistor(ax, long_end[0], long_end[1] - 4, alpha=eye)
-        ends.append(((long_end[0], long_end[1] - 9), short_end))
-    j1, j3, j2 = (40, 62), (40, 46), (40, 14)
-    # wire 1: to switch wire S (end pin)
-    wire(ax, [b[1], (30, b[1][1]), (32, j1[1]), j1], W1, al(1))
-    wire(ax, [j1, (50, 66), (pins[0][0], 66), pins[0]], PLAIN, al(1))
-    # wire 3: to switch wire T (middle pin) and both resistors' wires
-    wire(ax, [b[2] if False else b[3], (26, b[3][1]), (32, j3[1]), j3], W3, al(3))
-    wire(ax, [j3, (48, 56), (pins[1][0], 56), pins[1]], PLAIN, al(3))
-    for i, ((rx, ry), _) in enumerate(ends):
-        wire(ax, [j3, (47, 40 - 6 * i), (52 + 3 * i, 20 - 4 * i), (rx, 20 - 4 * i), (rx, ry)], PLAIN, al(3))
-    # wire 2: to both short legs' wires
-    wire(ax, [b[2], (30, b[2][1]), (31, j2[1]), j2], W2, al(2))
-    for i, (_, (sx, sy)) in enumerate(ends):
-        wire(ax, [j2, (46 + 2 * i, 9 - 4 * i), (sx + 4 + i, 9 - 4 * i), (sx + 4 + i, sy - 2), (sx, sy)], PLAIN, al(2))
-    for n, j, label, dy in ((1, j1, "joint B1", 5.5), (3, j3, "joint B2", 6.0), (2, j2, "joint B3", -5.5)):
+    j1, j2, j3 = (40, 64), (40, 46), (40, 11)
+    wire(ax, [b[1], (30, b[1][1]), (31, j1[1]), j1], W1, al(1))
+    wire(ax, [b[2], j2], W2, al(2))
+    wire(ax, [b[3], (30, b[3][1]), (31, j3[1]), j3], W3, al(3))
+    eyes_and_switch(ax, 60, 34, sw, eye, al, start={1: j1, 2: j2, 3: j3})
+    for n, j, label, dy in ((1, j1, "joint B1", 6.0), (3, j3, "joint B2", 6.0), (2, j2, "joint B3", -5.8)):
         joint(ax, *j, name=label, alpha=al(n), hot=(n == hot), dy=dy)
-    text(ax, 80, 75, "switch", size=FS - 2, alpha=sw)
-    text(ax, 50, 69, "wire S", size=FS - 2, alpha=al(1))
-    text(ax, 72, 58.5, "wire T", size=FS - 2, alpha=al(3))
-    text(ax, 93, 46, "eyes", size=FS - 2, alpha=eye)
+    text(ax, 91, 77, "switch", size=FS - 2, alpha=sw)
+    text(ax, 57, 67, "wire S", size=FS - 2, alpha=al(1))
+    text(ax, 84, 58, "wire T", size=FS - 2, alpha=al(3))
+    if hot == 3:
+        text(ax, 54, 25, "resistor on\nLONG leg", size=FS - 2, ha="right", bold=True)
+    if hot == 2:
+        text(ax, 54, 28, "SHORT legs", size=FS - 2, ha="right", bold=True)
     note = {1: "B1: plug wire 1\n+ switch wire S",
-            3: "B2: plug wire 3\n+ switch wire T\n+ both resistor wires",
-            2: "B3: plug wire 2\n+ both short-leg wires",
+            3: "B2: plug wire 3\n+ switch wire T\n+ both resistors",
+            2: "B3: plug wire 2\n+ both short legs",
             0: "Half B finished"}[hot]
     text(ax, 3, 89, note, ha="left", va="top", size=FS + 1, bold=True, box=True)
     save(fig, name)
 
 
 def whole():
-    fig, ax = canvas(98)
-    text(ax, 50, 94, "Test on the table: cells in, plug in, switch on", size=FS + 2, bold=True)
-    jst(ax, 40, 50, "A", out=-1, numbers=False, wires=False)
-    jst(ax, 52.4, 50, "B", out=1, numbers=False, wires=False)
-    holder(ax, 6, 60, cells=True, wires=False)
+    fig, ax = canvas(98, 122)
+    text(ax, 60, 94, "Test on the table: cells in, plug in, switch on", size=FS + 4, bold=True)
+    jst(ax, 52, 50, "A", out=-1, numbers=False, wires=False)
+    jst(ax, 66.4, 50, "B", out=1, numbers=False, wires=False)
+    holder(ax, 2, 62, cells=True, wires=False)
     tabs = motor(ax, 16, 18, spin=True)
-    pins = switch(ax, 78, 72, on=True)
-    lows = []
-    for x in (73, 89):
-        long_end, short_end = led(ax, x, 36, lit=True)
-        resistor(ax, long_end[0], long_end[1] - 4)
-        lows.append(((long_end[0], long_end[1] - 9), short_end))
     y1, y2, y3 = 54.2, 50.0, 45.8
-    wire(ax, [(36, y1), (3, y1), (3, 87), (24, 87), (24, 78.3)], W1)
-    wire(ax, [(36, y2), (33, y2), (33, 63.4)], W2)
-    wire(ax, [(36, y2), (33, y2), (33, tabs[0][1]), tabs[0]], W2)
-    wire(ax, [(36, y3), (25, y3), (25, 27), (37, 27), (37, tabs[1][1]), tabs[1]], W3)
-    wire(ax, [(56.4, y1), (pins[0][0], y1), pins[0]], W1)
-    wire(ax, [(56.4, y3), (pins[1][0], y3), pins[1]], W3)
-    for i, ((rx, ry), (sx, sy)) in enumerate(lows):
-        wire(ax, [(56.4, y3), (67, y3), (67, 13), (rx, 13), (rx, ry)], W3)
-        wire(ax, [(56.4, y2), (63, y2), (63, 6), (sx + 4, 6), (sx + 4, sy - 1), (sx, sy)], W2)
+    wire(ax, [(48, y1), (41, y1), (41, 89), (20, 89), (20, 80.3)], W1)
+    wire(ax, [(48, y2), (34, y2), (34, 65.4)], W2)
+    wire(ax, [(34, y2), (34, tabs[0][1]), tabs[0]], W2)
+    wire(ax, [(48, y3), (39, y3), (39, tabs[1][1]), tabs[1]], W3)
+    wire(ax, [(70.4, y1), (78, y1), (78, 66)], W1)
+    wire(ax, [(70.4, y2), (79, y2)], W2)
+    wire(ax, [(70.4, y3), (78, y3), (78, 13)], W3)
+    eyes_and_switch(ax, 86, 37, 1.0, 1.0, lambda n: 1.0, lit=True, start={1: (78, 66), 2: (79, y2), 3: (78, 13)})
     for n, yy in ((1, y1), (2, y2), (3, y3)):
-        num(ax, 29.5, yy, n)
-        num(ax, 60, yy, n)
-    text(ax, 91, 73, "lever ON", size=FS - 1, bold=True)
-    text(ax, 17, 7, "motor turns", bold=True, color="#007a30", box=True)
-    text(ax, 89, 52, "both LEDs\nlight", bold=True, color="#007a30", box=True)
-    text(ax, 56, 80, "lever OFF:\neverything stops", bold=True, box=True)
+        num(ax, 45, yy, n)
+        num(ax, 74, yy, n)
+    text(ax, 115, 80, "lever\nON", size=FS, bold=True)
+    text(ax, 17, 7, "motor turns", size=FS + 1, bold=True, color="#007a30", box=True)
+    text(ax, 97, 56, "both LEDs light", size=FS + 1, bold=True, color="#007a30", box=True)
+    text(ax, 64, 79, "lever OFF:\neverything stops", size=FS + 1, bold=True, box=True)
     save(fig, "elec-20-test.png")
 
 
@@ -461,7 +424,6 @@ def main():
     plus_wire()
     minus_wire()
     switch_wires()
-    eyes()
     for hot in (1, 2, 3):
         half_a(hot, f"elec-1{hot - 1}-a{hot}.png")
     for k, hot in enumerate((1, 3, 2)):

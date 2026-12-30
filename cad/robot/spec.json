@@ -142,13 +142,6 @@
    "cmd": "{root}/.venv/bin/python -B {root}/cad/train/probes/random_trains.py",
    "fail_regex": "^B random trains: FAIL",
    "timeout": 1500
-  },
-  {
-   "name": "gears-spare",
-   "kind": "command",
-   "cmd": "GEARS=spare {root}/.venv/bin/python -B {root}/cad/train/probes/random_trains.py",
-   "fail_regex": "^B random trains: FAIL",
-   "timeout": 1500
   }
  ],
  "views": {

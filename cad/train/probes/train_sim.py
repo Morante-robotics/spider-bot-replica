@@ -7,7 +7,7 @@ as forces against the pins' turn, and the robot's weight on the lower pins, its 
 only (its work is already in the walk's torque). Units: mm, g, ms, so N and N mm. The bodies' inertia is raised to about the motor's own
 (rotor through its 100:1 gearbox, 1e5 g mm2): the motion is slow, friction and geometry set the torque.
 FAIL: a stop, a peak over half the stall, or a contact error over the limit. Control: the train printed today, the same way.
-    uv run --no-sync python cad/train/probes/train_sim.py [new|today|all] [turns]      (GEARS=spare: the second set)"""
+    uv run --no-sync python cad/train/probes/train_sim.py [new|today|all] [turns]"""
 import math, os, sys, time
 from multiprocessing import Pool
 import numpy as np
@@ -121,7 +121,7 @@ def run(j):
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "all"; turns = float(sys.argv[2]) if len(sys.argv) > 2 else 10; NX = int(os.environ.get("NX", 3))
     js = [(w, mu, sg, turns, L.FAT, 5 + i, NX) for w in (("new", "today") if what == "all" else (what,)) for i, (mu, sg) in enumerate([(mu, sg) for mu in MUS for sg in (1, -1)])]
-    print("3 V: stall %.0f N mm, %.0f rpm; legs %.1f mean, %.1f peak N mm on the cranks; gear set %s, teeth %.2f fatter; limit %.0f N mm" % (STALL, RPM, MEAN, PEAK, L.SET, L.FAT, STALL / 2)); bad = 0
+    print("3 V: stall %.0f N mm, %.0f rpm; legs %.1f mean, %.1f peak N mm on the cranks; teeth %.2f fatter; limit %.0f N mm" % (STALL, RPM, MEAN, PEAK, L.FAT, STALL / 2)); bad = 0
     with Pool(4) as P:
         for r in P.imap(run, js, 1):
             n = "%-5s friction %.2f, %s" % (r["j"][0], r["j"][1], "forward" if r["j"][2] < 0 else "back   ")

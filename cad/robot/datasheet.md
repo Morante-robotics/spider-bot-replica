@@ -93,7 +93,7 @@ on the same plate. The old robot is not taken apart until the new train turns on
 blocks of two in parallel, 3 V; LEDs red or yellow** (blue ones need ≈ 3.2 V: asked and dropped the same day). This replaces the 9 cells and 4.5 V of (6); its
 lid, grooves and spring strip stay. At 3 V: motor margin 3.1 (0.67 A motor, fresh cells) on the walk's need.
 **Analyses in place of k1 (2026-12-28, `cad/train/probes/`):** sliced flanks within 0.005 of the CAD (bead spread not shown); 4000 random
-trains, none wedged with teeth 0.05 fatter (at 0.10, 4 of 2000 at the limit in the first set, none in the spare). In MuJoCo at 3 V
+trains, none wedged with teeth 0.05 fatter (at 0.10, 4 of 2000 at the limit). In MuJoCo at 3 V
 (stall 118 N mm) **the present train stops within 0.3 turns at friction 0.35, as the robot does; the new one gives 10 turns each way**: peak 90 N mm
 dry (0.35: margin 1.3, over the limit of half the stall), 43 at 0.2, 56 at 0.25. So the train is to be greased (friction with
 grease assumed, not measured); dry it turns with little to spare. Teeth walking: safety 1.7 dry, 3.5 at 0.2; stalled 1.3.
@@ -107,7 +107,7 @@ Hulls are within 0.20 mm of the parts, against 0.25 of clearance. Legs 3 and 7 l
 **`plan.json` brought up to date** with the approved train; the eight musts the picture judge could not see are measured by `facts.py` or named checks, and the
 gear-wedge analysis is a gate. «At most 2 screw lengths» became «every length in `hardware.md`» (5, 6, 10, 16).
 Pre-print review, second pass (2026-12-28): APPROVE for the yellow plate without cell holder and lid, which wait for two measurements (two LR44 stacked; a spring free and squashed).
-The looks judge gave this round 0.54 (0.65 before, 0.6 asked) with the same outside: its own spread, on parts already printed. Plate: 38.6 g, 2 h 16 min, spares in the front row.
+The looks judge gave this round 0.54 (0.65 before, 0.6 asked) with the same outside: its own spread, on parts already printed. Plate: 38.6 g, 2 h 16 min, spares in the front row (taken off the plate and out of the CAD on 2026-12-30, Morante: the present gears work; now 34.1 g, 1 h 52 min).
 **The train, `cad/train/plan.json`:** m 1.4, helix 40°, crank 10 / idler 9 / pinion 8 T; crank and gear
 two parts; motor + holder + pinion one unit on 2 M3 × 6. Reviewed (CHANGES, six MUST, all redone; probes run again by the
 coordinator). First print: coupon k1, the front half of the train (9.1 g). Ruled out: cranks meshing each other (neighbours turn opposite ways, the robot does not walk);

@@ -28,18 +28,13 @@ PIN_ANG = [math.degrees(math.atan2(a[2] - Oz, a[1] - Oy[i])) for i, (a, _) in en
 
 # ---------------- teeth (review 2026-12-28 and probes/pinion.py): module 1.4, 22.5 deg, helical 40 deg, thinned for the worst case
 M, AL, BETA = 1.4, 22.5, 40.0
-# two gear sets on the same axes, tips and hand; s: thickness at the pitch circle, standard pi m / 2 = 2.20; fat: what each may print fatter a flank
-SETS = {"first": dict(fat=0.05, teeth={"crank": dict(z=10, s=1.80, ra=7.90, rf=5.43), "idler": dict(z=9, s=1.807, ra=7.45, rf=4.98),
-                                       "pinion": dict(z=8, s=2.379, ra=7.13, rf=4.79)}),
-        "spare": dict(fat=0.10, teeth={"crank": dict(z=10, s=1.70, ra=7.90, rf=5.33), "idler": dict(z=9, s=1.707, ra=7.45, rf=4.88),
-                                       "pinion": dict(z=8, s=2.279, ra=7.13, rf=4.69)})}
-SET = os.environ.get("GEARS", "first")                                 # GEARS=spare: every probe on the second set
-TEETH = SETS[SET]["teeth"]
+# s: thickness at the pitch circle, standard pi m / 2 = 2.20
+TEETH = {"crank": dict(z=10, s=1.80, ra=7.90, rf=5.43), "idler": dict(z=9, s=1.807, ra=7.45, rf=4.98), "pinion": dict(z=8, s=2.379, ra=7.13, rf=4.79)}
 A_CI, A_PI = 13.63, 12.79                                              # centre distances crank-idler, pinion-idler
 KEY = 0.10                                                             # gear on the crank's key, a side (new fit, assumed; crush ribs take the play up: crank 1 is its coupon)
 FLAT, FLAT_CH = 1.9, 0.2                                                             # the crank's bed flat, below the plane of its axes
 J_PLAY = math.sqrt((JR + F.TURN.side) ** 2 - (JR ** 2 - (FLAT - FLAT_CH) ** 2)) - (FLAT - FLAT_CH)   # bearing on the two edges over the flat's chamfer
-ERR, FAT = 0.10, SETS[SET]["fat"]                                                  # centre error (assumed); teeth printed fatter a flank (journal Ø4.0 printed 3.9-4.0, measurements.csv; k1 measures it)
+ERR, FAT = 0.10, 0.05                                                  # centre error (assumed); teeth printed fatter a flank (journal Ø4.0 printed 3.9-4.0, measurements.csv; k1 measures it)
 PLAY_CI = J_PLAY + F.STEEL.side + KEY + ERR
 PLAY_PI = 2 * F.STEEL.side + F.MOTOR_SEAT.side / 2 + ERR                # shaft in the +x wall, idler on its screw, half the motor's seat; the pinion is pressed on (DSHAFT)
 
@@ -179,12 +174,6 @@ def disc(c, r, side):
     return (a.transform(X2) if side < 0 else a.rotate((180, 0, 0)).transform(X2)).translate((side * GD, c[0], c[1]))
 
 
-def spare_mark(m, c, deg, r0, r1, side):
-    """the spare set's mark: one straight groove 0.8 x 0.5 across the hub's end face (up in the print, no support), nothing on the first set"""
-    if SET != "spare": return m
-    g = srot(sbox(r0, -0.4, r1 + 0.3, 0.4), deg, origin=(0, 0)); a, b = sorted((side * (GC - 0.5), side * (GC + 1))); return m - px(g, a, b, c=c)
-
-
 def crank_gear(i):
     c, ph = C[i], PH[f"crank-gear-{i+1}"]
     g = px(srot(PROFILE["crank"], ph, origin=(0, 0)), *CT, twist=TW("crank"), c=c) + disc(c, TEETH["crank"]["ra"] - 0.1, -1) \
@@ -192,14 +181,14 @@ def crank_gear(i):
     bore = srot(lying(stad(-HALF, HALF, JR + KEY), KEY), PIN_ANG[i], origin=(0, 0)); g = g - px(bore, -GC - 1, GC + 1, c=c)
     for k in range(i + 1):                                               # its number in dots beside the key, on the face towards +x
         d = srot(Point((k - i / 2) * 1.9, 3.6).buffer(0.6, 24), PIN_ANG[i], origin=(0, 0)); g = g - px(d, GC - 0.5, GC + 1, c=c)
-    return spare_mark(g, c, PIN_ANG[i] - 90, FLAT, RING_K, 1)             # beside the key's flat side, away from the dots
+    return g
 
 
 def idler(i):
     c = I[i]
     g = px(srot(PROFILE["idler"], PH[f"idler-{i+1}"], origin=(0, 0)), *IT, twist=-TW("idler"), c=c) + disc(c, TEETH["idler"]["ra"] - 0.1, 1) \
         + cx(*c, RING_R, -GI, IT[0] + 0.01)
-    return spare_mark(g - cx(*c, m3.HOLE_R, -9, 9), c, 0, m3.SHANK_R, RING_R, -1)
+    return g - cx(*c, m3.HOLE_R, -9, 9)
 
 
 D_R = n20.SHAFT_R + F.DSHAFT.side                                      # pinion pressed on the D shaft (coupon c10)
@@ -209,7 +198,7 @@ def pinion():
     c = MC
     g = px(srot(PROFILE["pinion"], PH["pinion"], origin=(0, 0)), *CT, twist=TW("pinion"), c=c) + disc(c, TEETH["pinion"]["ra"] - 0.1, -1) \
         + cx(*c, TEETH["pinion"]["rf"], CT[1] - 0.01, GC - BOSS) + cx(*c, RING_R, CT[1], GC)
-    return spare_mark(g - px(Point(0, 0).buffer(D_R, 48).intersection(sbox(-5, -5, 5, D_R - n20.SHAFT_FLAT)), -9, 9, c=c), c, 0, n20.SHAFT_R, RING_R, 1)
+    return g - px(Point(0, 0).buffer(D_R, 48).intersection(sbox(-5, -5, 5, D_R - n20.SHAFT_FLAT)), -9, 9, c=c)
 
 
 # ---------------- frame: spine (walls, keel, motor tower with a bridge on top)
@@ -365,10 +354,6 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     print("idlers", np.round(I, 2).tolist(), "motor", np.round(MC, 2), "gearbox face x %.2f; walls x %.2f..%.2f, webs ..%.2f; wall top %.2f, bridge %.2f..%.2f, keel top %.2f" % (MX1, WX0, WX1, WB1, YTOP, BR0, BR1, KEEL_TOP))
     print("play: crank-idler %.2f, pinion-idler %.2f; tooth overlap %.2f, helix adds %.2f; key full x %.2f..%.2f; crank gears turned %s from their pins" % (PLAY_CI, PLAY_PI, OVERLAP, EPS_B, -GD, KEY_X, [round((PH[f'crank-gear-{i+1}'] - PIN_ANG[i]) % 36, 1) for i in range(4)]))
-    if SET == "spare":                                                 # the second set alone: out/spare-*.stl
-        for n in [k for k in PRINTED if k.startswith(("crank-gear", "idler", "pinion"))]:
-            m = PRINTED[n](); t = tri(m); t.export(os.path.join(OUT, "spare-" + n + ".stl")); print("spare-%-14s bodies %d watertight %s %s mm %.2f g" % (n, len(m.decompose()), t.is_watertight, np.round(t.extents, 1), m.volume() * 1.24e-3))
-        sys.exit()
     tot = 0
     for n, m in parts().items():
         t = tri(m); t.export(os.path.join(OUT, n + ".stl")); g = m.volume() * 1.24e-3

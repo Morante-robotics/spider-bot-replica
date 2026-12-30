@@ -1,7 +1,6 @@
 """Drive of cad/robot, approved by Morante 2026-12-28 (plan and its probes: cad/train): the N20's 8 T pinion drives idler 2, four
 one-piece cranks with a slid-on 10 T helical gear each, three 9 T idlers on M3 screws, one spine, two caps, and the motor in its holder
-as one unit on 2 M3 x 6. The N20 and the screws are hardware (meshes in drive_verify.py). A second set of gears with thinner teeth
-(SPARE) is printed with it and stays out of the assembly.
+as one unit on 2 M3 x 6. The N20 and the screws are hardware (meshes in drive_verify.py).
 
 Clearances only from cad/fits.py; crank centres, pins and phases from shells.py / motion.py; tooth forms chosen in cad/train/probes.
 Robot frame, mm: x across (right legs +x), y along (front -y), z up; crank axes along x.
@@ -48,12 +47,9 @@ ZKEEL0 = KEEL_HEAD_Z + KEEL_BOSS_T                  # keel foot on the boss tops
 
 # ---------------- teeth (cad/train/probes teeth*.py, wedge.py): module 1.4, 22.5 deg, helix 40 deg, thinned for the worst case
 M, AL, BETA = 1.4, 22.5, 40.0
-# s: thickness at the pitch circle (standard pi m / 2 = 2.20); fat: what each flank may print fatter; same axes, tips and hand in both sets
-SETS = {"first": dict(fat=0.05, teeth={"crank": dict(z=10, s=1.80, ra=7.90, rf=5.43), "idler": dict(z=9, s=1.807, ra=7.45, rf=4.98),
-                                       "pinion": dict(z=8, s=2.379, ra=7.13, rf=4.79)}),
-        "spare": dict(fat=0.10, teeth={"crank": dict(z=10, s=1.70, ra=7.90, rf=5.33), "idler": dict(z=9, s=1.707, ra=7.45, rf=4.88),
-                                       "pinion": dict(z=8, s=2.279, ra=7.13, rf=4.69)})}
-TEETH = SETS["first"]["teeth"]
+# s: thickness at the pitch circle (standard pi m / 2 = 2.20); FAT: what each flank may print fatter
+TEETH = {"crank": dict(z=10, s=1.80, ra=7.90, rf=5.43), "idler": dict(z=9, s=1.807, ra=7.45, rf=4.98), "pinion": dict(z=8, s=2.379, ra=7.13, rf=4.79)}
+FAT = 0.05
 ZT, ZI, ZP = TEETH["crank"]["z"], TEETH["idler"]["z"], TEETH["pinion"]["z"]
 A_CI, A_PI = 13.63, 12.79                           # centre distances crank-idler, pinion-idler
 KEY = F.KEY.side
@@ -107,12 +103,12 @@ def _raw(t, grow=0.0):
 
 
 @functools.lru_cache(None)
-def profile(kind, which="first"):
+def profile(kind):
     """the outline of a gear, its roots cleared by the partner itself rolled round at the worst case (axes at their closest, teeth fatter)"""
-    T, fat = SETS[which]["teeth"], SETS[which]["fat"]; z = T[kind]["z"]; g = _raw(T[kind])
+    T = TEETH; z = T[kind]["z"]; g = _raw(T[kind])
     mates = {"crank": [("idler", A_CI, PLAY_CI)], "idler": [("crank", A_CI, PLAY_CI), ("pinion", A_PI, PLAY_PI)], "pinion": [("idler", A_PI, PLAY_PI)]}[kind]
     for mk, a, play in mates:
-        zm = T[mk]["z"]; mate = _raw(T[mk], 2 * fat); sw = []
+        zm = T[mk]["z"]; mate = _raw(T[mk], 2 * FAT); sw = []
         for t in np.linspace(-0.5, 0.5, 41):                         # one tooth pitch of rolling, in this gear's frame
             th = 360 / z * t
             sw.append(srot(stra(srot(mate, 180 + 180 / zm - th * z / zm, origin=(0, 0)), a - play, 0), -th, origin=(0, 0)))
@@ -203,7 +199,6 @@ _p = 0.8                                            # crank dots: dice pattern 1
 CRANK_DOTS = {1: [(0, 0)], 2: [(-_p, -_p), (_p, _p)], 3: [(-_p, -_p), (0, 0), (_p, _p)], 4: [(-_p, -_p), (_p, -_p), (-_p, _p), (_p, _p)]}
 CRANK_DOT_U = -0.2
 GEAR_DOT_R, GEAR_DOT_STEP = 3.8, 25.0               # gear dots: on an arc beside the key, inside the thrust ring
-SPARE_W, SPARE_D = 0.8, 0.5                         # the spare set's mark: one straight groove across the hub's end face
 
 
 def crank_marks(i):
@@ -247,9 +242,9 @@ def round_lead(c, r, side):
     return conex(*c, r + ch + k, r, a, b) if side < 0 else conex(*c, r, r + ch + k, b, a)
 
 
-def hub_r(kind, which):
+def hub_r(kind):
     """hub beside the teeth: just inside their roots (a cylinder on the roots' facets leaves slivers)"""
-    return float(np.hypot(*np.array(profile(kind, which).exterior.coords).T).min()) - 0.05
+    return float(np.hypot(*np.array(profile(kind).exterior.coords).T).min()) - 0.05
 
 
 def gear_marks(i):
@@ -258,11 +253,6 @@ def gear_marks(i):
         a = math.radians(PIN_ANG[i] + 90 + (k - i / 2) * GEAR_DOT_STEP)
         q.append(cylx(c[0] + GEAR_DOT_R * math.cos(a), c[1] + GEAR_DOT_R * math.sin(a), MARK_DOT_D / 2, GC - MARK_DEPTH, GC + 0.5))
     return fuse(q)
-
-
-def spare_mark(c, deg, r1, side):
-    a, b = sorted((side * (GC - SPARE_D), side * (GC + 1)))
-    return rx(box((a, c[0], c[1] - SPARE_W / 2), (b, c[0] + r1 + 1, c[1] + SPARE_W / 2)), deg, c)
 
 
 def key_bore(i):
@@ -275,31 +265,28 @@ def key_bore(i):
     return Pos(0, *CRANK_C[i]) * Rot(PIN_ANG[i], 0, 0) * b
 
 
-def crank_gear(i, which="first"):
-    c, t = CRANK_C[i], SETS[which]["teeth"]["crank"]
-    g = helix(profile("crank", which), PH[f"crank-gear-{i+1}"], *CT, twist("crank"), c) + cylx(*c, hub_r("crank", which), CT[1] - 0.2, GC - BOSS) + cylx(*c, RING_K, CT[1] - 0.2, GC)
-    g = g + disc(c, t["ra"] - 0.1, -1) - key_bore(i) - gear_marks(i)
-    return g - spare_mark(c, PIN_ANG[i] - 90, RING_K, 1) if which == "spare" else g
+def crank_gear(i):
+    c, t = CRANK_C[i], TEETH["crank"]
+    g = helix(profile("crank"), PH[f"crank-gear-{i+1}"], *CT, twist("crank"), c) + cylx(*c, hub_r("crank"), CT[1] - 0.2, GC - BOSS) + cylx(*c, RING_K, CT[1] - 0.2, GC)
+    return g + disc(c, t["ra"] - 0.1, -1) - key_bore(i) - gear_marks(i)
 
 
-def idler(i, which="first"):
-    c, t = I[i], SETS[which]["teeth"]["idler"]
-    g = helix(profile("idler", which), PH[f"idler-{i+1}"], *IT, -twist("idler"), c) + cylx(*c, RING_R, -GC, IT[0] + 0.2)
-    g = g + disc(c, t["ra"] - 0.1, 1) - cylx(*c, M3_HOLE_R, -9, 9) - round_lead(c, M3_HOLE_R, 1)
-    return g - spare_mark(c, 0, RING_R, -1) if which == "spare" else g
+def idler(i):
+    c, t = I[i], TEETH["idler"]
+    g = helix(profile("idler"), PH[f"idler-{i+1}"], *IT, -twist("idler"), c) + cylx(*c, RING_R, -GC, IT[0] + 0.2)
+    return g + disc(c, t["ra"] - 0.1, 1) - cylx(*c, M3_HOLE_R, -9, 9) - round_lead(c, M3_HOLE_R, 1)
 
 
 PIN_LAND = 2.5                                      # the press: only this long, at the +x hub end; the rest turns free round, the D's flat drives all along
 
 
-def pinion(which="first"):
-    c, t = MC, SETS[which]["teeth"]["pinion"]; r = n20.SHAFT_R + F.DSHAFT.side; rb = n20.SHAFT_R + F.STEEL.side
-    g = helix(profile("pinion", which), PH["pinion"], *CT, twist("pinion"), c) + cylx(*c, hub_r("pinion", which), CT[1] - 0.2, GC - BOSS) + cylx(*c, RING_R, CT[1] - 0.2, GC)
+def pinion():
+    c, t = MC, TEETH["pinion"]; r = n20.SHAFT_R + F.DSHAFT.side; rb = n20.SHAFT_R + F.STEEL.side
+    g = helix(profile("pinion"), PH["pinion"], *CT, twist("pinion"), c) + cylx(*c, hub_r("pinion"), CT[1] - 0.2, GC - BOSS) + cylx(*c, RING_R, CT[1] - 0.2, GC)
     zf, ch = c[1] + r - n20.SHAFT_FLAT, dfm.BED_CHAMFER                     # the D's flat, up; its lead follows it at 45 deg
     bore = cylx(*c, rb, -9, GC - PIN_LAND) + cylx(*c, r, GC - PIN_LAND, 9) - box((-9, c[0] - 5, zf), (9, c[0] + 5, c[1] + 5))
     lead = round_lead(c, rb, -1) - _prism_y([(-GD - 0.2, zf + ch + 0.2), (-GD + ch, zf), (-GD + ch, zf + 9), (-GD - 0.2, zf + 9)], c[0] - 9, c[0] + 9)
-    g = g + disc(c, t["ra"] - 0.1, -1) - bore - lead
-    return g - spare_mark(c, 0, RING_R, 1) if which == "spare" else g
+    return g + disc(c, t["ra"] - 0.1, -1) - bore - lead
 
 
 # ---------------- spine: two walls, keel, and on the +x wall a tower with the bridge the motor holder and the cell holder screw to
@@ -408,9 +395,7 @@ POWER_IFACE = dict(BRIDGE_TOP=BR1, BRIDGE_Y=TOW, TAB=TAB, CAP_TOP=CAP_TOP, FOOT_
 
 PARTS = {"spine": spine, **{f"crank-{i+1}": (lambda i=i: crank(i)) for i in range(4)}, **{f"crank-gear-{i+1}": (lambda i=i: crank_gear(i)) for i in range(4)},
          **{f"idler-{i+1}": (lambda i=i: idler(i)) for i in range(3)}, "pinion": pinion, "front-cap": lambda: cap(0), "rear-cap": lambda: cap(1),
-         "motor-holder": motor_holder,
-         **{f"spare-crank-gear-{i+1}": (lambda i=i: crank_gear(i, "spare")) for i in range(4)}, "spare-idler": lambda: idler(1, "spare"), "spare-pinion": lambda: pinion("spare")}
-SPARE = {n: (3 if n == "spare-idler" else 1) for n in PARTS if n.startswith("spare-")}     # printed, not assembled: how many of each
+         "motor-holder": motor_holder}
 
 
 def leg_pull(i=0, mus=(0.2, 0.35)):

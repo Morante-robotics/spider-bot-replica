@@ -5,8 +5,8 @@ The free turn of a mesh comes from the real cut outlines (wedge.interval's test,
 the helix; the tightest trains are run again on the outlines themselves. The parts are held where the draw puts them: a real
 train can move away from a tight tooth, so this is the hard side. Half of the trains draw every play inside its circle, half put every
 play at its full size (random direction) and every tooth at the limit.
-FAIL: any wedge at the set's own limit (first 0.05, spare 0.10), or a contact ratio of 1 or less.
-    uv run --no-sync python cad/train/probes/random_trains.py [trains]      (GEARS=spare: the second set)"""
+FAIL: any wedge at the teeth's own limit (0.05), or a contact ratio of 1 or less.
+    uv run --no-sync python cad/train/probes/random_trains.py [trains]"""
 import math, os, sys, time
 from multiprocessing import Pool
 import numpy as np
@@ -108,7 +108,7 @@ def direct(j):
 
 
 if __name__ == "__main__":
-    t0 = time.time(); print("gear set %s; plays a side: journal %.2f, idler %.2f, motor shaft %.2f, key %.2f, centre error %.2f a pair; %d trains a row, one full turn in %d steps" % (L.SET, L.J_PLAY, F.STEEL.side, F.STEEL.side + F.MOTOR_SEAT.side / 2, L.KEY, L.ERR, N, len(TH)))
+    t0 = time.time(); print("plays a side: journal %.2f, idler %.2f, motor shaft %.2f, key %.2f, centre error %.2f a pair; %d trains a row, one full turn in %d steps" % (L.J_PLAY, F.STEEL.side, F.STEEL.side + F.MOTOR_SEAT.side / 2, L.KEY, L.ERR, N, len(TH)))
     with Pool(4) as P:
         js = [(k, a, b) for k in ("crank", "pinion") for a in FA for b in FA]; r = np.array(P.map(table, js, 1)); tb = {k: r[9 * i:9 * i + 9].reshape(3, 3, 12, len(DA), 2) for i, k in enumerate(("crank", "pinion"))}
         g = np.random.default_rng(28); bad = 0
@@ -122,5 +122,5 @@ if __name__ == "__main__":
                     t = {k: {a: b[i % 500:i % 500 + 1] for a, b in v.items()} for k, v in ts[i // 500].items()}; m = MESH[W[i].argmin()]; js.append((t, m, TH[J[i, W[i].argmin()]], float(t[m[0]]["f"][0]), float(t[m[1]]["f"][0])))
                 d = np.array(P.map(direct, js, 4)); n = int((wk <= 0).sum()); must = lim <= L.FAT + 1e-9; no = must and (n > 0 or d.min() <= 0 or E.min() <= 1); bad += no
                 print("teeth %s 0.%02d, plays %s: wedged %d of %d (%.2f %%); least free turn %.3f mm (on the outlines, 40 tightest: %.3f, table off by %.3f at most); lowest contact ratio %.2f; centre distance moved up to %.2f%s"
-                      % ("at" if full else "up to", round(lim * 100), "at their full size" if full else "at random", n, len(wk), 100 * n / len(wk), wk.min(), d.min(), np.abs(d - wk[o]).max(), E.min(), dm, "" if must else "  (information: over this set's limit)") + ("  <- FAIL" if no else ""), flush=True)
+                      % ("at" if full else "up to", round(lim * 100), "at their full size" if full else "at random", n, len(wk), 100 * n / len(wk), wk.min(), d.min(), np.abs(d - wk[o]).max(), E.min(), dm, "" if must else "  (information: over the teeth's limit)") + ("  <- FAIL" if no else ""), flush=True)
     print("B random trains: %s (%.0f s)" % ("FAIL" if bad else "PASS", time.time() - t0)); sys.exit(bool(bad))

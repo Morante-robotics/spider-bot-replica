@@ -1,15 +1,14 @@
 {
  "title": "Spider-Bot Replica: assembly manual",
  "what": [
-  "A walking spider robot, 225 mm across. One small motor turns four cranks, and the cranks move eight legs. Two red or yellow lights are its eyes.",
-  "Looks based on «Spidey-Bot» by jenscolt (credit and licence in the appendix)."
+  "A walking spider robot, 225 mm across. One small motor turns four cranks, and the cranks move eight legs. Two red or yellow lights are its eyes."
  ],
  "print": [
   {
    "plate": "robot-yellow.3mf",
-   "what_for": "Yellow: gears, frame, motor sleeve, cell holder and lid (26 parts). The front row is a spare set of gears with a groove on each: bag it apart. Watch the first layers: the cell holder touches the bed only on a 4 × 4 mm peg, the rest stands on support.",
-   "grams": 39.5,
-   "hours": "2 h 19"
+   "what_for": "Yellow: gears, frame, motor sleeve, cell holder and lid (18 parts). Watch the first layers: the cell holder touches the bed only on a 4 × 4 mm peg, the rest stands on support.",
+   "grams": 34.1,
+   "hours": "1 h 52"
   },
   {
    "plate": "robot-blue.3mf",
@@ -46,14 +45,13 @@
   "tweezers and a toothpick",
   "soldering iron, solder, wire stripper",
   "multimeter",
-  "2 AAA cells in a holder (only for tests)",
   "a drop of glue"
  ],
  "how_to_read": [
   "Do the steps in order. In each picture the coloured part is the new one. Grey parts are already there.",
   "The green arrow is its way in. The green shape is where it ends.",
   "Faded parts are only faded so you can see behind them.",
-  "Under each picture, three arrows show the robot's FRONT, RIGHT and UP. Left and right are the robot's own.",
+  "Under each picture, three arrows show the robot's FRONT, RIGHT and UP. Left and right are yours when the robot faces you.",
   "Each step ends with a green «Right if…» line. If it is not right, stop there.",
   "A red box is a stop: read it before you go on.",
   "Position A of the cranks: all pins level, cranks 1 and 3 have their right pin to the front, cranks 2 and 4 to the back. Position B: half a turn later, the other way round."
@@ -338,7 +336,7 @@
   ],
   "crank-2 + crank-gear-2": [
    "Dots to the right.",
-   "Bring it in from the front, under the tower, pushed to the left.",
+   "Bring it in from the front, under the tower (the tall part of the frame), pushed to the left.",
    "Lower it in. Right pin to the BACK."
   ],
   "crank-3 + crank-gear-3": [
@@ -388,7 +386,7 @@
    "TEST 1: with a fingertip, turn the cranks 3 turns each way."
   ],
   "n20-motor + n20-shaft": [
-   "Do joint 1 first.",
+   "Its two wires are already on (section 5).",
    "Push the motor into the sleeve, wires first.",
    "Push on the gear case, never on the shaft."
   ],
@@ -403,9 +401,12 @@
   ],
   "motor-screw-1 + motor-screw-2": [
    "Screw in 2 M3×6 from the left.",
-   "TEST 2: in the air, touch the motor wires to 2 AAA cells, briefly, then longer.",
+   "Get the cell holder ready: strips, cells and lid, as in steps 54 to 57.",
+   "TEST 2: hold the frame in the air. Touch the motor wires to the holder's two wires, briefly, then longer.",
+   "Each pin must go down at the front and come up at the back. If not, swap the two wires.",
+   "Mark the motor wire that is now on the holder's + wire: it is motor wire N.",
    "Never turn the cranks by hand with the motor on.",
-   "Afterwards, take the screws and motor sleeve off again."
+   "Afterwards, take the cells out and the screws and motor sleeve off again."
   ],
   "spine + crank-1 + crank-gear-1 + crank-2 + crank-gear-2 + crank-3 + crank-gear-3 + crank-4 + crank-gear-4 + idler-2 + axle-2 + idler-1 + front-cap + axle-1 + idler-3 + rear-cap + axle-3": [
    "Motor sleeve off.",
@@ -417,7 +418,7 @@
   ],
   "keel-2": [
    "The same way.",
-   "Turn crank 1, then leave position A."
+   "Turn crank 1 a few times. Finish in position A."
   ],
   "leg-2": [
    "Position A.",
@@ -532,7 +533,7 @@
    "Base on its side. Thumb on the post's top.",
    "From below, screw in an M3×10 button head.",
    "Turn crank gear 1 once: all legs move freely.",
-   "Leave position B."
+   "Finish in position B."
   ],
   "motor-holder + n20-motor + n20-shaft + pinion": [
    "As in step 20: down, then right.",
@@ -580,8 +581,7 @@
    "Glue, away from the lever."
   ],
   "body + ss12d00-switch + leds": [
-   "Cranks in position B (short motor pulses, never by hand).",
-   "Plug B into A.",
+   "Plug B into A. Switch on in short pulses until the cranks are in position B, then off. Never by hand.",
    "Hook the back under the base's rim, tip the front down, press the roof."
   ],
   "front-screw-0": [
@@ -594,7 +594,7 @@
   ]
  },
  "check": {
-  "base": "Right if your table is clear and the yellow parts are cleaned.",
+  "base": "Right if your table is clear.",
   "crank-gear-1": "Right if it cannot turn on the rod.",
   "crank-gear-2": "Right if it cannot turn on the rod.",
   "crank-gear-3": "Right if it cannot turn on the rod.",
@@ -610,11 +610,11 @@
   "axle-1": "Right if small gear 1 spins freely.",
   "idler-3": "Right if all four cranks now turn together.",
   "rear-cap": "Right if it lies flat.",
-  "axle-3": "Right if there is no hard spot and no click. If there is one, see «If a test fails».",
+  "axle-3": "Right if there is no hard spot and no click. If there is one: check position A, that every raised ring faces left and that no plastic hairs are left in the teeth. Never sand a round part.",
   "n20-motor + n20-shaft": "Right if the wires come out at the back.",
   "pinion": "Right if about 2.5 mm of shaft shows beyond the gear.",
   "pinion + n20-shaft + n20-motor + motor-holder": "Right if its flat plate touches the frame.",
-  "motor-screw-1 + motor-screw-2": "Right if it turns evenly. Stops, hums or warm: cut the power at once.",
+  "motor-screw-1 + motor-screw-2": "Right if it turns evenly. Stops, hums or warm: cut the power at once, take the motor sleeve off, repeat TEST 1 and add grease where it turns hard.",
   "spine + crank-1 + crank-gear-1 + crank-2 + crank-gear-2 + crank-3 + crank-gear-3 + crank-4 + crank-gear-4 + idler-2 + axle-2 + idler-1 + front-cap + axle-1 + idler-3 + rear-cap + axle-3": "Right if it does not rock.",
   "keel-1": "Right if the head is inside its hollow.",
   "keel-2": "Right if all four cranks turn smoothly.",
@@ -690,21 +690,19 @@
   "spine + crank-1 + crank-gear-1 + crank-2 + crank-gear-2 + crank-3 + crank-gear-3 + crank-4 + crank-gear-4 + idler-2 + axle-2 + idler-1 + front-cap + axle-1 + idler-3 + rear-cap + axle-3": {
    "title": "Before step 22: finish the electronics",
    "items": [
-    "Make the remaining joints and the test on the table (section 5)."
+    "Solder the circuit and test it on the table (section 6)."
    ],
    "stop": "Go on only if TEST 2 (step 21) and the test on the table passed."
   }
  },
  "parts": [
   {
-   "title": "Electronics",
+   "title": "Electronics: prepare and test each piece",
    "blocks": [
     {
      "text": [
-      "Make all joints on the table. Make joint 1 before step 18. Make the rest after TEST 2 (step 21) and before step 22.",
-      "You solder wire to wire. Cover every joint with heat-shrink or tape.",
-      "The plug lets the red body come off. Half A stays on the cell lid. Half B stays in the body.",
-      "Before each joint, slide the heat-shrink onto the wire. Solder with the cells out."
+      "Do this before step 18. Each piece gets its wires and a beep test. Nothing is joined together yet.",
+      "Cut every wire 8 cm long. Cover each joint with heat-shrink or tape."
      ]
     },
     {
@@ -718,12 +716,15 @@
       "Unplug."
      ],
      "check": "Right if, still plugged, the multimeter beeps from 1 to 1, 2 to 2 and 3 to 3 (check before you unplug).",
-     "title": "First: number the plug wires",
+     "title": "Plug: number the wires",
      "image": "elec-01-numbers.png"
     },
     {
+     "text": [
+      "TEST 2 (step 21) tells you which one is N."
+     ],
      "check": "Right if it beeps (or reads a few ohms) between the two free ends.",
-     "title": "Joint 1: the two motor wires (before step 18)",
+     "title": "Motor: one wire on each tab",
      "image": "elec-02-motor.png"
     },
     {
@@ -731,7 +732,7 @@
       "Cut the strips no longer than 37.8 mm and no wider than 5.5 mm."
      ],
      "check": "Right if it beeps from the strip to the wire's end.",
-     "title": "Joint 2: a wire on the flat strip",
+     "title": "Flat strip: one wire",
      "image": "elec-03-plus.png"
     },
     {
@@ -740,7 +741,7 @@
       "Solder the wire between the middle spring and the end spring, on the side of the holder's front notch."
      ],
      "check": "Right if it beeps from each of the 3 springs to the wire's end.",
-     "title": "Joint 3: a wire on the spring strip",
+     "title": "Spring strip: one wire",
      "image": "elec-04-minus.png"
     },
     {
@@ -748,19 +749,21 @@
       "Use the middle pin and one end pin."
      ],
      "check": "Right if the two wires beep with the lever one way and are silent the other way.",
-     "title": "Joint 4: two wires on the switch",
+     "title": "Switch: two wires",
      "image": "elec-05-switch.png"
-    },
+    }
+   ]
+  },
+  {
+   "title": "Electronics: solder the circuit",
+   "blocks": [
     {
-     "steps": [
-      "Cut both LED legs short, but remember which was long.",
-      "Solder a resistor to the long leg.",
-      "Solder a wire to the resistor and a wire to the short leg.",
-      "Cover the bare metal."
-     ],
-     "check": "Right if each LED lights on 2 AAA.",
-     "title": "Joint 5: the two eyes",
-     "image": "elec-06-eyes.png"
+     "text": [
+      "Do this after TEST 2 (step 21) and before step 22, on the table, with the cells out.",
+      "Slide heat-shrink onto the wire before each joint, and cover the joint with it.",
+      "Half A stays on the cell lid. Half B stays in the red body.",
+      "Wire colours, the same in every picture: red = 1, black = 2, yellow = 3."
+     ]
     },
     {
      "check": "Right if it beeps from the flat strip to joint A1.",
@@ -785,7 +788,11 @@
     {
      "check": "Right if plug wire 3 beeps to the switch's middle pin and to both resistors.",
      "title": "Half B, joint B2: plug wire 3",
-     "image": "elec-14-b2.png"
+     "image": "elec-14-b2.png",
+     "text": [
+      "First solder a resistor to the long leg of each LED. Then cut both legs short.",
+      "Use 12 cm wires for the LEDs."
+     ]
     },
     {
      "check": "Right if plug wire 2 beeps to both short legs.",
@@ -815,26 +822,11 @@
  "exploded": false,
  "first_run": [
   "Put the robot on a cup, legs in the air. Switch on for a few seconds.",
-  "Look from its right side with the front to your left. Each pin must go down at the front and come up at the back.",
+  "Look from the side: each foot must move back while it is low and forward while it is high.",
   "Turning the other way? Swap the two motor wires (joints A2 and A3).",
   "Stop at once if the motor stalls, a leg catches or something smells hot.",
   "Then walk it on a flat table, about 50 cm. Stop if a leg comes off or the body lifts at the front.",
   "Never turn legs or cranks by hand while the motor is mounted."
- ],
- "appendix": [
-  {
-   "title": "If a test fails",
-   "items": [
-    "Hard spot in TEST 1: change all gears for the spare set. Never sand a round part.",
-    "TEST 2 stops or hums: cut the power, take the motor sleeve off and repeat TEST 1. Add grease where it turns hard, then repeat TEST 2."
-   ]
-  },
-  {
-   "title": "Credit and licence",
-   "text": [
-    "The robot's looks are based on «Spidey-Bot» by jenscolt (https://www.thingiverse.com/thing:5196618), licensed CC BY-NC-SA. This manual and the parts derived from that design are licensed CC BY-NC-SA 4.0: share and adapt them with credit and under the same licence, not for commercial use."
-   ]
-  }
  ],
  "builtin_glossary": false,
  "glossary": {

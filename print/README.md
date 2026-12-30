@@ -24,10 +24,10 @@ of the part's own grams).
 |---|---|---|---|---|
 | [`robot-red-1.3mf`](robot/robot-red-1.3mf) | body, roof on the bed (`@180,0,0`); legs 0, 4, 3, 7 (`@-130,0,0`), tilted on their side; brim 5 mm set | 6 h 30 min | 136.3 g | 15.4 g (13 %): body 10 %, legs 0, 4 11-12 %, legs 3, 7 20 % |
 | [`robot-red-2.3mf`](robot/robot-red-2.3mf) | legs 1, 2, 5, 6 (`@-130,0,0`); brim 5 mm set | 3 h 14 min | 61.4 g | 7.9 g (15 %): each leg 14-16 % |
-| [`robot-yellow.3mf`](robot/robot-yellow.3mf) | spine (as modelled), cranks 1-4 (lying on their flat: 1, 3 `@180,0,0`, 2, 4 as modelled; brim 4 mm), crank gears 1-4, pinion (`@0,-90,0`), idlers 1-3 (`@0,90,0`), front and rear caps (`@180,0,0`), motor holder (`@0,90,0`), cell holder (as modelled), cell lid (`@90,0,0`); and in the front row the **spares**: 4 crank gears, 3 idlers, 1 pinion: 26 parts | 2 h 19 min | 39.5 g | 2.4 g (6 %): holder 19 %, spine 16 %, the rest 0 |
+| [`robot-yellow.3mf`](robot/robot-yellow.3mf) | spine (as modelled), cranks 1-4 (lying on their flat: 1, 3 `@180,0,0`, 2, 4 as modelled; brim 4 mm), crank gears 1-4, pinion (`@0,-90,0`), idlers 1-3 (`@0,90,0`), front and rear caps (`@180,0,0`), motor holder (`@0,90,0`), cell holder (as modelled), cell lid (`@90,0,0`): 18 parts | 1 h 52 min | 34.1 g | 2.4 g (8 %): holder 19 %, spine 16 %, the rest 0 |
 | [`robot-blue.3mf`](robot/robot-blue.3mf) | base tilted 50° about Y (`@0,50,0`), brim 5 mm set; **8 leg posts** lying on their flat, in a row beside it, no brim (set per object): 9 parts | 1 h 36 min | 32.2 g | 3.5 g (12 %): base 14 %, posts 0 |
 
-Total with every part: 13 h 39 min, 269 g (29 g support). The red parts need more than the P2S's 65 000 mm² of bed, so red is two
+Total with every part: 13 h 12 min, 264 g (29 g support). The red parts need more than the P2S's 65 000 mm² of bed, so red is two
 plates; their parts are placed by hand (`:x,y`).
 
 **Yellow plate settings.** 100 % infill on every part but the cell holder and lid; 4 mm outer brim on the cranks only
@@ -54,7 +54,7 @@ almost none: the support's own base is what holds the part. Watch the first laye
 **Crank pins.** The cranks lie on their flat, axes horizontal, and need no support: pins and journals come off the plate
 as sliced. Trim the brim off the middle and the two pin tips before assembling.
 
-**Bed-side faces.** The 0.4 mm bed chamfer (check 19) of the crank gears, idlers and pinion (spares too) is on the bed:
+**Bed-side faces.** The 0.4 mm bed chamfer (check 19) of the crank gears, idlers and pinion is on the bed:
 crank gears and pinion on their -x disc, idlers on their +x disc, teeth up. `tests/test_plate_orientation.py` checks it.
 
 ### Remake
@@ -66,10 +66,6 @@ uv run rh plate $R/robot-red-1.3mf $O/body.stl@180,0,0:8,8 $O/leg-0.stl@-130,0,0
 uv run rh plate $R/robot-red-2.3mf $O/leg-1.stl@-130,0,0:8,8 $O/leg-2.stl@-130,0,0:135,8 \
   $O/leg-5.stl@-130,0,0:8,115 $O/leg-6.stl@-130,0,0:135,115 $B
 uv run rh plate $R/robot-yellow.3mf \
-  $O/spare-crank-gear-1.stl@0,-90,0:36,45 $O/spare-crank-gear-2.stl@0,-90,0:60,45 \
-  $O/spare-crank-gear-3.stl@0,-90,0:84,45 $O/spare-crank-gear-4.stl@0,-90,0:108,45 \
-  $O/spare-idler.stl@0,90,0:132,45 $O/spare-idler.stl@0,90,0:156,45 $O/spare-idler.stl@0,90,0:180,45 \
-  $O/spare-pinion.stl@0,-90,0:204,45 \
   $O/crank-gear-1.stl@0,-90,0:36,100 $O/crank-gear-2.stl@0,-90,0:60,100 $O/crank-gear-3.stl@0,-90,0:84,100 \
   $O/crank-gear-4.stl@0,-90,0:108,100 $O/idler-1.stl@0,90,0:132,100 $O/idler-2.stl@0,90,0:156,100 \
   $O/idler-3.stl@0,90,0:180,100 \

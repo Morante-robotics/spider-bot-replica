@@ -1,8 +1,8 @@
 """A. What the slicer does to the teeth: slice the gears as `rh plate` does (0.2 layers, P2S), rebuild every layer's outline from the
 G-code's outer walls + line width, and compare it with the CAD, flank by flank. Second number: the plastic the walls lay down where
 two of them share a tooth thinner than two lines (it has to go somewhere: to the flanks). Printed and measured pieces go through
-the same way as a calibration. xy_contour_compensation=0.07 is its own failing case. FAIL: a flank more than 0.05 fatter (GEARS=spare: 0.10).
-    uv run --no-sync python cad/train/probes/slice.py [classic|arachne|key=value]      (GEARS=spare: the second set)"""
+the same way as a calibration. xy_contour_compensation=0.07 is its own failing case. FAIL: a flank more than 0.05 fatter.
+    uv run --no-sync python cad/train/probes/slice.py [classic|arachne|key=value]"""
 import json, math, os, re, subprocess, sys, tempfile, zipfile
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.dirname(HERE), HERE]
@@ -106,7 +106,7 @@ def slice_all(ms, gen):
 if __name__ == "__main__":
     gen = sys.argv[1] if len(sys.argv) > 1 else "classic"; T_ = L.TEETH
     ms = {k: flat_gear(k) for k in ("crank", "idler", "pinion")}; ms["c3-gear"] = today_gear(); ms["hole-3.1"] = hole(1.55); ms["hole-3.3"] = hole(1.65); ms["hole-3.2"] = hole(1.60); ms["journal-4.0"] = lying(2.0)
-    res = slice_all(ms, gen); bad = []; print("gear set %s, walls %s, limit %.2f a flank" % (L.SET, gen, L.FAT))
+    res = slice_all(ms, gen); bad = []; print("walls %s, limit %.2f a flank" % (gen, L.FAT))
     for k in ("crank", "idler", "pinion"):
         t = T_[k]; w, c = gear_report(k, ms[k], res[k], t["rf"], t["ra"], t["z"], L.FAT); bad += [(k, w)] if w > L.FAT else []; bad += [(k + " plastic", c)] if c > L.FAT else []
     print("calibration, pieces printed and measured:"); gear_report("c3 gear (turned)", ms["c3-gear"], res["c3-gear"], 3.75, 6.0, 10, .05)

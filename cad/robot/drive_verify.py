@@ -1,5 +1,5 @@
 """cad_verify spec of the drive (drive.py), merged into verify.py by interior_verify.py: spine, 4 cranks with their gears, 3 idlers on
-M3 shanks, 2 caps, the motor unit (holder, N20, pinion), the screws, and the spare gears (printed, not assembled). Poses: crank pose
+M3 shanks, 2 caps, the motor unit (holder, N20, pinion) and the screws. Poses: crank pose
 t of 24 (cad/motion.py POSES, the pins' angle falls 15 deg a pose), every gear turned by its ratio.
 
     uv run python drive_verify.py          # play_clearance: moving parts pushed to the end of their plays touch nothing fixed
@@ -15,7 +15,7 @@ from robotics_harness.cad.verify import rod, tool
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CRANKS = [f"crank-{i+1}" for i in range(4)]; CGEARS = [f"crank-gear-{i+1}" for i in range(4)]; IDLERS = [f"idler-{i+1}" for i in range(3)]
-CAPS = ["front-cap", "rear-cap"]; SPARES = list(D.SPARE)
+CAPS = ["front-cap", "rear-cap"]
 PRINTED = ["spine"] + CRANKS + CGEARS + IDLERS + ["pinion"] + CAPS + ["motor-holder"]
 
 
@@ -47,8 +47,6 @@ SCREWS = {**{f"axle-{k+1}": (D.m3.M3X10 if k == 1 else D.m3.M3X16, [-D.WX1 if k 
           **{f"keel-{k+1}": (L, [x, y, zh], [0, 0, 1]) for k, (x, y, zh, L) in enumerate(D.KEEL_SCREWS)}}
 BUTTON = ("axle-1", "axle-2", "axle-3", "motor-screw-1", "motor-screw-2")      # ISO 7380 button heads, 2 mm hex key
 PARTS = {**{n: {"stl": f"out/{n}.stl"} for n in PRINTED},
-         # the spare gears are not PARTS: the walk (check 21) puts every one of PARTS in the machine, "bench" or not. tests/test_drive.py checks their
-         # solids and bed chamfers; PRINT_ORIENT has how they lie
          "n20-motor": {"mesh": motor(), "hardware": True, "label": "N20 motor 3 V (metal gearbox)",
                        "hw": {"en": [[1, "N20 gear motor, 3 V, 100 rpm, metal gearbox, Ø3 D-shaft"]]}},
          "n20-shaft": {"mesh": shaft(), "hardware": True, "fixed": True, "label": "N20 motor shaft (D Ø3)",
@@ -166,12 +164,11 @@ _X2Z = np.array([[0, 0, -1, 0], [0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1.0]])   #
 _MX2Z = np.array([[0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, 0], [0, 0, 0, 1.0]])  # robot -x up: the +x face on the bed
 _TOPDOWN = np.diag([1.0, -1.0, -1.0, 1.0])
 def _orient(n):
-    n = n.removeprefix("spare-")
     if n in CRANKS: return np.eye(4) if abs(D.PIN_ANG[CRANKS.index(n)]) < 90 else _TOPDOWN      # lying on its flat, axes horizontal
     if n.startswith("crank-gear") or n == "pinion": return _X2Z                                 # on the disc, teeth up
     if n.startswith("idler") or n == "motor-holder": return _MX2Z                               # on the disc; on the flange
     return _TOPDOWN if n in CAPS else np.eye(4)
-PRINT_ORIENT = {n: _orient(n) for n in PRINTED + SPARES}
+PRINT_ORIENT = {n: _orient(n) for n in PRINTED}
 MARKS = {**{c: f"{i+1} round dot(s) Ø1.2 on the +x web: which crank, and its +x end" for i, c in enumerate(CRANKS)},
          **{g: f"{i+1} round dot(s) Ø1.2 on the hub's +x face, beside the key: the gear of crank {i+1} only (each has its own phase); the key goes in one way (flat side)" for i, g in enumerate(CGEARS)},
          **{n: "any tooth: it meshes with its two cranks' pins level; the ring side goes to the left" for n in IDLERS},
@@ -204,8 +201,7 @@ LABELS = {"en": {"spine": "spine", **{c: f"crank {i+1}" for i, c in enumerate(CR
                  "pinion": "pinion", "n20-motor": "N20 motor", "n20-shaft": "N20 motor shaft",
                  **{f"axle-{k+1}": f"idler axle {k+1} (M3×{SCREWS[f'axle-{k+1}'][0]:g} button head)" for k in range(3)},
                  **{f"motor-screw-{k+1}": f"motor screw {k+1} (M3×6 button head)" for k in range(2)},
-                 **{f"keel-{k+1}": f"keel screw {k+1} (M3×{SCREWS[f'keel-{k+1}'][0]:g} socket head)" for k in range(2)},
-                 **{f"spare-crank-gear-{i+1}": f"spare gear of crank {i+1} (thinner teeth)" for i in range(4)}, "spare-idler": "spare idler (thinner teeth)", "spare-pinion": "spare pinion (thinner teeth)"}}
+                 **{f"keel-{k+1}": f"keel screw {k+1} (M3×{SCREWS[f'keel-{k+1}'][0]:g} socket head)" for k in range(2)}}}
 # a step that moves several parts as one body: its name in the manual's titles; "how_en" replaces the approach in the title
 SUBASSEMBLY = {tuple(SET): {"en": "train without its motor", "colour": "yellow", "how_en": "lower it into the base"},
                **{(CRANKS[i], CGEARS[i]): {"en": f"crank {i+1} with its gear"} for i in range(4)}, BENCH_SCREWS: {"en": "both motor screws"},
@@ -251,19 +247,19 @@ assert min(ear_safety().values()) >= 3.0, ear_safety()
 
 
 # ---------------- teeth: rh strength's Lewis table starts at 10 teeth and these are cut by their partners, so each is worked out on its real outline
-def tooth_safety(torque, which="first"):
+def tooth_safety(torque):
     """{gear: safety} with the whole force of the pinion's mesh on the tip of one tooth (N mm at the motor): bending on the weakest chord of the
     outline, in the layers (cad/train/probes/strength3v.py). The cranks' meshes carry half of it each while both sides turn: this is one side stuck."""
     f = torque / (D.A_PI * D.ZP / (D.ZP + D.ZI)); out = {}
-    for k, t in D.SETS[which]["teeth"].items():
-        g = D.profile(k, which); s = 0.0
+    for k, t in D.TEETH.items():
+        g = D.profile(k); s = 0.0
         for r in np.arange(t["rf"] + 0.03, t["ra"] - 0.8, 0.05):
             q = Point(0, 0).buffer(r, 256).exterior.intersection(g); a = [v.length for v in getattr(q, "geoms", [q]) if v.length > 0.15]
             if len(a) >= t["z"]: s = max(s, 6 * f * (t["ra"] - r) / (D.OVERLAP * float(np.median(a)) ** 2))
         out[k] = ST.S_XY.value / s
     return out
 STALL_3V = D.n20.line(D.n20.RATED_V, 0.0, D.n20.STALL_AMPS[1])[0]       # stalled on a firm 3 V: more than the cells give
-for _s in D.SETS: assert min(tooth_safety(STALL_3V, _s).values()) >= 1.0, (_s, tooth_safety(STALL_3V, _s))
+assert min(tooth_safety(STALL_3V).values()) >= 1.0, tooth_safety(STALL_3V)
 
 
 # ---------------- play-aware clearance: MIN_GAP alone passed cranks 0.20 from a fixed part with 0.25 of play in their journals (they rubbed)
@@ -301,7 +297,7 @@ def play_clearance(poses=range(24)):
 
 
 if __name__ == "__main__":
-    for s in D.SETS: print(f"teeth, {s} set, safety at the stall ({STALL_3V:.0f} N mm):", {k: round(v, 2) for k, v in tooth_safety(STALL_3V, s).items()})
+    print(f"teeth, safety at the stall ({STALL_3V:.0f} N mm):", {k: round(v, 2) for k, v in tooth_safety(STALL_3V).items()})
     print("cap ears against a sideways force, times the old ear:", {k: round(v, 2) for k, v in ear_safety().items()})
     print("end fingers against a 10 N hand, safety:", {k: round(v, 2) for k, v in finger_safety().items()})
     for r in play_clearance(): print("%7.3f left past the plays: %s x %s (pose %d)%s" % (*r, "  <- FAIL" if r[0] <= 0 else ""))
