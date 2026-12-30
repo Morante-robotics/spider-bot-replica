@@ -16,7 +16,7 @@ jenscolt's frame at S = 1 (mm). The mesh is only the reference: `build.py` never
 |---|---|---|
 | Outer skin | loft of 8 horizontal superellipse control sections up the vertical spine x = `CX` (`SKIN_CTRL`: z, half-width a, front / back half-lengths, front / back exponents), PCHIP-interpolated to 23 built sections | 40 (+ z of each) |
 | Wall | inner skin lofted from the same table, each meridian (a, bf, bb) eroded by `WALL` in its own (r, z) plane, cut from the outer skin; open at `Z_RIM` | 1 (`WALL`) |
-| Eye block | box behind the face (`BLOCK_*`), open under the eye axis behind `BLOCK_OPEN_Y`; side plates (`FRAME_*`) and chin bridge (`BRIDGE`) | 9 |
+| Eye block | box behind the face (`BLOCK_*`), open under the eye axis behind `BLOCK_OPEN_Y`, ends just behind the rings (`BLOCK_Y`) | 5 |
 | Big eyes | bores (`EYE_*`), knurled rings (`RING_*`, 24 teeth) | 8 |
 | Nose plate, small eyes | `NOSE`, `SEYE_*` | 10 |
 | Chin arch | half-ellipse cut (`CHIN`) | 2 |
@@ -40,8 +40,8 @@ items, if Morante wants them). Build 60–80 s, `--sweep` ≈ 6 min.
 
 - The curved panel lines on the top and the sides (≈ 1 mm deep, 1.5 wide) are left out; only the deep side line at
   y ≈ 0 is cut. They are the main thin dark lines left on the heat map.
-- The eye block's inside is a box (the reference's frame of C-shaped arms is hidden except through the bores and the
-  chin): what shows through the bores and the chin is approximated by two side plates and a bridge.
+- The reference's hidden frame behind the eyes (C-shaped arms, long eye tubes) is left out (2026-12-30, lighter body):
+  the block ends just behind the eye rings and the small-eye tubes end in the wall. The closed mouth panel hides it.
 - The rings' knurl is 24 cubes, the scoops are a uniform 2.5 mm proud (the reference tapers from ≈ 4 at the front
   edge to flush), the tab's bottom is straight (the reference's is a shallow arc).
 - The inner wall is a uniform erosion; the reference's wall thickens at the rim. It shows only through the rim

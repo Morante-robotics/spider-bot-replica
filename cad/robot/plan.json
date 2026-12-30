@@ -12,7 +12,7 @@
    "name": "body",
    "role": "shell snapped on the base, eye bores, switch window; leg notches over the caps of legs 0, 1, 2, 4, 5, 6 raised to a flat top at z 30.5 (today's roof 25.3-25.8, so ~4.7-5.2 up; cap top 29.6 + tilted corner 0.16 + MOVING_PATH 0.5 + 0.24) over 12 across at legs 0/1/4/5 and 13.5 at legs 2/6 (Morante 2026-12-16 «~3.6 x 12», resized by probe lg9/wayon2.py with the post tilted 1.94 deg the worst way; the cap shows inside the notch, cap and lands unchanged); rear notches (legs 3/7) widened to 16 across up to z 30.5 (the 1.0 chamfer alone: leg 7 -0.20 untilted, -0.94 tilted, leg 3 -0.73 tilted, over MOVING_PATH; probe lg9/wayon.py); outside otherwise unchanged; front snap fingers (x +-8.57, 7.14 wide) 2.0 thick (was 1.14, grown +y: y -42.06..-40.06), hook 0.79 deep (front y -42.85: 0.50 over the rib's tip; the screws carry the load), its catch face at 45 deg and >= 0.2 under the rib's when clamped (hook top z <= 13.56); a foot at each finger's lower end, 7.14 x 5.2 (y -42.06..-36.86), bottom z 13.0 (0.1 over its pad, closed by the screw as preload), top flat z 18.6 to y -38.0 then 45 deg down behind (no support, prints roof-on-bed), M3 pilot Ø2.8 (cots.m3.PILOT_D) 4.5 deep from below (end z 17.5, 1.1 under the top), axis (+-8.57, -39.46), pilot wall 1.2 (j12); feet >= 0.61 from the spine and >= 2.79 from the crank-1 sweep, at rest and on the way off (probe scratchpad j15/p5.py on the built STLs, 2026-12-18)",
    "why_separate": "the visible shell, lifts off for service",
-   "grams": 128.7,
+   "grams": 114.7,
    "print_orient": "roof on the bed"
   },
   {

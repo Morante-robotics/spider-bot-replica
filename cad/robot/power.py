@@ -200,8 +200,8 @@ def switch():
     return Compound([Pos(-bx / 2, SWY1 - by, SWZ - bz / 2) * Box(bx, by, bz, align=MIN),
                      Pos(-lx / 2, SWY1, SWZ - lz / 2) * Box(lx, ly, lz, align=MIN)])
 
-# 5 mm LEDs (datasheet: Ø5 dome/body, flange Ø5.8 x 1, 8.6 overall) in the big eyes' bores (shells.led_pos, flange on the floor's
-# back face LEDF behind the bore floor, dome forward in the bore); 1/4 W resistors Ø2.3 x 6.5 upright behind them (leads bendable, no volume)
+# 5 mm LEDs (datasheet: Ø5 dome/body, flange Ø5.8 x 1, 8.6 overall) in the big eyes (shells.led_pos: flange on the
+# seat tube's back end, dome forward through the eye); 1/4 W resistors Ø2.3 x 6.5 upright behind them (leads bendable, no volume)
 LED_D, LED_FL_D, LED_FL_H, LED_H = led5.D, led5.FLANGE_D, led5.FLANGE_H, led5.H
 RES_D, RES_L, RES_GAP = led5.RES_D, led5.RES_L, 2.0
 RES_BORE_R = 8.2                                      # clear radius of the eye bore at y -49..-47.5 (section of body.stl 2026-12-15; 9.5 further back)
@@ -217,7 +217,7 @@ def leds():
         body = (Pos(x, tip + LED_D / 2, z) * Sphere(LED_D / 2)                        # dome + barrel + flange fused (rooted 0.01:
                 + Pos(x, tip + LED_D / 2, z) * Rot(-90, 0, 0) * Cylinder(LED_D / 2, LED_H - LED_D / 2 - LED_FL_H + 0.01, align=(Align.CENTER, Align.CENTER, Align.MIN))
                 + Pos(x, tip + LED_H - LED_FL_H, z) * Rot(-90, 0, 0) * Cylinder(LED_FL_D / 2, LED_FL_H, align=(Align.CENTER, Align.CENTER, Align.MIN)))
-        out += [body, Pos(x, tip + LED_H + RES_GAP / 2 + RES_D / 2, z + RES_Z0) * Cylinder(RES_D / 2, RES_L, align=(Align.CENTER, Align.CENTER, Align.MIN))]   # upright up the block's back face, as the probe has it
+        out += [body, Pos(x, tip + LED_H + RES_GAP / 2 + RES_D / 2, z + RES_Z0) * Cylinder(RES_D / 2, RES_L, align=(Align.CENTER, Align.CENTER, Align.MIN))]   # upright behind the LED
     return Compound(out)
 
 # JST-XH 3-pin mated pair (datasheet: housing 9.9 x 5.75, 2.5 pitch; mated height ~ 11.5 incl. plug), along x (probe JX/JY/JZ)

@@ -99,3 +99,10 @@ parts, access 8, joints 9, walk 21, counterbores free of support, assembly steps
 Risks to watch: legs 2/6 snap within tolerance only (0.55 vs 0.50 at ×0.91): snap leg 2 on first; g5's stub printed at -110,
 legs now -130: check the slot slides free; base seats at 50° stair-step: repeat the 0.1 feeler test under the seats; leg-3 ×
 crank-4 ≥ 0.25 (meets TURN), only its «fit 0.18» label is odd.
+
+## 2026-12-30 · Pre-print gate, the lighter body (`robot-red-1.3mf`): APPROVE
+
+The diff only: hidden blocks behind the eyes removed, light height range on the body. Read in the G-code: gyroid up to 42.4 mm over the bed, the standard grid above; legs as before; no
+support in the switch opening. The roof's 0.6 skin spanned gaps of about 10.5 mm: about 22 MPa under a 30 N fingertip (hand estimate, not FEA), near the limit under a nail; fixed after
+the review with a fourth bottom layer (0.8, about 12 MPa; +1.7 g). Hooks, pins, feet and switch keep the settings of c15. No new thin tongue at the leg windows. Full check on the final
+plate: PASS, 0 FAIL, 96 WARN, the same ones as the body before. First print: press the roof with a thumb, look at the dome near the crown, count the two front clicks.

@@ -63,12 +63,6 @@ LIP_HS = 2.5                 # strip lip under the lowest base top within +-LIP_
 LIP_ENV = 3.0                # deg: envelope of the base top the strip lip is sized from
 LIP_BR = 1.0                 # front bridge: thickness over the base's top (LOC over it), 45 deg top, LIP_IN into the body wall
 LIP_IN = 1.0
-# ---- strap screw relief (the way off: the eye block's back-bottom edge, y -17 z 54.8, sweeps past the M3 head's top
-# front edge at ~3.7 deg of tilt): a 45 deg chamfer along x over the head's width.
-# The printed body has it; its screw went with the old train (cad/train/old_drive.py): frozen numbers, the body does not change
-STRAP_X, STRAP_Y, STRAP_ZS1, STRAP_HEAD_R = -1.0, -11.986431564159188, 55.70488871678428, 2.75
-SCREW_CH = 2.2               # chamfer leg (the head's corner passes the 2.2 chamfer face >= 1.0 off: scratchpad j2/scr.py)
-SCREW_XM = 0.75              # x margin each side of the head
 # ---- the way on / off at crank pose KC (tilt about the back catch, slide, lift): j3
 TILT, TILT_MAX, SLIDE, CATCH_LIFT = 6.0, 8.0, 1.4, TURN
 TAB_Y = 36.5                 # the tab's front face y (body_features reads it off the body as tabf and asserts it): the tilt's pivot
@@ -393,13 +387,6 @@ def body_features(SH, bm, base_m, cache):
         a0, a1 = (LIP_STRIP_A[0], LIP_STRIP_A[1]) if s > 0 else (-LIP_STRIP_A[1], -LIP_STRIP_A[0])
         add.append(prof_band(a0, a1, memo(strip), step=0.5))
     info["lip strip z1"] = [round(float(max(p[1] for p in memo(strip)(s * a))), 2) for s in (1, -1) for a in LIP_STRIP_A]
-    # strap screw relief: the eye block's back-bottom edge over the M3 head (rays at the screw's x)
-    hx = STRAP_X; h = bm.ray.intersects_location([[hx, STRAP_Y, STRAP_ZS1 + 2.0]], [[0, -1.0, 0]])[0]
-    yb = float(h[:, 1].max()); h = bm.ray.intersects_location([[hx, yb - 1.0, STRAP_ZS1 - 6.0]], [[0, 0, 1.0]])[0]; zbk = float(h[:, 2].min())
-    pl = Plane(origin=(hx - STRAP_HEAD_R - SCREW_XM, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0))
-    cut.append(extrude(pl * Polygon((yb + 0.5, zbk - 0.5), (yb - SCREW_CH - 0.5, zbk - 0.5), (yb + 0.5, zbk + SCREW_CH + 0.5), align=None),
-                       amount=2 * (STRAP_HEAD_R + SCREW_XM), dir=(1, 0, 0)))
-    info["screw relief edge"] = (round(yb, 2), round(zbk, 2))
     cx, cy, Rf = cup
     boxes.append({"name": "back hook", "box": [[-HX + 0.5, cy - Rf - 0.5, ZC - TURN - 1.1], [HX - 0.5, cy - Rf + RP - 0.1, ZC - TURN - 0.05]]})
     assert abs(tabf - TAB_Y) < 0.05, f"joint.TAB_Y {TAB_Y} != the body's tab front face {tabf:.2f}: update it"

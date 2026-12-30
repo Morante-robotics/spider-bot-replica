@@ -60,18 +60,18 @@ SKIN_PTS = 24                                        # points per built section
 # eyes (p6: sections y = -50 and -54.5; p5: front profile at x = 28 / 15)
 EYE_DX, EYE_Z = 13.3, 92.8          # big eyes at x = CX -+ EYE_DX (loops centred 22.0 / 48.7, z 93.0 / 92.6)
 EYE_BORE_R = 9.5                    # bore radius (q1 x = 22: bore top z 102.5, bottom 84 at y -55..-45)
-EYE_BORE_BACK = -21.0               # bore floor y (p5: rays through the bore hit y = -21.0)
+EYE_BORE_BACK = -21.0               # bore cut's end y (p5: rays through the bore hit y = -21.0); behind BLOCK_Y it is open cavity; the LED's datum (robot/shells.led_pos)
 RING_R_OUT, RING_Y = 12.3, -55.5    # ring outer radius and front face y (p5: x = 28 hits -55.4 at z 82 / 102)
 RING_TEETH, RING_TOOTH = 24, 1.0    # knurl: teeth round the ring, tooth size (simplified)
 RING_BACK = -38.0                   # ring tube's back end y, inside the skin (the skin at the ring's top is y -43.6)
 FACE_Y = -52.4                      # front face (p5 x = CX, z 78-82)
 NOSE = (30.0, 41.2, 84.0, 98.0, -56.0)   # nose plate x0, x1, z0, z1, front y (p5 x = CX: -55 .. -56 at z 84-98)
-BLOCK_Y, BLOCK_Z0, BLOCK_Z1 = -20.0, 82.0, 105.0   # eye block behind the face (p2 y = -30, x = 15 sections)
+BLOCK_Y, BLOCK_Z0, BLOCK_Z1 = -39.0, 82.0, 105.0   # eye block behind the face: ends 1 behind RING_BACK (it roots the rings and the nose; Morante 2026-12-30: lighter body)
 BLOCK_HW = 27.0                     # eye block half-width (q1 y = -35: frame walls at x 8.6 / 62.6)
 SEYE_DX, SEYE_Z = 28.0, 100.0       # small eyes at x = CX -+ SEYE_DX (p1 ring pieces x 7.5 / 63.3, z 95.8-103)
 SEYE_R_OUT, SEYE_BORE, SEYE_Y = 4.6, 3.0, -47.3     # small eye tube outer, bore radius, front y (q3 z = 100)
 SEYE_CUT_BACK = -44.0               # the bore is cut only to the small-eye cup's flat back (robot/shells.EYES): solid behind it, no sealed void
-SEYE_BACK = -21.0                   # small eye bore floor y (q3: rays down the bore stop at y -21.0)
+SEYE_BACK = -20.0                   # small eye tube back y, trimmed by the wall's inner skin (the skin slopes back to y -30.6 over the tube's top)
 REAR_LIP = (14.0, 42.0, 49.0, 102.3)  # rear lip on the top: half-width, y0, y1, flat top z (q3: ref z 101.6-102.3
                                     # at y 46-48 for x 24-45, then a step down to 96.9 at y 50)
 CHIN = (25.0, 13.5)                 # chin arch half-width and height above the rim (q2 front map: open x 11-60, to z 76)
@@ -84,10 +84,6 @@ GROOVE_Y, GROOVE_X0 = 0.8, 11.0     # it runs over each side in the plane y = GR
                                     # to the rim (q2 top map: x < 25 and x > 47 at y 0-1.5; side maps z 68-112)
 BLOCK_OPEN_Y = -45.0                # below the eye axis the block stops here: the bores open into the shell behind
                                     # (q1 x = 22: bore bottom only at y -55..-45; q2 front map: lower halves deep)
-FRAME_T, FRAME_Z0 = 2.0, 63.0       # the eye block's side plates below the eyes (outer face at x = CX -+ BLOCK_HW,
-                                    # y BLOCK_OPEN_Y .. BLOCK_Y, down to FRAME_Z0; q2 / heat map: walls x 8-10 / 60-62)
-BRIDGE = (7.5, -30.0, 74.0)         # chin bridge under the nose: half-width, back y, bottom z (q1 y = -35: x 28-43,
-                                    # z 74-82, from the block's front part back to y -30)
 SCOOP = (30.0, 90.5, 18.0, 44.0, 24.0, 2.5, 22.0)   # side scoops, a crescent in (y, z) proud of the skin on each
                                     # side: outer circle y, z, r; inner circle y, r (same z); proud; from |x - CX|
                                     # (q2 side maps: crescent y 12-28, z 72-108, 2-4 proud; top map x -10 / 82)
@@ -213,10 +209,7 @@ def body(wall=1.0, ks=1.0, k=None):
     seyes_x = (CX - SEYE_DX, CX + SEYE_DX)
     # inside, kept within the outer skin: eye block, bosses, small eye tubes
     inside = (box(CX - BLOCK_HW, CX + BLOCK_HW, -60, BLOCK_Y, EYE_Z, BLOCK_Z1)
-              + box(CX - BLOCK_HW, CX + BLOCK_HW, -60, BLOCK_OPEN_Y, BLOCK_Z0, EYE_Z + 1)
-              + box(CX - BLOCK_HW, CX - BLOCK_HW + FRAME_T, -60, BLOCK_Y, FRAME_Z0, EYE_Z + 1)
-              + box(CX + BLOCK_HW - FRAME_T, CX + BLOCK_HW, -60, BLOCK_Y, FRAME_Z0, EYE_Z + 1)
-              + box(CX - BRIDGE[0], CX + BRIDGE[0], -60, BRIDGE[1], BRIDGE[2], BLOCK_Z0 + 1))
+              + box(CX - BLOCK_HW, CX + BLOCK_HW, -60, BLOCK_OPEN_Y, BLOCK_Z0, EYE_Z + 1))
     # (the two jenscolt screw bosses on the roof are closed: no inner tube, no hole; Morante 2026-12-15 «Cerrarlos»)
     inside = inside & outer
     add = [inside]
@@ -226,7 +219,7 @@ def body(wall=1.0, ks=1.0, k=None):
         add.append(knurl(ex))
     add.append(box(NOSE[0], NOSE[1], NOSE[4], FACE_Y + 1.0, NOSE[2], NOSE[3]))
     for sx in seyes_x:
-        add.append(ycyl(SEYE_R_OUT, SEYE_Y, SEYE_BACK + 1.0, sx, SEYE_Z))
+        add.append(ycyl(SEYE_R_OUT, SEYE_Y, SEYE_BACK, sx, SEYE_Z) - inner)    # ends in the wall, nothing into the cavity
     tw, ty0, ty1, tz = TAB
     tab = Plane.YZ.offset(CX - tw) * Polygon((ty0, tz), (ty1, Z_RIM + 1.2), (ty0, Z_RIM + 1.2), align=None)
     tab = extrude(tab, 2 * tw)

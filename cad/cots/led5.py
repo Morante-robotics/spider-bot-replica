@@ -12,7 +12,7 @@ D, FLANGE_D, FLANGE_H, H = 5.0, 5.8, 1.0, 8.6   # datasheet: Ø5 dome/body, flan
 R = D / 2                                         # shells.LED_R
 RES_D, RES_L = 2.3, 6.5                           # 1/4 W resistor body (hardware.md Ø2.3 x 6.5)
 LEAD_ROOM = 5.0                                   # leads' bend room behind the flange (assumed, not measured)
-BORE_FIT = F.TURN                                 # shells: LED_HOLE_R = LED_D / 2 + TURN.side, LED_FLOOR_R = LED_FL_D / 2 + TURN.side
+BORE_FIT = F.TURN                                 # shells: LED_HOLE_R = LED_D / 2 + TURN.side
 MASS = 0.35 + 0.2                   # g, one LED and its resistor (estimate: usual 5 mm LED ~0.35 g, 1/4 W resistor ~0.2 g)
 MASS_SOURCE = "estimated: usual 5 mm LED and 1/4 W resistor, not weighed"
 

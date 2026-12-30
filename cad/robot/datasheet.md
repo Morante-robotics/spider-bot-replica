@@ -51,6 +51,13 @@ opening widens at the lever's sides and flares to the skin; a check with a finge
 Built 2026-12-30 (`shells.SW_*`; reviewed, APPROVE): 6.6 wide, from 1.3 over the lever's axis down to the pocket floor, 75° flare to 12-16 at the skin; side ledges 0.72-0.96 thick,
 top 0.82, floor lip cut square. 45° gave only 8.6 at the skin. The lands cannot be thicker: over 0.72 the flare meets the nail of the check. On the plate, `max_bridge_length` 12. Not printed.
 
+(10) Morante, 2026-12-30: **a lighter body** («Esa pieza es la más pesada y no hace trabajo ninguno salvo los clics»; «Adelante» to the two changes). **Built, not printed:** 68.8 -> 51.6 g sliced.
+(a) `cad/body`: the hidden blocks behind the eyes, the side plates and the chin bridge are gone (102.9 -> 92.5 cm3), and with them the old train's strap-screw relief in `joint.py`; the LEDs
+sit on the eyes' seat tubes as before. The leg-window edges at the rim move by slivers (≤ 12 mm3, up to 2 mm). (b) `robot-red-1.3mf`: light settings from the roof to z 38, standard from
+there to the rim (print/README.md «the light body»). Walk torque need 21.5 -> 20.1 N mm (check 21). **Ruled out:** a thinner wall (4.6 prints as two 0.9 skins and infill; 2.0 prints solid: 67.5 g, and
+53.7 against 46.7 with the light settings; it pays only under 1.0); lightning infill (5 g less, the roof left almost unsupported). A thinner wall stays open only as a way to more room inside.
+**On the first print look at:** the roof under a thumb, the dome near the crown (pillowing), the two front clicks.
+
 **Modelled 2026-12-18 (plan.json, PLAN gate passed; `joint.py`; full check PASS, 0 FAIL, 93 WARN): body-on-base joint A + C** (Morante, 2026-12-16; c14 came off with
 one finger). **A** front hooks 2.0 thick (grown backward), catch face at 45° on hook and rib, overlap cut to 0.50 over the
 rib (0.33 % strain, ≈ 4.9 N per hook; the screws carry the load); the base's front ribs rooted to the wall at every x.
@@ -178,8 +185,8 @@ falling (k 23, 22, …; the cranks turn −15° a pose, `crank_angle`), so the m
 
 ## 5. Check
 
-Last full `rh verify` (`verify-result.txt`, 2026-12-30, with the wider switch opening, robotics-harness 0.11.0, `--jobs 4`): **PASS, 0 FAIL, 96 WARN** (listed there), 26 min,
-the scenarios 20 of them (a spec must not join meshes at import: it hung the second process). Its walk (margin 2.89) does not foresee the stop on the floor: the cells' real sag and the motor's current are not measured.
+Last full `rh verify` (`verify-result.txt`, 2026-12-30, with the lighter body, robotics-harness 0.11.0, `--jobs 4`): **PASS, 0 FAIL, 96 WARN** (listed there), 26 min,
+the scenarios 20 of them (a spec must not join meshes at import: it hung the second process). Its walk (margin 3.09, robot 262 g) does not foresee the stop on the floor: the cells' real sag and the motor's current are not measured.
 Run from `cad/robot/` with `uv run` (`build.py` with `python`):
 
 | Command | What | Time last recorded |

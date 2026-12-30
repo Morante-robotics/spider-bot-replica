@@ -139,11 +139,12 @@ def test_printed_parts_weigh_what_the_slicer_lays_down(spec):
     part its walls and infill. Bambu numbers unnamed G-code labels in object order: the red plate's first object is
     the body, 71.3 g, not the 129 g of its solid volume. Robot batch 2 (2026-12-20) re-sliced the plates for the new
     body and base (joint A + C, leg guide): 68.8 g and 24.9 g. On 2026-12-21 the leg posts joined the base on
-    the blue plate (Morante wants them blue) and it was re-sliced: base 24.7 g, posts 0.48 g each."""
+    the blue plate (Morante wants them blue) and it was re-sliced: base 24.7 g, posts 0.48 g each. 2026-12-30, lighter body
+    (no hidden blocks behind the eyes, a light range from the roof to its joint): 51.6 g."""
     body = PR.object_masses(os.path.join(ROOT, "print", "robot", "robot-red-1.3mf"))
     assert {o["name"] for o in body} == {"body-0.stl", "leg-0-1.stl", "leg-4-2.stl", "leg-3-3.stl", "leg-7-4.stl"}
     b = next(o for o in body if o["name"] == "body-0.stl")
-    assert b["part_g"] == pytest.approx(68.8, abs=0.1) and b["part_g"] / b["volume"] < 0.8 * MX.RHO_PLA.value
+    assert b["part_g"] == pytest.approx(51.6, abs=0.1) and b["part_g"] / b["volume"] < 0.8 * MX.RHO_PLA.value
     base = PR.object_masses(os.path.join(ROOT, "print", "robot", "robot-blue.3mf"))
     g = {o["name"]: o["part_g"] for o in base}
     assert set(g) == {"base.stl"} | {f"leg-post-{i}.stl" for i in range(8)}

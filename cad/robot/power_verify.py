@@ -47,7 +47,7 @@ JOINTS = {("cell-lid", "cell-holder"): {"fit": fits.PRESS, "why": "lid-on-holder
           ("ag13-cells", "cell-holder"): {"fit": fits.STEEL, "why": "cells in their cradles (bought part in a printed seat)"},
           ("cell-holder", "rear-cap"): {"fit": fits.LOCATOR, "where": [[0, sum(PW.D["FOOT_Y"]) / 2, PW.D["CAP_TOP"] - PW.D["FOOT_RIB"][1] / 2], [6.0, 3.0, PW.D["FOOT_RIB"][1] - 0.2]], "why": "the foot's rib in the cap's groove"}}
 UP = [0, 0, 1]
-LED_UP, LED_IN = 20.0, 25.5    # the LEDs' way in: up into the bore's open underside (y -35..-18 at the eye's x), then -y along the bore to the seat
+LED_UP, LED_IN = 20.0, 25.5    # the LEDs' way in: up behind the eye (open cavity, y -35..-18 at the eye's x), then -y to the seat
 ASSEMBLY = [("cell-holder", UP, {"step": 14, "note": "straight down behind the motor: the foot's rib in the groove, the tab on the bridge"}),
             ("holder-screw", UP, {"step": 14, "except": {"spine": "self-tapping M3 in the bridge's pilot Ø2.8"}}),
             ("nickel-strip", UP, {"step": 19}),              # contact (wired) before the cells
@@ -55,7 +55,7 @@ ASSEMBLY = [("cell-holder", UP, {"step": 14, "note": "straight down behind the m
             ("ag13-cells", UP, {"step": 19}),                # + toward the strip
             ("cell-lid", UP, {"step": 20, "except": {"cell-holder": "the lid's snap legs bend out over the holder's side ridges"}}),
             ("jst-xh", UP, {"step": 21}),
-            ("leds", [[0, 0, LED_UP], [0, -LED_IN, 0]], {"step": 22, "bench": ["body"], "note": "bench, body upside down: each LED with its resistor dropped into the eye bore's open underside behind the eye (y -32..-20), then pushed forward along the bore until the flange stops on the seat tube (dome 2.5 out of the eye)"}),
+            ("leds", [[0, 0, LED_UP], [0, -LED_IN, 0]], {"step": 22, "bench": ["body"], "note": "bench, body upside down: each LED with its resistor lowered in behind the eye (y -32..-20), then pushed forward until the flange stops on the seat tube (dome 2.5 out of the eye)"}),
             ("ss12d00-switch", [0, -1, 0], {"step": 23, "bench": ["body"], "note": "bench: lever out the back, in from the front against the keeper, a drop of glue (Morante 2026-11-23), before the body goes on"})]
 def _nail(s):
     """a finger from outside (from +y) at the lever's side s (+-1), lever at that end of its throw: nail tip (Ø2.5) from 1.8 short of the

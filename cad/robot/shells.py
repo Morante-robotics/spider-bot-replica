@@ -536,8 +536,7 @@ LED_STICK = 2.5                              # the LED's dome tip sticks out thi
 LED_HOLE_R = LED_D / 2 + F.TURN.side         # hole through the dome's centre and the seat tube
 LED_SEAT_R = LED_HOLE_R + F.WALL_MIN         # seat tube outer radius (wall WALL_MIN)
 LED_STOP_Y = LED_H - LED_FL_H - LED_STICK - F.LOCATOR.side    # seat tube's back end, behind the apex (robot frame, mm): LOCATOR (fixed, glued) in front of the flange's front face
-LED_FLOOR_R = LED_FL_D / 2 + F.TURN.side     # hole in the bore floor: the flange goes through from inside
-LED_R = led5.R                                  # 5 mm LED (datasheet: Ø5 body, flange Ø5.8 x 1): the bore is LED_R + TURN a side, the floor's back face stops the flange
+LED_R = led5.R                                  # 5 mm LED (datasheet: Ø5 body, flange Ø5.8 x 1): the hole is LED_R + TURN a side, the seat tube's back end stops the flange
 SW_THROW = ss12d00.THROW                               # SS12D00 lever travel between positions: 1.5 mm (the usual SS12D00 pitch; hardware.md gives no figure)
 # the switch worked from outside (Morante 2026-12-30: the 3.3 x 1.8 slot had to be scraped): a finger or nail beside the lever
 SW_OPEN_W = 6.6                              # clear opening width at the switch's face: a ledge 1.0 a side stops its body
@@ -552,10 +551,8 @@ def led_apex_y():
     """the big eye's dome apex y, robot frame."""
     return (EYES[0][1] - EY.CUPS["eye"]["L"] - ORIGIN[1]) * S
 def led_pos(sx):
-    """LED sx (+-1) axis point on the big eye's bore floor, robot frame."""
+    """LED sx (+-1) axis point at the back end of the big eye's bore cut (open cavity), robot frame."""
     return sx * BO.EYE_DX * S, (BO.EYE_BORE_BACK - ORIGIN[1]) * S, (BO.EYE_Z - ORIGIN[2]) * S
-LEDB0, LEDB1 = 0.3 * FE.K, 1.3 * FE.K  # LED through-bore: from 0.3 behind the bore floor to 1.3 past it (cavity face is 0.7 past, ray scan of body.stl)
-LEDF = 0.7 * FE.K                                   # the bore floor's back (cavity) face, behind led_pos's y (ray scan of body.stl): the LED's flange stops on it
 def body_skin():
     """cad/body's shell in the robot frame (17-20 s), kept as a BREP keyed by cad/body/build.py's text."""
     key = (hashlib.sha1(open(os.path.join(ROOT, "cad", "body", "build.py"), "rb").read()).hexdigest()[:12], S, srch(to_robot))
@@ -566,17 +563,16 @@ def _file_key(*rel): return [hashlib.sha1(open(os.path.join(ROOT, r), "rb").read
 def body_static():
     """what the body has whatever the legs do (cached BREP, keyed by the text of cad/body, cad/eyes, power.py and this
     function): the shell, the eye cups, the snap fingers, the switch keeper (one fuse); the tab's notch
-    over the back pocket, the LED bores, the small eyes' vents, the lever slot, box pockets round the cell holder, lid,
+    over the back pocket, the small eyes' vents, the lever slot, box pockets round the cell holder, lid,
     cells and switch (their bounding boxes + LOCATOR) and the strip under the holder (one cut)."""
     import power as PW
     key = (_file_key("cad/body/build.py", "cad/eyes/build.py", "cad/robot/power.py"), S, srch(body_static, pocket_keepout, body_skin, eye_cups, snap_geometry, finger_root, front_panel, led_pos, to_robot),
-           PKT, SNX, SNW, SNT, SNZ, RIBD, SNG, PANEL_T, PANEL_XW, PANEL_M, PANEL_RAY, PANEL_BASE_TOP, PANEL_GAP, LEDB0, LEDB1, LED_R, LED_FLOOR_R, LED_STOP_Y, LED_SEAT_R, LED_HOLE_R, SW_THROW, SW_OPEN_W, SW_OPEN_TOP, SW_LAND, SW_FLARE, SW_MOUTH, SW_TRIM, SW_KEEP_REACH, W_KEEP, STRIP_X, STRIP_X2, STRIP_Y0, STRIP_Y1, STRIP_Z0, STRIP_Z1, STRIP_Z2)
+           PKT, SNX, SNW, SNT, SNZ, RIBD, SNG, PANEL_T, PANEL_XW, PANEL_M, PANEL_RAY, PANEL_BASE_TOP, PANEL_GAP, LED_R, LED_STOP_Y, LED_SEAT_R, LED_HOLE_R, SW_THROW, SW_OPEN_W, SW_OPEN_TOP, SW_LAND, SW_FLARE, SW_MOUTH, SW_TRIM, SW_KEEP_REACH, W_KEEP, STRIP_X, STRIP_X2, STRIP_Y0, STRIP_Y1, STRIP_Z0, STRIP_Z1, STRIP_Z2)
     p = os.path.join(CACHE, f"body_static_{khash(key)}.brep")
     if os.path.exists(p) and os.path.exists(p + ".npz"):
         import trimesh
         d = np.load(p + ".npz"); return import_brep(p), trimesh.Trimesh(d["v"], d["f"], process=False)
     MIN = (Align.MIN, Align.MIN, Align.MIN)
-    cylA = lambda p, r, L: Pos(*p) * Rot(-90, 0, 0) * Cylinder(r, L, align=(Align.CENTER, Align.CENTER, Align.MIN))
     b0 = body_skin()
     cups = [to_robot(c) for c in eye_cups()]
     bx, by, bz = PW.SW_BODY; lx, ly, lz = PW.SW_LEVER; y1 = PW.SWY1; zs = PW.SWZ; st = F.STEEL.side
@@ -588,8 +584,6 @@ def body_static():
     b = b0.fuse(front_panel(b0), tol=0.005).fuse(*adds)          # the panel first, fuzzy 0.005: its face (0.15 off the skin) crosses the skin at the arch apex and left a 0.02 mm2 face the mesher could not triangulate
     tw, ty0, ty1, tz = BO.TAB; ty = (ty0 - ORIGIN[1]) * S; dp, hx, z0, z1 = PKT
     cuts = [Pos(0, ty - 1.0, z0 - 0.5) * Box(2 * hx + 1.0, dp + 1.0, z1 - z0 + 1.0, align=(Align.CENTER, Align.MIN, Align.MIN)), pocket_keepout()]
-    for sx in (-1, 1):
-        x, y, z = led_pos(sx); cuts.append(cylA((x, y - LEDB0, z), LED_FLOOR_R, LEDB1 + LEDB0))
     r = F.LOCATOR.side
     # lever opening: straight land at the switch's face, then the flare out through the skin
     ya = y1 + r + SW_LAND; yb = ya + (SW_MOUTH[0] - SW_OPEN_W) / 2 / np.tan(np.radians(SW_FLARE))

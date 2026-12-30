@@ -22,17 +22,24 @@ of the part's own grams).
 
 | Plate | Parts (orientation `@rx,ry,rz`) | Time | PLA | Support |
 |---|---|---|---|---|
-| [`robot-red-1.3mf`](robot/robot-red-1.3mf) | body, roof on the bed (`@180,0,0`); legs 0, 4, 3, 7 (`@-130,0,0`), tilted on their side; brim 5 mm set | 6 h 30 min | 136.3 g | 15.4 g (13 %): body 10 %, legs 0, 4 11-12 %, legs 3, 7 20 % |
+| [`robot-red-1.3mf`](robot/robot-red-1.3mf) | body, roof on the bed (`@180,0,0`); legs 0, 4, 3, 7 (`@-130,0,0`), tilted on their side; brim 5 mm set | 5 h 57 min | 119.1 g | 15.4 g (15 %): body 14 %, legs 0, 4 11-12 %, legs 3, 7 20 % |
 | [`robot-red-2.3mf`](robot/robot-red-2.3mf) | legs 1, 2, 5, 6 (`@-130,0,0`); brim 5 mm set | 3 h 14 min | 61.4 g | 7.9 g (15 %): each leg 14-16 % |
 | [`robot-yellow.3mf`](robot/robot-yellow.3mf) | spine (as modelled), cranks 1-4 (lying on their flat: 1, 3 `@180,0,0`, 2, 4 as modelled; brim 4 mm), crank gears 1-4, pinion (`@0,-90,0`), idlers 1-3 (`@0,90,0`), front and rear caps (`@180,0,0`), motor holder (`@0,90,0`), cell holder (as modelled), cell lid (`@90,0,0`): 18 parts | 1 h 52 min | 34.1 g | 2.4 g (8 %): holder 19 %, spine 16 %, the rest 0 |
 | [`robot-blue.3mf`](robot/robot-blue.3mf) | base tilted 50° about Y (`@0,50,0`), brim 5 mm set; **8 leg posts** lying on their flat, in a row beside it, no brim (set per object): 9 parts | 1 h 36 min | 32.2 g | 3.5 g (12 %): base 14 %, posts 0 |
 
-Total with every part: 13 h 12 min, 264 g (29 g support). The red parts need more than the P2S's 65 000 mm² of bed, so red is two
+Total with every part: 12 h 39 min, 247 g (29 g support). The red parts need more than the P2S's 65 000 mm² of bed, so red is two
 plates; their parts are placed by hand (`:x,y`).
 
 **Red plate 1, the switch opening.** `max_bridge_length` 12 (preset 0): without it a tree support comes in through the switch
 opening to hold the 9 mm bridge over the switch's pocket (as printed, roof down). With it the bridge prints free: look that it
 has not sagged into the pocket before fitting the switch.
+
+**Red plate 1, the light body.** The body's wall prints as two thin skins with infill between them, so its infill, not its thickness, is what
+can go. From the bed (its roof) up to 42.5 mm it has gyroid infill 5 %, 4 top and 4 bottom layers and «Ensure vertical shell thickness» partial; above that,
+down on the robot, are the pins, hooks and screw feet, with the standard settings of coupon c15. Body 51.6 g (68.8 before, with the hidden blocks behind its eyes).
+Four bottom layers, not the preset's 3: the roof's skin spans infill gaps of about 10 mm there, and it is pressed by hand (+1.7 g, about half the stress).
+A height range on the object `body` holds it ([`height_range.py`](height_range.py)): in Bambu Studio, under the object in the list. Gyroid and not
+lightning: lightning is 5 g less but leaves the roof, pressed to close the body, almost without support. A thinner wall does not help: at 2.0 mm it prints solid.
 
 **Yellow plate settings.** 100 % infill on every part but the cell holder and lid; 4 mm outer brim on the cranks only
 (three small first-layer islands each), no brim elsewhere; no support on the rear cap (its 1 mm groove bridges instead
@@ -67,6 +74,8 @@ crank gears and pinion on their -x disc, idlers on their +x disc, teeth up. `tes
 O=cad/robot/out; R=print/robot; B="--standard --set brim_type=outer_only brim_width=5"
 uv run rh plate $R/robot-red-1.3mf $O/body.stl@180,0,0:8,8 $O/leg-0.stl@-130,0,0:115,8 \
   $O/leg-4.stl@-130,0,0:8,130 $O/leg-3.stl@-130,0,0:90,130 $O/leg-7.stl@-130,0,0:172,130 $B max_bridge_length=12
+uv run python print/height_range.py $R/robot-red-1.3mf body --to 42.5 sparse_infill_density=5% sparse_infill_pattern=gyroid \
+  ensure_vertical_shell_thickness=partial top_shell_layers=4 top_shell_thickness=0.8 bottom_shell_layers=4
 uv run rh plate $R/robot-red-2.3mf $O/leg-1.stl@-130,0,0:8,8 $O/leg-2.stl@-130,0,0:135,8 \
   $O/leg-5.stl@-130,0,0:8,115 $O/leg-6.stl@-130,0,0:135,115 $B
 uv run rh plate $R/robot-yellow.3mf \
@@ -84,7 +93,7 @@ uv run rh plate $R/robot-blue.3mf $O/base.stl@0,50,0:90,85 \
   $O/leg-post-6.stl@-90,88.429,0:167,40 $O/leg-post-7.stl@90,80.326,180:185,40 $B
 ```
 
-`rh plate` cannot set a setting on one object. After remaking `robot-yellow`, open it in Bambu Studio and set, per
+`rh plate` cannot set a setting on one object (`height_range.py` does it for a range of heights, on red plate 1). After remaking `robot-yellow`, open it in Bambu Studio and set, per
 object: **Sparse infill density 100 %**, pattern Rectilinear, on every part but `cell-holder` and `cell-lid`; **Brim:
 Outer only, 4 mm** on the 4 cranks (none elsewhere); **Enable support off** on `rear-cap`; slice and save.
 
