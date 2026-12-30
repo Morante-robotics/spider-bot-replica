@@ -29,7 +29,6 @@ at full size with the mechanism fitted inside. Part of my
 ## Known limits
 
 - It needs SR44W / 357 cells: on LR44 (AG13) it stops on the floor.
-- The body comes off with two screws to change the cells.
 
 ## How it works
 
