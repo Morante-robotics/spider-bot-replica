@@ -12,7 +12,7 @@ on:
     branches: [main]
   push:
     branches: [main]
-    paths: ["kits/**", ".github/workflows/viewer.yml"]
+    paths: ["kits/**", "sim/public_viewer.py", ".github/workflows/viewer.yml"]
 
 permissions:
   contents: read
@@ -38,6 +38,7 @@ jobs:
           mkdir _site
           if gh release download mujoco-latest --pattern viewer-dist.zip --dir . 2>/dev/null; then
             unzip -q viewer-dist.zip -d _site
+            python3 sim/public_viewer.py _site
           else
             echo '<!doctype html><meta http-equiv="refresh" content="0; url=kits/">' > _site/index.html
           fi
