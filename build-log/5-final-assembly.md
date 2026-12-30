@@ -6,11 +6,12 @@ Part of the [build log](../build-log.md): its [contents](../build-log.md#content
 
 The robot printed and put together, once the coupons had set its fits. The gear train jammed until it was sanded; then
 the body rocked on its base and the legs spun about their pins, so both joints were redesigned and proved on coupons.
-With everything in, the train jammed again and was replaced by a new one with bigger, slanted teeth. The robot now walks
-without its body. Closed and complete, its legs turn in the air but it stops on the floor; stronger cells are next.
+With everything in, the train jammed again and was replaced by a new one with bigger, slanted teeth. Closed on alkaline
+cells it stopped on the floor; on silver-oxide cells it walks. That robot is **Mark I**, finished on 2026-12-30.
 
 The [assembly manual](https://morante-robotics.github.io/spider-bot-replica/kits/assembly-manual/manual.html) and the
-[3D viewer](https://morante-robotics.github.io/spider-bot-replica/) show the robot as it stands. These entries are
+[3D viewer](https://morante-robotics.github.io/spider-bot-replica/) show the robot with the lighter body, which has not
+been printed ([Mark I](#mark-i-silver-oxide-cells-and-it-walks)). These entries are
 shortened; the [longer version](https://github.com/Morante-robotics/spider-bot-replica/blob/66a31c5/build-log/5-final-assembly.md)
 is in git.
 
@@ -135,7 +136,7 @@ air and comes out rounded, so it lets go at 1–2 N. The other tests of the coup
 
 ### Process: lessons from a physics-verified robot
 
-**Phase 5 · Final build · 2026-12-18** · Status: ✅ the robot walks in simulation; real speed still to measure
+**Phase 5 · Final build · 2026-12-18** · Status: ✅ walks in simulation; real speed in [Mark I](#mark-i-silver-oxide-cells-and-it-walks)
 
 > **In short.** DeepMind's write-up of its pumpkin robot («[Beyond Generating CAD: Building Physics-Verified Robots with
 > Gemini and Antigravity](https://www.linkedin.com/pulse/beyond-generating-cad-building-physics-verified-robots-aaron-saunders-9zuic/)»)
@@ -164,8 +165,8 @@ air and comes out rounded, so it lets go at 1–2 N. The other tests of the coup
 *Fig. 1 · The walk in simulation. The friction (0.35) and the motor's curve are estimates, so the speed is a prediction.*
 
 - **Turning sense:** the robot walks forward with the cranks turning counter-clockwise, seen from its right side.
-- **Joints, simulated on 2026-12-21:** leg 3 can turn 10.2° on its post, just over the 10° limit; Morante accepts it until
-  the first walk. The body stays seated under a 10 N push, as long as its screws and rim hold, which only the print can
+- **Joints, simulated on 2026-12-21:** leg 3 can turn 10.2° on its post, just over the 10° limit; Morante accepted it until
+  the first walk, which showed [no trouble](#mark-i-silver-oxide-cells-and-it-walks). The body stays seated under a 10 N push, as long as its screws and rim hold, which only the print can
   show.
 - The model can be [downloaded](../sim/README.md#the-mujoco-model-and-the-viewer) and opened in MuJoCo.
 
@@ -194,12 +195,13 @@ Only pass or fail was noted: no forces, angles or photos.
 
 ### The jam, the new drive train and the whole robot closed
 
-**Phase 5 · Final build · 2026-12-30** · Status: 🔄 walks without its body; closed, it stops on the floor
+**Phase 5 · Final build · 2026-12-30** · Status: ✅ jam fixed; the stop on the floor fixed in [Mark I](#mark-i-silver-oxide-cells-and-it-walks)
 
 > **In short.** With the whole mechanism in, the robot moved in jerks or not at all. A new motor clamp did not cure it;
 > tests on the bench put the jam in the gear train, which was redesigned: the motor straight onto the train, bigger
 > slanted teeth. Greased, it turns without a jam and the robot walked straight without its body. Closed and complete,
-> on its six LR44 cells the legs turn in the air, but **on the floor it stops and the red eyes go out**.
+> on its six LR44 cells the legs turned in the air, but **on the floor it stopped and the red eyes went out**. Silver-oxide
+> cells fixed that ([Mark I](#mark-i-silver-oxide-cells-and-it-walks)).
 
 The six LR44 button cells give 3 V. Three AAA cells outside the robot, on leads, were the firmer supply for tests (4.5 V).
 Crank speed is how fast the legs cycle, in turns per minute (rpm), counted on video.
@@ -299,19 +301,105 @@ double gear.*
 | Expected | Got |
 |---|---|
 | The legs turn without jamming | yes, in the air and, without the body, on the floor |
-| It walks closed and complete | **no: on the floor it stops and the eyes go out** |
-| It walks 1 m (the goal of phase 5) | not reached: phase 5 stays open |
+| It walks closed and complete | **no, on LR44: on the floor it stopped and the eyes went out**; yes in [Mark I](#mark-i-silver-oxide-cells-and-it-walks) |
 
-The eyes going out shows that the cells' voltage sags under load. That this is the only cause is not proved: the motor's
-current has not been measured.
+The eyes going out showed that the cells' voltage sagged under load. The motor's current was not measured.
 
 **The switch** could hardly be reached from outside, and its opening had to be scraped wider by hand. The next body has a
-wider, flared opening, and a new check tries it with a finger from outside. Not printed yet.
+wider, flared opening, and a new check tries it with a finger from outside. That body has not been printed ([Open items](../build-log.md#open-items)).
 
 #### Decisions
 
 - **New drive train** in place of the double gear, greased with petroleum jelly.
 - **Cells next:** SR44W (also sold as 357) in the same holder, a silver-oxide cell of the same size made for higher
-  current. If they fall short, three AAA cells inside the body in place of the LR44 holder.
+  current. Done, and enough: [Mark I](#mark-i-silver-oxide-cells-and-it-walks).
+
+### Mark I: silver-oxide cells, and it walks
+
+**Phase 5 · Final build · 2026-12-30** · Status: ✅ walks, Mark I closed
+
+> **In short.** On six LR44 cells the closed robot stopped on the floor. With six Renata 357 (SR44W, silver oxide, 1.55 V)
+> in the same holder it walks, closed and complete, eyes lit, on a wood floor and on a foam mat: «Todo funciona
+> correctamente» (everything works). It walks more than 1 m in a straight line, unaided. This closes the robot as Mark I
+> ([release v1.0](https://github.com/Morante-robotics/spider-bot-replica/releases/tag/v1.0)).
+
+#### Steps
+
+1. Take the body off (two screws) and put six SR44W / 357 cells in the holder, in place of the LR44.
+2. Close it, switch it on, and film it on the floor and on the mat.
+
+#### Result
+
+<table>
+<tr>
+<td width="50%"><img src="images/mark-1-walk-front.gif" width="380" alt="The finished robot walking towards the camera on a wood floor, eyes lit"></td>
+<td width="50%"><img src="images/mark-1-walk-top.gif" width="360" alt="The robot walking on a wood floor seen from above"></td>
+</tr>
+<tr>
+<td><em>Fig. 1a · Wood floor, from the front: closed, complete, eyes lit.</em></td>
+<td><em>Fig. 1b · From above: the eight feet, two groups of four.</em></td>
+</tr>
+<tr>
+<td width="50%"><img src="images/mark-1-walk-behind.gif" width="380" alt="The robot walking away from the camera on a wood floor"></td>
+<td width="50%"><img src="images/mark-1-walk-mat.gif" width="340" alt="The robot walking on a foam mat, eyes lit"></td>
+</tr>
+<tr>
+<td><em>Fig. 1c · From behind.</em></td>
+<td><em>Fig. 1d · On a foam mat.</em></td>
+</tr>
+</table>
+
+The videos show stretches of 7 to 16 s; the run of more than 1 m is Morante's own observation.
+
+<table>
+<tr>
+<td width="50%"><img src="images/mark-1-eyes.jpg" width="400" alt="Front view of the finished robot on a foam mat, both eyes lit"></td>
+<td width="50%"><img src="images/mark-1-eyes-top.jpg" width="400" alt="The finished robot seen from above and in front, on a foam mat, eyes lit"></td>
+</tr>
+<tr>
+<td><em>Fig. 2a · Mark I, eyes lit.</em></td>
+<td><em>Fig. 2b · From higher up: the body and the eight legs.</em></td>
+</tr>
+<tr>
+<td width="50%"><img src="images/mark-1-bench.jpg" width="400" alt="The finished robot on the workbench, eyes off"></td>
+<td width="50%"><img src="images/mark-1-cells-box.jpg" width="400" alt="The robot on the bench with the blue Renata 357 boxes behind it"></td>
+</tr>
+<tr>
+<td><em>Fig. 2c · On the bench, switched off: the blue base under the red body.</em></td>
+<td><em>Fig. 2d · Behind it, the box of the cells that made it walk: Renata 357.</em></td>
+</tr>
+</table>
+
+| Expected | Got |
+|---|---|
+| It walks closed and complete, eyes lit | yes, on wood and on the foam mat |
+| It walks 1 m (the goal of phase 5) | yes, more than 1 m in a straight line, unaided |
+| Speed: 33.4 mm/s in simulation, at 79 rpm | about 22 mm/s on wood, at about 47 rpm |
+| Legs 3 and 7 may leave their line by 10.2° and 10.3° (limit 10°, simulated) | not measured; no trouble in this walk |
+
+**Read from the videos (24 fps), against the simulation:**
+
+| Video | Crank speed |
+|---|---|
+| Wood, from above | 46.5 rpm |
+| Wood, from the front | 48 rpm |
+| Foam mat | 41 rpm |
+| [Simulation](../cad/robot/verify-result.txt) (margin 3.06) | 79 rpm, 33.4 mm/s |
+
+The speed on wood, about 22 mm/s, is from the video from above, scaled by the robot's 225 mm width, so it is approximate.
+The real robot turns slower than the model: how the cells and the motor really behave is not calibrated. Per crank turn both
+advance about the same, 25 to 30 mm.
+
+**Not measured:** the cells' voltage, the motor's current and the battery life.
+
+**The body.** The one on this robot is the earlier, heavier one (68.8 g), with its switch opening scraped wider by hand
+([its plate](https://github.com/Morante-robotics/spider-bot-replica/blob/0777ea1/print/robot/robot-red-1.3mf)). The body in the CAD and on [`robot-red-1.3mf`](../print/robot/robot-red-1.3mf) is lighter
+(51.6 g) with a wider switch opening, and **has not been printed**.
+
+#### Decisions
+
+- **Cells: SR44W / 357.** Not LR44, which stopped on the floor. AAA cells were not needed.
+- **Mark I is closed.** What is left in [Open items](../build-log.md#open-items) is for a Mark II.
+- **The light body is published unprinted**, with that notice.
 
 [↑ Contents](../build-log.md#contents)

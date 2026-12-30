@@ -14,6 +14,12 @@ to do and a glossary are at the end.
 display model this replica starts from (photos: jenscolt, CC BY-NC-SA). Ours keeps its look, and adds legs that
 walk, driven by one motor, and lit eyes.</em></td>
 </tr>
+<tr>
+<td colspan="2" align="center"><img src="build-log/images/mark-1-eyes.jpg" width="480" alt="The finished Mark I robot on a foam mat, eyes lit"></td>
+</tr>
+<tr>
+<td colspan="2"><em>The result. Mark I, finished on 2026-12-30: <a href="build-log/5-final-assembly.md#mark-i-silver-oxide-cells-and-it-walks">it walks</a>.</em></td>
+</tr>
 </table>
 
 ## Contents
@@ -75,7 +81,8 @@ walk, driven by one motor, and lit eyes.</em></td>
    - [Coupon c14: the body-base joint](build-log/5-final-assembly.md#coupon-c14-the-body-base-joint) · 2026-12-16 · ❌ too weak at the front
    - [Process: lessons from a physics-verified robot](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) · 2026-12-18 · ✅ walks in simulation
    - [Coupons c15 and g5: the joint front and the leg guide](build-log/5-final-assembly.md#coupons-c15-and-g5-the-joint-front-and-the-leg-guide) · 2026-12-20 · ✅ all 15 tests pass
-   - [The jam, the new drive train and the whole robot closed](build-log/5-final-assembly.md#the-jam-the-new-drive-train-and-the-whole-robot-closed) · 2026-12-30 · 🔄 stops on the floor
+   - [The jam, the new drive train and the whole robot closed](build-log/5-final-assembly.md#the-jam-the-new-drive-train-and-the-whole-robot-closed) · 2026-12-30 · ✅ jam fixed
+   - [Mark I: silver-oxide cells, and it walks](build-log/5-final-assembly.md#mark-i-silver-oxide-cells-and-it-walks) · 2026-12-30 · ✅ walks, Mark I closed
 6. **[Open items](#open-items)**: everything still to do.
 7. **[Glossary](#glossary)**: the terms used in the entries.
 
@@ -83,21 +90,18 @@ Status: ✅ done · 🔄 in progress · ❌ ruled out · ↩️ reversed by a la
 
 ## Open items
 
-Everything still to do on the build. Each row links to the entry where it came up; a finished item's row is removed.
+**Mark I is closed**: nothing here blocks building it, these are for a Mark II. Each row links to the entry where it came up.
 
 | Pending | Came up in | Phase |
 |---|---|---|
-| Walk 1 m on the floor, closed and complete (closes phase 5) | [New train](build-log/5-final-assembly.md#the-jam-the-new-drive-train-and-the-whole-robot-closed) | 5 |
-| Try SR44W / 357 cells; if they fall short, three AAA inside in place of the LR44 holder | [New train](build-log/5-final-assembly.md#the-jam-the-new-drive-train-and-the-whole-robot-closed) | 5 |
-| Next body: try the wider switch opening with a finger; look that the bridge over its pocket has not sagged and the switch does not creep inwards. It is also lighter (51.6 g, was 68.8): press its roof with a thumb and look at the dome near the crown | [New train](build-log/5-final-assembly.md#the-jam-the-new-drive-train-and-the-whole-robot-closed) | 5 |
-| Judge the play of legs 3 and 7 at the first walk of the closed robot (simulated: 10.2° and 10.3°, limit 10°) | [Physics-verified robot](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) | 5 |
-| Measure the walking speed on the floor against the simulated 32.6 mm/s | [Physics-verified robot](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) | 5 |
+| Print the light body (51.6 g): press its roof and look at the dome with a thumb, try the switch with a finger | [New train](build-log/5-final-assembly.md#the-jam-the-new-drive-train-and-the-whole-robot-closed) | 5 |
+| Measure battery life | [Motor, battery holder…](build-log/2-carcass.md#motor-battery-holder-and-print-scale) | 4 |
+| Measure the motor's current and calibrate the walk model | [Mark I](build-log/5-final-assembly.md#mark-i-silver-oxide-cells-and-it-walks) | 5 |
 | Coupons for the parts that bend across the print layers: legs 2, 3, 6, 7 and the body's snap fingers | [Physics-verified robot](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) | 5 |
 | Screw seats printed on the bed came out filled with support on coupon c5: check the ones not reported | [Coupons batch 2](build-log/4-looks-first.md#coupons-batch-2-results) | 5 |
 | Measure how much wider the first layer prints (`fits.FIRST_LAYER`, still assumed) | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
-| Measure battery life | [Motor, battery holder…](build-log/2-carcass.md#motor-battery-holder-and-print-scale) | 4 |
-| Body: the curved top panels and the chin grille, if Morante wants them | [Meshes become parameters](build-log/4-looks-first.md#meshes-become-parameters) | 3 |
 | Calibrate X-Y hole and contour compensation; save the settings as a Bambu Studio preset | [Standard settings](print/README.md#standard-settings) | 2 |
+| Body: the curved top panels and the chin grille | [Meshes become parameters](build-log/4-looks-first.md#meshes-become-parameters) | 3 |
 
 [↑ Contents](#contents)
 
@@ -142,8 +146,8 @@ Terms used in the entries, in the order they first appear, with a link to that e
 | **Fidelity (p95, max)** | How far a rebuild's surface is from its reference, both ways: 95 % of points within p95, the max on the 99.9th percentile. | [Meshes become parameters](build-log/4-looks-first.md#meshes-become-parameters) |
 | **Seat** | A flat face of one part that rests on a flat face of another, so the pair cannot rock. | [Robot batch 1b](build-log/5-final-assembly.md#robot-batch-1b-body-and-legs-on-the-base) |
 | **Leg post** | A printed post, screwed from below into the base, that a leg slides on so it cannot spin about its crank pin. | [Robot batch 1b](build-log/5-final-assembly.md#robot-batch-1b-body-and-legs-on-the-base) |
-| **LR44 (AG13)** | A 1.5 V alkaline button cell; the robot's six give 3 V. | [New train](build-log/5-final-assembly.md#the-jam-the-new-drive-train-and-the-whole-robot-closed) |
+| **LR44 (AG13)** | A 1.5 V alkaline button cell, tried first: six could not walk the closed robot. | [New train](build-log/5-final-assembly.md#the-jam-the-new-drive-train-and-the-whole-robot-closed) |
 | **Helical gear** | A gear with slanted teeth: they engage gradually, one after another. | [New train](build-log/5-final-assembly.md#the-jam-the-new-drive-train-and-the-whole-robot-closed) |
-| **SR44W (357)** | A 1.55 V silver-oxide button cell of the LR44's size, made for higher current. | [New train](build-log/5-final-assembly.md#the-jam-the-new-drive-train-and-the-whole-robot-closed) |
+| **SR44W (357)** | A 1.55 V silver-oxide button cell of the LR44's size, made for higher current; the robot runs on six. | [New train](build-log/5-final-assembly.md#the-jam-the-new-drive-train-and-the-whole-robot-closed) |
 
 [↑ Contents](#contents)

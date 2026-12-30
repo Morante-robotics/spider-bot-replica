@@ -8,21 +8,19 @@ the session notes, is in git.
 
 ## 0. Decided, not planned yet
 
-| Date | Decided | The owner's words | What follows |
-|---|---|---|---|
-| 2026-12-30 | SR44W / 357 cells first; if they fall short, three AAA inside in the LR44 holder's place | «Primero las sr44, luego si no funciona, meter el portapilas aaa dentro quitando el existente para tener más hueco» | Section 3 |
+None.
 
-## 1. Status (2026-12-30)
+## 1. Status (2026-12-30): Mark I, finished
 
 | What | State |
 |---|---|
-| Robot | printed and closed; the legs turn in the air, on the floor it stops ([entry](../../build-log/5-final-assembly.md#the-jam-the-new-drive-train-and-the-whole-robot-closed)) |
+| Robot | **Mark I**: closed and complete on six SR44W, walks more than 1 m ([entry](../../build-log/5-final-assembly.md#mark-i-silver-oxide-cells-and-it-walks)) |
 | Body in CAD | newer than the printed one: lighter (51.6 g, was 68.8) and with a wider switch opening. On its plate, not printed |
 | Printed parts that stay | the pinion and the crank gears work, so they keep the fits they were printed with; the CAD's are newer |
 | Last full check | [`verify-result.txt`](verify-result.txt), with the lighter body: PASS, 0 FAIL, 96 WARN |
 
-The check's walk (margin 3.09 on the cells) does not foresee the stop on the floor: how far the real cells sag and what the
-motor draws are not measured.
+The walk in simulation (33.4 mm/s at 79 rpm, margin 3.06) is faster than the robot (about 22 mm/s, 41–48 rpm): the cells'
+and motor's real behaviour is not calibrated.
 
 ## 2. Where to read, by task
 
@@ -45,17 +43,10 @@ motor draws are not measured.
 safety factor 1.7 dry and 1.3 with the motor stalled at 3 V. At 4.5 V that is about 0.9 (scaled, not run): never hold the
 motor stalled on three AAA. Ruled out: cranks meshing each other (the robot does not walk), and no idler 2 (40 % less torque).
 
-**Cells.** Six AG13 in three columns of two, 3 V. A fresh cell has 3–9 Ω inside, an AAA 0.15–0.3. On the floor the red eyes
-go out, so the voltage falls under about 1.8 V; that this is the only cause is not proved. Red or yellow LEDs only (blue
-need about 3.2 V); 220 Ω resistors at 4.5 V.
-
-- **SR44W / 357**, not SR44SW / 303, which is not made for high drain. It gives 1.55 V nearly flat; its resistance is 2–8 Ω
-  by its maker, against 1–5 for the same maker's LR44, so only trying tells how far it sags.
-- **Force on the floor against today's** (estimated, the motor's current is not measured): SR44W × 1.1–1.6, three AAA × 2.2–2.5 with
-  23 g more, fresh LR44 or CR1/3N × 0.9–1.5. A slower motor is the last resort.
-- **If AAA:** first Morante's own holder (63 × 37 × 16, it goes in) held with a rubber band, the LR44 holder out and never both
-  connected. If it walks, a printed one on the same M3 × 6 and rear-cap groove, with the robot's switch. Room with the
-  body's way on: 54 × 35 × 13 flat, leaning back, or 54 × 25 × 23 with two below and one on top.
+**Cells.** Six SR44W / 357 (silver oxide, 1.55 V) in three columns of two, 3.1 V: the robot walks. Not SR44SW / 303, the
+low-drain version (not tried). Voltage under load, motor current and battery life are not measured. On six LR44 the closed
+robot stopped on the floor; AAA cells inside were not needed. Red or yellow LEDs only (blue need about 3.2 V); 220 Ω
+resistors at 4.5 V.
 
 **Cell lid.** It opens by pulling its leg ends outward, never up: 20 N up overloads the root of the holder's tab.
 
@@ -68,8 +59,8 @@ inside. On the first print of the light body look at the roof under a thumb, the
 **Leg on its crank pin.** The pin tilts to one side only, so each leg's tube follows its own cone (`shells.CONE_AXIS`); walking
 takes 8.5° of the 11–13.5° it has free. Only the end tube is asked for 2.0 of wall; the rest of the leg is jenscolt's looks.
 
-**Leg guide.** Legs 3 and 7 leave their line by 10.2° and 10.3° (limit 10°): accepted by Morante, judged at the first walk of
-the closed robot.
+**Leg guide.** Legs 3 and 7 leave their line by 10.2° and 10.3° (limit 10°): no trouble in the walk of the
+closed robot; the angle was not measured.
 
 **Base.** Printed tilted 50°, so its cups, pin sockets and rib catches have their layers in a direction coupons c15 and g5
 did not test. The two front screws' heads stand up to 1.24 below the skin («(a) Que asomen 1.2 mm»). The leg-post cups show

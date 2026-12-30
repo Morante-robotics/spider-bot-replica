@@ -27,7 +27,7 @@ so [CC BY-NC-SA](../carcass-jenscolt/LICENSE.txt); the drive and power parts are
 | `pinion` | The gear on the motor's shaft (8 teeth); it drives idler 2 | yellow |
 | `motor-holder` | Holds the N20; motor, holder and pinion go in as one unit | yellow |
 | `front-cap`, `rear-cap` | Hold the cranks down in the spine's slots | yellow |
-| `cell-holder`, `cell-lid` | Six AG13 cells (3 V), with a snap lid | yellow |
+| `cell-holder`, `cell-lid` | Six SR44W / 357 cells (3.1 V), with a snap lid | yellow |
 
 Hardware (N20 motor, cells, springs, nickel strip, switch, JST-XH, LEDs, M3 screws): [`../../hardware.md`](../../hardware.md).
 `out/` is not in git: `build.py` writes it. The STLs to print go on the [print plates](../../print/README.md#robot-plates).
