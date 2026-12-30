@@ -360,7 +360,7 @@ plan's estimates.*
 
 ### Chassis Part B2: the looks parts
 
-**Phase 3 · Mechanisms · 2026-11-17** · Status: 🔄 whole robot passes in CAD; buying next
+**Phase 3 · Mechanisms · 2026-11-17** · Status: ↩️ replaced by [Looks first](4-looks-first.md)
 
 > **In short.** The looks parts are modelled: body v2 is the scanned carcass skin as it is, with a cradle for the
 > battery holder, a lug that screws it to the chassis and a small tab that holds the eyes board. The first full check
@@ -380,7 +380,7 @@ green, under the cradle block (the cylinders show the cut's extent). Made by
 
 ### Chassis Part E: the looks pass, planned and paused
 
-**Phase 3 · Mechanisms · 2026-11-17** · Status: 🔄 planned, paused until the legs are rethought
+**Phase 3 · Mechanisms · 2026-11-17** · Status: ↩️ replaced by [Looks first](4-looks-first.md)
 
 > **In short.** Three small items were closed, and the looks pass was planned and then paused. The whole robot works
 > in CAD but looks functional, not like the toy: plain bar legs, a ribbed base with visible screws, an open front
@@ -392,7 +392,7 @@ green, under the cradle block (the cylinders show the cut's extent). Made by
 
 ### Legs v2: three plan rounds, paused
 
-**Phase 3 · Mechanisms · 2026-11-17** · Status: 🔄 paused, a new direction (mass audit first)
+**Phase 3 · Mechanisms · 2026-11-17** · Status: ↩️ replaced by [Looks first](4-looks-first.md)
 
 > **In short.** Part E's first item was to rethink the legs so they look like the thick, curved legs of the toy.
 > Three plan rounds found that the leg turns as one rigid body, so its shape between fork and foot does not change
