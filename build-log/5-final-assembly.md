@@ -475,7 +475,7 @@ as a firmer supply for tests.
 
 1. **Motor clamp (2026-12-24).** The N20 motor tilted in its U-shaped seat; held straight with a finger it ran well. One
    part was redesigned to wrap the motor, with the same screw. With it, and three AAA cells outside (4.5 V), the robot
-   still jerked and jammed.
+   still jerked and jammed. Fig. 2d shows the work on the bench.
 2. **A second cell holder, never printed (2026-12-27).** The six cells gave 2.4 to 2.7 V and did not move the legs, so a
    holder for nine was modelled. It waited for the jam and was dropped with the new train.
 3. **Jam tests (2026-12-28).** At 3 V outside, the motor saw 2.5 to 3.0 V while it jerked, worst in one stretch of each
@@ -509,12 +509,13 @@ screws were ruled out and the gears taken as the cause.</em></td>
 </tr>
 <tr>
 <td width="50%"><img src="images/old-cell-holder.jpg" width="400" alt="Old cell holder with six LR44 cells, springs and soldered strips"></td>
-<td width="50%"></td>
+<td width="50%"><img src="images/old-train-rebuild.gif" width="400" alt="Time-lapse from above: hands take the robot's mechanism apart and put it back together on the bench"></td>
 </tr>
 <tr>
 <td><em>Fig. 2c · The old holder used on the bench: six LR44 in three columns of two. The springs had to be trimmed and
 the cells pushed in with a lever.</em></td>
-<td></td>
+<td><em>Fig. 2d · The old train taken apart and put back, in time-lapse. The base comes off with the legs still on
+their cranks; at the end the motor is wired to the three AAA cells outside.</em></td>
 </tr>
 </table>
 
