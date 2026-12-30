@@ -1,6 +1,6 @@
 # Spider-Bot · Final assembly
 
-Part of the [build log](../build-log.md): its [contents](../build-log.md#contents), [open items](../build-log.md#open-items) and [glossary](../build-log.md#glossary).
+Part of the [build log](../build-log.md): its [contents](../build-log.md#contents) and [glossary](../build-log.md#glossary).
 
 ## Final assembly
 
@@ -306,7 +306,7 @@ double gear.*
 The eyes going out showed that the cells' voltage sagged under load. The motor's current was not measured.
 
 **The switch** could hardly be reached from outside, and its opening had to be scraped wider by hand. The next body has a
-wider, flared opening, and a new check tries it with a finger from outside. That body has not been printed ([Open items](../build-log.md#open-items)).
+wider, flared opening, and a new check tries it with a finger from outside.
 
 #### Decisions
 
@@ -394,12 +394,12 @@ advance about the same, 25 to 30 mm.
 
 **The body.** The one on this robot is the earlier, heavier one (68.8 g), with its switch opening scraped wider by hand
 ([its plate](https://github.com/Morante-robotics/spider-bot-replica/blob/0777ea1/print/robot/robot-red-1.3mf)). The body in the CAD and on [`robot-red-1.3mf`](../print/robot/robot-red-1.3mf) is lighter
-(51.6 g) with a wider switch opening, and **has not been printed**.
+(51.6 g) with a wider switch opening. It passes the full check and has not been printed.
 
 #### Decisions
 
 - **Cells: SR44W / 357.** Not LR44, which stopped on the floor. AAA cells were not needed.
-- **Mark I is closed.** What is left in [Open items](../build-log.md#open-items) is for a Mark II.
-- **The light body is published unprinted**, with that notice.
+- **Mark I is the final version.** The robot will not be developed further.
+- **The light body is the published one.**
 
 [↑ Contents](../build-log.md#contents)

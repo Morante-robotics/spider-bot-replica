@@ -1,8 +1,8 @@
 # Spider-Bot · Build log
 
 The story of the build, step by step, so that anyone can follow it and repeat it. Every entry opens with an
-**In short** box: read only those and you have the whole story. Entries are grouped by topic, oldest first; what is left
-to do and a glossary are at the end.
+**In short** box: read only those and you have the whole story. Entries are grouped by topic, oldest first, with
+a glossary at the end.
 
 <table>
 <tr>
@@ -83,27 +83,9 @@ walk, driven by one motor, and lit eyes.</em></td>
    - [Coupons c15 and g5: the joint front and the leg guide](build-log/5-final-assembly.md#coupons-c15-and-g5-the-joint-front-and-the-leg-guide) · 2026-12-20 · ✅ all 15 tests pass
    - [The jam, the new drive train and the whole robot closed](build-log/5-final-assembly.md#the-jam-the-new-drive-train-and-the-whole-robot-closed) · 2026-12-30 · ✅ jam fixed
    - [Mark I: silver-oxide cells, and it walks](build-log/5-final-assembly.md#mark-i-silver-oxide-cells-and-it-walks) · 2026-12-30 · ✅ walks, Mark I closed
-6. **[Open items](#open-items)**: everything still to do.
-7. **[Glossary](#glossary)**: the terms used in the entries.
+6. **[Glossary](#glossary)**: the terms used in the entries.
 
 Status: ✅ done · 🔄 in progress · ❌ ruled out · ↩️ reversed by a later entry.
-
-## Open items
-
-**Mark I is closed**: nothing here blocks building it, these are for a Mark II. Each row links to the entry where it came up.
-
-| Pending | Came up in | Phase |
-|---|---|---|
-| Print the light body (51.6 g): press its roof and look at the dome with a thumb, try the switch with a finger | [New train](build-log/5-final-assembly.md#the-jam-the-new-drive-train-and-the-whole-robot-closed) | 5 |
-| Measure battery life | [Motor, battery holder…](build-log/2-carcass.md#motor-battery-holder-and-print-scale) | 4 |
-| Measure the motor's current and calibrate the walk model | [Mark I](build-log/5-final-assembly.md#mark-i-silver-oxide-cells-and-it-walks) | 5 |
-| Coupons for the parts that bend across the print layers: legs 2, 3, 6, 7 and the body's snap fingers | [Physics-verified robot](build-log/5-final-assembly.md#process-lessons-from-a-physics-verified-robot) | 5 |
-| Screw seats printed on the bed came out filled with support on coupon c5: check the ones not reported | [Coupons batch 2](build-log/4-looks-first.md#coupons-batch-2-results) | 5 |
-| Measure how much wider the first layer prints (`fits.FIRST_LAYER`, still assumed) | [Robot batch 1](build-log/5-final-assembly.md#robot-batch-1-the-train-jams-until-it-is-sanded) | 5 |
-| Calibrate X-Y hole and contour compensation; save the settings as a Bambu Studio preset | [Standard settings](print/README.md#standard-settings) | 2 |
-| Body: the curved top panels and the chin grille | [Meshes become parameters](build-log/4-looks-first.md#meshes-become-parameters) | 3 |
-
-[↑ Contents](#contents)
 
 ## Glossary
 

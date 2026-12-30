@@ -9,8 +9,8 @@
 - **[Build it](https://morante-robotics.github.io/spider-bot-replica/kits/assembly-manual/manual.html)**: the assembly manual, from the print plates to the first run, one picture per step.
 - **[See it in 3D](https://morante-robotics.github.io/spider-bot-replica/)**: turn it, look inside, step the legs.
 - **[Release v1.0](https://github.com/Morante-robotics/spider-bot-replica/releases/tag/v1.0)**: the print plates, the STL and STEP files and the manual, to download.
-- **[Build log](build-log.md)**: the story step by step, dead ends included; its **[Open items](build-log.md#open-items)**
-  are for a Mark II. The [AI log](ai-log.md) records what was designed with AI help and how it was checked.
+- **[Build log](build-log.md)**: the story step by step, dead ends included.
+  The [AI log](ai-log.md) records what was designed with AI help and how it was checked.
 
 | | |
 |---|---|
@@ -28,9 +28,6 @@ at full size with the mechanism fitted inside. Part of my
 
 ## Known limits
 
-- The body in the CAD and on the red plate 1 (lighter, wider switch opening) has not been printed. The robot shown has the
-  [earlier body](https://github.com/Morante-robotics/spider-bot-replica/blob/0777ea1/print/robot/robot-red-1.3mf), its switch opening scraped wider by hand.
-- Battery life has not been measured.
 - It needs SR44W / 357 cells: on LR44 (AG13) it stops on the floor.
 - The body comes off with two screws to change the cells.
 

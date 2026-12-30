@@ -1,6 +1,6 @@
 # Spider-Bot · Legs and drive
 
-Part of the [build log](../build-log.md): its [contents](../build-log.md#contents), [open items](../build-log.md#open-items) and [glossary](../build-log.md#glossary).
+Part of the [build log](../build-log.md): its [contents](../build-log.md#contents) and [glossary](../build-log.md#glossary).
 
 ## Legs and drive
 

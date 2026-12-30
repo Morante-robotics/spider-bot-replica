@@ -2,7 +2,7 @@
 
 Read first: where the robot stands, what other work needs to know and where each topic lives. Sizes and fits are in the code
 named next to each topic, with their reasons; this page does not copy them. How it got here:
-[build log](../../build-log.md); what is left: [Open items](../../build-log.md#open-items). The
+[build log](../../build-log.md). The
 [longer version](https://github.com/Morante-robotics/spider-bot-replica/blob/645b80f/cad/robot/datasheet.md) of this page, with
 the session notes, is in git.
 

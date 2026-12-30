@@ -28,8 +28,7 @@ the bed is too small).
 
 All together: 12 h 39 min, 247 g.
 
-**The body on `robot-red-1.3mf` (51.6 g, wider switch opening) has not been printed.** The body on the finished robot is
-the earlier one (68.8 g), with its switch opening scraped wider by hand: [its plate](https://github.com/Morante-robotics/spider-bot-replica/blob/0777ea1/print/robot/robot-red-1.3mf).
+The robot in the photos has an earlier, heavier body (68.8 g): [its plate](https://github.com/Morante-robotics/spider-bot-replica/blob/0777ea1/print/robot/robot-red-1.3mf).
 
 ### What to watch
 

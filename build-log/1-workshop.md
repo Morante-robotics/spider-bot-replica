@@ -1,6 +1,6 @@
 # Spider-Bot · Workshop
 
-Part of the [build log](../build-log.md): its [contents](../build-log.md#contents), [open items](../build-log.md#open-items) and [glossary](../build-log.md#glossary).
+Part of the [build log](../build-log.md): its [contents](../build-log.md#contents) and [glossary](../build-log.md#glossary).
 
 ## Workshop
 
@@ -12,10 +12,6 @@ useful print. All Spider-Bot parts are printed in PLA.
 **Phase 0 · Workshop · 2026-10** · Status: ✅ done
 
 > **In short.** The P2S runs its automatic calibration before its first print. Nothing to set by hand.
-
-*Video · The P2S running its automatic calibration.*
-
-https://github.com/user-attachments/assets/948dd098-af7a-4972-a0bd-290c17e0126f
 
 ### First print: purge waste bin
 
@@ -39,9 +35,5 @@ Smooth walls, no visible defects (Fig. 1).
 <img src="https://github.com/Morante-robotics/spider-bot-replica/blob/pre-redesign-2026-11-17/images/purge-waste-box-1.jpg?raw=true" width="360" alt="Purge waste bin">
 
 *Fig. 1 · The bin under the printer's purge chute.*
-
-*Video · The first print.*
-
-https://github.com/user-attachments/assets/969db1d2-f4c8-4ad6-a642-058941c77ebe
 
 [↑ Contents](../build-log.md#contents)
