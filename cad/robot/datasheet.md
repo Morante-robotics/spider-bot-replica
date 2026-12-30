@@ -47,7 +47,7 @@ less infill (about 20 g of 279), 2 AAA (not tried by him, 3 were). A slower moto
 same M3 x 6 and rear-cap groove, the robot's switch kept. Room measured on the STLs with the body's way on: flat, leaning back, 54 x 35 x 13 (2.5 free), or two and one on
 top, 54 x 25 x 23 (3 free). 4.5 V accepted by Morante; stalled teeth come out at about 0.9 there (sellers' highest stall), so it is switched off if it jams.
 **Switch, reached from outside only after he scraped the hole** («Por dentro el hueco es correcto y encaja bien el rectángulo, el problema es por fuera»). Follows: the pocket stays; the outer
-opening widens at the lever's sides and flares to the skin; a check with a finger from outside (there was only one from inside). His printed body stays as it is.
+opening widens at the lever's sides and flares to the skin; a check with a finger from outside (there was only one from inside; now check 23, `OPERATE` in `power_verify.py`). His printed body stays as it is.
 Built 2026-12-30 (`shells.SW_*`; reviewed, APPROVE): 6.6 wide, from 1.3 over the lever's axis down to the pocket floor, 75° flare to 12-16 at the skin; side ledges 0.72-0.96 thick,
 top 0.82, floor lip cut square. 45° gave only 8.6 at the skin. The lands cannot be thicker: over 0.72 the flare meets the nail of the check. On the plate, `max_bridge_length` 12. Not printed.
 
@@ -178,8 +178,8 @@ falling (k 23, 22, …; the cranks turn −15° a pose, `crank_angle`), so the m
 
 ## 5. Check
 
-Last full `rh verify` (`verify-result.txt`, 2026-12-30, with the wider switch opening, `--jobs 1`): **PASS, 0 FAIL, 96 WARN** (listed there), about 35 min, the scenarios 26 of them. With
-`--jobs 4` the retention and print checks still do not finish. Its walk (margin 2.89) does not foresee the stop on the floor: the cells' real sag and the motor's current are not measured.
+Last full `rh verify` (`verify-result.txt`, 2026-12-30, with the wider switch opening, robotics-harness 0.11.0, `--jobs 4`): **PASS, 0 FAIL, 96 WARN** (listed there), 26 min,
+the scenarios 20 of them (a spec must not join meshes at import: it hung the second process). Its walk (margin 2.89) does not foresee the stop on the floor: the cells' real sag and the motor's current are not measured.
 Run from `cad/robot/` with `uv run` (`build.py` with `python`):
 
 | Command | What | Time last recorded |

@@ -928,8 +928,8 @@ wheels = [
 
 [[package]]
 name = "robotics-harness"
-version = "0.10.0"
-source = { git = "https://github.com/Morante-robotics/robotics-harness?rev=v0.10.0#6d7d4060c3ae971d86727520036ef6a257a4fd88" }
+version = "0.11.0"
+source = { git = "https://github.com/Morante-robotics/robotics-harness?rev=v0.11.0#ab3cbf69292a3be1acba73654ae46cca0bb23df4" }
 dependencies = [
     { name = "bd-warehouse" },
     { name = "build123d" },
@@ -1060,7 +1060,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "robotics-harness", extras = ["all"], git = "https://github.com/Morante-robotics/robotics-harness?rev=v0.10.0" }]
+requires-dist = [{ name = "robotics-harness", extras = ["all"], git = "https://github.com/Morante-robotics/robotics-harness?rev=v0.11.0" }]
 
 [package.metadata.requires-dev]
 dev = [{ name = "pytest", specifier = ">=8" }]

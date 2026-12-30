@@ -4,7 +4,7 @@ ALLOWED_CONTACT, MINIMUMS, GEAR_GEOM, MARK_GEOM. Missing modules are skipped."""
 import importlib
 
 PARTS, RETAIN, JOINTS, MARKS, PRINT_ORIENT, ALLOWED_CONTACT = {}, {}, {}, {}, {}, {}
-LABELS, MEASURE, ACCESS, ASSEMBLY, GEARS = {"en": {}}, [], [], [], []
+LABELS, MEASURE, ACCESS, OPERATE, ASSEMBLY, GEARS = {"en": {}}, [], [], [], [], []
 SUBASSEMBLY, WIRING = {}, {}
 PAIR_GAP, KEEP_OUT, MARK_GEOM = {}, {}, {}
 GEAR_GEOM, MINIMUMS = [], None
@@ -22,7 +22,7 @@ for _v in _MODS:
     for _l, _d in getattr(_v, "LABELS", {}).items():
         LABELS.setdefault(_l, {}).update(_d)
     SUBASSEMBLY.update(getattr(_v, "SUBASSEMBLY", {})); WIRING.update(getattr(_v, "WIRING", {}))
-    MEASURE += getattr(_v, "MEASURE", []); ACCESS += getattr(_v, "ACCESS", []); ASSEMBLY += getattr(_v, "ASSEMBLY", []); GEARS += getattr(_v, "GEARS", [])
+    MEASURE += getattr(_v, "MEASURE", []); ACCESS += getattr(_v, "ACCESS", []); OPERATE += getattr(_v, "OPERATE", []); ASSEMBLY += getattr(_v, "ASSEMBLY", []); GEARS += getattr(_v, "GEARS", [])
     GEAR_GEOM += getattr(_v, "GEAR_GEOM", [])
     if getattr(_v, "MINIMUMS", None):                # one MINIMUMS for the interior: the parts lists joined
         MINIMUMS = dict(_v.MINIMUMS, parts=(MINIMUMS or {}).get("parts", []) + list(_v.MINIMUMS["parts"]))

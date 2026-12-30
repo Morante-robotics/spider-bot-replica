@@ -208,6 +208,7 @@ if IV is not None:
         if getattr(IV, nm, None) is not None: globals()[nm] = getattr(IV, nm)
     MEASURE += getattr(IV, "MEASURE", [])
     ACCESS += getattr(IV, "ACCESS", [])
+    OPERATE = getattr(IV, "OPERATE", [])
     ia = [s for s in getattr(IV, "ASSEMBLY", []) if s[0] != "base"]
     _st = lambda e: (e[2] if len(e) > 2 else {}).get("step", 99)
     _cut = getattr(IV, "LEGS_AFTER_STEP", 99)

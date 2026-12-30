@@ -3,7 +3,6 @@ ss12d00-switch, leds, jst-xh; contacts and the holder M3 as hardware). Nothing h
 The holder stands on the spine's bridge and the rear cap (power.fixing)."""
 import os, sys
 import numpy as np
-import trimesh
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path: sys.path.insert(0, HERE)
 from cad import fits
@@ -59,17 +58,16 @@ ASSEMBLY = [("cell-holder", UP, {"step": 14, "note": "straight down behind the m
             ("leds", [[0, 0, LED_UP], [0, -LED_IN, 0]], {"step": 22, "bench": ["body"], "note": "bench, body upside down: each LED with its resistor dropped into the eye bore's open underside behind the eye (y -32..-20), then pushed forward along the bore until the flange stops on the seat tube (dome 2.5 out of the eye)"}),
             ("ss12d00-switch", [0, -1, 0], {"step": 23, "bench": ["body"], "note": "bench: lever out the back, in from the front against the keeper, a drop of glue (Morante 2026-11-23), before the body goes on"})]
 def _nail(s):
-    """a finger from outside (-y) at the lever's side s (+-1), lever at that end of its throw: nail tip (Ø2.5) from 1.8 short of the
-    lever's tip, then the fingertip (Ø10) from the tip outwards."""
+    """a finger from outside (from +y) at the lever's side s (+-1), lever at that end of its throw: nail tip (Ø2.5) from 1.8 short of the
+    lever's tip, then the fingertip (Ø10) from the tip outwards. Two tools, never joined here: a mesh boolean at import hangs `--jobs`."""
     x = s * (PW.SW_LEVER[0] / 2 + PW.ss12d00.THROW / 2 + 0.25 + 1.25); tip = PW.SWY1 + PW.SW_LEVER[1]
-    return trimesh.boolean.union([tool("finger", [x, tip - 1.8, PW.SWZ], [0, 1, 0], d=2.5, reach=1.9),
-                                  tool("finger", [x, tip, PW.SWZ], [0, 1, 0], d=10.0, reach=25.0)])
+    return [tool("finger", [x, tip - 1.8, PW.SWZ], [0, 1, 0], d=2.5, reach=1.9), tool("finger", [x, tip, PW.SWZ], [0, 1, 0], d=10.0, reach=25.0)]
+OPERATE = [{"at": "ss12d00-switch", "tool": _nail(s), "why": f"nail and fingertip beside the lever's {'+x' if s > 0 else '-x'} end of throw"} for s in (1, -1)]
 ACCESS = [{"at": "holder-screw", "tool": tool("hex-key", [PW.TX, PW.TY, PW.TABZ1 + PW.M3_HEAD_H], UP), "why": "2 mm hex key from above", "tool_en": "2 mm hex key"},
           {"at": "nickel-strip", "tool": tool("finger", [0, PW.YBI - fits.STEEL.side - PW.STRIP_T / 2, PW.ZT - 0.25], UP, d=1.0, reach=30.0), "why": "tweezers tip (Ø1) on the strip's top edge, down into its slot", "tool_en": "tweezers"},
           {"at": "cell-springs", "tool": tool("finger", [0, PW.YFI + fits.STEEL.side + 3.0, PW.CZ + PW.SPR_R0], UP, d=3.0, reach=30.0), "why": "fingertip (Ø3) on the middle spring, pressed against the front wall"},
           {"at": "leds", "tool": tool("finger", [PW.led_axis(1)[0], PW.led_axis(1)[1] + PW.LED_H, PW.led_axis(1)[2]], [0, 1, 0], d=5.0, reach=30.0), "why": "fingertip on the LED's back, pushed forward into its bore"},
           {"at": "ss12d00-switch", "tool": tool("finger", [0, PW.SWY1 - PW.SW_BODY[1], PW.SWZ], [0, -1, 0], d=4.0, reach=15.0), "why": "fingertip on the switch body, pushed back until the lever stands out"},
-          *[{"at": "ss12d00-switch", "tool": _nail(s), "why": f"from outside: nail and fingertip beside the lever's {'+x' if s > 0 else '-x'} end of throw"} for s in (1, -1)],
           {"at": "ag13-cells", "tool": tool("finger", [0, PW.CYC, PW.ZT], UP, d=10.0, reach=30.0), "why": "cells pressed down against the spring"},
           {"at": "cell-lid", "tool": tool("finger", [0, PW.CY, PW.ZT + PW.LIDT], UP, d=12.0, reach=30.0), "why": "lid pressed shut; to open, pull the two leg ends outward (under the floor), never lift the lid"},
           {"at": "jst-xh", "tool": tool("finger", [PW.CL.JX, PW.CL.JY, PW.JZ + PW.JST[2] / 2], UP, d=10.0, reach=30.0), "why": "latched by hand"}]
