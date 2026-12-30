@@ -14,4 +14,4 @@ Hardware: none.
 
 ## Rebuild and check
 
-`uv run python build.py --sweep`, then `uv run rh rounds check cad/base` from the repo root. See [the CAD rules](../README.md#from-a-mesh).
+`uv run python build.py --sweep`, then `uv run rh rounds check cad/base` from the repo root. See [the CAD rules](https://github.com/Morante-robotics/robotics-harness/blob/main/rules/cad.md#from-a-mesh).

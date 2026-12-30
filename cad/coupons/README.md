@@ -1,56 +1,74 @@
-# coupons: fits of the S 1.0 robot that were assumed or never printed
+# Coupons
 
-Built by `build.py` from the robot's constants (`cad/robot/drive.py`, `shells.py`, `cad/fits.py`); STL in `out/`.
-Digits engraved on each coupon = step number (c6: notches on the left edge, 1-3; c4 / c5 blocks: steps run along the
-row, 1-3 in order). Print all on one plate, 0.2 mm layers, PLA, no support. c1 / c7 print as the robot's legs and cranks do: pin and tube axis horizontal (the tubes lie on a flat foot, slit up, no support in the bore); c11 lies on its broad faces.
+Small test prints, each one joint of the robot in the planned size and a step either side, so a fit is chosen by hand before
+the whole part is printed. Built by `build.py` from the robot's own constants; STL in `out/`. Results:
+[batch 1](../../build-log/4-looks-first.md#coupons-batch-1-results-and-the-motor),
+[batch 2](../../build-log/4-looks-first.md#coupons-batch-2-results) and
+[c15 and g5](../../build-log/5-final-assembly.md#coupons-c15-and-g5-the-joint-front-and-the-leg-guide); the readings go to
+[`measurements.csv`](../../measurements.csv) and the chosen fits to [`fits.py`](../fits.py).
 
-| Coupon | Fit | Steps | Morante measures | Robot constant it sets |
-|---|---|---|---|---|
-| c1-leg-snap | PRESS (leg snap) | **v2** bead inner r = pin r - interference 0.20 / 0.15 / 0.10 / 0.05 a side (`SNAP_INTERF_STEPS`, tube 1-4; batch 1 at 0.29-0.46 snapped on none; later `snap_bead_r` = PINR - the chosen step) on the real pin with its groove; bore = leg 0's BORE_R (a circle: the tilted-pin ellipse needs the leg's cone, not cut here), slit + 45 deg chamfers as the leg | tube pushed on the pin by hand: snaps over the tip? stays when pulled? comes off with a pull? | `shells.snap_bead_r`, `SNAP_BW`, `SNAP_SLIT`, `fits.PRESS` |
-| c2-motor-seat | MOTOR_SEAT | 0.10 / 0.20 / 0.30 a side round 12 x 10 (U 1-3), plus a 12 x 10 stand-in | the real N20 (caliper first: 12 x 10?) drops in by hand, does not rattle | `fits.MOTOR_SEAT`, `drive.N20_W/H` |
-| c3-gear-tip | GEAR_TIP | 0.25 / 0.40 / 0.50 round the tips (pockets 1-3), 2 gears 10 T, centre distance 10.10 | gear pair on two M3 screws turns freely by hand, tips not rubbing | `fits.GEAR_TIP` |
-| c4-pilots | M3 pilot (M3_PILOT_R) | Ø2.4 / 2.5 / 2.6; depths 3.2 (keel), 4.0 (transfer pin), 2.0 through-wall on edge (axles) | M3 screw goes in with the key, holds a firm pull, does not split the block | `drive.M3_PILOT_R`, `KEEL_PILOT_OVER`, `KEEL_LEN` |
-| c5-seats | button seat + socket counterbore (STEEL, FIRST_LAYER) | hole / head radius +0.05 / +0.15 / +0.25 | M3 button head sits flat on the plate; socket head drops into the bed-side counterbore | `fits.STEEL` use, `FIRST_LAYER`, `M3_HOLE_R`, `BTN_R` |
-| c6-marks | engraved numbers 3 mm | depth 0.3 / 0.5 / 0.7 ("1234") | readable by eye at arm's length; the digit is not filled | `drive.MARK_DEPTH`, `MARK_FS` |
-| c7-leg-turn | TURN (leg tube on the crank pin) | bore r = pin + 0.15 / 0.25 / 0.35 (tube 1-3) | tube turns and rocks on the pin; no slop that clicks | `fits.TURN` on the leg joint, `shells.BORE_R` |
-| c8-neighbour | NEIGHBOUR | gap 0.05 / 0.10 / 0.15 (pairs 1-3) | two blocks separate by hand, not welded | `fits.NEIGHBOUR` |
-| c9-leg-window | MOVING_PATH (robot 0.5, real base clearance 0.49-0.50) | slot 0.40 / 0.50 / 0.60 a side (MOVING_PATH -0.10 / 0 / +0.10) round a 4 mm strip | strip slides along its slot without rubbing | `fits.MOVING_PATH` (and `LEG_OPEN`) |
-| c10-dshaft | DSHAFT | D-bore radius -0.10 / 0 / +0.10 (gears 1-3) | presses on the motor's Ø3 D-shaft (needs the motor) | `fits.DSHAFT` |
-| c11-snap | PRESS (body <-> base front snap) | rib depth RIBD -0.2 / 0 / +0.2 (ribs 1-3; **v2**: centred on the robot's RIBD 1.4857, finger piece 3.5 mm clear of the wall piece: batch 1 printed fused) on a wall piece, one finger piece (finger SNT x SNW, hook, root block, as `shells.snap_geometry` / `finger_root`, plus a hand grip) | finger piece pushed over each rib: snaps over it? stays when pulled? comes off with a pull, finger not cracked? | `shells.RIBD` (SNG, SNT, SNW stay), `fits.PRESS`, `fits.WINDOW` |
-| c12-cell-lid | cell lid lips, first design | **retired 2026-12-27**: v3 was never printed; the lips broke twice on the robot print and the lid changed to two legs on the holder's sides (`power.LIP_*`, `HOOK`). Its code is in git history (commit 7ad2d15) | - | - |
-| c14-joint | body-on-base joint, first design | **retired 2026-12-20**: printed and tested 2026-12-16 (it came off with one finger; test 5 gave `fits.PIN_SOCKET`), the joint then changed to A + C (c15) and c14 no longer cuts from today's body. Its code and tests are in git history (commit b432043) | - | - |
-| c15-front | body-on-base joint front, re-plan A + C (2.0 fingers, 45 deg hooks, feet, rooted ribs, bosses, counterbores) | **cut from the robot's own parts** (their STEP): body piece = slab x +-26, y -60..-30.5, z 12.6..`SH.FING_Z1` + 2.5 (both pins, both fingers with hook, foot and Ø2.8 pilot), flange 2 high x 8 wide on the cut; base piece = same slab, z 8..27.2 (both sockets at r `PIN_R` + `fits.PIN_SOCKET`, both rooted ribs, both bosses with Ø6.0 counterbore + Ø3.3 hole), flange on the cut kept off the screw axes; 2 x M3x6 ISO 7380 (bought) | tests c15-1..7 below | `joint.py` (`FING_T`, `HOOK_OVER`, `CATCH_GAP`, `FOOT_*`, `PILOT_L`, `BOSS_*`, `CB_Z1`), `fits.PIN_SOCKET`, `shells.snap_boxes`; **SNAP_CAL entry** (finger across layers); plan j10, j11, j12 |
-| g5-guide | leg guide (cup socket + post + leg slot) | **cut from the robot's own parts**: base cup piece of leg 1 (right, roofed socket, wedge) and of leg 5 (left, D flat, its bed flats), x-slab around the post, z 0..17; 2 posts built by `legguide.post_solid` (Ø5.7 D, cap, Ø2.8 pilot 9.0 deep) lying on the flat; leg stub: leg 1's STEP in a box u +-9, s +-7, z 12..32 about the post axis (6.2 slot, 2.0 rails, lands); number tag; 2 x M3x10 ISO 7380 (bought) | tests g5-1..4 below | `legguide.py` (`SOCK_R`, `SOCK_FLAT`, `HOLE_R`, `POST_*`, `PILOT_*`, `SLOT_HW`, `RAIL_HW`), `fits.TURN`, `fits.LOCATOR`; plan g1 (roll), g12 (post wall) |
+The digit engraved on each piece is its step number (c6: notches on the left edge; c4 and c5: in order along the row).
 
-Grams (PLA 1.24 g/cm3): c1 2.1, c2 3.4, c3 8.9, c4 3.7, c5 2.8, c6 2.1, c7 2.1, c8 2.4, c9 1.3, c10 2.2, c11 1.5.
+## Fit coupons
 
-Print orientation (batch 2 / v2): c1 pin piece: pin axis horizontal, web standing, no support; c1 tubes: axis horizontal on the flat foot, slit up, no support. c11 wall piece: outer face on the bed, rib up, no support; c11 finger piece: back face on the bed, hook up, no support.
-Piece spacing check: `uv run python verify.py` (min gap between separate pieces >= `fits.NEIGHBOUR`; c8 is exempt: its pairs are the tested gaps).
+Gaps in mm on each side.
 
+| Coupon | Steps | It is right when | Sets |
+|---|---|---|---|
+| c1-leg-snap | interference 0.20 / 0.15 / 0.10 / 0.05 (tubes 1–4) | the tube snaps over the pin by hand, stays when pulled and turns | `fits.SNAP_PIN`, `shells.snap_bead_r` |
+| c2-motor-seat | 0.10 / 0.20 / 0.30 round 12 × 10, with a printed stand-in | the N20 drops in by hand and does not rattle | `fits.MOTOR_SEAT` |
+| c3-gear-tip | 0.25 / 0.40 / 0.50 round the gear tips | two gears on M3 screws turn freely | `fits.GEAR_TIP` |
+| c4-pilots | Ø2.4 / 2.5 / 2.6, at three depths | an M3 goes in with the key, holds a firm pull and does not split the block | `drive.M3_PILOT_R` |
+| c5-seats | hole and head radius +0.05 / +0.15 / +0.25 | the button head sits flat; the socket head drops into its seat on the bed side | `fits.STEEL`, `FIRST_LAYER` |
+| c6-marks | 0.3 / 0.5 / 0.7 deep | the numbers are read at arm's length | `drive.MARK_DEPTH` |
+| c7-leg-turn | 0.15 / 0.25 / 0.35 | the tube turns and rocks on the pin with no slop | `fits.TURN` |
+| c8-neighbour | gap 0.05 / 0.10 / 0.15 | the two blocks come apart by hand | `fits.NEIGHBOUR` |
+| c9-leg-window | 0.40 / 0.50 / 0.60 round a 4 mm strip | the strip slides without rubbing | `fits.MOVING_PATH`, `LEG_OPEN` |
+| c10-dshaft | radius −0.10 / 0 / +0.10 | the gear presses onto the motor's Ø3 D-shaft and stays | `fits.DSHAFT` |
+| c11-snap | rib depth −0.2 / 0 / +0.2 | the finger snaps over the rib, stays when pulled and does not crack | `shells.RIBD`, `fits.PRESS` |
 
-### c15-front tests (body piece on base piece, 2 x M3x6; each calibrates plan item c15, j10-j12)
-1. Put the body piece on the base piece: 2 of 2 clicks felt (one per finger). Calibrates the SNAP_CAL entry: force at the click (spring scale) and no whitening.
-2. On glass, screwed: a 0.1 feeler enters under 0 of 4 at the front (2 shoulders, 2 feet) and no clack pressing the corners. Unscrewed there is no feeler reading: the cut has no back pad, so the body piece rocks on its two shoulders. The back-pad datum (3 seats before screwing) is left to the first robot print.
-3. Both screws in and out 5 times with a 2 mm hex screwdriver: 10 of 10 without stripping, no crack along the feet's Ø2.8 pilot wall 1.2 (j12; if it cracks the foot grows to 6.8 deep).
-4. Screwed, ~2 kg (20 N) up at the front rim lifts it < 0.2 (feeler).
-5. Unscrewed it comes off by hand (two fingers) 10 of 10, nothing whitens; screwed it does not come off by hand.
-6. A 0.2 feeler enters nowhere between rib and wall along the ribs' 8.1 mm.
-7. Screwed, ~10 N at the rim in +x, -x, +y, -y: the seam shifts <= 0.1 (feeler).
+## Joint coupons
 
-### g5-guide tests (cups, posts, leg stub, 2 x M3x10; each calibrates plan item g5, g1, g12)
-1. A post drops into each cup by hand and sits on its cone; no support scars in the socket; a 0.2 feeler does not enter under the cone.
-2. Screw in and out 5 times (post loose, thumb on the cap): 5 of 5 without stripping, no crack along the Ø2.8 pilot (layer lines of both the right and left post) nor at the 1.0 flat-side wall (g12).
-3. The leg stub on the post cannot spin about it: roll measured in mm by feeler at the stub's end <= 0.084 x distance from the post axis (2.5 mm at 30 mm; g1).
-4. The stub slides freely along the post (and tilts through its range).
-5. Cap gap under the post's cap by feeler: 0.6-1.0 (plan g5).
-6. The stub turned about the post by hand stops within +-10 deg (it cannot spin).
-7. ~2 kg (20 N) pressed on the post cap through the leg stub for 1 min: no crack, no give (cap lift <= 0.1).
-8. Cone-seat feeler on both cups: a 0.2 feeler does not enter under the post's cone (right and left cup).
+Cut from the robot's own parts, so they test the real shapes.
 
-Deliberate cut: the plan's slot variants 0.15 / 0.20 / 0.25 a side are dropped; one slot at TURN 0.25 (Morante's default, fewest tests).
+**c15-front**, the front of the body-on-base joint: a body piece, a base piece and 2 × M3 × 6 (ISO 7380).
 
-Check in code: both coupons are closed solids and keep >= NEIGHBOUR between their pieces (`verify.py`; `COUPON_PARTS=c15-front,g5-guide` checks only them, the older STLs being stale after the 2026-12-18 `fits.py` change).
+1. Put on by hand: two clicks.
+2. On glass, screwed: a 0.1 feeler goes in at none of the 4 front seats.
+3. Both screws in and out 5 times: none strips, no crack.
+4. Screwed, about 2 kg up at the front rim lifts it less than 0.2.
+5. Unscrewed it comes off by hand 10 of 10; screwed it does not.
+6. A 0.2 feeler goes in nowhere between rib and wall.
+7. Screwed, about 10 N sideways at the rim shifts the seam 0.1 or less.
 
-Pre-print review 2026-12-18 (coupon-check WARNs, none a FAIL): thin surface 1.5-3.4 % = mesh noise, as on the robot's own parts; upright feature thinner than Ø4 at z 20.8-23.6, x +-18.1 = the body's Ø4 pins (by design, as on the robot); overhang over the part = the base piece on its side and the cups (as the robot prints them), support handled per object by the plater; no ASSEMBLY / JOINTS = bench spec.
+**g5-guide**, the leg guide: two cups of the base, two posts, a piece of leg and 2 × M3 × 10 (ISO 7380).
 
-Grams (PLA 1.24 g/cm3, CAD volume): c15 12.6 (body piece 8.7, base piece 3.9), g5 9.1 (right cup 2.8, left cup 2.8, posts 0.6 + 0.6, leg stub 2.1 with its plinth to the bed, tag 0.2). **Plate c15 + g5 sliced: 18.0 g, 58 min** (`print/coupons/coupons-c15-g5.3mf`; support 0.08 g: none in the stub, none in the left cup, threshold 20° on the c15 base piece so nothing touches its counterbores). Print orientation (PRINT_ORIENT for the plater, as the pieces stand in the STL): c15 body piece roof-down as the body (the flat cut on the bed, rim up, pilots open upward), c15 base piece on its side as the base (@0,-90,0: the slab's -x flat on the bed, the counterbores and holes teardrop-roofed to +x; thin bed contact: brim), g5 cups on their sides as the base (the right cup's x-cut on the bed, the left cup on the cup flats at x -49.53), posts lying on the flat (cap flush on the bed, layers along the axis), leg stub as leg 1 (@-110,0,0, applied in `build.py`: the plate adds no rotation), tag flat.
+1. A post drops into each cup and sits on its cone.
+2. The screw goes in and out 5 times: it does not strip, no crack.
+3. The leg piece cannot spin about the post: 2.5 mm at 30 mm, at most.
+4. It slides freely along the post.
+5. The gap under the post's cap is 0.6–1.0.
+6. Turned by hand, it stops within ±10°.
+7. About 2 kg on the cap for 1 minute: no crack, no give.
+8. A 0.2 feeler does not go in under the cone of either cup.
+
+Retired, with their code in git: c12 (cell lid, commit `7ad2d15`) and c14 (first body joint, commit `b432043`).
+
+## Print
+
+PLA, 0.2 mm layers; plates and commands: [`print/README.md`](../../print/README.md#coupon-plates). Each piece lies as its part
+does on the robot's plates, because a snap or a hole changes with the direction of the layers:
+
+- **c1, c7:** pin and tube axis horizontal, the tube on its flat foot with the slit up. No support, none in the bore.
+- **c11:** wall piece on its outer face, rib up; finger piece on its back, hook up.
+- **c15:** body piece roof down; base piece on its side (`@0,-90,0`), with a brim.
+- **g5:** cups on their sides, posts on their flat, the leg piece as leg 1 (already turned in the STL).
+
+## Rebuild and check
+
+```bash
+uv run python build.py                  # every coupon; --part c1-leg-snap for one
+uv run python verify.py                 # closed solids, and pieces far enough apart to print separate
+```
+
+`COUPON_PARTS=c15-front,g5-guide` checks only those.
