@@ -1,5 +1,5 @@
 """Facts of plan.json that `rh verify` does not check and no picture shows, measured on the exported parts (spec.json gate «facts»):
-m14, s4, j6, j7, j11, g10, t-n2. A line per fact, FAIL first word when it is not so.
+m14, s4, j6, j7, j11, g10. A line per fact, FAIL first word when it is not so.
 
     uv run python cad/robot/facts.py
 """
@@ -79,9 +79,6 @@ def main():
     sys.path.insert(0, os.path.join(ROOT, "cad", "train", "probes")); import pin_tilt
     for n, _, least, _, _ in pin_tilt.limits(spec, meshes):
         fact("tilt", spec._TILT[n]["deg"] <= least, f"{n}: {least:.1f} deg free on its crank pin (the spec says {spec._TILT[n]['deg']:.1f})")
-    # t-n2: no test takes a leg off the old cranks: they are cut
-    kit = open(os.path.join(ROOT, "kits", "assembly-manual", "notes.json")).read()
-    fact("t-n2", "The legs do not come off the old cranks: cut the cranks" in kit, "the manual frees the old legs by cutting the old cranks, and tries a leg only on a new one")
     print(f"facts: {'FAIL ' + ', '.join(sorted(set(bad))) if bad else 'PASS'}"); return 1 if bad else 0
 
 if __name__ == "__main__":

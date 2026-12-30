@@ -1,6 +1,6 @@
-"""Power parts of cad/robot (plan.json): the 2S3P AG13 cell holder (3 columns of N_STACK cells; front tab
+"""Power parts of cad/robot (plan.json): the 2S3P SR44W cell holder (3 columns of N_STACK cells; front tab
 screwed on the spine's bridge, foot on the rear cap: fixing()), its snap lid, and the bought parts as hardware
-from their datasheets: 6 x AG13, 3 conical springs soldered on a nickel strip (- bus), nickel strip (+), SS12D00 switch, two 5 mm LEDs + resistors, JST-XH.
+from their datasheets: 6 x SR44W, 3 conical springs soldered on a nickel strip (- bus), nickel strip (+), SS12D00 switch, two 5 mm LEDs + resistors, JST-XH.
 
     uv run python power.py [--part cell-holder] [--fine]
 
@@ -29,7 +29,7 @@ D = _DRV.POWER_IFACE          # bridge top and TAB (its screw), the rear cap's t
 K = SH.FE.K                                           # printed sizes set at S 0.70 grow with S
 W = CL.W                                              # wall fits.WALL_MIN (loaded, rules 3.2)
 # ---------------------------------------------------------------- cells, contacts (datasheets) and holder box (probe)
-CELL_D, CELL_H = ag13.D, ag13.H                            # AG13 / LR44: Ø11.6 (IEC LR44 datasheet) x 5.5 (measured)
+CELL_D, CELL_H = ag13.D, ag13.H                            # SR44W: Ø11.6 (datasheet) x 5.5 (measured on LR44, the same size)
 N_STACK = 2                                           # cells in series per column: 2 = 3 V, three columns in parallel (Morante 2026-12-28; 2026-12-27 to 28 it was 3 = 4.5 V)
 CZ = CL.PZ                                            # cells' axis height (PZ 31)
 PD = CELL_D + 2 * F.STEEL.side + 0.03                 # cradle Ø: cell + STEEL a side (bought part in printed seat); 0.03: the coarse mesh's facets cut 0.012 into it
@@ -49,7 +49,7 @@ YFI, YBI = YF + W, YB - W                             # inner faces
 XS = (-PITCH, 0.0, PITCH)
 CYC = YBI - F.STEEL.side - STRIP_T - N_STACK * CELL_H / 2   # cells' stack centre: pushed by the spring against the strip
 NSX = HX - W - F.STEEL.side                           # strip half-width: inside the holder's side walls, STEEL a side (the probe's CL.NSX 18.5 x 1.43 overran the walls)
-SUPPLY_V = N_STACK * ag13.VOLTS                       # 3 V, behind the cells' own resistance (fresh, middle of the datasheet's range)
+SUPPLY_V = N_STACK * ag13.VOLTS                       # 3.1 V, behind the cells' own resistance (fresh, middle of the datasheet's range)
 SUPPLY_OHMS = N_STACK * sum(ag13.OHMS) / 2 / len(XS)  # all the columns full
 N_CELLS = N_STACK * len(XS)
 # ---------------------------------------------------------------- fixing: a tab over the spine's bridge (M3 x 6 down) and a foot with a rib in the rear cap's groove

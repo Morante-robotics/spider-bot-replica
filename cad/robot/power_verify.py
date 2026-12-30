@@ -9,11 +9,11 @@ from cad import fits
 from robotics_harness.cad.verify import tool
 import power as PW
 
-HW = {"ag13-cells": f"{PW.N_CELLS} x AG13 / LR44 cell", "cell-springs": "3 x conical spring 7 mm on a nickel strip", "nickel-strip": "nickel strip 0.3",
+HW = {"ag13-cells": f"{PW.N_CELLS} x SR44W / 357 cell", "cell-springs": "3 x conical spring 7 mm on a nickel strip", "nickel-strip": "nickel strip 0.3",
          "holder-screw": "M3×6 button head (ISO 7380)", "ss12d00-switch": "SS12D00G3 switch", "leds": "2 x 5 mm LED + resistor",
       "jst-xh": "JST-XH 3-pin (pair)"}
 # the manual's hardware table (rh kit --manual): rows [count, name], summed over parts with the same name (hardware.md names)
-HW_ROWS = {"ag13-cells": {"en": [[PW.N_CELLS, "AG13 / LR44 cell"]]},
+HW_ROWS = {"ag13-cells": {"en": [[PW.N_CELLS, "SR44W / 357 cell"]]},
            "cell-springs": {"en": [[3, "conical spring 7 mm"], [1, "nickel strip 0.3 × 5 × 37 mm"]]},
            "nickel-strip": {"en": [[1, "nickel strip 0.3 × 5 × 37 mm"]]},
            "holder-screw": {"en": [[1, "M3×6 button head screw (ISO 7380)"]]},
@@ -75,7 +75,7 @@ PRINT_ORIENT = {"cell-holder": np.eye(4),   # floor down, as print/README.md pla
                 "cell-lid": np.array([[1.0, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1]])}   # standing on its front edge (90 deg about x): the U profile lies in the layers, no support
 MARKS = {"cell-lid": "legs and the two stays under the lid go to the front, over the springs (turned round it does not shut); to open, pull the two leg ends outward, never lift the lid",
          "ag13-cells": "+ face toward the nickel strip (back); '+' engraved on the holder's back wall"}
-LABELS = {"en": {"cell-holder": "cell holder", "cell-lid": "cell lid", "ag13-cells": f"{PW.N_CELLS} AG13 button cells", "cell-springs": "3 conical springs on their nickel strip",
+LABELS = {"en": {"cell-holder": "cell holder", "cell-lid": "cell lid", "ag13-cells": f"{PW.N_CELLS} SR44W button cells", "cell-springs": "3 conical springs on their nickel strip",
                  "nickel-strip": "nickel strip", "holder-screw": "holder screw (M3×6 button head)", "ss12d00-switch": "slide switch",
                  "leds": "2 LEDs with resistors", "jst-xh": "JST-XH connector"}}
 # which end of each cell stack is +: the cells' + face goes toward the back wall, i.e. the nickel strip (MARKS["ag13-cells"], power.PLUS

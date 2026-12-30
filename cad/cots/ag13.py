@@ -1,21 +1,20 @@
-"""Button cell AG13 / LR44 (alkaline, 1.5 V), stacked power.N_STACK per column in the cell holder.
+"""Button cell SR44W / 357 (silver oxide, 1.55 V; the size of an AG13 / LR44, hence the name), stacked power.N_STACK per column in the cell holder.
 
 Local origin: centre of the cell's flat (negative) face; axis +z; a stack of n is n * H tall.
 """
 from cad import fits as F
 
-ITEM = "Button cells, AG13 / LR44"
-SOURCE = ("https://www.amazon.es/dp/B098SLL8GW",
-          "https://leantec.es/tienda/pila-de-boton-ag13-lr44-gp76a-l1154-357-a76-v13ga-1-5v/")
+ITEM = "Button cells, SR44W / 357"
+SOURCE = "https://www.amazon.es/dp/B001UNOU98"
 
-D, H = 11.6, 5.5                    # D: IEC LR44 datasheet, hardware.md; H measured (the datasheet's is 5.4)
-H_MIN = 5.0                         # shortest LR44 the IEC 60086-2 size allows (5.4 - 0.4): from memory, neither the standard nor a cell checked
+D, H = 11.6, 5.5                    # D: Renata 357 datasheet (0 / -0.2); H measured on LR44, the same size (the datasheet's is 5.4, 0 / -0.25)
+H_MIN = 5.0                         # shortest cell of this size: Energizer EPX76 (SR44) datasheet, 5.00 to 5.40
 R = D / 2
 CRADLE_FIT = F.STEEL                # bought part in a printed cradle (power.PD = CELL_D + 2 * STEEL.side)
-MASS = 1.85                         # g per cell: Energizer A76 (LR44) datasheet, typical weight
-MASS_SOURCE = "datasheet: Energizer A76 (LR44) typical 1.85 g a cell"
-VOLTS = 1.5
-OHMS = (3.0, 9.0)                   # impedance of a fresh cell at 40 Hz: Energizer A76 datasheet (an AAA: 0.15-0.3)
+MASS = 2.30                         # g per cell: Renata 357 datasheet
+MASS_SOURCE = "datasheet: Renata 357 (SR44W) about 2.30 g a cell"
+VOLTS = 1.55
+OHMS = (3.0, 10.0)                  # impedance at 40 Hz: Energizer EPX76 (SR44) datasheet; Renata gives none (an AAA: 0.15-0.3)
 
 MEASURED_ON_ARRIVAL = False
 MEASURED = {"H": (5.5, "caliper 2026-12-29, two cells stacked 11.0, measurements.csv")}      # D: not measured, datasheet
