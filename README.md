@@ -6,9 +6,11 @@
 
 **Mark I · finished 2026-12-30**
 
+- **[Watch the video](https://youtu.be/wCzGQaLiaAE)**: the full story in five and a half minutes, with English and Spanish subtitles.
 - **[Build it](https://morante-robotics.github.io/spider-bot-replica/kits/assembly-manual/manual.html)**: the assembly manual, from the print plates to the first run, one picture per step.
 - **[See it in 3D](https://morante-robotics.github.io/spider-bot-replica/)**: turn it, look inside, step the legs.
 - **[Release v1.0](https://github.com/Morante-robotics/spider-bot-replica/releases/tag/v1.0)**: the print plates, the STL and STEP files and the manual, to download.
+- **[MakerWorld](https://makerworld.com/en/models/3981335)**: the four print plates in one project, ready to open in Bambu Studio.
 - **[Build log](build-log.md)**: the story step by step, dead ends included.
   The [AI log](ai-log.md) records what was designed with AI help and how it was checked.
 
