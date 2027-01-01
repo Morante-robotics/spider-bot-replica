@@ -13,6 +13,7 @@
 - **[MakerWorld](https://makerworld.com/en/models/3981335)**: the four print plates in one project, ready to open in Bambu Studio.
 - **[Build log](build-log.md)**: the story step by step, dead ends included.
   The [AI log](ai-log.md) records what was designed with AI help and how it was checked.
+- **[Lessons learned](lessons-learned.md)**: advice for designing anything with AI as the assistant, with examples from this build.
 
 | | |
 |---|---|
